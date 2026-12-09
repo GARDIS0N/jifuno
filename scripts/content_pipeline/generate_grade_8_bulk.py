@@ -169,6 +169,72 @@ def make_fill(
     }
 
 
+def _infer_numeric_unit(prompt: str, answers: list[str]) -> str:
+    p = prompt.lower()
+    joined = " ".join(str(a) for a in answers)
+    if "kes" in p or "shilling" in p or "kes" in joined.lower():
+        return "KES"
+    if "%" in joined or "percentage" in p or "percent" in p:
+        return "%"
+    if "degree" in p or "°" in p:
+        return "degrees"
+    if " in pa" in p or "pascals" in p:
+        return "Pa"
+    if "km/h" in p:
+        return "km/h"
+    if " in cm." in p or " in cm?" in p or "how many centimetres" in p:
+        return "cm"
+    if "cm^3" in p or "cubic centimetres" in p:
+        return "cm^3"
+    if "cm^2" in p:
+        return "cm^2"
+    if "m^2" in p:
+        return "m^2"
+    if "centimetre" in p or " in cm" in p:
+        return "cm"
+    if " in litres" in p or "how many litres" in p:
+        return "litres"
+    if "watts" in p or " in w" in p:
+        return "W"
+    if "volts" in p or " in v" in p:
+        return "V"
+    if "ohms" in p:
+        return "ohms"
+    if "amps" in p or "amperes" in p or " in a" in p:
+        return "A"
+    return ""
+
+
+def _build_numeric_variants(raw_answers: list[str], unit: str) -> tuple[list[str], int | float]:
+    first = str(raw_answers[0]).strip()
+    cleaned = re.sub(r"^(?:KES|KSh)\s*", "", first, flags=re.I).replace(",", "").rstrip("%").strip()
+    num_f = float(cleaned)
+    num_val: int | float = int(num_f) if num_f.is_integer() else num_f
+    variants: list[str] = []
+    def _add(v: str) -> None:
+        v = v.strip()
+        if v and v not in variants:
+            variants.append(v)
+    for a in raw_answers:
+        _add(str(a))
+    if isinstance(num_val, int):
+        _add(str(num_val))
+        if abs(num_val) >= 1000:
+            _add(f"{num_val:,}")
+        _add(f"{num_val}.0")
+    else:
+        _add(str(num_val))
+        if abs(num_val) >= 1000:
+            _add(f"{num_val:,}")
+    if unit == "KES":
+        _add(f"KES {num_val}")
+        if isinstance(num_val, int) and abs(num_val) >= 1000:
+            _add(f"KES {num_val:,}")
+    elif unit == "%":
+        _add(f"{num_val}%")
+    return variants, num_val
+
+
 def make_num(
     lo_idx: int,
     difficulty: str,
@@ -176,7 +242,11 @@ def make_num(
     answers: list[str],
     explanation: str,
     hint: str,
+    *,
+    unit: str | None = None,
 ) -> dict:
+    resolved_unit = unit if unit is not None else _infer_numeric_unit(prompt, answers)
+    variants, num_val = _build_numeric_variants(answers, resolved_unit)
     return {
         "lo_idx": lo_idx,
         "type": "NUMBER_ENTRY",
@@ -184,10 +254,11 @@ def make_num(
         "prompt": prompt,
         "story_scenario": None,
         "blank_template": prompt,
-        "fill_blank_answers": [str(a) for a in answers],
+        "fill_blank_answers": variants,
+        "numeric_answer": {"value": num_val, "tolerance": 0, "unit": resolved_unit},
         "explanation": explanation,
         "hint": hint,
-        "recomputed_answer": str(answers[0]),
+        "recomputed_answer": str(num_val),
     }
 
 
@@ -448,7 +519,7 @@ def gen_math_numbers_02() -> list[dict]:
         "Add the ratio parts to get the denominator.",
         recomputed=str(r2),
     ))
-    p3 = int(800 * 1.15)
+    p3 = round(800 * 1.15)
     qs.append(make_mcq(
         2, "EASY",
         "A shirt in Kisumu costs KES 800. Its price increases by 15%. What is the new price?",
@@ -5353,7 +5424,7 @@ def gen_sci_physics_01() -> list[dict]:
 
     # MEDIUM (8)
     # Brick 40 N, resting on 0.2 m x 0.1 m = 0.02 m^2 -> P = 40 / 0.02 = 2000 Pa
-    p9 = int(40 / (0.2 * 0.1))
+    p9 = round(40 / (0.2 * 0.1))
     qs.append(make_mcq(
         0, "MEDIUM",
         "A concrete block weighing 40 N rests on a face measuring 0.2 m by 0.1 m. Calculate the pressure on the ground.",
@@ -5428,7 +5499,7 @@ def gen_sci_physics_01() -> list[dict]:
 
     # HARD (4)
     # Block 30 N, dimensions 0.5 m x 0.2 m x 0.1 m: max pressure uses smallest face (0.2*0.1 = 0.02) => 30/0.02 = 1500 Pa
-    pmax17 = int(30 / (0.2 * 0.1))
+    pmax17 = round(30 / (0.2 * 0.1))
     qs.append(make_mcq(
         0, "HARD",
         "A rectangular stone weighing 30 N measures 0.5 m by 0.2 m by 0.1 m. What is the MAXIMUM pressure it can exert on the ground?",
@@ -5647,3 +5718,5599 @@ def gen_sci_physics_02() -> list[dict]:
     ))
     return qs
 
+
+
+# ============================================================================
+# 5. SOCIAL STUDIES (6 sub-strands x 20 = 120 questions)
+# ============================================================================
+
+def gen_social_history_01() -> list[dict]:
+    """Trans-Saharan and Indian Ocean Trade Networks."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "Which two commodities formed the backbone of the ancient Trans-Saharan trade between North and West Africa?",
+        "Gold from West Africa and salt from the Sahara",
+        ["Coffee from Ethiopia and tea from Kericho", "Crude oil and diamonds", "Rubber and cocoa beans"],
+        "West African kingdoms such as Ghana and Mali traded abundant gold for vital Saharan rock salt from mines like Taghaza.",
+        "Think of the precious metal of Mali and the essential mineral mined in the desert.",
+    ))
+    qs.append(make_mcq(
+        0, "EASY",
+        "Which seasonal winds enabled dhows to sail back and forth between the East African coast, Arabia, and India?",
+        "Monsoon winds",
+        ["Harmattan dust winds", "Polar easterlies", "Roaring Forties"],
+        "The northeast monsoon carried dhows toward East Africa from November to March, and the southwest monsoon carried them back to Asia.",
+        "These winds reverse direction with the seasons across the Indian Ocean.",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "Which Kenyan coastal town is a UNESCO World Heritage Site famous for its well-preserved Swahili stone architecture and narrow streets?",
+        "Lamu Old Town",
+        ["Eldoret", "Garissa", "Kitale"],
+        "Lamu Old Town is the oldest and best-preserved Swahili settlement in East Africa, showcasing coral-stone houses and carved wooden doors.",
+        "This historic island town lies along Kenya's northern coast.",
+    ))
+    qs.append(make_scenario(
+        0, "EASY",
+        "In the 14th century, a merchant caravan leaves Timbuktu heading north across the Sahara toward Fez carrying gold dust and kola nuts.",
+        "Which pack animal made this long desert crossing possible because it could travel days without drinking water?",
+        "The camel",
+        ["The donkey", "The ox", "The horse"],
+        "Camels ('ships of the desert') store fat in their humps, have broad feet for sand, and endure extreme heat and thirst.",
+        "Identify the animal famously nicknamed the 'ship of the desert'.",
+    ))
+    qs.append(make_tf(
+        1, "EASY",
+        "True or False: Kilwa, Mombasa, Malindi, and Lamu all flourished as wealthy Swahili city-states along the Indian Ocean coast.",
+        True,
+        "These coastal towns grew rich as trading ports linking interior African goods with Indian Ocean merchants. True.",
+        "Check whether all four towns are historic East African coastal ports.",
+    ))
+    qs.append(make_fill(
+        2, "EASY",
+        "The blend of Bantu coastal languages with Arabic and Persian vocabulary along the East African coast produced the ____ language.",
+        ["Kiswahili", "Swahili"],
+        "Kiswahili has a Bantu grammatical core enriched by centuries of Indian Ocean trade vocabulary.",
+        "It is Kenya's national language spoken widely across East Africa.",
+    ))
+    qs.append(make_fill(
+        0, "EASY",
+        "The traditional wooden sailing vessels with triangular lateen sails used by Indian Ocean traders were called ____.",
+        ["dhows", "Dhows", "dhow"],
+        "Dhows harnessed the monsoon winds to carry ivory, gold, spices, textiles, and porcelain across the Indian Ocean.",
+        "These wooden boats are still seen sailing around Lamu and Mombasa today.",
+    ))
+    qs.append(make_matching(
+        0, "EASY",
+        "Match each early trade network or city with its key feature.",
+        [
+            ("Trans-Saharan Trade", "Linked North Africa and West Africa via camel caravans"),
+            ("Indian Ocean Trade", "Connected East Africa to Arabia, Persia, India, and China"),
+            ("Timbuktu", "Famous West African centre of trade and Islamic scholarship"),
+            ("Mombasa", "Strategic Kenyan island port with a deep natural harbour"),
+        ],
+        "Both Saharan and Indian Ocean networks connected African producers to global markets centuries before European colonisation.",
+        "Link each trade route or city to its geographic role.",
+    ))
+
+    # MEDIUM (8)
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "Why did Fort Jesus get built in Mombasa by the Portuguese in 1593?",
+        "To guard the entrance to Mombasa's Old Harbour and control Indian Ocean trade routes",
+        [
+            "To serve as a railway station for the Uganda Railway",
+            "To store gold mined in Turkana",
+            "To house British colonial governors in 1920",
+        ],
+        "Portugal constructed Fort Jesus to protect its monopoly over coastal trade and defend against Ottoman and Omani rivals.",
+        "Consider why a European maritime power erected a stone fortress overlooking a harbour in 1593.",
+    ))
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "Which negative long-term impact did the expansion of coastal trade eventually bring to parts of East Africa in the 18th and 19th centuries?",
+        "Intensification of the Indian Ocean slave trade, causing depopulation and insecurity in the interior",
+        [
+            "Complete disappearance of Kiswahili",
+            "Immediate industrialisation of all rural villages",
+            "End of all agriculture along the coast",
+        ],
+        "Alongside legitimate trade in ivory and spices, slave raiding devastated many interior communities until abolition in the late 19th century.",
+        "Think about the human cost associated with caravan raids into the East African interior.",
+    ))
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "Which group of people acted as key guides and middlemen across the Sahara Desert during the Trans-Saharan trade?",
+        "The Tuareg and Berber pastoralists",
+        ["The Zulu warriors", "The Inuit hunters", "The Maori navigators"],
+        "Tuareg and Berber nomads knew desert oases, star navigation, and caravan security across the Sahara.",
+        "Recall the desert nomads who knew every oasis route between Mali and Morocco.",
+    ))
+    qs.append(make_scenario(
+        1, "MEDIUM",
+        "Archaeologists excavating the ruins of Gede near Malindi uncover Chinese Ming porcelain bowls, Indian glass beads, and Venetian coins.",
+        "What does this archaeological evidence prove about medieval Kenyan coastal towns?",
+        "They were actively integrated into long-distance international trade across Asia and the Mediterranean",
+        [
+            "Gede was completely isolated from the outside world",
+            "Ming porcelain was manufactured in Kilifi",
+            "No trade occurred along the Kenyan coast before 1900",
+        ],
+        "Imported ceramics, beads, and coins demonstrate vibrant, multi-continental commercial links along the Swahili coast.",
+        "Ask what finding Chinese and Indian artefacts in a Kenyan ruin shows about commerce.",
+    ))
+    qs.append(make_tf(
+        2, "MEDIUM",
+        "True or False: Indian Ocean trade introduced new crops such as coconuts, bananas, rice, and mangoes to East Africa.",
+        True,
+        "Maritime exchange with South and Southeast Asia enriched East African agriculture with coconuts, rice, spices, and fruit trees. True.",
+        "Think of coastal Kenyan foods like wali wa nazi (coconut rice) and mangoes.",
+    ))
+    qs.append(make_fill(
+        1, "MEDIUM",
+        "The historic Swahili stone houses of Lamu and Gede were commonly constructed using blocks cut from ____ stone.",
+        ["coral", "Coral"],
+        "Coastal builders quarried abundant coral limestone from reefs and bonded it with lime mortar.",
+        "This porous marine limestone is abundant along the Indian Ocean shore.",
+    ))
+    # Caravan math: 45 days at 32 km/day = 1440 km
+    d15 = 45 * 32
+    qs.append(make_num(
+        0, "MEDIUM",
+        "A Trans-Saharan camel caravan travels an average of 32 km per day for 45 days between two oasis towns. How many kilometres does it cover in total?",
+        [str(d15), f"{d15:,}"],
+        f"Total distance = 32 km/day x 45 days = {d15:,} km.",
+        "Multiply the daily distance (32 km) by the number of days (45).",
+        unit="km",
+    ))
+    qs.append(make_ordering(
+        1, "MEDIUM",
+        "Arrange these steps of a classic Swahili coastal trade exchange in logical sequence.",
+        [
+            "Northeast monsoon winds carry dhows from Arabia and India to Mombasa",
+            "Coastal merchants exchange imported cloth and porcelain for interior ivory and gold",
+            "Goods are taxed at the Sultan's customs house in the port",
+            "Southwest monsoon winds carry loaded dhows back to Asia",
+        ],
+        "Dhows arrived on the NE monsoon, traded and paid port duties, then departed on the SW monsoon.",
+        "Start with the arrival wind and finish with the return wind.",
+    ))
+
+    # HARD (4)
+    qs.append(make_mcq(
+        1, "HARD",
+        "Why did the Swahili city-states of the 13th to 15th centuries remain politically independent of one another rather than forming one single coastal empire?",
+        "Commercial rivalry over harbour taxes and trade monopolies encouraged each city-state to guard its own autonomy",
+        [
+            "They spoke completely unrelated languages and never traded",
+            "There were no boats capable of travelling between Malindi and Mombasa",
+            "They were all ruled by the Kingdom of Mali",
+        ],
+        "Although they shared Kiswahili, Islam, and architecture, ports like Mombasa and Malindi competed fiercely for maritime commerce and alliances.",
+        "Consider why rival ports like Mombasa and Malindi often competed instead of uniting.",
+    ))
+    qs.append(make_mcq(
+        0, "HARD",
+        "Which factor MOST directly contributed to the gradual decline of the Trans-Saharan gold-salt trade after the 16th century?",
+        "The rise of cheaper European Atlantic maritime trade routes along the West African coast and the 1591 Moroccan invasion of Songhai",
+        [
+            "Complete drying up of the Mediterranean Sea",
+            "Invention of steam railways across the Sahara in 1550",
+            "Total extinction of camels in North Africa",
+        ],
+        "Sea routes along the Atlantic bypassed desert caravans, while political instability after Songhai's fall disrupted Saharan security.",
+        "Think about what new ocean route diverted West African trade away from overland caravans.",
+    ))
+    qs.append(make_scenario(
+        2, "HARD",
+        "In the 19th century, Akamba long-distance traders led by figures like Chief Kivoi travelled from Ukambani to Mombasa carrying ivory and honey, returning with cotton cloth and ironware.",
+        "How did such interior-to-coast trade link Kenyan communities before colonial rule?",
+        "It created economic interdependence, spread Kiswahili inland, and introduced new tools and crops across regions",
+        [
+            "It ended all farming in Ukambani forever",
+            "It prevented any contact between coastal and inland peoples",
+            "It forced coastal towns to abandon shipping",
+        ],
+        "Long-distance trade integrated interior and coastal economies and stimulated cultural and linguistic exchange.",
+        "Consider both economic and cultural effects of Akamba caravans reaching Mombasa.",
+    ))
+    qs.append(make_tf(
+        0, "HARD",
+        "True or False: Silent barter was sometimes used in parts of the Trans-Saharan gold trade so merchants could exchange goods safely without revealing the exact location of gold mines.",
+        True,
+        "Historical accounts describe silent trade where salt and gold were left in agreed clearings, protecting mine secrecy and preventing conflict. True.",
+        "Recall how West African gold producers protected the secret location of their mines.",
+    ))
+    return qs
+
+
+def gen_social_history_02() -> list[dict]:
+    """Scramble, Partition and Early African Responses."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "Which international meeting held in 1884-1885 set the rules for European powers to partition Africa?",
+        "The Berlin Conference",
+        ["The Nairobi Summit", "The Bandung Conference", "The Treaty of Versailles"],
+        "Chaired by Otto von Bismarck, the Berlin Conference established 'effective occupation' rules without any African representation.",
+        "It was named after the German capital city where European leaders met in 1884.",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "Which Kenyan leader led the Nandi people in a famous 11-year armed resistance against British colonial rule and the Uganda Railway?",
+        "Koitalel arap Samoei",
+        ["Nabongo Mumia", "Jomo Kenyatta", "Tom Mboya"],
+        "As the Nandi Orkoiyot (spiritual and military leader), Koitalel arap Samoei coordinated guerrilla resistance from 1895 until his assassination in 1905.",
+        "He was the Nandi Orkoiyot honoured with a mausoleum in Nandi Hills.",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "Which coastal Kenyan heroine inspired the Giriama resistance against British forced labour and taxation in 1913-1914?",
+        "Mekatilili wa Menza",
+        ["Wangari Maathai", "Grace Ogot", "Charity Ngilu"],
+        "Mekatilili wa Menza mobilised the Giriama through traditional oaths and speeches against colonial hut taxes and forced conscription.",
+        "Remember the fearless Giriama woman leader from Kilifi County.",
+    ))
+    qs.append(make_scenario(
+        1, "EASY",
+        "In western Kenya during the 1890s, Nabongo Mumia of the Wanga Kingdom chose to welcome British officials and provide guides and warriors for their expeditions.",
+        "What type of African response to colonial rule does Nabongo Mumia's strategy represent?",
+        "Collaboration",
+        ["Armed resistance", "Passive boycott", "Isolationism"],
+        "Mumia collaborated hoping to protect Wanga autonomy and gain British military support against neighbouring rivals.",
+        "Contrast fighting the British (resistance) with allying with them.",
+    ))
+    qs.append(make_tf(
+        0, "EASY",
+        "True or False: One major economic motive for the European Scramble for Africa was the search for cheap raw materials and new markets for European factory goods.",
+        True,
+        "The Industrial Revolution drove European powers to seek raw materials (cotton, minerals, ivory) and captive markets in Africa. True.",
+        "Connect Europe's Industrial Revolution to its demand for resources.",
+    ))
+    qs.append(make_fill(
+        0, "EASY",
+        "The British colonial railway built between 1896 and 1901 from Mombasa to Kisumu (Port Florence) was known as the ____ Railway.",
+        ["Uganda", "Kenya-Uganda", "Uganda Railway"],
+        "The British built the Uganda Railway to link the Indian Ocean coast to Lake Victoria and secure control over the Nile headwaters.",
+        "It was named after Kenya's western neighbour at the end of the line.",
+    ))
+    qs.append(make_fill(
+        2, "EASY",
+        "European diplomats drew colonial ____ on maps of Africa without consulting local communities, splitting ethnic groups across different countries.",
+        ["borders", "boundaries", "Borders", "Boundaries"],
+        "Arbitrary colonial borders divided communities like the Maasai (Kenya/Tanzania) and Somali (Kenya/Somalia/Ethiopia).",
+        "Lines on a map separating countries.",
+    ))
+    qs.append(make_matching(
+        1, "EASY",
+        "Match each Kenyan community or leader to their early response to British colonial rule.",
+        [
+            ("Koitalel arap Samoei (Nandi)", "Prolonged armed guerrilla resistance (1895-1905)"),
+            ("Mekatilili wa Menza (Giriama)", "Mobilised coastal resistance against taxation and forced labour"),
+            ("Nabongo Mumia (Wanga)", "Collaborated with the British to strengthen Wanga influence"),
+            ("Olonana / Lenana (Maasai)", "Signed agreements with the British amid cattle epidemics and famine"),
+        ],
+        "African leaders chose resistance, collaboration, or mixed strategies depending on local political and environmental realities.",
+        "Distinguish those who fought militarily from those who made strategic alliances.",
+    ))
+
+    # MEDIUM (8)
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "Under the Berlin Conference's 'principle of effective occupation', what did a European power have to do to claim an African territory legally among rivals?",
+        "Establish an administration, treaties, and military presence on the ground",
+        [
+            "Simply sail past the coastline once",
+            "Hold a democratic referendum of African citizens",
+            "Build a university in every village",
+        ],
+        "Effective occupation forced European powers to rush inland with chartered companies like the IBEACo to sign treaties and set up forts.",
+        "Effective occupation meant proving actual control on the ground, not just paper claims.",
+    ))
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "Which example best illustrates how arbitrary colonial boundaries split an East African community across two modern countries?",
+        "The Maasai community was divided between British Kenya and German Tanganyika (Tanzania)",
+        [
+            "Lake Victoria was moved to Ethiopia",
+            "All Kenyan ethnic groups were placed in one single district",
+            "Mombasa was attached to South Africa",
+        ],
+        "The Anglo-German Agreements of 1886 and 1890 drew a straight border line right through Maasailand, separating families and grazing lands.",
+        "Think of the pastoralist community living on both sides of the Kenya-Tanzania border.",
+    ))
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "Why did some African communities such as the Wanga choose collaboration rather than armed resistance?",
+        "They sought European military weapons and alliances to overcome local rivals or recover from drought and cattle disease",
+        [
+            "They wanted to lose all their ancestral land immediately",
+            "They had no knowledge of their own territory",
+            "They were promised full independence in 1896",
+        ],
+        "Collaboration was often a calculated political survival strategy during periods of regional rivalry, rinderpest, or famine.",
+        "Consider the strategic advantages a weakened or rival-threatened kingdom hoped to gain.",
+    ))
+    qs.append(make_scenario(
+        1, "MEDIUM",
+        "In 1905, British officer Richard Meinertzhagen invited Koitalel arap Samoei to a peace truce meeting at Ketbarak (Nandi) and had him shot dead during the parley.",
+        "Why did the British resort to assassinating Koitalel during a truce?",
+        "Nandi guerrilla tactics in forested terrain had frustrated British military expeditions for over a decade",
+        [
+            "The Nandi had already surrendered in 1895",
+            "Koitalel had signed a merger with the British army",
+            "The Uganda Railway had bypassed Kenya entirely",
+        ],
+        "Because Nandi fighters effectively ambushed supply lines and telegraph wires, the British broke truce norms to remove their unifying leader.",
+        "Think about why a well-armed colonial force struggled for 11 years in Nandi Hills.",
+    ))
+    qs.append(make_tf(
+        0, "MEDIUM",
+        "True or False: The Imperial British East Africa Company (IBEACo) initially administered Kenya on behalf of Britain before the British government declared the East Africa Protectorate in 1895.",
+        True,
+        "IBEACo ran into financial trouble administering the vast territory, prompting the British Crown to take direct control in 1895. True.",
+        "Recall the chartered company that preceded direct British rule in Kenya.",
+    ))
+    qs.append(make_fill(
+        0, "MEDIUM",
+        "In 1886 and 1890, Britain and ____ signed treaties dividing East Africa into British (Kenya/Uganda) and German (Tanganyika) spheres of influence.",
+        ["Germany", "germany"],
+        "The Anglo-German Agreements partitioned mainland East Africa between Britain and Germany.",
+        "Which European country colonised neighbouring Tanganyika before World War I?",
+    ))
+    # Years of Nandi resistance: 1905 - 1895 + 1 = 11 years (or duration 1905 - 1895 = 10; let's compute exact years between 1896 and 1901 railway construction)
+    y15 = 1901 - 1896
+    qs.append(make_num(
+        0, "MEDIUM",
+        "Construction of the Uganda Railway from Mombasa to Kisumu began in 1896 and reached Lake Victoria in 1901. How many years did this construction take?",
+        [str(y15)],
+        f"1901 - 1896 = {y15} years.",
+        "Subtract the starting year (1896) from the completion year (1901).",
+        unit="years",
+    ))
+    qs.append(make_ordering(
+        0, "MEDIUM",
+        "Arrange these milestones in the colonisation of Kenya in chronological order from earliest to latest.",
+        [
+            "Berlin Conference sets partition rules (1884-1885)",
+            "Britain declares the East Africa Protectorate (1895)",
+            "Uganda Railway reaches Kisumu on Lake Victoria (1901)",
+            "Kenya is formally declared a British Crown Colony (1920)",
+        ],
+        "1884-85 -> 1895 -> 1901 -> 1920 traces the step-by-step establishment of British colonial rule.",
+        "Order the events by their historical dates from the 1880s to 1920.",
+    ))
+
+    # HARD (4)
+    qs.append(make_mcq(
+        1, "HARD",
+        "Which military and structural factors MOST explain why early African armed resistances like the Nandi and Giriama were eventually defeated by colonial forces?",
+        "Superior European firepower (Maxim guns), railway transport for troops, and lack of unified continental coordination among African polities",
+        [
+            "African warriors lacked courage or knowledge of local terrain",
+            "Colonial troops had no weapons at all",
+            "African leaders refused to defend their farms",
+        ],
+        "Although African fighters knew the terrain well, repeating rifles, Maxim machine guns, scorched-earth tactics, and divide-and-rule gave colonial armies a decisive edge.",
+        "Compare the weapons and logistics available to European armies versus localised African communities.",
+    ))
+    qs.append(make_mcq(
+        2, "HARD",
+        "How did colonial boundaries continue to challenge newly independent African states after the 1960s?",
+        "They created multi-ethnic states with divided border communities, occasional border disputes, and transport networks oriented toward colonial ports rather than intra-African trade",
+        [
+            "They automatically united all African countries under one currency",
+            "They eliminated all trade with Europe",
+            "They gave every community its own ocean port",
+        ],
+        "The Organisation of African Unity (OAU) chose to retain colonial borders to avoid continent-wide wars, leaving nations to build national unity across arbitrary lines.",
+        "Think about the political and economic legacies of straight-line borders drawn in Europe.",
+    ))
+    qs.append(make_scenario(
+        1, "HARD",
+        "The Agikuyu, Akamba, and Luo communities showed 'mixed reactions' to British rule: some sections signed treaties or worked as colonial chiefs, while other sections fought or protested land alienation.",
+        "What does the concept of 'mixed reaction' teach historians about African responses to colonisation?",
+        "Communities were not monolithic; different clans and leaders made distinct tactical choices based on immediate local threats and interests",
+        [
+            "Every member of an ethnic group always acted identically",
+            "No Kenyan community ever opposed colonial taxes",
+            "Colonial officials never used local chiefs",
+        ],
+        "Decentralised communities had multiple local leaders who assessed risks differently, resulting in both resistance and accommodation.",
+        "Reflect on why decentralised societies did not have a single uniform response.",
+    ))
+    qs.append(make_tf(
+        0, "HARD",
+        "True or False: The British 'divide-and-rule' strategy intentionally recruited fighters from collaborating communities to suppress neighbouring communities that resisted colonial rule.",
+        True,
+        "Colonial forces regularly used African levies from allied groups alongside British officers to subdue resisting regions, deepening inter-community tensions. True.",
+        "Recall how colonial administrations minimised the number of European soldiers needed.",
+    ))
+    return qs
+
+
+def gen_social_geo_01() -> list[dict]:
+    """Population Structure and Urbanisation in Kenya."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "Why do counties in Kenya's Central Highlands and Lake Victoria Basin have much higher population densities than arid counties like Marsabit and Turkana?",
+        "They have fertile volcanic or alluvial soils and reliable rainfall that support intensive agriculture",
+        [
+            "They have no roads or schools",
+            "They receive less than 100 mm of rainfall per year",
+            "Farming is banned in the highlands",
+        ],
+        "High-potential agricultural regions with cool climates, fertile soils, and dependable rains attract dense rural and urban settlements.",
+        "Think about what farmers need most: fertile soil and dependable rain.",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "Which of the following is a PULL factor attracting young Kenyans from rural villages to cities like Nairobi and Mombasa?",
+        "Better job opportunities, higher education institutions, and modern healthcare facilities",
+        [
+            "Severe drought in the village",
+            "Lack of rural employment",
+            "Crop failure from pests",
+        ],
+        "Pull factors are positive attractions of the destination city, whereas push factors are hardships driving people away from rural areas.",
+        "Pull factors attract you TO the city; push factors drive you AWAY from the village.",
+    ))
+    qs.append(make_mcq(
+        2, "EASY",
+        "Which major challenge results when urban population in Nairobi or Mombasa grows faster than housing construction?",
+        "Growth of informal settlements with strained water, sanitation, and waste management services",
+        [
+            "Complete disappearance of traffic jams",
+            "Excess empty luxury apartments for everyone",
+            "Immediate drop in demand for public transport",
+        ],
+        "Rapid urbanisation outpaces infrastructure, leading to overcrowded informal settlements and pressure on clean water and sewage systems.",
+        "Think about what happens when housing supply cannot keep up with new city residents.",
+    ))
+    qs.append(make_scenario(
+        1, "EASY",
+        "After three consecutive failed rainy seasons in his rural sub-county, Baraka moves to Nakuru city to seek work in a flour mill.",
+        "In migration geography, the failed rains that forced Baraka to leave the farm are an example of a:",
+        "Push factor",
+        ["Pull factor", "Natural increase", "Population census"],
+        "Drought and crop failure push residents out of rural areas in search of alternative livelihoods.",
+        "Did the drought push him away from home or pull him into the city?",
+    ))
+    qs.append(make_tf(
+        0, "EASY",
+        "True or False: Kenya's population pyramid has a wide base, indicating a large proportion of children and youth.",
+        True,
+        "Kenya has a youthful population structure with a high share of citizens under age 25, creating both a demographic opportunity and demand for schools and jobs. True.",
+        "A wide bottom on a population pyramid means many young people.",
+    ))
+    qs.append(make_fill(
+        0, "EASY",
+        "The official nationwide count of all people living in Kenya, conducted every 10 years by the KNBS, is called a population ____.",
+        ["census", "Census"],
+        "Kenya's most recent census was conducted in 2019 by the Kenya National Bureau of Statistics (KNBS) to guide county planning and resource allocation.",
+        "It starts with 'cen-' and happens once every decade.",
+    ))
+    # Density = 1,200,000 / 600 = 2000 people/km^2
+    dens7 = 1200000 // 600
+    qs.append(make_num(
+        0, "EASY",
+        "An urban county has a population of 1,200,000 people living on an area of 600 km^2. Calculate its population density in people per km^2.",
+        [str(dens7), f"{dens7:,}"],
+        f"Population density = Population / Area = 1,200,000 / 600 = {dens7:,} people per km^2.",
+        "Divide total population by total land area.",
+        unit="people/km^2",
+    ))
+    qs.append(make_matching(
+        1, "EASY",
+        "Match each population or urbanisation term to its correct definition.",
+        [
+            ("Population density", "Average number of people living per square kilometre"),
+            ("Urbanisation", "Increasing proportion of a country's population living in towns and cities"),
+            ("Push factor", "Hardship in rural areas that drives people to leave"),
+            ("Pull factor", "Opportunity in cities that attracts migrants"),
+        ],
+        "These core demographic terms help planners interpret Kenya's census data.",
+        "Distinguish density (per km^2) from movement causes (push vs pull).",
+    ))
+
+    # MEDIUM (8)
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "Which sustainable urban planning solution best helps reduce severe traffic congestion in Nairobi?",
+        "Investing in Bus Rapid Transit (BRT), commuter rail, and safe cycling/pedestrian lanes",
+        [
+            "Banning all public transport buses",
+            "Requiring every commuter to drive a separate private car",
+            "Closing all sidewalks in the city centre",
+        ],
+        "High-capacity mass transit (BRT and commuter rail) moves far more commuters per lane than private vehicles, cutting jams and air pollution.",
+        "Think about moving more people using less road space.",
+    ))
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "Why do some highland areas such as Mount Kenya National Park and the Aberdare Forest have very low population density despite high rainfall?",
+        "They are legally gazetted conservation areas and steep, cold mountain terrain unsuitable for settlement",
+        [
+            "They are located in the Sahara Desert",
+            "They have no trees or water",
+            "They are flooded by the Indian Ocean",
+        ],
+        "Government land-use policy (parks and water towers), steep slopes, and low temperatures restrict human settlement.",
+        "Remember that rainfall alone does not guarantee settlement if land is a protected park or steep mountain.",
+    ))
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "What is a major negative effect of heavy rural-to-urban migration on the rural villages left behind?",
+        "Shortage of energetic young farm labour, leading to reduced agricultural output",
+        [
+            "Instant doubling of village factories",
+            "Overcrowding of rural skyscrapers",
+            "Elimination of all farming needs in the country",
+        ],
+        "When working-age youth leave for cities, elderly relatives are often left managing farms, though urban remittances can partly offset this.",
+        "Think about who is left to do heavy farm work when youth move to cities.",
+    ))
+    qs.append(make_scenario(
+        2, "MEDIUM",
+        "Mombasa County experiences rapid growth along its mainland suburbs like Nyali, Likoni, and Changamwe, straining ferry crossings and solid-waste collection.",
+        "Which combination of strategies best addresses these urban pressures?",
+        "Expanding affordable housing, upgrading public transport links (bridges/ferries), and establishing recycling and waste-sorting centres",
+        [
+            "Stopping all waste collection and banning new roads",
+            "Dumping municipal garbage into the Indian Ocean",
+            "Closing all schools in mainland suburbs",
+        ],
+        "Integrated urban planning combines transport infrastructure, affordable housing, and circular waste management.",
+        "Look for a proactive, environmentally sustainable planning response.",
+    ))
+    qs.append(make_tf(
+        0, "MEDIUM",
+        "True or False: A high dependency ratio means a large number of children and elderly dependants rely on a smaller working-age population.",
+        True,
+        "Dependency ratio compares non-working age groups (0-14 and 65+) to working-age adults (15-64). True.",
+        "Check who the 'dependants' are in a population structure.",
+    ))
+    qs.append(make_fill(
+        2, "MEDIUM",
+        "Developing secondary towns and county headquarters like Kisumu, Eldoret, and Meru to ease pressure on Nairobi is called urban ____.",
+        ["decentralisation", "decentralization", "Decentralisation", "Decentralization"],
+        "Decentralisation (supported by Kenya's 2010 devolution) spreads jobs and services across 47 counties instead of concentrating everything in one metropolis.",
+        "Moving growth away from one central city starts with 'decentral-'.",
+    ))
+    # Growth: 400,000 growing by 5% in one year -> 400,000 * 0.05 = 20,000 new residents -> total 420,000
+    pop15 = int(400000 * 1.05)
+    qs.append(make_num(
+        0, "MEDIUM",
+        "A Kenyan town has a population of 400,000 and grows by 5% in one year due to births and migration. What is its new population after that year?",
+        [str(pop15), f"{pop15:,}"],
+        f"5% of 400,000 = 20,000. New population = 400,000 + 20,000 = {pop15:,}.",
+        "Find 5% of 400,000 and add it to 400,000.",
+        unit="people",
+    ))
+    qs.append(make_ordering(
+        0, "MEDIUM",
+        "Order these four Kenyan settlement types from LOWEST typical population density to HIGHEST typical population density.",
+        [
+            "Arid pastoralist rangelands (e.g., northern Marsabit)",
+            "Semi-arid mixed farming zones (e.g., parts of Kitui)",
+            "High-potential rural highlands (e.g., Kisii and Kiambu)",
+            "Major metropolitan city (e.g., Nairobi City County)",
+        ],
+        "Density rises from arid rangelands through semi-arid farms and fertile highlands to dense urban cities.",
+        "Start with sparse arid land and end with Kenya's capital city.",
+    ))
+
+    # HARD (4)
+    qs.append(make_mcq(
+        0, "HARD",
+        "How can Kenya turn its youthful population structure into a 'demographic dividend' over the next 20 years?",
+        "By investing heavily in quality education, technical/TVET skills, healthcare, and job creation so youth enter productive employment",
+        [
+            "By reducing access to schools and healthcare",
+            "By discouraging entrepreneurship and agriculture",
+            "By preventing young people from learning digital skills",
+        ],
+        "A demographic dividend occurs only when a large entering workforce is healthy, skilled, and absorbed into productive jobs.",
+        "Think about what turns a large youth population into an economic asset.",
+    ))
+    qs.append(make_mcq(
+        2, "HARD",
+        "Why does paving over wetlands and riverbanks during unplanned urban expansion worsen flash flooding in cities like Nairobi?",
+        "Impervious concrete and tarmac block rainwater infiltration and narrow drainage channels, causing rapid surface runoff",
+        [
+            "Concrete absorbs ten times more rainwater than soil",
+            "Wetlands create extra rain clouds",
+            "Tarmac evaporates all storm water instantly",
+        ],
+        "Destroying riparian buffers and replacing soil with concrete eliminates natural flood absorption, triggering flash floods during heavy rains.",
+        "Compare how rainwater behaves on natural soil/wetlands versus concrete.",
+    ))
+    qs.append(make_scenario(
+        1, "HARD",
+        "A county government in Western Kenya invests in rural electrification, agro-processing factories, and high-speed internet hubs in rural market centres.",
+        "How is this rural development policy likely to affect rural-to-urban migration?",
+        "It reduces rural push factors by creating local jobs and value addition, slowing unplanned migration to Nairobi",
+        [
+            "It forces every rural resident to move to Mombasa immediately",
+            "It eliminates all agriculture in the county",
+            "It doubles slum overcrowding in the capital",
+        ],
+        "Creating rural off-farm jobs and reliable infrastructure lets youth earn good incomes closer to home.",
+        "Ask whether local jobs and electricity weaken the push to leave rural areas.",
+    ))
+    qs.append(make_tf(
+        0, "HARD",
+        "True or False: In a country experiencing rapid decline in infant mortality while birth rates remain high, total population grows rapidly.",
+        True,
+        "When more children survive infancy (lower death rate) while birth rates stay high, natural increase accelerates. True.",
+        "Natural population growth equals birth rate minus death rate.",
+    ))
+    return qs
+
+
+def gen_social_geo_02() -> list[dict]:
+    """Climate Regions and Vegetation of Africa."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "Which African climatic zone is characterised by hot temperatures year-round and heavy convectional rainfall almost every afternoon, as seen in the Congo Basin?",
+        "Equatorial climate",
+        ["Mediterranean climate", "Hot desert climate", "Alpine tundra climate"],
+        "Equatorial regions near 0° latitude receive intense solar heating and double rainfall maxima, supporting dense tropical rainforests.",
+        "Think of the lush rainforest climate straddling the Equator in Central Africa.",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "Which African biome covers much of Kenya's Maasai Mara and Amboseli, featuring tall grasses scattered with flat-topped acacia and baobab trees?",
+        "Tropical Savanna (grassland)",
+        ["Mediterranean scrub", "Hot desert dunes", "Coniferous taiga"],
+        "Tropical Savanna has distinct wet and dry seasons that favour grasses and drought-tolerant scattered trees, supporting rich wildlife.",
+        "Picture the iconic Kenyan safari landscape of grasses and acacia trees.",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "How do desert plants such as cacti and euphorbias survive in the Sahara and Namib deserts?",
+        "They have thick succulent stems to store water, deep or wide roots, and spines instead of broad leaves to reduce transpiration",
+        [
+            "They grow giant broad leaves to lose water quickly",
+            "They float on deep freshwater lakes",
+            "They require daily heavy rainstorms",
+        ],
+        "Xerophytic adaptations minimise water loss and store scarce moisture during prolonged droughts.",
+        "Think about how a cactus stops water from evaporating in desert heat.",
+    ))
+    qs.append(make_scenario(
+        0, "EASY",
+        "Tunis in Tunisia and Algiers along North Africa's coast both experience hot, dry summers and cool, wet winters.",
+        "Which African climatic region do these two cities share?",
+        "Mediterranean climate",
+        ["Equatorial climate", "Tropical Savanna climate", "Semi-desert climate"],
+        "The Mediterranean climate occurs along Africa's northern and southwestern tips and is famous for winter rains, citrus, olives, and grapes.",
+        "Named after the sea bordering North Africa, it has dry summers and wet winters.",
+    ))
+    qs.append(make_tf(
+        2, "EASY",
+        "True or False: Planting indigenous trees (afforestation and reforestation) helps mitigate climate change because trees absorb carbon dioxide during photosynthesis.",
+        True,
+        "Forests act as carbon sinks, removing CO2 from the atmosphere while protecting watersheds like the Mau Forest. True.",
+        "Recall which greenhouse gas trees absorb when making food.",
+    ))
+    qs.append(make_fill(
+        0, "EASY",
+        "The largest hot desert in Africa, stretching across northern Africa from the Atlantic Ocean to the Red Sea, is the ____ Desert.",
+        ["Sahara", "sahara"],
+        "The Sahara covers over 9 million km^2 under persistent subtropical high-pressure systems that suppress rainfall.",
+        "Africa's vast northern desert starts with 'Sah-'.",
+    ))
+    qs.append(make_fill(
+        2, "EASY",
+        "The gradual warming of Earth's average surface temperature due to human emissions of greenhouse gases such as carbon dioxide and methane is called global ____.",
+        ["warming", "Warming"],
+        "Burning fossil fuels and clearing forests increases atmospheric greenhouse gases, driving global warming and erratic East African weather.",
+        "Global ____ leads to climate change.",
+    ))
+    qs.append(make_matching(
+        1, "EASY",
+        "Match each African climate zone to its characteristic natural vegetation.",
+        [
+            ("Equatorial", "Multi-layered evergreen tropical rainforest with mahogany and ebony"),
+            ("Tropical Savanna", "Tall grasses with scattered acacia and baobab trees"),
+            ("Hot Desert", "Sparse thorny shrubs, cacti, and oasis date palms"),
+            ("Mediterranean", "Drought-resistant evergreen shrubs, cork oak, and olive trees"),
+        ],
+        "Vegetation patterns closely mirror temperature and rainfall regimes across Africa.",
+        "Connect each climate's rainfall level to the plants that thrive there.",
+    ))
+
+    # MEDIUM (8)
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "Why is Nairobi much cooler than Mombasa even though both Kenyan cities lie close to the Equator?",
+        "Nairobi sits at a high altitude (about 1,795 m above sea level), where air temperatures drop with height",
+        [
+            "Nairobi is located near the South Pole",
+            "Mombasa sits on top of Mount Kenya",
+            "Altitude has no effect on temperature",
+        ],
+        "Temperature drops roughly 6.5°C for every 1,000 m rise in altitude (environmental lapse rate), giving Kenya's highlands a pleasant cool climate.",
+        "Compare the elevation of Nairobi highlands with sea-level Mombasa.",
+    ))
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "Why do equatorial rainforest trees develop tall straight trunks and broad buttress roots?",
+        "Tall trunks compete for sunlight at the canopy while buttress roots anchor them in shallow, leached rainforest soils",
+        [
+            "To survive freezing winter snowstorms",
+            "To store salt water from oceans",
+            "Because rainforest soils are 100 metres deep and dry",
+        ],
+        "Intense competition for light pushes trees skyward, and heavy rains leach nutrients to the top layer so wide buttress roots stabilise them.",
+        "Think about the competition for light and shallow wet soils in a rainforest.",
+    ))
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "Which human activity in Kenya's Mau Forest Complex directly threatens river flows to Lake Victoria and Maasai Mara?",
+        "Illegal deforestation and charcoal burning in the water tower catchment",
+        [
+            "Establishing tree nurseries",
+            "Using solar-powered water pumps",
+            "Practising agroforestry on farms",
+        ],
+        "Clearing mountain forests reduces sponge-like water retention, causing dry-season river shortages and wet-season flooding.",
+        "Identify the destructive practice that strips forest cover from a water tower.",
+    ))
+    qs.append(make_scenario(
+        1, "MEDIUM",
+        "During the long dry season in Tsavo, baobab trees drop their leaves and rely on water stored inside their massive, spongy trunks.",
+        "What is this seasonal leaf-shedding adaptation called?",
+        "Deciduous adaptation to minimise water loss by transpiration",
+        [
+            "Evergreen canopy layering",
+            "Mangrove breathing roots",
+            "Alpine frost hibernation",
+        ],
+        "Shedding leaves during dry months sharply reduces transpiration so savanna trees survive until the rains return.",
+        "Why do savanna trees drop leaves when water is scarce?",
+    ))
+    qs.append(make_tf(
+        0, "MEDIUM",
+        "True or False: Cold ocean currents such as the Benguela Current along south-western Africa help create arid coastal deserts like the Namib Desert.",
+        True,
+        "Cold currents cool onshore winds, reducing evaporation and preventing rain clouds from forming over the adjacent coast. True.",
+        "Cold water produces less evaporation and stable dry air.",
+    ))
+    qs.append(make_fill(
+        2, "MEDIUM",
+        "Replacing firewood and kerosene stoves with clean renewable sources such as geothermal, wind, and ____ energy cuts carbon emissions in Kenya.",
+        ["solar", "Solar", "hydro", "biogas"],
+        "Kenya is a global leader in renewable electricity (geothermal in Olkaria, wind in Lake Turkana, and solar across rural counties).",
+        "Think of energy harnessed from Kenya's abundant sunshine.",
+    ))
+    # Temperature lapse rate: Mombasa 30 C at 0 m, town at 2000 m drops 6.5 C per 1000 m -> 30 - 13 = 17 C
+    t15 = int(30 - 2 * 6.5)
+    qs.append(make_num(
+        0, "MEDIUM",
+        "If the temperature at sea level in Mombasa is 30°C and temperature drops by 6.5°C for every 1,000 m of altitude, what is the expected temperature (in °C) at a highland town 2,000 m above sea level?",
+        [str(t15)],
+        f"Drop = 2 x 6.5 = 13°C. Temperature = 30 - 13 = {t15}°C.",
+        "Subtract 2 x 6.5°C from 30°C.",
+        unit="degrees",
+    ))
+    qs.append(make_ordering(
+        1, "MEDIUM",
+        "Arrange the vegetation zones experienced while climbing Mount Kenya from the base to the snowy summit.",
+        [
+            "Savanna grassland and cultivated foothills",
+            "Montane rainforest and bamboo belt",
+            "Heath and moorland (giant lobelias and groundsels)",
+            "Bare rock, snow, and glacial ice cap",
+        ],
+        "Increasing altitude produces distinct vertical vegetation belts from warm foothills to alpine snow.",
+        "Climb from the warmest lowlands to the coldest peak.",
+    ))
+
+    # HARD (4)
+    qs.append(make_mcq(
+        2, "HARD",
+        "How does climate-smart agriculture help East African smallholder farmers adapt to erratic rainfall?",
+        "By combining drought-tolerant crop varieties (like sorghum and millet), water harvesting, mulching, and agroforestry",
+        [
+            "By planting only water-hungry crops in dry zones without irrigation",
+            "By burning all crop residues after every harvest",
+            "By clearing riverbanks for bare tillage",
+        ],
+        "Climate-smart practices conserve soil moisture, diversify crops, and buffer households against droughts and floods.",
+        "Look for farming strategies that conserve moisture and tolerate dry spells.",
+    ))
+    qs.append(make_mcq(
+        0, "HARD",
+        "Why does the Equator pass directly through Kenya, yet much of northern and eastern Kenya is semi-arid rather than equatorial rainforest?",
+        "Rain-shadow effects of the Ethiopian and Kenyan highlands, plus dry winds blowing parallel to the coast, limit moisture over northern Kenya",
+        [
+            "Kenya receives zero hours of sunshine",
+            "Northern Kenya is covered by permanent glaciers",
+            "The Indian Ocean has no evaporation",
+        ],
+        "Topography (rain shadows) and wind trajectories deflect moisture, creating the famous 'East African Aridity Anomaly' right on the Equator.",
+        "Consider how highlands block moist winds and create dry rain-shadow zones.",
+    ))
+    qs.append(make_scenario(
+        1, "HARD",
+        "Along the Kenyan coast in Lamu and Kwale, mangrove forests grow in salty tidal mudflats with breathing roots (pneumatophores) sticking up above the mud.",
+        "Why are conserving coastal mangrove forests vital for both climate mitigation and local fishing communities?",
+        "Mangroves store large amounts of 'blue carbon', shield shorelines from storm surges, and serve as breeding nurseries for fish and crabs",
+        [
+            "Mangroves dry up the Indian Ocean",
+            "Mangroves kill all marine fish",
+            "Mangroves only grow on snowy mountain peaks",
+        ],
+        "Mangroves are among the most carbon-dense ecosystems on Earth and sustain coastal fisheries and shoreline protection.",
+        "Think about both carbon storage and marine nursery habitats.",
+    ))
+    qs.append(make_tf(
+        2, "HARD",
+        "True or False: Mitigating climate change focuses on reducing greenhouse gas emissions, whereas adapting to climate change focuses on adjusting communities to cope with climate impacts already occurring.",
+        True,
+        "Mitigation tackles root causes (e.g., renewable energy, trees), while adaptation builds resilience (e.g., drought-tolerant seeds, flood defences). True.",
+        "Distinguish preventing further warming (mitigation) from coping with its effects (adaptation).",
+    ))
+    return qs
+
+
+def gen_social_civics_01() -> list[dict]:
+    """Arms of Government and Devolution in Kenya."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "Which arm of Kenya's national government is responsible for making laws and representing citizens in Parliament?",
+        "The Legislature",
+        ["The Judiciary", "The Executive", "The Police Service"],
+        "Kenya's bicameral Parliament (National Assembly and Senate) forms the Legislature, which debates and passes laws.",
+        "Think of the arm that 'legislates' (makes laws).",
+    ))
+    qs.append(make_mcq(
+        0, "EASY",
+        "Who heads the Judiciary in Kenya and serves as President of the Supreme Court?",
+        "The Chief Justice",
+        ["The Speaker of the Senate", "The County Governor", "The Cabinet Secretary for Finance"],
+        "Under the Constitution of Kenya (2010), the Chief Justice heads the independent Judiciary and presides over the Supreme Court.",
+        "Identify the highest judicial officer in the country.",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "How many devolved County Governments were established by the Constitution of Kenya (2010)?",
+        "47 counties",
+        ["8 provinces", "290 counties", "12 counties"],
+        "The 2010 Constitution replaced the 8 former provinces with 47 devolved counties to bring services and decision-making closer to citizens.",
+        "Count the devolved units across Kenya from Mombasa (001) to Nairobi (047).",
+    ))
+    qs.append(make_scenario(
+        1, "EASY",
+        "Residents of Machakos County want a local feeder road graded, a fresh-produce market upgraded, and an ECDE (pre-primary) classroom built.",
+        "Which level of government is constitutionally responsible for these local services?",
+        "The County Government",
+        ["The National Defence Forces", "The Supreme Court", "The United Nations"],
+        "Under the Fourth Schedule of Kenya's Constitution, county roads, local markets, and pre-primary education (ECDE) are devolved county functions.",
+        "Local markets, county roads, and ECDE belong to which tier of government?",
+    ))
+    qs.append(make_tf(
+        2, "EASY",
+        "True or False: In Kenya, any registered citizen aged 18 years or older with a valid ID or passport has the constitutional right to vote in general elections.",
+        True,
+        "Article 38 of the Constitution guarantees universal adult suffrage for registered Kenyan citizens aged 18 and above. True.",
+        "Check Kenya's legal voting age.",
+    ))
+    qs.append(make_fill(
+        2, "EASY",
+        "The independent body mandated to register voters and conduct free and fair elections in Kenya is the ____ (four-letter acronym).",
+        ["IEBC", "iebc"],
+        "The Independent Electoral and Boundaries Commission (IEBC) oversees voter registration, constituency boundaries, and elections.",
+        "Independent Electoral and Boundaries Commission.",
+    ))
+    qs.append(make_fill(
+        0, "EASY",
+        "Kenya's Parliament consists of two houses: the National Assembly and the ____.",
+        ["Senate", "senate"],
+        "The Senate represents the 47 counties and protects county interests in national legislation and revenue sharing.",
+        "This upper house represents the counties.",
+    ))
+    qs.append(make_matching(
+        0, "EASY",
+        "Match each arm or level of government in Kenya to its primary constitutional role.",
+        [
+            ("Executive (President & Cabinet)", "Implements national laws, policies, and public administration"),
+            ("Legislature (Parliament)", "Enacts laws, approves national budgets, and oversees the Executive"),
+            ("Judiciary (Courts)", "Interprets the Constitution and resolves legal disputes impartially"),
+            ("County Governments", "Deliver devolved local services like county health, ECDE, and local markets"),
+        ],
+        "Separation of powers and devolution ensure checks, balances, and responsive local governance.",
+        "Link each institution to making laws, enforcing laws, judging disputes, or delivering local services.",
+    ))
+
+    # MEDIUM (8)
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "Which of the following functions remains exclusively with the NATIONAL Government rather than County Governments in Kenya?",
+        "National defence, foreign affairs, and currency/monetary policy",
+        [
+            "County fire-fighting services",
+            "Pre-primary education (ECDE)",
+            "Local county refuse collection",
+        ],
+        "Defence, diplomacy, immigration, and national currency require uniform nationwide control under the National Government.",
+        "Think of sovereign functions that cannot be split into 47 separate versions.",
+    ))
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "Why is the doctrine of 'Separation of Powers' essential in a constitutional democracy like Kenya?",
+        "It prevents any single arm of government from concentrating absolute power by enabling mutual checks and balances",
+        [
+            "It stops the three arms from ever communicating",
+            "It allows one leader to write, enforce, and judge all laws alone",
+            "It abolishes elections",
+        ],
+        "Checks and balances protect citizens' rights by ensuring the Legislature, Executive, and Judiciary hold one another accountable.",
+        "Consider what happens if one person controls Parliament, the presidency, and the courts.",
+    ))
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "Besides voting once every five years, how can Kenyan citizens participate in democratic governance between elections?",
+        "Attending county public participation forums on budgets, petitioning Parliament, and joining civic oversight groups",
+        [
+            "Ignoring all public notices and county budgets",
+            "Refusing to pay lawful taxes",
+            "Destroying public property during disagreements",
+        ],
+        "Kenya's 2010 Constitution makes public participation a mandatory pillar of law-making and county budgeting.",
+        "Look for lawful, constructive ways citizens influence budgets and laws.",
+    ))
+    qs.append(make_scenario(
+        0, "MEDIUM",
+        "Parliament passes a new bill, but a group of citizens believes one clause violates the Bill of Rights in the Constitution of Kenya.",
+        "Which institution has the constitutional authority to review the law and declare an unconstitutional clause invalid?",
+        "The Judiciary (High Court, Court of Appeal, and Supreme Court)",
+        [
+            "The County Assembly of one county",
+            "The Ministry of Sports",
+            "A local chief's baraza",
+        ],
+        "Through judicial review, the independent Judiciary upholds the supremacy of the Constitution over any conflicting statute.",
+        "Which arm interprets the Constitution and strikes down unlawful clauses?",
+    ))
+    qs.append(make_tf(
+        1, "MEDIUM",
+        "True or False: Under the Constitution of Kenya, County Governments are entitled to an equitable share of at least 15% of nationally raised revenue.",
+        True,
+        "Article 203(2) guarantees counties not less than 15% of the most recently audited national revenue, plus local revenue and conditional grants. True.",
+        "Recall the constitutional minimum percentage of national revenue allocated to counties.",
+    ))
+    qs.append(make_fill(
+        1, "MEDIUM",
+        "The elected chief executive officer of a County Government in Kenya is the County ____.",
+        ["Governor", "governor"],
+        "Voters in each county directly elect a County Governor (and Deputy Governor) for a five-year term, with a two-term limit.",
+        "Starts with 'Gov-' and heads the county executive.",
+    ))
+    # Kenyan general elections: 6 elective positions on ballot (President, Governor, Senator, Woman Rep, MP, MCA)
+    qs.append(make_num(
+        2, "MEDIUM",
+        "During a Kenyan General Election, a voter casts ballots for President, Governor, Senator, County Woman Representative, Member of National Assembly (MP), and Member of County Assembly (MCA). How many elective seats does one voter choose?",
+        ["6"],
+        "Kenya's 'six-piece' general election ballot covers 6 distinct elective offices.",
+        "Count each of the elective offices listed in the question.",
+        unit="seats",
+    ))
+    qs.append(make_ordering(
+        0, "MEDIUM",
+        "Order the main stages through which a public Bill becomes an Act of Parliament in Kenya.",
+        [
+            "Publication of the Bill and First Reading in Parliament",
+            "Public participation and Committee Stage scrutiny",
+            "Second and Third Reading debate and vote by MPs",
+            "Presidential Assent and publication in the Kenya Gazette",
+        ],
+        "A Bill moves from publication/First Reading through committee/public review and readings to Presidential Assent.",
+        "Start with introducing the Bill and end with the President signing it into law.",
+    ))
+
+    # HARD (4)
+    qs.append(make_mcq(
+        1, "HARD",
+        "How does the Equalisation Fund in Kenya's 2010 Constitution promote national equity across devolved counties?",
+        "It allocates 0.5% of national revenue to bring basic services like water, roads, and health facilities in historically marginalised areas up to national standards",
+        [
+            "It gives extra money exclusively to the richest urban suburbs",
+            "It replaces all county assemblies",
+            "It funds private foreign companies",
+        ],
+        "Article 204 established the Equalisation Fund specifically to close historic infrastructure gaps in marginalised regions.",
+        "Think about the purpose of 'equalising' development across marginalised counties.",
+    ))
+    qs.append(make_mcq(
+        0, "HARD",
+        "What is the constitutional role of the Senate when a County Governor faces impeachment proceedings initiated by a County Assembly?",
+        "The Senate investigates the charges and votes to either uphold or dismiss the impeachment",
+        [
+            "The Senate appoints a new Governor without any hearing",
+            "The Senate has no involvement in county oversight",
+            "The Senate automatically dissolves the entire country",
+        ],
+        "Acting as the protector of counties, the Senate conducts a quasi-judicial hearing to ensure fair due process in impeachment cases.",
+        "Recall which house of Parliament hears county impeachment cases.",
+    ))
+    qs.append(make_scenario(
+        2, "HARD",
+        "In a Kenyan county, residents discover that a proposed county finance bill was passed without any public participation meetings or prior notice.",
+        "Why can Kenyan courts nullify that county finance law?",
+        "Public participation is a binding constitutional requirement under Articles 10 and 196; skipping it renders the law unconstitutional",
+        [
+            "County assemblies are not allowed to pass any laws",
+            "Courts automatically cancel every county bill",
+            "Only the national president can approve county fees",
+        ],
+        "Kenyan courts have repeatedly upheld that meaningful public participation is mandatory for valid legislation.",
+        "Check whether public participation is optional or constitutionally mandatory in Kenya.",
+    ))
+    qs.append(make_tf(
+        0, "HARD",
+        "True or False: In Kenya, Cabinet Secretaries are appointed from outside Parliament and cannot simultaneously sit as elected Members of Parliament.",
+        True,
+        "The 2010 Constitution adopted a presidential system separating the Executive from the Legislature, so Cabinet Secretaries are vetted by Parliament but are not MPs. True.",
+        "Think about how Kenya's 2010 Constitution sharpened the separation between Cabinet and Parliament.",
+    ))
+    return qs
+
+
+def gen_social_civics_02() -> list[dict]:
+    """Peacebuilding, Ethics and Global Citizenship."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "Which method of Alternative Dispute Resolution (ADR) involves a neutral third party helping two disagreeing sides reach their own voluntary agreement?",
+        "Mediation",
+        ["Litigation in a criminal trial", "Retaliation", "Boycotting"],
+        "In mediation, the neutral mediator facilitates dialogue without imposing a forced verdict, preserving community relationships.",
+        "The mediator helps both sides talk and agree voluntarily.",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "Which Kenyan constitutional commission is primarily tasked with investigating and combating corruption and enforcing Chapter Six leadership ethics?",
+        "Ethics and Anti-Corruption Commission (EACC)",
+        ["Kenya Wildlife Service (KWS)", "Kenya Meteorological Department", "Kenya Railways Corporation"],
+        "The EACC investigates bribery, embezzlement, and abuse of office while promoting integrity in public institutions.",
+        "Look for the commission with 'Ethics' and 'Anti-Corruption' in its name.",
+    ))
+    qs.append(make_mcq(
+        2, "EASY",
+        "Which global organisation, founded in 1945, works to maintain international peace, protect human rights, and coordinate humanitarian aid worldwide?",
+        "The United Nations (UN)",
+        ["The East African Legislative Assembly", "The Premier League", "The World Chess Federation"],
+        "The UN brings together 193 member states; Nairobi hosts the UN Office at Nairobi (UNON), headquarters of UNEP and UN-Habitat.",
+        "Its African headquarters is right in Gigiri, Nairobi.",
+    ))
+    qs.append(make_scenario(
+        1, "EASY",
+        "A contractor offers a school procurement clerk KES 20,000 in secret so the clerk will approve substandard desks at an inflated price.",
+        "What unethical act is the contractor attempting, and what should the clerk do?",
+        "Bribery; the clerk must refuse and report the incident through official channels or to the EACC",
+        [
+            "Teamwork; the clerk should accept the cash quietly",
+            "Charity; the clerk should split the money with friends",
+            "Arbitration; the clerk should approve the broken desks",
+        ],
+        "Bribery steals public resources and harms learners; integrity demands refusing and reporting corrupt offers.",
+        "Identify the corrupt offer of secret money and the ethical response.",
+    ))
+    qs.append(make_tf(
+        2, "EASY",
+        "True or False: Nairobi, Kenya hosts the global headquarters of two major United Nations agencies: UNEP (Environment) and UN-Habitat (Human Settlements).",
+        True,
+        "Nairobi is the only UN headquarters city in the Global South, hosting both UNEP and UN-Habitat in Gigiri. True.",
+        "Recall the two global UN bodies headquartered in Gigiri, Nairobi.",
+    ))
+    qs.append(make_fill(
+        0, "EASY",
+        "Unlike mediation, in ____ a neutral third party hears both sides of a commercial or civil dispute and makes a binding decision.",
+        ["arbitration", "Arbitration"],
+        "Arbitration is faster and more private than full court trials while still yielding an enforceable decision.",
+        "Starts with 'arbitr-' and results in a binding award.",
+    ))
+    qs.append(make_fill(
+        1, "EASY",
+        "Doing the right thing honestly and transparently even when nobody is watching is called ____.",
+        ["integrity", "Integrity"],
+        "Integrity is a core national value in Article 10 and Chapter Six of Kenya's Constitution.",
+        "This core ethical value starts with 'integ-'.",
+    ))
+    qs.append(make_matching(
+        2, "EASY",
+        "Match each UN agency or justice mechanism to its main mandate.",
+        [
+            ("UNEP (Nairobi)", "Coordinates global environmental protection and climate action"),
+            ("UN-Habitat (Nairobi)", "Promotes sustainable cities and adequate shelter worldwide"),
+            ("UNICEF", "Protects children's rights, health, and education globally"),
+            ("UN Peacekeeping", "Deploys multinational blue-helmet missions to stabilise conflict zones"),
+        ],
+        "Kenya actively contributes both host facilities and peacekeepers to United Nations missions.",
+        "Match each UN acronym to environment, cities, children, or peacekeepers.",
+    ))
+
+    # MEDIUM (8)
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "Why does Article 159 of the Constitution of Kenya encourage courts to promote Alternative Dispute Resolution (ADR) and traditional dispute resolution?",
+        "They resolve community and family disputes faster, at lower cost, and promote reconciliation rather than lasting bitterness",
+        [
+            "To abolish the Supreme Court",
+            "To allow serious violent crimes to go unpunished",
+            "Because Kenya has no written laws",
+        ],
+        "ADR reduces court backlogs and preserves social harmony, provided traditional mechanisms never violate the Bill of Rights.",
+        "Think about speed, affordability, and preserving neighbourly peace.",
+    ))
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "How does corruption in public infrastructure budgets directly harm ordinary Kenyan citizens?",
+        "Inflated tenders and stolen funds result in poor-quality roads, under-equipped hospitals, and fewer school resources",
+        [
+            "It makes public services completely free and abundant",
+            "It increases investor trust and job creation",
+            "It has zero effect on everyday life",
+        ],
+        "Every shilling lost to corruption diverts money away from classrooms, medicines, clean water, and safe roads.",
+        "Trace what happens to public services when budget funds are siphoned off.",
+    ))
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "What does being an active 'global citizen' mean for a Grade 8 learner in Kenya?",
+        "Respecting cultural diversity, protecting the shared planet, upholding human rights, and acting responsibly both locally and globally",
+        [
+            "Forgetting Kenyan culture and heritage",
+            "Ignoring community problems in your own county",
+            "Refusing to cooperate with people from other countries",
+        ],
+        "Global citizenship pairs pride in local roots with empathy and responsibility toward global challenges like peace and climate change.",
+        "Combine local responsibility with global awareness and empathy.",
+    ))
+    qs.append(make_scenario(
+        0, "MEDIUM",
+        "Two neighbouring pastoralist and farming communities in Laikipia clash over dry-season water access along a shared river.",
+        "Which peacebuilding approach is MOST likely to create lasting peace?",
+        "Convening joint elder-and-youth mediation dialogues to agree on fair water-sharing schedules and shared watering points",
+        [
+            "Blocking one community permanently from all water",
+            "Spreading inflammatory rumours on social media",
+            "Ignoring the conflict until violence escalates",
+        ],
+        "Inclusive dialogue addressing root resource grievances builds durable peace far better than exclusion or force.",
+        "Address the shared resource need through inclusive dialogue.",
+    ))
+    qs.append(make_tf(
+        0, "MEDIUM",
+        "True or False: Traditional dispute resolution mechanisms in Kenya are valid only if they are consistent with the Constitution and do not violate human rights.",
+        True,
+        "Article 159(3) explicitly bars traditional mechanisms that contravene the Bill of Rights or are repugnant to justice and morality. True.",
+        "Check whether any traditional practice can override the Bill of Rights.",
+    ))
+    qs.append(make_fill(
+        1, "MEDIUM",
+        "A person who bravely reports fraud, bribery, or wrongdoing inside an organisation to protect the public interest is called a ____.",
+        ["whistleblower", "whistle-blower", "Whistleblower"],
+        "Protecting whistleblowers encourages citizens and employees to expose corruption safely.",
+        "Literally someone who 'blows the whistle' on wrongdoing.",
+    ))
+    # UN Sustainable Development Goals count = 17
+    qs.append(make_num(
+        2, "MEDIUM",
+        "In 2015, United Nations member states adopted the Sustainable Development Goals (SDGs) to end poverty and protect the planet by 2030. How many SDGs are there in total?",
+        ["17"],
+        "There are 17 UN Sustainable Development Goals (from SDG 1 No Poverty to SDG 17 Partnerships for the Goals).",
+        "Recall the total number of UN SDGs (between 15 and 20).",
+        unit="goals",
+    ))
+    qs.append(make_ordering(
+        0, "MEDIUM",
+        "Arrange the steps of a constructive peer mediation session at school in the proper order.",
+        [
+            "Set ground rules for respectful listening without interruptions",
+            "Allow each party to explain their perspective and feelings",
+            "Brainstorm fair, mutually acceptable solutions together",
+            "Write down and agree to follow the shared resolution",
+        ],
+        "Ground rules -> listening -> brainstorming -> written agreement ensures fair, lasting conflict resolution.",
+        "Start by agreeing on rules of respect and finish with a shared commitment.",
+    ))
+
+    # HARD (4)
+    qs.append(make_mcq(
+        1, "HARD",
+        "Why are open digital procurement portals and transparent public audits effective tools for reducing corruption?",
+        "They make contract prices, winners, and spending visible to citizens and watchdogs, making hidden kickbacks much harder to conceal",
+        [
+            "They hide all government spending from taxpayers",
+            "They eliminate the need for any laws",
+            "They allow single-source secret contracts",
+        ],
+        "Transparency ('sunlight is the best disinfectant') enables auditors, journalists, and citizens to spot inflated prices early.",
+        "Think about how public visibility deters secret bribery.",
+    ))
+    qs.append(make_mcq(
+        2, "HARD",
+        "What is the key difference between 'peacekeeping' and 'peacebuilding' in United Nations missions?",
+        "Peacekeeping deploys forces to halt active fighting and monitor ceasefires, whereas peacebuilding addresses root causes through governance, reconciliation, and economic recovery",
+        [
+            "Peacekeeping and peacebuilding are completely unrelated to conflict",
+            "Peacebuilding uses only weapons while peacekeeping builds schools",
+            "Peacekeeping happens only after 100 years of peace",
+        ],
+        "Stopping violence (peacekeeping) must be followed by rebuilding institutions, justice, and livelihoods (peacebuilding) so conflict does not return.",
+        "Contrast stopping immediate fighting with building long-term foundations for peace.",
+    ))
+    qs.append(make_scenario(
+        1, "HARD",
+        "A student council treasurer notices that KES 3,500 collected for a charity visit to a children's home is missing from the cash box, and a close friend asks her to alter the receipt book.",
+        "Which course of action upholds Chapter Six ethical principles of accountability and public trust?",
+        "Refuse to falsify the records, report the discrepancy transparently to the patron and council, and institute two-signature cash controls",
+        [
+            "Fake the receipts to protect the friend",
+            "Cancel the charity visit and hide the receipt book",
+            "Blame another club member without evidence",
+        ],
+        "Accountability means safeguarding entrusted funds honestly regardless of personal friendships and strengthening internal controls.",
+        "Integrity requires truth and transparent financial controls over personal favouritism.",
+    ))
+    qs.append(make_tf(
+        2, "HARD",
+        "True or False: Under the UN Charter, the five permanent members of the UN Security Council hold veto power over substantive Security Council resolutions.",
+        True,
+        "China, France, Russia, the United Kingdom, and the United States are the five permanent members (P5) with veto power. True.",
+        "Recall the special voting power held by the five permanent Security Council members.",
+    ))
+    return qs
+
+
+# ============================================================================
+# 6. AGRICULTURE (6 sub-strands x 20 = 120 questions)
+# ============================================================================
+
+def gen_agri_soil_01() -> list[dict]:
+    """Soil Erosion Control and Organic Farming."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "Which type of water erosion removes a thin, almost uniform layer of fertile topsoil across a gently sloping field?",
+        "Sheet erosion",
+        ["Gulley erosion", "Splash erosion", "Wind dune erosion"],
+        "Sheet erosion strips away nutrient-rich surface soil evenly during heavy rainstorms, often going unnoticed until yields drop.",
+        "Think of soil peeling away like a flat sheet of paper.",
+    ))
+    qs.append(make_mcq(
+        0, "EASY",
+        "Why do highland farmers in Murang'a and Kisii plough across the slope along lines of equal elevation (contour farming) rather than up and down the hill?",
+        "Contour ridges slow rainwater runoff and trap soil before it washes downhill",
+        [
+            "Ploughing up and down makes water flow slower",
+            "Contour ridges speed up gulley formation",
+            "Crops only grow facing east",
+        ],
+        "Ploughing across the slope creates miniature dams that give rainwater time to soak into the soil instead of carving channels.",
+        "Imagine water hitting sideways ridges instead of racing straight down a furrow.",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "What is 'green manure' in organic farming?",
+        "A fast-growing cover crop (such as lablab, mucuna, or sunn hemp) grown and ploughed back into the soil while still green to add nutrients and humus",
+        [
+            "Plastic sheeting painted green",
+            "Synthetic urea fertiliser dyed green",
+            "Freshly cut timber logs",
+        ],
+        "Leguminous green manure crops fix atmospheric nitrogen and decompose quickly, enriching soil organic matter and moisture retention.",
+        "It involves ploughing fresh green leguminous plants directly into the soil.",
+    ))
+    qs.append(make_scenario(
+        0, "EASY",
+        "After heavy rains on an unprotected hillside in Makueni, deep, wide trenches too big to cross with a plough have cut through a farmer's maize field.",
+        "Which advanced stage of soil erosion has occurred?",
+        "Gulley erosion",
+        ["Splash erosion", "Sheet erosion", "Rill erosion"],
+        "When small rills merge and deepen over time without intervention, they form destructive gullies that require gabions or check dams to heal.",
+        "Deep trench-like channels represent the most severe stage of water erosion.",
+    ))
+    qs.append(make_tf(
+        1, "EASY",
+        "True or False: Turning a compost heap regularly supplies oxygen to beneficial aerobic bacteria and speeds up decomposition.",
+        True,
+        "Aerobic microorganisms break down crop residues faster and without foul odours when compost is aerated and kept moderately moist. True.",
+        "Think about why microbes in a compost pit need air.",
+    ))
+    qs.append(make_fill(
+        0, "EASY",
+        "Step-like flat benches cut into steep hillsides in Machakos and Nyeri to halt runoff and allow safe cultivation are called ____.",
+        ["terraces", "Terraces", "bench terraces"],
+        "Fanya juu and bench terraces break steep slopes into level steps that capture rainwater and prevent downhill soil loss.",
+        "They look like giant staircases carved into a hillside.",
+    ))
+    qs.append(make_fill(
+        2, "EASY",
+        "Fertilisers manufactured in factories from chemical compounds (such as DAP, CAN, and NPK) are called ____ fertilisers.",
+        ["inorganic", "Inorganic", "synthetic", "chemical"],
+        "Inorganic fertilisers release concentrated nutrients rapidly, whereas organic manures release nutrients slowly and improve soil structure.",
+        "The opposite of 'organic' fertiliser.",
+    ))
+    qs.append(make_matching(
+        0, "EASY",
+        "Match each soil erosion stage or control structure to its description.",
+        [
+            ("Splash erosion", "Raindrops strike bare soil and dislodge individual particles"),
+            ("Rill erosion", "Small finger-like water channels that can still be levelled by tillage"),
+            ("Gabion / Check dam", "Wire-mesh stone barrier placed across a gulley to trap silt"),
+            ("Cover cropping", "Growing dense leafy plants to shield soil from direct rain impact"),
+        ],
+        "Matching the control method to the erosion stage protects Kenyan farmland effectively.",
+        "Link raindrops (splash), tiny channels (rill), stone baskets (gabion), and plant canopy (cover crop).",
+    ))
+
+    # MEDIUM (8)
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "What is a key advantage of organic compost manure over inorganic chemical fertiliser for long-term soil health?",
+        "Compost adds humus that improves soil crumb structure, water-holding capacity, and beneficial earthworm activity",
+        [
+            "Compost contains zero organic matter",
+            "Compost acidifies soil much faster than ammonium sulphate",
+            "Compost must be imported at high cost",
+        ],
+        "While inorganic fertilisers supply quick NPK boosts, organic manure builds living soil structure that resists drought and erosion.",
+        "Think about what improves soil texture and earthworm life over years.",
+    ))
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "Why is over-applying inorganic nitrogen fertiliser near rivers and streams environmentally harmful?",
+        "Excess nitrates leach or wash into rivers, triggering algal blooms (eutrophication) that deplete oxygen and kill aquatic life",
+        [
+            "It turns river water into clean drinking water",
+            "It stops all algae from ever growing",
+            "It eliminates soil moisture permanently",
+        ],
+        "Nutrient runoff causes rapid algae overgrowth; when algae die and decay, bacteria consume dissolved oxygen needed by fish.",
+        "Recall what excess fertiliser runoff does to algae and fish in lakes.",
+    ))
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "In a well-built four-heap or pit compost, why are layers of dry brown materials (maize stalks, dry leaves) alternated with green materials (kitchen peels, fresh grass) and a thin layer of topsoil/ash?",
+        "Brown materials provide carbon, green materials provide nitrogen, and topsoil/ash introduces decomposer microbes and neutralises acidity",
+        [
+            "To keep all microbes out of the heap",
+            "To make the heap completely dry like desert sand",
+            "To prevent earthworms from entering",
+        ],
+        "Balancing carbon-rich browns and nitrogen-rich greens creates ideal conditions for rapid, nutrient-rich humus formation.",
+        "Remember the carbon (brown) + nitrogen (green) + starter microbe recipe.",
+    ))
+    qs.append(make_scenario(
+        0, "MEDIUM",
+        "In Machakos County, smallholder farmers dig trenches along contours and throw the excavated soil UPHILL to form a ridge planted with Napier grass.",
+        "What is the famous Kenyan name for this soil-and-water conservation terrace?",
+        "Fanya juu terrace",
+        ["Splash pit", "Hydroponic tray", "Greenhouse tunnel"],
+        "'Fanya juu' (Kiswahili for 'do/throw upwards') builds ridges uphill that gradually level into flat bench terraces while Napier grass stabilises the bank and feeds dairy cows.",
+        "Its Kiswahili name literally means 'throw upwards'.",
+    ))
+    qs.append(make_tf(
+        2, "MEDIUM",
+        "True or False: Wearing protective gloves, measuring the recommended rate, and keeping inorganic fertilisers away from seeds (or lightly covering them with soil) prevents seedling root burn.",
+        True,
+        "Direct contact between concentrated fertiliser granules and germinating seeds can scorch roots by osmotic dehydration; safe placement and correct dosing prevent damage. True.",
+        "High salt concentration right on a seed draws water out of delicate roots.",
+    ))
+    qs.append(make_fill(
+        1, "MEDIUM",
+        "The dark, spongy, nutrient-rich organic substance formed when plant and animal matter fully decomposes in soil is called ____.",
+        ["humus", "Humus"],
+        "Humus acts like a sponge, holding moisture and slow-release nutrients in fertile topsoil.",
+        "Starts with 'hum-' and gives rich topsoil its dark brown-black colour.",
+    ))
+    # Compost ratio: 180 kg organic waste yields 60% finished compost -> 108 kg
+    comp15 = int(180 * 0.6)
+    qs.append(make_num(
+        1, "MEDIUM",
+        "A school agriculture club piles 180 kg of crop residues and kitchen scraps into a compost pit. After decomposition, 60% of the initial mass remains as mature compost. How many kilograms of mature compost are harvested?",
+        [str(comp15)],
+        f"60% of 180 kg = 0.6 x 180 = {comp15} kg.",
+        "Calculate 60% of 180 kg.",
+        unit="kg",
+    ))
+    qs.append(make_ordering(
+        0, "MEDIUM",
+        "Order the progression of water-driven soil erosion on a bare hillside from earliest stage to most severe stage.",
+        [
+            "Splash erosion (raindrops detach soil grains)",
+            "Sheet erosion (thin uniform layer washes off)",
+            "Rill erosion (narrow shallow channels form)",
+            "Gulley erosion (deep wide trenches carve the slope)",
+        ],
+        "Splash -> sheet -> rill -> gulley shows how unchecked erosion accelerates if soil is left bare.",
+        "Start with a single raindrop impact and end with deep trenches.",
+    ))
+
+    # HARD (4)
+    qs.append(make_mcq(
+        2, "HARD",
+        "Why do agricultural extension officers recommend Integrated Soil Fertility Management (combining organic manure with moderate, soil-tested doses of inorganic fertiliser)?",
+        "Organic manure builds soil structure and moisture retention while targeted inorganic fertiliser corrects specific mineral deficits for high yields",
+        [
+            "Because organic manure and chemical fertiliser cancel each other out",
+            "Because soil testing is never useful",
+            "To double chemical runoff into streams",
+        ],
+        "Combining organic matter with precise mineral supplementation maximises crop response while protecting soil biology and farm budgets.",
+        "Think about combining long-term soil health with targeted nutrient boosts.",
+    ))
+    qs.append(make_mcq(
+        0, "HARD",
+        "How does planting deep-rooted vetiver grass or Napier grass strips along hillside contours reduce erosion so effectively?",
+        "Dense stems physically filter moving silt while deep fibrous roots bind soil aggregates and slow runoff velocity",
+        [
+            "The grass repels all rain clouds",
+            "The roots push topsoil downhill",
+            "Grass strips increase water speed down the hill",
+        ],
+        "Vegetative contour strips act as living sieves that trap sediment and gradually build natural terraces.",
+        "Consider what dense grass stems and fibrous roots do to flowing muddy water.",
+    ))
+    qs.append(make_scenario(
+        1, "HARD",
+        "A Grade 8 agriculture club tests their compost pit by pushing a dry wooden stick into the centre after two weeks; the stick comes out warm and slightly damp.",
+        "What does the warmth inside the compost pit indicate?",
+        "Active microbial decomposition is occurring properly, generating heat that also helps kill weed seeds and pathogens",
+        [
+            "The compost has failed and all microbes are dead",
+            "The pit has caught fire from lightning",
+            "Too much plastic was added to the pit",
+        ],
+        "Thermophilic aerobic microbes release heat (50-65°C) during vigorous breakdown, sanitising the compost naturally.",
+        "Heat in a damp compost centre is a sign of busy beneficial bacteria.",
+    ))
+    qs.append(make_tf(
+        0, "HARD",
+        "True or False: Leaving crop stubble on the field after harvest (conservation tillage/mulching) reduces both water erosion and wind erosion.",
+        True,
+        "Surface residues cushion raindrop impact, shield soil from wind, slow runoff, and gradually add organic carbon. True.",
+        "Bare ploughed soil erodes easily; covered soil stays anchored.",
+    ))
+    return qs
+
+
+def gen_agri_soil_02() -> list[dict]:
+    """Water Harvesting and Drip Irrigation."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "In a Kenyan school roof rainwater-harvesting system, what is the role of the gutters and downpipes?",
+        "To collect rainwater running off the corrugated iron roof and channel it cleanly into a storage tank",
+        [
+            "To evaporate rainwater before it reaches the ground",
+            "To pump groundwater from a borehole",
+            "To filter soil nutrients out of compost",
+        ],
+        "Roof catchment uses impervious iron sheets, gutters, a first-flush/mesh screen, and sealed tanks to harvest clean rainwater.",
+        "Follow the path of rain from the roof sheets into the tank.",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "Why is drip irrigation far more water-efficient than overhead sprinkler irrigation in Kenya's Arid and Semi-Arid Lands (ASALs)?",
+        "Drip emitters deliver water slowly right at each plant's root zone, minimising evaporation and weed growth",
+        [
+            "Drip irrigation sprays water high into hot dry wind",
+            "Drip irrigation floods the entire road beside the farm",
+            "Drip irrigation uses ten times more water per plant",
+        ],
+        "By wetting only the root zone under low pressure, drip systems achieve up to 90% water-use efficiency in hot drylands.",
+        "Compare spraying water into dry air versus dripping it straight onto roots.",
+    ))
+    qs.append(make_mcq(
+        0, "EASY",
+        "What is a 'sunken bed' used in dryland kitchen gardens in counties like Kitui and Kajiado?",
+        "A planting bed excavated slightly below ground level with raised edges to trap and retain rainwater around crop roots",
+        [
+            "A tall wooden table built 2 metres in the air",
+            "A concrete swimming pool for cattle",
+            "A bed built on top of a steep roof",
+        ],
+        "Sunken beds capture runoff, reduce wind exposure, and hold irrigation water longer than raised beds in dry regions.",
+        "In dry areas, lowering the bed slightly catches and holds scarce water.",
+    ))
+    qs.append(make_scenario(
+        0, "EASY",
+        "A farmer in Makueni digs a lined trapezoidal farm pond (water pan) at the lower edge of her shamba to capture surface runoff during the April long rains.",
+        "Why does she line the pond with a heavy-duty UV-stabilised dam liner?",
+        "To prevent stored rainwater from seeping away into porous sandy soil",
+        [
+            "To stop rain from entering the pond",
+            "To turn freshwater into salty seawater",
+            "To make the pond shallower every day",
+        ],
+        "Impermeable dam liners prevent seepage losses so harvested rainwater lasts deep into the dry season for irrigation.",
+        "What happens to water in an unlined pit dug in sandy soil?",
+    ))
+    qs.append(make_tf(
+        1, "EASY",
+        "True or False: Combining drip irrigation with organic grass mulching around vegetable stems further reduces soil moisture evaporation.",
+        True,
+        "Mulch shades the moist root zone from harsh sun and wind, keeping soil cool and stretching stored water even further. True.",
+        "Think about shading wet soil under hot dryland sun.",
+    ))
+    qs.append(make_fill(
+        0, "EASY",
+        "Small semicircular or rectangular micro-catchment pits dug in dryland farms to trap rainwater and manure around maize or sorghum hills are called ____ pits (or planting basins).",
+        ["zai", "Zai", "Zai pits", "zai pits"],
+        "Zai pits concentrate scarce rainfall and compost right where seeds germinate, dramatically lifting dryland yields.",
+        "A three-letter West/East African dryland planting pit name starting with 'z'.",
+    ))
+    # Water need: 40 plants x 1.5 L/day x 7 days = 420 litres
+    w7 = int(40 * 1.5 * 7)
+    qs.append(make_num(
+        2, "EASY",
+        "A school kitchen garden has 40 tomato plants, each needing 1.5 litres of drip-irrigated water per day. How many litres of water does the garden need for 7 days?",
+        [str(w7)],
+        f"Daily need = 40 x 1.5 = 60 litres. For 7 days = 60 x 7 = {w7} litres.",
+        "Multiply 40 plants by 1.5 litres, then multiply by 7 days.",
+        unit="litres",
+    ))
+    qs.append(make_matching(
+        0, "EASY",
+        "Match each water-harvesting or irrigation method to its best application.",
+        [
+            ("Roof catchment tank", "Clean domestic and school garden water stored from iron roofs"),
+            ("Lined farm pond (water pan)", "Capturing field surface runoff for dry-season crop irrigation"),
+            ("Sunken bed", "Retaining moisture around vegetables in hot semi-arid zones"),
+            ("Gravity-fed drip kit", "Delivering measured drops directly to plant roots from an elevated drum"),
+        ],
+        "Combining harvesting structures with efficient delivery makes dryland farming resilient.",
+        "Pair roof tanks, runoff ponds, sunken beds, and elevated drip drums with their roles.",
+    ))
+
+    # MEDIUM (8)
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "Why is a 'first-flush diverter' or fine mesh screen installed between roof gutters and a rainwater storage tank?",
+        "To divert initial dusty water, leaves, and bird droppings so clean water enters the storage tank",
+        [
+            "To double the amount of mud entering the tank",
+            "To heat the water to boiling point",
+            "To prevent any rain from reaching the tank",
+        ],
+        "The first few minutes of rain wash dust and debris off roofs; screening and diverting it keeps stored water clean and prevents drip-emitter clogging.",
+        "Think about what washes off a dry roof during the first two minutes of rain.",
+    ))
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "Why should a plastic drum feeding a gravity-fed kitchen garden drip kit be mounted on a sturdy platform about 1 to 1.5 metres above the ground?",
+        "Elevation creates enough gravitational water pressure (head) to push water evenly along the drip lines",
+        [
+            "To keep the drum out of reach of rainwater",
+            "Because water flows uphill faster than downhill",
+            "To freeze the water inside the drum",
+        ],
+        "Gravity provides steady low-pressure flow without needing electricity or fuel pumps.",
+        "Connect height of the drum to liquid pressure pushing water through the pipes.",
+    ))
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "What is the most common maintenance issue in a drip irrigation kit, and how is it prevented?",
+        "Clogging of tiny drip emitters by silt or algae; prevented by fitting a screen filter and flushing lines regularly",
+        [
+            "Pipes turning into glass; prevented by freezing",
+            "Excess rainfall inside the emitter; prevented by removing pipes",
+            "Roots growing into the roof gutters",
+        ],
+        "Clean filtration and periodic flushing of end-caps keep narrow drip emitters flowing uniformly.",
+        "Tiny drip holes block easily if unfiltered muddy water enters.",
+    ))
+    qs.append(make_scenario(
+        2, "MEDIUM",
+        "A school in Kajiado has a classroom roof of horizontal catchment area 120 m^2. During a heavy storm, 25 mm of rain falls (1 mm rain on 1 m^2 = 1 litre), and 80% is captured into tanks.",
+        "How many litres of rainwater are harvested from that single storm?",
+        "2,400 litres",
+        ["3,000 litres", "1,200 litres", "240 litres"],
+        "Raw volume = 120 x 25 = 3,000 litres. At 80% efficiency = 0.80 x 3,000 = 2,400 litres.",
+        "Multiply roof area (120) by rainfall in mm (25), then take 80%.",
+        recomputed=str(int(120 * 25 * 0.8)),
+    ))
+    qs.append(make_tf(
+        0, "MEDIUM",
+        "True or False: Covering or shading a farm water pan reduces evaporative water loss during hot dry months in ASAL counties.",
+        True,
+        "Shade nets or floating covers block direct solar radiation and hot wind across the water surface, saving thousands of litres. True.",
+        "Direct hot sun and dry wind speed up evaporation from open water surfaces.",
+    ))
+    qs.append(make_fill(
+        1, "MEDIUM",
+        "Watering crops in the early morning or late evening instead of midday sharply reduces water loss through ____.",
+        ["evaporation", "Evaporation"],
+        "Cooler temperatures and lower wind speeds in early morning or dusk let water soak deep into the root zone.",
+        "The process by which liquid water turns into vapour in hot midday sun.",
+    ))
+    # Storage need: 10,000 L tank, garden uses 250 L/day -> lasts 40 days
+    days15 = 10000 // 250
+    qs.append(make_num(
+        2, "MEDIUM",
+        "A school harvests 10,000 litres of rainwater in a storage tank. If its drip-irrigated vegetable garden uses 250 litres per day, for how many days will the stored water last without more rain?",
+        [str(days15)],
+        f"Days = 10,000 / 250 = {days15} days.",
+        "Divide total tank volume (10,000 L) by daily usage (250 L).",
+        unit="days",
+    ))
+    qs.append(make_ordering(
+        0, "MEDIUM",
+        "Arrange the components of a school roof rainwater harvesting and drip irrigation chain in the order water flows.",
+        [
+            "Corrugated iron roof catchment surface",
+            "Roof gutters, mesh leaf screen, and first-flush diverter",
+            "Covered storage tank on an elevated base",
+            "Inline screen filter feeding perforated drip lines along crop rows",
+        ],
+        "Water flows from roof -> gutters/screen -> elevated tank -> filter/drip lines to plant roots.",
+        "Trace a raindrop from the roof all the way to the vegetable roots.",
+    ))
+
+    # HARD (4)
+    # Compare sprinkler (120 L/day) vs drip (45 L/day) over 30 days -> saves (120-45)*30 = 2250 L
+    saved17 = (120 - 45) * 30
+    qs.append(make_mcq(
+        2, "HARD",
+        "A school garden uses 120 litres per day with hand-watering cans but switches to drip irrigation using only 45 litres per day. How much water is saved over a 30-day dry month?",
+        f"{saved17:,} litres",
+        ["1,350 litres", "3,600 litres", "750 litres"],
+        f"Daily saving = 120 - 45 = 75 litres. Over 30 days = 75 x 30 = {saved17:,} litres.",
+        "Find the daily saving first (120 - 45), then multiply by 30 days.",
+        recomputed=str(saved17),
+    ))
+    qs.append(make_mcq(
+        1, "HARD",
+        "How does drip irrigation help reduce fungal leaf diseases such as early blight in tomatoes compared to overhead watering?",
+        "It keeps plant foliage dry while moistening only the soil around roots, denying fungal spores the wet leaf surface they need to germinate",
+        [
+            "It sprays fungicide automatically from rainwater",
+            "It wets every leaf continuously day and night",
+            "It raises soil temperature to 100°C",
+        ],
+        "Many fungal pathogens require free water on leaves to infect crops; dry foliage under drip irrigation keeps plants healthier.",
+        "Think about whether fungal spores prefer wet leaves or dry leaves.",
+    ))
+    qs.append(make_scenario(
+        0, "HARD",
+        "A community in Kitui builds a sand dam across a seasonal dry riverbed so coarse sand accumulates behind the concrete wall during brief flash floods.",
+        "Why is storing rainwater inside trapped river sand often superior to an open surface pond in hot drylands?",
+        "Water stored inside sand pores is shielded from sun evaporation and mosquito breeding while remaining naturally filtered",
+        [
+            "Sand destroys all water molecules",
+            "Open ponds never lose water to evaporation",
+            "Sand dams can only hold salt water",
+        ],
+        "Sand dams act as underground reservoirs that store millions of litres clean and cool beneath the sand surface.",
+        "Compare evaporation and mosquitoes in an open puddle versus water hidden beneath clean sand.",
+    ))
+    qs.append(make_tf(
+        1, "HARD",
+        "True or False: In a 'fertigation' setup, soluble nutrients can be delivered in small controlled amounts directly through a drip irrigation system to plant roots.",
+        True,
+        "Fertigation combines fertilisation and drip irrigation, improving nutrient uptake efficiency and cutting waste. True.",
+        "Notice the word blend: 'fertilisation' + 'irrigation'.",
+    ))
+    return qs
+
+
+def gen_agri_crop_01() -> list[dict]:
+    """Kitchen Gardening and Pest/Disease Control."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "Which leafy vegetables are especially well suited to vertical sack gardens and container beds in urban Kenyan homes?",
+        "Sukuma wiki (kales), spinach, and African leafy vegetables like terere (amaranth)",
+        ["Coconut palms and macadamia trees", "Sisal and sugarcane", "Mature eucalyptus trees"],
+        "Shallow-rooted, fast-growing leafy vegetables thrive in sacks, recycled buckets, and vertical towers with minimal space.",
+        "Pick shallow-rooted kitchen greens rather than huge plantation trees.",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "Small green or black soft-bodied insects clustered on the underside of young sukuma wiki leaves, sucking sap and causing leaves to curl, are most likely:",
+        "Aphids",
+        ["Earthworms", "Honeybees", "Ladybird beetles"],
+        "Aphids pierce tender shoots to suck plant sap, stunting growth and spreading plant viruses.",
+        "These tiny sap-sucking insects often crowd on new shoots and attract ants.",
+    ))
+    qs.append(make_mcq(
+        2, "EASY",
+        "Which beneficial insect acts as a natural biological predator that eats large numbers of destructive aphids in a kitchen garden?",
+        "The ladybird beetle (ladybug)",
+        ["The locust", "The armyworm", "The bean weevil"],
+        "Ladybird beetles and their larvae devour aphids without harming crops, making them valuable allies in biological pest control.",
+        "Think of the spotted red-and-black garden beetle that farmers welcome.",
+    ))
+    qs.append(make_scenario(
+        0, "EASY",
+        "A family living on a small plot in Nairobi's Umoja estate sets up a tall gunny sack filled with topsoil and manure, with a central column of stones down the middle.",
+        "What is the purpose of the central stone column inside a vertical sack garden?",
+        "It channels water poured at the top evenly down to the middle and lower planting pockets",
+        [
+            "To make the sack too heavy to stand",
+            "To stop water from reaching the bottom plants",
+            "To kill all roots inside the sack",
+        ],
+        "Without a stone core, water stays at the top of the sack; the gravel column distributes moisture uniformly to every side pocket.",
+        "Trace how water poured into the top reaches plants halfway down the sack.",
+    ))
+    qs.append(make_tf(
+        2, "EASY",
+        "True or False: Hand-picking large caterpillars and removing infected leaves early are safe cultural/mechanical pest control methods that avoid chemical residues on food.",
+        True,
+        "Mechanical and cultural controls protect household health and beneficial pollinators in small kitchen gardens. True.",
+        "Are hand-picking and sanitation chemical-free methods?",
+    ))
+    qs.append(make_fill(
+        0, "EASY",
+        "Every container used for growing tomatoes or spinach must have ____ holes at the bottom so excess water can escape and roots do not rot.",
+        ["drainage", "Drainage"],
+        "Waterlogged soil suffocates plant roots; drainage holes keep potting mix aerated and healthy.",
+        "Holes that let extra water 'drain' out.",
+    ))
+    qs.append(make_fill(
+        1, "EASY",
+        "White powdery patches spreading across pumpkin, courgette, or bean leaves are a classic symptom of the fungal disease called powdery ____.",
+        ["mildew", "Mildew"],
+        "Powdery mildew is a fungal infection favoured by crowded, poorly ventilated foliage.",
+        "Powdery ____ (starts with 'mil-').",
+    ))
+    qs.append(make_matching(
+        2, "EASY",
+        "Match each eco-friendly pest management method to its category.",
+        [
+            ("Introducing ladybird beetles to eat aphids", "Biological control"),
+            ("Rotating tomatoes with beans or onions each season", "Cultural control"),
+            ("Hand-picking caterpillars and using sticky yellow traps", "Mechanical / Physical control"),
+            ("Spraying diluted neem (mwarobaini) leaf extract", "Botanical (natural) biopesticide"),
+        ],
+        "Combining biological, cultural, mechanical, and botanical methods forms Integrated Pest Management (IPM).",
+        "Distinguish living predators, farming practices, physical traps, and plant extracts.",
+    ))
+
+    # MEDIUM (8)
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "Why does planting strong-scented marigolds, garlic, or spring onions beside tomatoes and cabbages (companion planting) reduce pest damage?",
+        "Their strong natural scents confuse or repel insect pests like whiteflies and nematodes while attracting beneficial pollinators",
+        [
+            "They poison the tomato fruit",
+            "They steal all sunlight from the garden",
+            "They attract swarms of locusts",
+        ],
+        "Push-pull and companion planting use natural plant aromas to deter pests without synthetic pesticides.",
+        "Think about how strong smells like garlic and marigold affect searching insects.",
+    ))
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "A learner notices dark water-soaked blotches with yellow halos on tomato leaves during cool wet weather, spreading rapidly to the fruits. Which disease is this most likely?",
+        "Tomato blight (fungal/oomycete disease)",
+        ["Sunburn from dry desert wind", "Iron deficiency", "Locust chewing"],
+        "Early and late blight thrive in cool, humid conditions; staking, pruning lower leaves, crop rotation, and avoiding wet foliage help control it.",
+        "This notorious tomato and potato disease flares up in cool wet weather.",
+    ))
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "Why should farmers NEVER plant tomatoes, potatoes, and capsicum (all in the Solanaceae family) in the exact same bed season after season?",
+        "Shared soil-borne pests and diseases like bacterial wilt and nematodes build up in the soil",
+        [
+            "Because tomatoes turn into potatoes",
+            "Because crop rotation wastes soil nutrients",
+            "Because Solanaceae crops cannot grow in Kenya",
+        ],
+        "Rotating unrelated crop families (e.g., tomatoes -> beans -> kales -> onions) breaks pest and disease life cycles naturally.",
+        "Related plant families share the same soil-borne diseases.",
+    ))
+    qs.append(make_scenario(
+        2, "MEDIUM",
+        "Grace discovers a mild outbreak of aphids on her school's spinach beds in Kiambu and wants a safe, low-cost remedy using local resources.",
+        "Which safe homemade solution can she spray on the undersides of the leaves?",
+        "A mild solution of diluted liquid soap and water (or neem leaf extract), rinsed lightly after controlling the soft-bodied aphids",
+        [
+            "Undiluted petrol poured over the roots",
+            "Strong household bleach",
+            "Boiling cooking oil",
+        ],
+        "Insecticidal soap disrupts aphids' soft outer coat safely without leaving toxic chemical residues on edible greens.",
+        "Choose a gentle biodegradable spray that targets soft-bodied insects without harming humans.",
+    ))
+    qs.append(make_tf(
+        0, "MEDIUM",
+        "True or False: Staking tall indeterminate tomato plants in a kitchen garden improves airflow, keeps fruit off damp soil, and reduces rotting.",
+        True,
+        "Supporting tomato vines on stakes keeps leaves and fruits dry, clean, and easier to inspect for pests. True.",
+        "Think about what happens to ripe tomatoes resting directly on wet mud.",
+    ))
+    qs.append(make_fill(
+        2, "MEDIUM",
+        "Combining cultural, mechanical, biological, and carefully targeted minimal chemical controls in a coordinated strategy is called Integrated Pest ____ (IPM).",
+        ["Management", "management"],
+        "IPM keeps pest populations below damaging levels while protecting human health, pollinators, and the environment.",
+        "The 'M' in IPM.",
+    ))
+    # Sack garden yield: 3 sacks x 36 plants/sack = 108 plants
+    pl15 = 3 * 36
+    qs.append(make_num(
+        0, "MEDIUM",
+        "A Grade 8 class sets up 3 vertical sack gardens, each holding 36 sukuma wiki seedlings (top and side pockets combined). How many sukuma wiki plants are grown in total?",
+        [str(pl15)],
+        f"Total plants = 3 x 36 = {pl15} plants.",
+        "Multiply the number of sacks (3) by plants per sack (36).",
+        unit="plants",
+    ))
+    qs.append(make_ordering(
+        0, "MEDIUM",
+        "Order the practical steps for establishing a productive container kitchen garden.",
+        [
+            "Punch drainage holes in the container and add a bottom layer of gravel",
+            "Fill with a fertile mix of topsoil, well-rotted compost, and sand",
+            "Transplant healthy seedlings in the cool late afternoon and water gently",
+            "Mulch the surface, inspect regularly for pests, and harvest outer leaves",
+        ],
+        "Drainage -> fertile media -> cool-hour transplanting -> ongoing care ensures thriving container vegetables.",
+        "Prepare drainage first, then soil, then transplant, then maintain.",
+    ))
+
+    # HARD (4)
+    qs.append(make_mcq(
+        2, "HARD",
+        "Why is spraying broad-spectrum synthetic insecticides indiscriminately on a flowering kitchen garden often counterproductive?",
+        "It kills beneficial pollinators (bees) and natural predators (ladybirds, spiders), often allowing fast-breeding pests to rebound worse than before",
+        [
+            "It doubles the number of honeybees instantly",
+            "It turns weeds into vegetables",
+            "It permanently eliminates all future pests in one spray",
+        ],
+        "Broad-spectrum poisons wipe out natural enemies and pollinators, causing pest resurgence and lower fruit set.",
+        "Think about what happens to helpful bees and predators when broad poisons are sprayed.",
+    ))
+    qs.append(make_mcq(
+        1, "HARD",
+        "If a farmer must use an approved pesticide as a last resort on cabbages, what is the 'Pre-Harvest Interval' (PHI) printed on the label?",
+        "The mandatory minimum number of days to wait after spraying before harvesting so pesticide residues break down to safe levels",
+        [
+            "The number of days to wait before planting seeds",
+            "The price per litre in shillings",
+            "The shelf life of the plastic bottle",
+        ],
+        "Ignoring the Pre-Harvest Interval puts consumers at serious risk of chemical poisoning from fresh residues.",
+        "Read the phrase carefully: 'Pre-Harvest Interval' = waiting time before harvesting.",
+    ))
+    qs.append(make_scenario(
+        1, "HARD",
+        "A tomato plant in a school garden suddenly wilts completely during the afternoon even though the soil is moist; when its lower stem is cut and placed in clear water, milky-white bacterial threads ooze out.",
+        "Which disease is confirmed by this 'ooze test', and what is the correct immediate action?",
+        "Bacterial wilt; uproot and safely destroy the infected plant, sanitise tools, and avoid planting Solanaceae in that soil",
+        [
+            "Simple thirst; flood the bed with ten buckets of water",
+            "Healthy growth; leave the plant to infect its neighbours",
+            "Nutrient excess; add triple urea immediately",
+        ],
+        "Ralstonia solanacearum blocks xylem vessels; bacterial wilt has no chemical cure, so prompt roguing and rotation prevent total crop loss.",
+        "Milky threads oozing from a cut stem in water is the classic diagnostic test for bacterial wilt.",
+    ))
+    qs.append(make_tf(
+        2, "HARD",
+        "True or False: In Kenya's famous 'push-pull' biological pest control system for maize, Desmodium intercropped between maize rows repels stemborers while Napier grass around the border attracts and traps them.",
+        True,
+        "Developed by ICIPE in Kenya, push-pull also suppresses Striga witchweed and fixes nitrogen while providing livestock fodder. True.",
+        "Recall ICIPE's Kenyan push-pull technology using Desmodium and Napier grass.",
+    ))
+    return qs
+
+
+def gen_agri_crop_02() -> list[dict]:
+    """Poultry and Ruminant Animal Care."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "Why is a deep-litter poultry house floored with dry wood shavings or rice husks and kept well ventilated?",
+        "Dry litter absorbs droppings, reduces ammonia odours, keeps birds warm, and lowers disease risk",
+        [
+            "Wet muddy floors help chicks grow faster",
+            "Sealed airless rooms prevent chickens from breathing",
+            "Wood shavings replace drinking water",
+        ],
+        "Clean, dry litter and draft-free ventilation prevent respiratory diseases and coccidiosis in poultry.",
+        "Think about comfort, dryness, and fresh air inside a chicken coop.",
+    ))
+    qs.append(make_mcq(
+        0, "EASY",
+        "Why do Kenyan poultry farmers vaccinate day-old and growing chicks on a strict schedule against Newcastle disease and Gumboro?",
+        "Vaccination builds immunity before deadly viral outbreaks strike, since viral poultry diseases have no cure",
+        [
+            "Vaccines are used as chicken feed",
+            "Vaccination makes hens lay square eggs",
+            "Newcastle disease is harmless to birds",
+        ],
+        "Preventive vaccination is far cheaper and more effective than trying to rescue a flock once viral disease hits.",
+        "Can antibiotics cure viral diseases like Newcastle disease? No—prevention is key.",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "Which combination of signs indicates a HEALTHY dairy cow or goat?",
+        "Bright alert eyes, moist muzzle, glossy coat, steady appetite, and regular chewing of the cud",
+        [
+            "Drooping head, dull staring coat, sunken eyes, and refusal to eat",
+            "Bloody diarrhoea and isolation from the herd",
+            "Severe limping and rapid shallow panting at rest",
+        ],
+        "Healthy ruminants are alert, social, eat eagerly, and ruminate (chew the cud) comfortably while resting.",
+        "Look for alertness, shiny coat, good appetite, and cud-chewing.",
+    ))
+    qs.append(make_scenario(
+        2, "EASY",
+        "Before milking his Friesian cow in Nyandarua, Mwangi washes his hands with soap, cleans and dries the udder with a clean warm towel, and uses seamless stainless-steel or food-grade aluminium milk cans.",
+        "Why does Mwangi avoid ordinary plastic jerrycans for transporting fresh milk?",
+        "Scratched plastic harbours spoilage bacteria that are hard to scrub out, whereas seamless metal cans clean and sanitise thoroughly",
+        [
+            "Plastic jerrycans are too shiny",
+            "Metal cans make milk boil automatically",
+            "Plastic prevents bacteria from ever growing",
+        ],
+        "Kenya Dairy Board regulations promote food-grade aluminium or stainless-steel cans to keep milk hygienic and fresh.",
+        "Compare scrubbing bacteria out of scratched plastic versus smooth seamless metal.",
+    ))
+    qs.append(make_tf(
+        0, "EASY",
+        "True or False: Chickens require constant access to clean, fresh drinking water because even brief dehydration sharply reduces feed intake and egg production.",
+        True,
+        "Eggs are roughly 74% water; clean water is essential for digestion, temperature regulation, and laying. True.",
+        "Remember how high the water content of an egg is.",
+    ))
+    qs.append(make_fill(
+        1, "EASY",
+        "Animals such as cattle, sheep, and goats that have a four-chambered stomach and chew the cud are called ____.",
+        ["ruminants", "Ruminants"],
+        "Ruminants use microbial fermentation in the rumen to digest fibrous grasses and crop residues.",
+        "Named after the 'rumen', their largest stomach compartment.",
+    ))
+    qs.append(make_fill(
+        2, "EASY",
+        "A painful bacterial infection of a dairy cow's udder that causes swollen quarters and clotted milk is called ____.",
+        ["mastitis", "Mastitis"],
+        "Strict milking hygiene, strip-cup testing, and post-milking teat dipping prevent mastitis in dairy herds.",
+        "Starts with 'mast-' and affects the mammary gland (udder).",
+    ))
+    qs.append(make_matching(
+        0, "EASY",
+        "Match each poultry or livestock management practice to its purpose.",
+        [
+            ("Brooding (warm lamp/jiko)", "Keeps day-old chicks warm until their feathers develop"),
+            ("Deworming", "Removes internal parasites like roundworms and liver flukes"),
+            ("Dipping / Spraying with acaricide", "Controls external parasites like ticks that transmit East Coast Fever"),
+            ("Strip-cup testing", "Detects early signs of mastitis clots before main milking"),
+        ],
+        "Routine preventive care keeps both poultry flocks and ruminant herds healthy and productive.",
+        "Link heat for chicks, internal worms, external ticks, and udder clot checks.",
+    ))
+
+    # MEDIUM (8)
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "In a poultry brooder, chicks are all huddled tightly together directly under the heat source, chirping loudly. What does this behaviour tell the farmer?",
+        "The brooder is too cold and needs more warmth or draft protection",
+        [
+            "The brooder is dangerously overheated",
+            "The temperature is perfectly comfortable",
+            "The chicks are trying to fly away",
+        ],
+        "Cold chicks crowd under the heater; overheated chicks press against outer walls; comfortable chicks spread evenly across the brooder.",
+        "Picture how chicks behave when they are chilly versus too hot.",
+    ))
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "Why should farmers always milk healthy cows FIRST and any cow suspected of mastitis LAST?",
+        "To avoid transferring mastitis bacteria on hands or teat cups from an infected cow to healthy cows",
+        [
+            "Because healthy cows give less milk",
+            "So mastitis spreads quickly to the whole herd",
+            "Because milk from healthy cows is always sour",
+        ],
+        "Milking order is a simple, free biosecurity rule that stops contagious udder infections spreading across a dairy unit.",
+        "Think about preventing germ transfer from sick to healthy animals.",
+    ))
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "Why is tick control so critical for dairy cattle farmers in Kenya?",
+        "Ticks suck blood and transmit fatal tick-borne diseases such as East Coast Fever (ECF), anaplasmosis, and babesiosis",
+        [
+            "Ticks increase daily milk yields",
+            "Ticks only live inside clean milk cans",
+            "Ticks are beneficial pollinators",
+        ],
+        "Regular dipping or spraying breaks tick life cycles and protects valuable dairy cattle from East Coast Fever.",
+        "Recall the notorious tick-borne cattle disease in East Africa (ECF).",
+    ))
+    qs.append(make_scenario(
+        0, "MEDIUM",
+        "A Grade 8 agriculture club raises 50 kienyeji (indigenous improved) layers. They notice thin-shelled eggs and occasional egg-eating.",
+        "Which mineral supplement should they add to the layers' diet to strengthen eggshells?",
+        "Calcium (such as crushed limestone, oyster shell grit, or bone meal)",
+        ["Excess table salt", "Pure charcoal dust only", "Plain sugar"],
+        "Eggshells are composed mostly of calcium carbonate; layers need adequate dietary calcium plus vitamin D3 to form strong shells.",
+        "Which mineral makes up bones and eggshells?",
+    ))
+    qs.append(make_tf(
+        2, "MEDIUM",
+        "True or False: Animal welfare includes the 'Five Freedoms': freedom from hunger/thirst, discomfort, pain/disease, fear/distress, and freedom to express normal behaviour.",
+        True,
+        "Humane animal welfare is both ethically right and economically rewarding because calm, well-cared-for animals produce more milk and eggs. True.",
+        "Recall the internationally recognised Five Freedoms of animal welfare.",
+    ))
+    qs.append(make_fill(
+        0, "MEDIUM",
+        "Placing a disinfectant ____ bath at the entrance of a poultry house prevents visitors from tracking disease germs inside on their shoes.",
+        ["foot", "Foot", "footbath"],
+        "Footbaths are a cornerstone of poultry farm biosecurity.",
+        "You dip your boots/feet into it before entering the coop.",
+    ))
+    # Feed calc: 60 layers x 120 g/day = 7200 g = 7.2 kg/day -> for 10 days = 72 kg
+    feed15 = int(60 * 0.12 * 10)
+    qs.append(make_num(
+        0, "MEDIUM",
+        "A school poultry unit keeps 60 laying hens, each consuming 0.12 kg (120 g) of layers mash per day. How many kilograms of feed are needed for 10 days?",
+        [str(feed15)],
+        f"Daily feed = 60 x 0.12 = 7.2 kg. For 10 days = 7.2 x 10 = {feed15} kg.",
+        "Multiply 60 hens by 0.12 kg, then multiply by 10 days.",
+        unit="kg",
+    ))
+    qs.append(make_ordering(
+        2, "MEDIUM",
+        "Arrange the hygienic steps of hand-milking a dairy cow in the proper sequence.",
+        [
+            "Wash hands, restrain cow calmly, and wash/dry the udder with warm water and a clean cloth",
+            "Check foremilk from each teat using a dark strip cup for mastitis clots",
+            "Milk cleanly and swiftly into a sanitised seamless metal bucket",
+            "Apply post-milking teat dip, sieve/cool the milk promptly, and offer fresh feed/water",
+        ],
+        "Cleaning -> strip-cup check -> clean milking -> teat dipping & cooling ensures top-grade milk and udder health.",
+        "Clean first, test foremilk before full milking, and dip/cool last.",
+    ))
+
+    # HARD (4)
+    qs.append(make_mcq(
+        2, "HARD",
+        "Why must a dairy farmer strictly observe the veterinary 'milk withdrawal period' after treating a cow with antibiotics?",
+        "Antibiotic residues in milk can trigger allergic reactions in consumers, promote antibiotic resistance, and ruin yoghurt/mala fermentation",
+        [
+            "Antibiotics make milk taste sweeter",
+            "Withdrawal periods only apply to poultry",
+            "Antibiotic milk cannot be spoiled by bacteria",
+        ],
+        "Discarding milk during the stated withdrawal period protects consumer health and dairy processing quality.",
+        "Think about what antibiotic residues in milk do to people and yoghurt starter cultures.",
+    ))
+    qs.append(make_mcq(
+        1, "HARD",
+        "What is 'quarantine' when bringing newly purchased goats or chickens onto an existing Kenyan farm?",
+        "Isolating the new animals in a separate pen for 2-3 weeks to observe for hidden diseases before mixing them with the main herd",
+        [
+            "Mixing new animals immediately into the crowded main house",
+            "Stopping all feed for two weeks",
+            "Selling all existing animals on the same day",
+        ],
+        "Quarantine prevents asymptomatic carriers from introducing contagious outbreaks like Newcastle disease or foot-and-mouth disease.",
+        "Isolate newcomers first so hidden infections do not wipe out your existing flock.",
+    ))
+    qs.append(make_scenario(
+        1, "HARD",
+        "A dairy cow in Eldoret suddenly bloats with a tight, drum-like swelling on her upper LEFT flank after grazing heavily on lush wet clover early in the morning.",
+        "Why is bloat on the left flank a veterinary emergency, and how is it prevented?",
+        "Trapped fermentation gas in the rumen presses on the lungs and heart; prevent it by feeding dry hay before wet legume grazing and calling a vet immediately",
+        [
+            "It is harmless fullness; feed more wet clover immediately",
+            "It only occurs in chickens",
+            "It is caused by drinking too little milk",
+        ],
+        "Acute ruminal tympany (bloat) can suffocate a cow rapidly; offering dry roughage first and avoiding dew-soaked lush legumes prevents it.",
+        "The rumen sits on the cow's left side; trapped gas compresses the diaphragm.",
+    ))
+    qs.append(make_tf(
+        0, "HARD",
+        "True or False: In zero-grazing dairy systems, conserving excess wet-season Napier grass or maize stalks as silage or hay ensures steady milk production during the dry season.",
+        True,
+        "Fodder conservation prevents dry-season feed crashes and keeps dairy incomes stable year-round. True.",
+        "Think about how dairy farmers feed cows when pastures dry up.",
+    ))
+    return qs
+
+
+def gen_agri_food_01() -> list[dict]:
+    """Balanced Diets and Food Preservation."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "Which combination represents a well-balanced, affordable Kenyan meal for an active Grade 8 adolescent?",
+        "Ugali (carbohydrates), stewed beans or omena (protein), steamed sukuma wiki (vitamins/minerals), and a ripe mango",
+        [
+            "Plain white ugali with salted water only",
+            "Three packets of crisps and two sodas",
+            "Boiled rice with white bread and chapati only",
+        ],
+        "A balanced meal combines energy-giving carbohydrates, body-building proteins, and protective vitamins/minerals from vegetables and fruit.",
+        "Check that the plate includes energy, body-building, and protective foods.",
+    ))
+    qs.append(make_mcq(
+        0, "EASY",
+        "Why do adolescents aged 12-15 need extra iron and calcium in their daily diet?",
+        "Rapid growth spurts require calcium for strong bones/teeth and iron for healthy red blood cells (especially important for adolescent girls)",
+        [
+            "Adolescents stop growing completely at age 10",
+            "Iron and calcium are only needed by infants",
+            "Calcium replaces all carbohydrates",
+        ],
+        "Foods like omena, milk, leafy greens (terere, managu), beans, and liver supply vital calcium and iron during adolescence.",
+        "Connect rapid teenage growth to bone strength (calcium) and blood health (iron).",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "How does traditional Kenyan fermentation (such as making mursik or mala from milk) preserve food?",
+        "Beneficial lactic acid bacteria produce mild acid that lowers pH and prevents harmful spoilage bacteria from multiplying",
+        [
+            "It removes all water by freezing at -40°C",
+            "It adds poisonous mould toxins",
+            "It burns the milk over open flames",
+        ],
+        "Lactic acid fermentation extends shelf life, improves digestibility, and adds beneficial probiotics without electricity.",
+        "Think about the tangy sour acid produced by friendly bacteria in mala.",
+    ))
+    qs.append(make_scenario(
+        2, "EASY",
+        "After harvesting maize in Eastern Kenya, a farmer packs damp cobs straight into airtight plastic sacks without drying them in the sun first.",
+        "Which dangerous fungal toxin is likely to contaminate the damp stored maize?",
+        "Aflatoxin",
+        ["Vitamin C", "Insulin", "Haemoglobin"],
+        "Aspergillus moulds thrive on damp maize and groundnuts (moisture above 13.5%), producing carcinogenic aflatoxins that cause severe liver disease.",
+        "Recall the notorious mould toxin in damp maize and groundnuts.",
+    ))
+    qs.append(make_tf(
+        1, "EASY",
+        "True or False: Using an enclosed solar dryer instead of spreading sliced mangoes or vegetables on bare ground protects food from dust, insects, and rain while drying it faster.",
+        True,
+        "Solar dryers trap warm circulating air hygienically, retaining better colour, vitamins, and market value. True.",
+        "Compare drying food in a clean enclosed solar box versus open dusty soil.",
+    ))
+    qs.append(make_fill(
+        0, "EASY",
+        "The three main functional food groups in a balanced diet are energy-giving foods, body-building foods (proteins), and ____ foods (vitamins and minerals).",
+        ["protective", "Protective"],
+        "Fruits and leafy vegetables are protective foods that boost immunity and prevent deficiency diseases.",
+        "Vitamins and minerals 'protect' the body from illness.",
+    ))
+    qs.append(make_fill(
+        2, "EASY",
+        "Special multi-layered airtight bags (such as PICS bags) that suffocate storage weevils without chemical insecticides are called ____ storage bags.",
+        ["hermetic", "Hermetic"],
+        "Hermetic bags cut off oxygen so grain weevils die naturally, provided the maize is thoroughly dried first.",
+        "Starts with 'herm-' meaning completely airtight.",
+    ))
+    qs.append(make_matching(
+        1, "EASY",
+        "Match each food preservation method to how it reduces post-harvest loss.",
+        [
+            ("Solar drying", "Removes moisture hygienically so microbes cannot grow"),
+            ("Fermentation (mala/mursik)", "Friendly bacteria produce acid that inhibits spoilage germs"),
+            ("Refrigeration / Cold chain", "Low temperatures slow microbial growth and enzymatic spoilage"),
+            ("Blanching then freezing", "Brief heat deactivates enzymes before cold storage preserves texture"),
+        ],
+        "Appropriate preservation turns seasonal gluts into year-round household food security.",
+        "Link drying, acid production, cold slowing, and enzyme deactivation.",
+    ))
+
+    # MEDIUM (8)
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "Which traditional Kenyan dish naturally combines a cereal and a legume to provide a complete set of essential amino acids without meat?",
+        "Githeri (boiled maize and beans)",
+        ["Plain black tea with sugar", "Boiled cassava alone", "Fried potato chips alone"],
+        "Cereals (maize) and legumes (beans) complement each other's amino acid profiles, creating high-quality plant protein affordably.",
+        "Think of Kenya's classic maize-and-beans staple.",
+    ))
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "Why is boiling or cooking aflatoxin-contaminated maize NOT enough to make it safe to eat?",
+        "Aflatoxins are extremely heat-stable and survive normal boiling and roasting temperatures",
+        [
+            "Boiling turns aflatoxin into extra protein",
+            "Aflatoxin evaporates at room temperature",
+            "Roasting doubles the vitamin content of mouldy grain",
+        ],
+        "Because normal cooking cannot destroy aflatoxin, prevention—proper drying, sorting out mouldy grains, and dry ventilated storage—is the only safe defence.",
+        "Can ordinary cooking heat destroy aflatoxin? Remember why prevention is vital.",
+    ))
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "Why is value addition—such as solar-drying surplus tomatoes into tomato powder or mangoes into dried chips—beneficial to Kenyan farmers during peak harvest?",
+        "It prevents spoilage during market gluts, extends shelf life for months, and fetches higher off-season prices",
+        [
+            "It forces farmers to throw away half their harvest",
+            "It reduces the selling price to zero",
+            "It makes food rot twice as fast",
+        ],
+        "Peak harvests flood local markets with cheap perishable produce; processing captures higher value and cuts post-harvest waste.",
+        "Think about what happens to tomato prices when every farmer harvests in the same week.",
+    ))
+    qs.append(make_scenario(
+        0, "MEDIUM",
+        "A Grade 8 learner eats mostly white bread, sugary tea, and fried chips every day, rarely eating leafy greens, beans, or fruits.",
+        "Which health problem is this diet most likely to cause over time?",
+        "Micronutrient deficiency ('hidden hunger') such as anaemia, alongside risk of unhealthy weight gain and low energy",
+        [
+            "Excess Vitamin C toxicity",
+            "Stronger immunity and faster muscle repair",
+            "Higher iron levels than a balanced diet",
+        ],
+        "Energy-dense, nutrient-poor diets leave adolescents deficient in iron, vitamin A, folate, and fibre even if they feel full.",
+        "Notice what is missing from bread, tea, and chips: protein, iron, and vitamins.",
+    ))
+    qs.append(make_tf(
+        0, "MEDIUM",
+        "True or False: Eating a Vitamin C-rich fruit like an orange or guava alongside iron-rich beans or spinach helps the body absorb plant iron much more effectively.",
+        True,
+        "Vitamin C converts non-haem plant iron into a form the small intestine absorbs easily, helping prevent iron-deficiency anaemia. True.",
+        "Vitamin C boosts absorption of plant-based iron.",
+    ))
+    qs.append(make_fill(
+        2, "MEDIUM",
+        "Maize grain should be dried to a safe moisture content of about 13.5% or below before bagging; farmers often check dryness by shaking grains in a clean dry jar with table ____ (the salt test).",
+        ["salt", "Salt"],
+        "If dry salt clumps and sticks to the jar walls after shaking with maize grains, the grain is still too damp (>15% moisture) to store safely.",
+        "A cheap kitchen crystal that absorbs moisture and clumps when grain is damp.",
+    ))
+    # Post-harvest loss reduction: 400 kg harvest, loss drops from 25% to 5% -> saved = 20% of 400 = 80 kg
+    saved15 = int(400 * (0.25 - 0.05))
+    qs.append(make_num(
+        1, "MEDIUM",
+        "A farmer harvests 400 kg of mangoes. Previously, 25% rotted before sale, but using a solar dryer cuts post-harvest loss to 5%. How many extra kilograms of mangoes are saved?",
+        [str(saved15)],
+        f"Old loss = 25% of 400 = 100 kg. New loss = 5% of 400 = 20 kg. Extra saved = 100 - 20 = {saved15} kg.",
+        "Find 25% of 400 minus 5% of 400 (or 20% of 400).",
+        unit="kg",
+    ))
+    qs.append(make_ordering(
+        2, "MEDIUM",
+        "Arrange the safe post-harvest handling steps for Kenyan maize to prevent aflatoxin contamination.",
+        [
+            "Harvest mature maize promptly without letting cobs touch damp soil",
+            "Dry cobs and shelled grain on raised tarpaulins or cribs to <= 13.5% moisture",
+            "Sort out and discard any discoloured, broken, or mouldy kernels",
+            "Store clean dry grain in hermetic bags on raised wooden pallets in a cool dry store",
+        ],
+        "Prompt harvesting -> clean drying -> sorting -> dry elevated hermetic storage keeps maize aflatoxin-free.",
+        "Follow maize from the field to dry elevated storage.",
+    ))
+
+    # HARD (4)
+    qs.append(make_mcq(
+        2, "HARD",
+        "Why must mouldy maize rejected from human consumption NEVER be fed to dairy cows?",
+        "Aflatoxin B1 in mouldy feed is converted inside the cow into Aflatoxin M1, which passes directly into milk consumed by families",
+        [
+            "Cows completely destroy all toxins in their rumen",
+            "Mouldy maize increases milk fat safely",
+            "Aflatoxin only affects poultry, never mammals",
+        ],
+        "Feeding mouldy grain to livestock harms animal health and contaminates milk and eggs with toxic metabolites.",
+        "Think about whether toxins eaten by a dairy cow can end up in her milk.",
+    ))
+    qs.append(make_mcq(
+        0, "HARD",
+        "When planning a weekly school menu on a tight budget, which indigenous Kenyan leafy vegetables offer exceptional iron, calcium, and beta-carotene at low cost?",
+        "Terere (amaranth), managu (African nightshade), kunde (cowpea leaves), and sagaa (spider plant)",
+        [
+            "White refined sugar and polished white flour",
+            "Carbonated soft drinks",
+            "Imported candy bars",
+        ],
+        "African leafy vegetables (ALVs) are nutrient powerhouses adapted to local soils and far richer in micronutrients than refined snacks.",
+        "Identify nutrient-dense Kenyan indigenous greens.",
+    ))
+    qs.append(make_scenario(
+        1, "HARD",
+        "A youth group in Meru builds a charcoal evaporative cooler (zero-energy cool chamber) beside their French-bean plot before transport to Nairobi.",
+        "Why does pre-cooling harvested beans right after picking dramatically extend their shelf life?",
+        "Removing 'field heat' immediately slows plant respiration, wilting, and microbial decay before long-distance transport",
+        [
+            "It freezes the beans solid into ice blocks",
+            "It speeds up respiration and yellowing",
+            "It removes all fibre from the pods",
+        ],
+        "Harvested vegetables are still living tissues; rapid pre-cooling cuts respiration rates and preserves crispness and weight.",
+        "Think about what removing warm 'field heat' does to freshly picked vegetables.",
+    ))
+    qs.append(make_tf(
+        0, "HARD",
+        "True or False: Drinking plain clean water instead of sugary sodas supports adolescent concentration, hydration, and dental health.",
+        True,
+        "Adequate hydration keeps brain function sharp while avoiding excess added sugars that drive tooth decay and metabolic risk. True.",
+        "Compare plain water against high-sugar fizzy drinks for teenage health.",
+    ))
+    return qs
+
+
+def gen_agri_food_02() -> list[dict]:
+    """Farm Records and Agribusiness Planning."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "Which type of farm record tracks daily egg counts, litres of milk produced, or bags of maize harvested?",
+        "Production record",
+        ["Inventory record", "Labour attendance register", "Receipt book"],
+        "Production records measure physical output from crops and livestock so farmers can identify top performers and spot drops early.",
+        "Think of the record that counts physical farm 'output' or 'production'.",
+    ))
+    qs.append(make_mcq(
+        0, "EASY",
+        "A farmer lists all farm assets—3 wheelbarrows, 2 knapsack sprayers, 40 iron sheets, and 15 bags of layers mash in the store. Which farm record is this?",
+        "Inventory record",
+        ["Breeding record", "Health vaccination log", "Weather diary"],
+        "An inventory record catalogues all tools, equipment, livestock numbers, and stored inputs owned by the farm at a given date.",
+        "A complete stock list of tools and stored supplies is an ____.",
+    ))
+    qs.append(make_mcq(
+        2, "EASY",
+        "How does joining a Dairy Farmers Cooperative Society benefit smallholder farmers in Murang'a or Kiambu?",
+        "Members bulk milk for better bargaining power, share cooling tanks, access cheaper inputs, and receive extension training",
+        [
+            "Cooperatives force farmers to sell milk at half price",
+            "Cooperatives forbid farmers from keeping records",
+            "Cooperatives prevent access to milk coolers",
+        ],
+        "Cooperatives pool smallholders' produce to achieve economies of scale, reliable buyers, and fair collective pricing.",
+        "Think of the power of 'bulking together' versus selling small amounts alone.",
+    ))
+    # Profit = 18000 - 11500 = 6500
+    prof4 = 18000 - 11500
+    qs.append(make_scenario(
+        1, "EASY",
+        "A Grade 8 agriculture club spends KES 11,500 on chicks, feed, and vaccines, and sells the mature broilers for KES 18,000.",
+        "How much net profit did the club earn from this poultry enterprise?",
+        fmt_kes(prof4),
+        ["KES 29,500", "KES 5,500", "KES 7,500"],
+        f"Net Profit = Total Revenue - Total Costs = 18,000 - 11,500 = {fmt_kes(prof4)}.",
+        "Subtract total costs (11,500) from total sales revenue (18,000).",
+        recomputed=str(prof4),
+    ))
+    qs.append(make_tf(
+        0, "EASY",
+        "True or False: Financial records track all money coming into the farm (income/sales) and all money going out (expenses) so a farmer knows whether the business is profitable.",
+        True,
+        "Without written income and expense records, farmers cannot tell which enterprise makes money or secure bank/SACCO loans. True.",
+        "Check what financial records measure: cash in and cash out.",
+    ))
+    qs.append(make_fill(
+        1, "EASY",
+        "In agribusiness, Total Revenue minus Direct Variable Costs (like seeds, fertiliser, or chick feed) is called the Gross ____.",
+        ["Margin", "margin", "Profit", "profit"],
+        "Gross Margin shows how much an individual crop or livestock enterprise contributes before deducting fixed farm overheads.",
+        "Gross ____ = Revenue minus Variable Costs.",
+    ))
+    # Revenue = 45 trays x KES 380 = 17100
+    rev7 = 45 * 380
+    qs.append(make_num(
+        1, "EASY",
+        "A school poultry project sells 45 trays of eggs at KES 380 per tray. Calculate the total sales revenue in KES.",
+        [str(rev7), f"{rev7:,}"],
+        f"Total revenue = 45 x 380 = {fmt_kes(rev7)}.",
+        "Multiply 45 trays by KES 380 per tray.",
+        unit="KES",
+    ))
+    qs.append(make_matching(
+        0, "EASY",
+        "Match each type of farm record to an example entry.",
+        [
+            ("Production record", "Cow 'Malaika' yielded 18 litres of milk on 12 May"),
+            ("Inventory record", "4 jembe hoes, 2 watering cans, and 6 bags of manure in store"),
+            ("Financial record", "Sold 30 bunches of spinach at KES 50 = KES 1,500"),
+            ("Health / Breeding record", "Vaccinated 50 chicks against Newcastle disease on Day 7"),
+        ],
+        "Organised records turn subsistence farming into a measurable, profitable agribusiness.",
+        "Match milk yield, tool count, cash sales, and vaccinations to the four record categories.",
+    ))
+
+    # MEDIUM (8)
+    # Gross margin: 240 kg tomatoes @ KES 70 = 16,800; variable costs = seeds 1200 + manure 1800 + water/labour 2500 = 5500 -> GM = 11,300
+    rev9 = 240 * 70
+    vc9 = 1200 + 1800 + 2500
+    gm9 = rev9 - vc9
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "A youth vegetable plot harvests 240 kg of tomatoes sold at KES 70/kg. Variable costs are KES 1,200 (seedlings), KES 1,800 (manure), and KES 2,500 (casual labour). What is the gross margin?",
+        fmt_kes(gm9),
+        ["KES 16,800", "KES 10,300", "KES 12,300"],
+        f"Revenue = 240 x 70 = KES {rev9:,}. Variable costs = 1,200 + 1,800 + 2,500 = KES {vc9:,}. Gross Margin = {rev9:,} - {vc9:,} = {fmt_kes(gm9)}.",
+        "Calculate total revenue (240 x 70), sum the three costs, then subtract.",
+        recomputed=str(gm9),
+    ))
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "Why do Kenyan SACCOs and agricultural banks ask smallholder farmers for at least 6-12 months of accurate farm financial records before approving a farm expansion loan?",
+        "Records provide objective proof of cash flow, profitability, and ability to repay the loan reliably",
+        [
+            "Banks only lend to farms with zero records",
+            "Records are used to confiscate all farm tools",
+            "Banks prefer guessing income from memory",
+        ],
+        "Accurate cash-book and production records build creditworthiness and help farmers borrow safely.",
+        "Think about what a lender needs to verify before trusting a borrower with a loan.",
+    ))
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "In a Kenyan agricultural cooperative, how is annual surplus (net profit) fairly shared among active farmer members?",
+        "As patronage bonuses/dividends proportional to the amount of produce each member delivered to the cooperative",
+        [
+            "Given entirely to one outside middleman",
+            "Burned at the annual general meeting",
+            "Shared only with people who never delivered any produce",
+        ],
+        "Cooperatives operate on democratic member ownership ('one member, one vote') and distribute surpluses fairly based on participation.",
+        "Rewarding members according to how much milk, coffee, or tea they delivered.",
+    ))
+    # Net profit after fixed cost: GM 11,300 - fixed rent/depreciation 2,300 = 9,000
+    np12 = 14500 - 8200 - 1800
+    qs.append(make_scenario(
+        1, "MEDIUM",
+        "Amina runs a backyard kale garden in Nakuru. In one season, her sales are KES 14,500, her variable input costs are KES 8,200, and her fixed equipment depreciation and stall fee total KES 1,800.",
+        "What is Amina's net profit for the season?",
+        fmt_kes(np12),
+        ["KES 6,300", "KES 12,700", "KES 3,500"],
+        f"Gross Margin = 14,500 - 8,200 = KES 6,300. Net Profit = 6,300 - 1,800 = {fmt_kes(np12)}.",
+        "Subtract BOTH variable costs (8,200) and fixed costs (1,800) from sales (14,500).",
+        recomputed=str(np12),
+    ))
+    qs.append(make_tf(
+        1, "MEDIUM",
+        "True or False: In agribusiness budgeting, 'variable costs' (like chick feed or seeds) change with the scale of production, whereas 'fixed costs' (like land rent or permanent shed depreciation) stay roughly the same.",
+        True,
+        "Distinguishing fixed from variable costs helps farmers compute break-even points and scale wisely. True.",
+        "Does buying more chicks increase feed cost (variable) or annual land rent (fixed)?",
+    ))
+    qs.append(make_fill(
+        1, "MEDIUM",
+        "The point at which a farm enterprise's total revenue exactly equals its total costs (zero profit and zero loss) is called the ____-even point.",
+        ["break", "Break"],
+        "Knowing the break-even yield or price tells a farmer the minimum sales required before earning profit.",
+        "Break-____ point.",
+    ))
+    # Break-even trays: total cost KES 15,200, price KES 400/tray -> 15200 / 400 = 38 trays
+    be15 = 15200 // 400
+    qs.append(make_num(
+        1, "MEDIUM",
+        "A poultry enterprise incurs total costs of KES 15,200 in a month and sells eggs at KES 400 per tray. How many trays must it sell to break even?",
+        [str(be15)],
+        f"Break-even trays = 15,200 / 400 = {be15} trays.",
+        "Divide total costs (15,200) by selling price per tray (400).",
+        unit="trays",
+    ))
+    qs.append(make_ordering(
+        1, "MEDIUM",
+        "Order the logical steps for launching a profitable school or youth agribusiness project.",
+        [
+            "Conduct market research to find what local buyers need and at what price",
+            "Prepare a realistic budget estimating variable costs, fixed costs, and expected profit",
+            "Produce the crop or livestock while recording all inputs and outputs daily",
+            "Market cleanly, calculate actual net profit, and reinvest earnings wisely",
+        ],
+        "Start with market demand before planting, budget carefully, track daily records, and review actual profit.",
+        "Always check the market BEFORE spending money on production.",
+    ))
+
+    # HARD (4)
+    # Profit margin %: revenue 25,000, net profit 6,250 -> 6250/25000 * 100 = 25%
+    pm17 = int((6250 / 25000) * 100)
+    qs.append(make_mcq(
+        1, "HARD",
+        "A dairy goat enterprise earns KES 25,000 in monthly milk sales and records a net profit of KES 6,250 after all costs. What is its net profit margin percentage?",
+        f"{pm17}%",
+        ["20%", "30%", "40%"],
+        f"Net Profit Margin = (Net Profit / Revenue) x 100 = (6,250 / 25,000) x 100 = {pm17}%.",
+        "Divide net profit (6,250) by revenue (25,000) and multiply by 100.",
+        recomputed=str(pm17),
+    ))
+    qs.append(make_mcq(
+        2, "HARD",
+        "Why do some Kenyan farmers' cooperatives struggle or fail, and what governance safeguard prevents this?",
+        "Mismanagement or lack of transparency; prevented by regular independent audits, open annual general meetings, and democratic member oversight",
+        [
+            "Too many accurate financial records; prevented by stopping all record-keeping",
+            "Having cold storage tanks; prevented by selling all coolers",
+            "High member participation; prevented by banning elections",
+        ],
+        "Strong cooperative governance relies on audited accounts, elected committees accountable to members, and transparent pricing.",
+        "Identify the ethical governance tools that keep cooperatives trustworthy.",
+    ))
+    qs.append(make_scenario(
+        0, "HARD",
+        "Comparing two seasons of written production and financial records, a farmer in Kirinyaga notices that French beans earned KES 18,000 net profit on a quarter-acre while dry maize on the same size plot earned KES 4,500.",
+        "How should the farmer use this record-based evidence when planning next season?",
+        "Allocate more irrigated space to high-margin French beans while maintaining crop rotation and household food security",
+        [
+            "Throw away the records and plant blindly",
+            "Stop growing French beans completely",
+            "Double expenses without checking prices",
+        ],
+        "Enterprise comparison via records lets farmers allocate scarce land, water, and labour to the most rewarding crops sustainably.",
+        "Use the profit comparison wisely while remembering crop rotation.",
+    ))
+    qs.append(make_tf(
+        1, "HARD",
+        "True or False: Ignoring the value of a farmer's own family labour in agribusiness records can make an enterprise appear more profitable than it truly is.",
+        True,
+        "Accounting for unpaid family labour (opportunity cost) reveals the true economic profitability of a farm enterprise. True.",
+        "Think about the hidden cost of family hours worked on the farm.",
+    ))
+    return qs
+
+
+# ============================================================================
+# 7. PRE-TECHNICAL STUDIES (6 sub-strands x 20 = 120 questions)
+# ============================================================================
+
+def gen_pretech_draw_01() -> list[dict]:
+    """Orthographic Projection and Dimensioning."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "What are the three standard principal views shown in an orthographic projection drawing of an engineering block?",
+        "Front elevation, Plan (top view), and End (side) elevation",
+        [
+            "Diagonal view, mirror view, and shadow view",
+            "Isometric view, exploded view, and colour photo",
+            "Bottom sketch, cartoon view, and freehand doodle",
+        ],
+        "Orthographic projection represents a 3D object accurately using flat 2D views projected at 90°: Front, Plan (top), and End (side).",
+        "Think of looking straight at the front, straight down from the top, and straight at the side.",
+    ))
+    qs.append(make_mcq(
+        0, "EASY",
+        "In FIRST-ANGLE orthographic projection (commonly used in Kenya and ISO standards), where is the Plan (top view) drawn relative to the Front Elevation?",
+        "Directly BELOW the Front Elevation",
+        [
+            "Directly ABOVE the Front Elevation",
+            "Far to the right on a separate sheet",
+            "Inside the title block",
+        ],
+        "In first-angle projection, the object sits between the viewer and the projection plane, so looking down from the top projects the Plan BELOW the Front view.",
+        "Remember: First-angle puts the Plan UNDER the Front; third-angle puts the Plan ABOVE.",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "What is the standard unit used for linear dimensions on engineering and workshop drawings in Kenya unless stated otherwise?",
+        "Millimetres (mm)",
+        ["Inches (in)", "Kilometres (km)", "Yards (yd)"],
+        "ISO engineering drawings specify all dimensions in millimetres (mm), allowing the 'mm' unit label to be omitted next to each number and noted once in the title block.",
+        "Workshop metal and woodwork drawings use the smallest metric unit on a steel rule.",
+    ))
+    qs.append(make_scenario(
+        2, "EASY",
+        "A Grade 8 Pre-Technical learner sketches a rectangular wooden toolbox in 3D with its two horizontal base edges tilted upward at 30° to the left and 30° to the right from a horizontal baseline.",
+        "Which pictorial drawing method is the learner using?",
+        "Isometric projection",
+        ["First-angle orthographic projection", "One-point perspective", "Circuit schematic"],
+        "Isometric drawings use vertical lines plus two receding axes drawn at 30° above the horizontal, keeping true lengths along all three axes.",
+        "Which 3D pictorial sketch uses 30° receding axes on both left and right?",
+    ))
+    qs.append(make_tf(
+        1, "EASY",
+        "True or False: In standard technical dimensioning, dimension lines should be thin continuous lines tipped with neat arrowheads touching the extension lines, without crossing other dimension lines unnecessarily.",
+        True,
+        "Clear, thin dimension lines with crisp arrowheads prevent confusion with thick dark object outlines. True.",
+        "Compare the thickness of an object outline versus a dimension line.",
+    ))
+    qs.append(make_fill(
+        0, "EASY",
+        "In technical drawing, edges or holes hidden inside an object that cannot be seen directly from the outside are drawn using thin short ____ lines.",
+        ["dashed", "Dashed", "broken", "hidden"],
+        "Short evenly spaced dashed lines represent hidden internal details such as drilled holes or slots.",
+        "Not solid continuous lines—short broken/____ lines.",
+    ))
+    qs.append(make_fill(
+        1, "EASY",
+        "On a workshop drawing, the symbol 'Ø20' placed beside a circular hole indicates that the hole has a ____ of 20 mm.",
+        ["diameter", "Diameter"],
+        "The Greek-style circle-with-slash symbol Ø denotes diameter, whereas 'R' denotes radius.",
+        "Compare Ø (full width across circle) with R (radius).",
+    ))
+    qs.append(make_matching(
+        1, "EASY",
+        "Match each standard engineering drawing line type to its meaning.",
+        [
+            ("Thick continuous line", "Visible outline and edges of the object"),
+            ("Thin short dashed line", "Hidden internal edge or hole"),
+            ("Thin chain (long-short-long) line", "Centre line of a circle, cylinder, or symmetrical part"),
+            ("Thin continuous line with arrowheads", "Dimension line showing exact measurement"),
+        ],
+        "Standardised ISO line conventions allow technicians worldwide to read blueprints unambiguously.",
+        "Match thick solid, short dashes, long-short chain, and arrowed thin lines.",
+    ))
+
+    # MEDIUM (8)
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "In THIRD-ANGLE orthographic projection, where is the Plan (top view) positioned relative to the Front Elevation, and where is the Right-Side view placed?",
+        "Plan is directly ABOVE the Front Elevation, and the Right-Side view is to the RIGHT of the Front Elevation",
+        [
+            "Plan is BELOW the Front Elevation, and Right-Side view is on the LEFT",
+            "Plan is to the LEFT of the Front Elevation",
+            "Views can be scattered in any random corner",
+        ],
+        "In third-angle projection, each view sits on the exact side from which you look at the object: top above, right on the right.",
+        "Third-angle is intuitive: look from the top -> draw on top; look from the right -> draw on the right.",
+    ))
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "Which dimensioning rule prevents clutter and ambiguity on a technical drawing?",
+        "Place dimensions outside the object outline whenever possible, with smaller dimensions closer to the object and overall dimensions farthest out",
+        [
+            "Write every dimension twice on different views",
+            "Place numbers directly on top of thick object edges",
+            "Use random units (cm, inches, and mm) on the same drawing",
+        ],
+        "Nesting shorter dimensions inside longer overall dimensions avoids crossing extension lines and keeps blueprints clean.",
+        "Think about avoiding crossed lines by putting overall lengths on the outside.",
+    ))
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "What shape does a circle lying on the top face of a cube appear to have when drawn in an isometric sketch?",
+        "An ellipse (isometric circle)",
+        ["A perfect square", "A straight line segment", "A triangle"],
+        "Because isometric axes are foreshortened at 30° angles, circular faces project as neat ellipses rather than true circles.",
+        "Imagine tilting a round coin at 30°—it looks oval (elliptical).",
+    ))
+    qs.append(make_scenario(
+        0, "MEDIUM",
+        "A Jua Kali metal fabricator in Kariobangi receives a blueprint of a gate hinge showing a truncated cone symbol with the SMALL circle on the RIGHT of the trapezoid.",
+        "Which projection standard does this ISO symbol represent?",
+        "First-angle projection",
+        ["Third-angle projection", "Isometric projection", "Oblique cabinet projection"],
+        "In the ISO projection symbol, looking from the left end of the cone projects the small end to the right in first-angle projection.",
+        "Recall the standard ISO frustum symbol in title blocks.",
+    ))
+    qs.append(make_tf(
+        1, "MEDIUM",
+        "True or False: Repeating the exact same dimension on both the Front Elevation and the Plan (over-dimensioning) is considered bad practice in technical drawing.",
+        True,
+        "Each feature should be dimensioned clearly once on the view where its shape is best shown, avoiding clutter and contradictory edits. True.",
+        "Should a length be written once clearly or duplicated across every view?",
+    ))
+    qs.append(make_fill(
+        0, "MEDIUM",
+        "A rectangular box positioned in the bottom-right corner of an engineering drawing sheet containing the title, scale, date, projection symbol, and drafter's name is called the ____ block.",
+        ["title", "Title"],
+        "The title block provides essential metadata so workshop technicians know the exact scale, units, and projection method.",
+        "It holds the drawing's 'title', scale, and author.",
+    ))
+    # Isometric block dimensions: length 80 mm, width 50 mm, height 40 mm -> total outer perimeter of Plan = 2*(80+50) = 260 mm
+    per15 = 2 * (80 + 50)
+    qs.append(make_num(
+        2, "MEDIUM",
+        "A rectangular metal block measures 80 mm long, 50 mm wide, and 40 mm high. What is the perimeter (in mm) of its Plan (top view) rectangle?",
+        [str(per15)],
+        f"The Plan shows length (80 mm) and width (50 mm). Perimeter = 2 x (80 + 50) = {per15} mm.",
+        "The top view shows length and width; compute 2 x (80 + 50).",
+        unit="mm",
+    ))
+    qs.append(make_ordering(
+        0, "MEDIUM",
+        "Order the practical steps for constructing a neat orthographic drawing on A3 paper.",
+        [
+            "Draw the border margin and complete the title block with scale and projection symbol",
+            "Lightly lay out the Front Elevation using thin construction lines",
+            "Project horizontal and vertical construction lines (using a 45° mitre line) to form the Plan and End view",
+            "Darken visible outlines, add hidden/centre lines, and insert neat dimensions",
+        ],
+        "Border/title block -> Front view -> projected Plan & End views -> firm outlines & dimensions keeps drawings aligned.",
+        "Always prepare borders and light construction lines BEFORE darkening outlines and dimensioning.",
+    ))
+
+    # HARD (4)
+    qs.append(make_mcq(
+        0, "HARD",
+        "Why is a 45° mitre line commonly drawn in the empty quadrant between the Plan and End Elevation when constructing orthographic projections?",
+        "It transfers width measurements accurately from the Plan to the End Elevation using horizontal and vertical projectors without re-measuring with a ruler",
+        [
+            "It tilts the whole drawing into isometric view",
+            "It replaces the Front Elevation",
+            "It indicates a cut section through steel",
+        ],
+        "Projecting horizontally from the Plan to the 45° line and straight up/down into the End view guarantees exact alignment and saves time.",
+        "Think about how a 45° mirror reflects horizontal widths into vertical widths.",
+    ))
+    qs.append(make_mcq(
+        2, "HARD",
+        "An L-shaped wooden step block is 60 mm high overall, with a lower horizontal step 25 mm high. Looking from the front, how many horizontal visible edge lines appear on the Front Elevation?",
+        "Three horizontal lines (base at 0 mm, step ledge at 25 mm, and top edge at 60 mm)",
+        [
+            "Only one horizontal line",
+            "Two horizontal lines",
+            "Six horizontal lines",
+        ],
+        "Every change in surface height facing the viewer creates a visible horizontal edge: bottom (0 mm), step (25 mm), and top (60 mm).",
+        "Visualise an L-shape from the front: count the bottom edge, middle step, and top edge.",
+    ))
+    qs.append(make_scenario(
+        1, "HARD",
+        "A technician inspects a drawing of a circular flange with four evenly spaced bolt holes and sees '4 x Ø10' pointed to one hole with a leader line.",
+        "What does the notation '4 x Ø10' instruct the machinist to drill?",
+        "Four identical holes, each with a diameter of 10 mm",
+        [
+            "One single hole of diameter 40 mm",
+            "Four holes each of radius 10 mm (20 mm wide)",
+            "Ten holes each of diameter 4 mm",
+        ],
+        "Standard shorthand '4 x Ø10' avoids repeating the same dimension four times while specifying count (4) and diameter (10 mm).",
+        "Read '4 x' as 'four identical features' and 'Ø10' as 'diameter 10 mm'.",
+    ))
+    qs.append(make_tf(
+        0, "HARD",
+        "True or False: In orthographic projection, the width of the Front Elevation must always equal the width of the Plan directly above or below it.",
+        True,
+        "Because the Plan and Front Elevation share vertical projection lines, their horizontal lengths align identically. True.",
+        "Vertical projectors tie the Front Elevation and Plan to the exact same left-to-right span.",
+    ))
+    return qs
+
+
+def gen_pretech_draw_02() -> list[dict]:
+    """Plane Geometry Constructions in Design."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "In workshop technical drawing, what is a 'tangent' to a circle?",
+        "A straight line that touches the circumference of the circle at exactly one point and is perpendicular (90°) to the radius at that point",
+        [
+            "A line passing straight through the centre of the circle",
+            "Any jagged freehand zigzag outside the circle",
+            "A chord joining two opposite points inside the circle",
+        ],
+        "Tangents are essential in engineering design for smoothly blending straight edges into rounded fillets and pulley belts.",
+        "A tangent just 'kisses' the circle at one point at 90° to the radius.",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "A wooden classroom bench is 150 cm long, and a learner draws it on A4 paper using a scale of 1:10. How long is the bench on the drawing?",
+        "15 cm",
+        ["1,500 cm", "1.5 cm", "30 cm"],
+        "At scale 1:10, every 10 cm in reality becomes 1 cm on paper: 150 / 10 = 15 cm.",
+        "Divide the real length (150 cm) by the scale factor (10).",
+        recomputed=str(150 // 10),
+    ))
+    qs.append(make_mcq(
+        2, "EASY",
+        "What is the very FIRST stage of the Engineering Design Process?",
+        "Identifying and clearly defining the problem and user needs",
+        [
+            "Building a random prototype without any plan",
+            "Advertising the product before designing it",
+            "Throwing away test results",
+        ],
+        "Good engineering always begins by understanding the real-world problem, constraints, and who will use the solution.",
+        "Before brainstorming or building, you must know what problem you are solving.",
+    ))
+    qs.append(make_scenario(
+        1, "EASY",
+        "A designer needs to draw a tiny wristwatch gear that is only 8 mm wide so that machinists can clearly see every tooth on an A4 blueprint.",
+        "Which type of scale should the designer choose?",
+        "An enlargement scale such as 5:1 or 10:1",
+        ["A reduction scale such as 1:100", "A reduction scale of 1:50", "No scale at all"],
+        "Enlargement scales (first number larger than second, e.g., 5:1) make tiny precision parts larger and readable on paper.",
+        "To make a tiny 8 mm gear bigger on paper, should the first number in the ratio be bigger or smaller?",
+    ))
+    qs.append(make_tf(
+        0, "EASY",
+        "True or False: A regular hexagon inscribed inside a circle can be constructed quickly using a compass set equal to the circle's radius to step off 6 equal chords around the circumference.",
+        True,
+        "Because a regular hexagon splits into 6 equilateral triangles, each side length equals the radius of its circumcircle. True.",
+        "Remember that a regular hexagon's side length equals the circle's radius.",
+    ))
+    qs.append(make_fill(
+        2, "EASY",
+        "An early working model built to test how a design performs before final mass production is called a ____.",
+        ["prototype", "Prototype"],
+        "Testing a prototype reveals weaknesses cheaply so designers can iterate and improve before building the final product.",
+        "Starts with 'proto-' meaning first working model.",
+    ))
+    # Scale 1:5 -> real length 65 cm -> drawing = 65 / 5 = 13 cm
+    dr7 = 65 // 5
+    qs.append(make_num(
+        1, "EASY",
+        "A metal bracket has an actual length of 65 cm. What will its length (in cm) be on a workshop drawing drawn to a scale of 1:5?",
+        [str(dr7)],
+        f"Drawing length = 65 / 5 = {dr7} cm.",
+        "Divide the actual length (65 cm) by 5.",
+        unit="cm",
+    ))
+    qs.append(make_matching(
+        1, "EASY",
+        "Match each drawing scale ratio to its appropriate design use.",
+        [
+            ("1:1 (Full size)", "Drawing a hand spanner or smartphone case at actual dimensions"),
+            ("1:2 (Half size)", "Drawing a medium wooden stool or toolbox on A3 paper"),
+            ("1:10 (Reduction)", "Drawing a classroom desk or workshop workbench"),
+            ("5:1 (Enlargement)", "Drawing a tiny electronic connector or watch screw"),
+        ],
+        "Selecting the right scale balances clarity of detail with fitting neatly onto the drawing sheet.",
+        "Match full size, medium reduction, larger reduction, and enlargement to object sizes.",
+    ))
+
+    # MEDIUM (8)
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "A classroom door is 2,000 mm high and 900 mm wide. Which standard scale fits the door neatly on an A4 sheet (297 mm x 210 mm) with room for borders and dimensions?",
+        "1:10 (giving 200 mm x 90 mm on paper)",
+        [
+            "1:1 (2,000 mm x 900 mm—far larger than A4)",
+            "1:2 (1,000 mm x 450 mm—still far too big)",
+            "5:1 (10,000 mm x 4,500 mm)",
+        ],
+        "At 1:10, 2,000 mm becomes 200 mm and 900 mm becomes 90 mm, fitting comfortably inside A4 margins.",
+        "Divide 2,000 mm by each candidate scale and compare against A4 height (297 mm).",
+    ))
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "When constructing a tangent to a circle of centre O at a given point P on the circumference, what geometric construction is performed at point P?",
+        "Draw radius OP and construct a perpendicular (90°) line to OP passing through P",
+        [
+            "Draw a 45° angle through P",
+            "Join P to any random point inside the circle",
+            "Draw a line parallel to OP",
+        ],
+        "A fundamental circle theorem states that the tangent at any point P is perpendicular to the radius OP.",
+        "Use the 90° angle between a radius and its tangent.",
+    ))
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "In the engineering design process, why is the 'Ideate / Brainstorm' stage best done by sketching several different concepts rather than stopping at the very first idea?",
+        "Exploring multiple alternatives uncovers simpler, safer, stronger, or more affordable solutions before committing materials",
+        [
+            "Because the first idea is always legally forbidden",
+            "To waste as much drawing paper as possible",
+            "So no prototype ever gets tested",
+        ],
+        "Divergent brainstorming lets designers compare trade-offs in cost, ergonomics, and local materials before prototyping.",
+        "Think about why comparing 3-4 sketches beats locking into the first rough thought.",
+    ))
+    qs.append(make_scenario(
+        1, "MEDIUM",
+        "A Grade 8 learner draws a wooden bookshelf using scale 1:5. On the paper drawing, the shelf height measures 24 cm.",
+        "When adding dimension numbers onto the technical drawing, what height should the learner write in the dimension text?",
+        "120 cm (or 1,200 mm)—always the ACTUAL full-size dimension of the object",
+        ["24 cm (the scaled paper length)", "4.8 cm", "600 cm"],
+        "A golden rule of technical drawing is that dimension numbers ALWAYS state the true full-size measurement of the real object, regardless of drawing scale.",
+        "Do technical drawing dimensions show paper size or the REAL object's size?",
+        recomputed=str(24 * 5),
+    ))
+    qs.append(make_tf(
+        2, "MEDIUM",
+        "True or False: The Engineering Design Process is iterative, meaning if a prototype fails during testing, designers refine and re-test until the design meets requirements.",
+        True,
+        "Iteration—testing, diagnosing flaws, and improving—is how reliable products are engineered. True.",
+        "Does testing failure mean giving up or improving the prototype?",
+    ))
+    qs.append(make_fill(
+        0, "MEDIUM",
+        "A line that divides an angle or line segment into two exactly equal halves using a compass and straightedge is called a ____.",
+        ["bisector", "Bisector"],
+        "Constructing perpendicular bisectors and angle bisectors gives exact midpoints and symmetry axes without relying on guesswork.",
+        "'Bi-' means two; a line that cuts into two equal parts.",
+    ))
+    # Actual length at scale 1:2 -> drawing is 18.5 cm -> actual = 37 cm
+    act15 = int(18.5 * 2)
+    qs.append(make_num(
+        1, "MEDIUM",
+        "A workshop drawing of a metallic dustpan is drawn to a scale of 1:2. If the handle measures 18.5 cm on the drawing, what is the actual length of the handle in cm?",
+        [str(act15)],
+        f"Actual length = 18.5 x 2 = {act15} cm.",
+        "Multiply the drawing length (18.5 cm) by 2.",
+        unit="cm",
+    ))
+    qs.append(make_ordering(
+        2, "MEDIUM",
+        "Arrange the core steps of the Engineering Design Process in their standard sequence.",
+        [
+            "Define the problem, user needs, and design constraints",
+            "Ideate and sketch multiple candidate design concepts",
+            "Select the best concept and build a working prototype",
+            "Test the prototype, evaluate performance, and iterate improvements",
+        ],
+        "Problem -> Ideate -> Prototype -> Test & Iterate is the universal engineering problem-solving cycle.",
+        "Start by defining the problem and end by testing and refining.",
+    ))
+
+    # HARD (4)
+    qs.append(make_mcq(
+        0, "HARD",
+        "A regular polygon used as a decorative bolt head has an exterior angle of 45°. How many sides does this polygon have?",
+        "8 sides (regular octagon)",
+        ["6 sides (regular hexagon)", "5 sides (regular pentagon)", "10 sides (regular decagon)"],
+        "For any regular polygon, number of sides n = 360° / exterior angle = 360° / 45° = 8 sides.",
+        "Divide 360° by the exterior angle (45°).",
+        recomputed=str(360 // 45),
+    ))
+    qs.append(make_mcq(
+        0, "HARD",
+        "Two pulleys of equal radius R are connected by an open belt in a posho mill. How is the external common tangent between the two circles positioned?",
+        "Parallel to the line joining the two centres, at perpendicular distance R from it",
+        [
+            "Crossing through the midpoint between the two centres",
+            "Perpendicular to the line joining the two centres",
+            "Inside one circle only",
+        ],
+        "Because both radii are equal and perpendicular to the tangent, the belt edge runs parallel to the centre-to-centre line.",
+        "Picture a flat belt running across the tops of two identical pulley wheels.",
+    ))
+    qs.append(make_scenario(
+        2, "HARD",
+        "A Pre-Technical team in Kisumu designs a low-cost solar phone charger casing for market vendors. Their first cardboard prototype overheats in midday sun and feels too fragile.",
+        "Which engineering response best applies design iteration?",
+        "Add ventilation slots, switch to heat-resistant recycled plastic/wood housing, build Prototype 2, and re-test temperature and drop durability",
+        [
+            "Sell the fragile overheating prototype as-is",
+            "Abandon engineering design permanently",
+            "Skip testing Prototype 2 altogether",
+        ],
+        "Using test data (overheating + fragility) to guide targeted material and geometry changes is textbook iterative engineering.",
+        "Match each observed test failure to a specific design upgrade and re-test.",
+    ))
+    qs.append(make_tf(
+        1, "HARD",
+        "True or False: If a square metal plate is drawn to a linear scale of 1:5, its area on the paper drawing is 1/25 of its actual area.",
+        True,
+        "Area scales by the square of the linear scale factor: (1/5)^2 = 1/25. True.",
+        "Remember that area scales by the SQUARE of the linear ratio.",
+    ))
+    return qs
+
+
+def gen_pretech_mat_01() -> list[dict]:
+    """Composite Materials, Timber and Ceramics."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "Why is plywood stronger and less likely to warp or split than a single thin plank of solid wood?",
+        "It is made of odd-numbered thin wood veneers glued with adjacent grain directions crossed at 90°",
+        [
+            "It is made entirely of solid iron",
+            "All layers have their grain running in one weak direction",
+            "It contains no adhesive between layers",
+        ],
+        "Cross-laminating thin veneers balances strength in both directions and resists shrinking or warping.",
+        "Think about why crossing the wood grain at 90° between layers stops splitting.",
+    ))
+    qs.append(make_mcq(
+        0, "EASY",
+        "Reinforced concrete—used in Kenyan bridges, storey buildings, and water towers—is a composite material combining concrete and steel bars (rebar). Why are both needed?",
+        "Concrete resists heavy compression (crushing) well, while steel rebar resists tension (pulling/stretching)",
+        [
+            "Concrete is flexible like rubber and steel crumbles easily",
+            "Steel rebar is added only to make concrete heavier",
+            "Concrete alone resists strong stretching without cracking",
+        ],
+        "Composites combine two different materials so each compensates for the other's weakness: compression-strong concrete + tension-strong steel.",
+        "Concrete handles crushing (compression); steel handles pulling (tension).",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "Which joining method is BEST when two metal frame parts need to be fastened strongly yet easily disassembled later for repair or transport?",
+        "Nuts and bolts",
+        ["Welding", "Permanent epoxy glue", "Soldering"],
+        "Threaded nuts and bolts form a strong temporary (semi-permanent) joint that can be unbolted with a spanner without damaging the parts.",
+        "Which fastener lets you tighten and unscrew parts using a spanner?",
+    ))
+    qs.append(make_scenario(
+        2, "EASY",
+        "A Jua Kali welder in Eldoret finishes building a mild-steel school gate and coats it with red-oxide primer followed by glossy oil paint.",
+        "What is the primary purpose of painting the steel gate?",
+        "To create a barrier that blocks oxygen and moisture from reaching the iron, preventing rust (corrosion)",
+        [
+            "To make the gate dissolve in rainwater",
+            "To soften the steel into liquid",
+            "To increase electrical conductivity of the gate",
+        ],
+        "Rusting requires iron, water, and oxygen; primer and oil paint seal the surface against corrosion.",
+        "What two things in air and rain cause bare steel to rust?",
+    ))
+    qs.append(make_tf(
+        0, "EASY",
+        "True or False: Ceramic materials such as clay tiles, porcelain insulators, and earthenware pots are hard, heat-resistant, and good electrical insulators, though brittle if dropped.",
+        True,
+        "Fired ceramics resist high heat, corrosion, and electricity, making them ideal for roof tiles, kilns, and power-line insulators, despite low impact toughness. True.",
+        "Think of a ceramic teacup or power-pole insulator: heat-proof and non-conducting, yet shatters if dropped.",
+    ))
+    qs.append(make_fill(
+        2, "EASY",
+        "Coating steel roofing sheets (mabati) with a thin protective layer of zinc to prevent rusting is called ____.",
+        ["galvanising", "galvanizing", "Galvanising", "Galvanizing"],
+        "Galvanised steel resists rust even if lightly scratched because zinc acts as a sacrificial barrier protecting the underlying iron.",
+        "Starts with 'galv-' and describes zinc-coated mabati sheets.",
+    ))
+    qs.append(make_fill(
+        1, "EASY",
+        "Joining electronic component leads onto a copper circuit board using a low-melting-point alloy melted with a hot iron is called ____.",
+        ["soldering", "Soldering"],
+        "Soft soldering creates reliable electrical and mechanical connections in radios, chargers, and school electronics projects.",
+        "Uses a hot 'soldering iron' and flux-core wire.",
+    ))
+    qs.append(make_matching(
+        1, "EASY",
+        "Match each joining method to its best workshop application.",
+        [
+            ("Wood screws", "Strong removable fastening in timber furniture and hinges"),
+            ("Nuts and bolts", "Heavy-duty demountable joints in steel frames and machines"),
+            ("Rivets", "Permanent mechanical fastening of overlapping sheet-metal panels"),
+            ("PVA wood adhesive", "Bonding clean, tight-fitting timber joints cleanly without metal heads"),
+        ],
+        "Choosing the right fastener depends on material type, load, and whether disassembly is required.",
+        "Link screws (wood), bolts (removable steel), rivets (permanent sheet metal), and PVA (glued wood).",
+    ))
+
+    # MEDIUM (8)
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "Why must freshly sawn timber from Kenyan cypress or eucalyptus plantations be 'seasoned' (dried) before making school desks?",
+        "Seasoning lowers moisture content to prevent future warping, twisting, shrinking, and fungal decay",
+        [
+            "Seasoning makes the wood heavier and wetter",
+            "Unseasoned green wood never cracks or shrinks",
+            "Seasoning turns timber into ceramic clay",
+        ],
+        "Air-drying or kiln-drying brings timber into equilibrium with air humidity so finished furniture stays straight and strong.",
+        "Think about what happens to a desk made from wet green wood as it dries in a classroom.",
+    ))
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "In metalwork heat treatment, what is the purpose of 'annealing' a hardened piece of steel or copper?",
+        "Heating it to a specified temperature and cooling it slowly to soften the metal, relieve internal stresses, and make it easier to bend or machine",
+        [
+            "Making the metal as brittle as glass",
+            "Melting the metal into gas",
+            "Coating it with plastic paint",
+        ],
+        "Slow cooling during annealing restores ductility and removes work-hardening brittleness.",
+        "Slow cooling softens metal (annealing), whereas rapid quenching hardens steel.",
+    ))
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "Why is fibreglass (glass-fibre reinforced plastic) widely used for Kenyan water storage tanks, boat hulls in Kisumu, and car bumpers?",
+        "It is lightweight, strong, mouldable into smooth shapes, and completely resistant to rusting",
+        [
+            "It rusts faster than mild steel",
+            "It dissolves immediately in freshwater",
+            "It is heavier than solid lead",
+        ],
+        "Fibreglass embeds strong glass fibres inside a polymer resin matrix, creating a durable, corrosion-free composite.",
+        "Consider why boat builders and water-tank makers love fibreglass over plain iron.",
+    ))
+    qs.append(make_scenario(
+        1, "MEDIUM",
+        "A carpenter is screwing a heavy door hinge onto a hardwood mahogany frame. Driving the screw directly without preparation splits the hardwood.",
+        "What essential workshop step prevents splitting hardwood when driving wood screws?",
+        "Drill a slightly smaller pilot hole first (and countersink if using flat-head screws)",
+        [
+            "Hammer the screw straight in with a sledgehammer",
+            "Soak the hinge in acid",
+            "Use a nail ten times thicker",
+        ],
+        "A pilot hole clears space for the screw core while letting the threads bite firmly without wedging the wood fibres apart.",
+        "Think of the small guide hole drilled before inserting a wood screw.",
+    ))
+    qs.append(make_tf(
+        2, "MEDIUM",
+        "True or False: Quenching red-hot high-carbon steel rapidly in water or oil makes it very hard (and somewhat brittle), after which 'tempering' reduces brittleness while retaining useful hardness.",
+        True,
+        "Chisels, knives, and drill bits are hardened by quenching and then tempered at a lower heat so their edges stay sharp without shattering. True.",
+        "Hardening makes steel very hard but brittle; tempering adds back toughness.",
+    ))
+    qs.append(make_fill(
+        0, "MEDIUM",
+        "Laminated safety ____ used in car windscreens consists of two glass sheets bonded to a tough clear plastic interlayer so it does not shatter into flying shards on impact.",
+        ["glass", "Glass"],
+        "Laminated glass is a life-saving composite that holds cracked fragments together during road accidents.",
+        "The transparent material in a matatu or car windscreen.",
+    ))
+    # Plywood sheets: 120 cm x 240 cm = 28,800 cm^2; cutting panels of 60 cm x 40 cm = 2,400 cm^2 -> 12 panels
+    pan15 = (120 * 240) // (60 * 40)
+    qs.append(make_num(
+        0, "MEDIUM",
+        "A standard sheet of plywood measures 120 cm by 240 cm. How many rectangular shelf panels measuring 60 cm by 40 cm can be cut cleanly from one sheet with zero waste?",
+        [str(pan15)],
+        f"Along 120 cm fit 120/60 = 2 strips; along 240 cm fit 240/40 = 6 pieces. Total = 2 x 6 = {pan15} panels.",
+        "Divide 120 by 60 (= 2) and 240 by 40 (= 6), then multiply 2 x 6.",
+        unit="panels",
+    ))
+    qs.append(make_ordering(
+        1, "MEDIUM",
+        "Order the correct steps for making a clean, strong soldered joint on an electronic circuit board.",
+        [
+            "Clean the component lead and copper pad, and heat the soldering iron to working temperature",
+            "Touch the tinned iron tip simultaneously to both the pad and component lead for 1-2 seconds",
+            "Feed flux-core solder onto the heated joint (not just the iron) so it flows smoothly",
+            "Remove solder first, then the iron, and let the shiny cone-shaped joint cool undisturbed",
+        ],
+        "Heating the joint properly and letting it cool still prevents weak 'dry' solder joints.",
+        "Clean & heat -> touch pad & lead -> flow solder -> cool without moving.",
+    ))
+
+    # HARD (4)
+    qs.append(make_mcq(
+        2, "HARD",
+        "Why do coastal towns like Mombasa and Lamu experience far faster rusting of iron roofs and metal gates than dry inland towns like Garissa?",
+        "Warm humid sea air carries dissolved sodium chloride (salt) spray, which acts as an electrolyte accelerating electrochemical corrosion of iron",
+        [
+            "Coastal air contains no oxygen",
+            "Salt completely stops rusting",
+            "Garissa receives daily ocean waves",
+        ],
+        "Saltwater electrolytes dramatically speed up electron transfer during oxidation, requiring marine-grade coatings or stainless/aluminium alloys at the coast.",
+        "Think about what salty coastal mist does to iron chemistry.",
+    ))
+    qs.append(make_mcq(
+        0, "HARD",
+        "How does 'softwood' (such as Kenyan cypress and pine) differ botanically and practically from 'hardwood' (such as mvule, elgon teak, and mahogany)?",
+        "Softwoods come from fast-growing coniferous (evergreen) trees and are lighter/easier to work, whereas hardwoods come from slower-growing broad-leaved trees and are generally denser and more durable",
+        [
+            "Softwoods are always made of plastic",
+            "Hardwoods never grow in East Africa",
+            "Softwoods cannot be nailed or glued",
+        ],
+        "Fast-grown cypress/pine is widely used for construction framing and crates, while dense hardwoods are prized for heavy-duty furniture and doors.",
+        "Distinguish coniferous fast-growing softwoods from broad-leaved dense hardwoods.",
+    ))
+    qs.append(make_scenario(
+        1, "HARD",
+        "A technician needs to join thin aluminium sheets for a lightweight solar-dryer box without melting the thin metal or leaving bulky bolt heads sticking out.",
+        "Which joining technique is ideally suited to thin overlapping sheet metal?",
+        "Pop-riveting (blind rivets)",
+        ["Heavy arc welding with thick rods", "Wood nails", "Ordinary masking tape"],
+        "Pop-rivets fasten thin sheet aluminium neatly from one side using a hand riveter without warping thin metal with welding heat.",
+        "Think of the lightweight permanent fastener designed for thin sheet metal.",
+    ))
+    qs.append(make_tf(
+        2, "HARD",
+        "True or False: In sacrificial protection (cathodic protection) of steel ship hulls in Mombasa port, blocks of a more reactive metal like zinc or magnesium are bolted to the hull so they corrode instead of the steel.",
+        True,
+        "More reactive zinc oxidises preferentially, supplying electrons that protect the iron hull from rusting. True.",
+        "A more reactive metal 'sacrifices' itself to save the steel.",
+    ))
+    return qs
+
+
+def gen_pretech_mat_02() -> list[dict]:
+    """Electrical Safety and Simple Electronic Components."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "Which electronic component limits or controls the amount of electric current flowing in a circuit?",
+        "Resistor",
+        ["Copper busbar", "Plastic switch cover", "Glass insulator"],
+        "Resistors oppose current flow (measured in ohms, Ω), protecting delicate components like LEDs from burning out.",
+        "Its name comes directly from 'resisting' electric current.",
+    ))
+    qs.append(make_mcq(
+        0, "EASY",
+        "What does an LED (Light Emitting Diode) do when connected correctly in a DC circuit?",
+        "It allows current to flow in one direction only and emits light efficiently with very little heat",
+        [
+            "It generates alternating current from sunlight",
+            "It melts whenever current flows through it",
+            "It conducts equally in both directions without lighting up",
+        ],
+        "LEDs are polarised semiconductor diodes (longer anode leg = +, shorter cathode leg = -) that convert electrical energy efficiently into light.",
+        "Recall the full name: Light Emitting Diode.",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "What is the safety function of a fuse inside a Kenyan 3-pin electrical plug?",
+        "Its thin wire melts and breaks the circuit automatically if dangerous excess current flows, preventing cable fires",
+        [
+            "It increases the voltage to the appliance",
+            "It lowers electricity bills to zero",
+            "It turns DC power into AC power",
+        ],
+        "A fuse is a deliberate weak link sized slightly above the appliance's normal current so it blows safely during a short circuit or overload.",
+        "Think of the thin safety wire inside a plug that melts on overload.",
+    ))
+    qs.append(make_scenario(
+        1, "EASY",
+        "An electric kettle with a metal body develops an internal fault where the live wire accidentally touches the metal casing.",
+        "Which wire in a properly wired 3-pin plug safely carries the fault current to the ground and blows the fuse instead of electrocuting the user?",
+        "The Earth wire (green-and-yellow striped)",
+        ["The Neutral wire (blue)", "No wire is needed", "The plastic handle"],
+        "The Earth wire provides a low-resistance path to the ground so high fault current instantly trips the circuit breaker or blows the fuse.",
+        "Identify the green-and-yellow safety wire connected to the metal casing.",
+    ))
+    qs.append(make_tf(
+        1, "EASY",
+        "True or False: Unlike a single-use fuse that must be replaced after blowing, a Miniature Circuit Breaker (MCB) trips an electromagnetic switch automatically and can be reset once the fault is fixed.",
+        True,
+        "MCBs react rapidly to overloads or short circuits and can be switched back on safely after resolving the electrical fault. True.",
+        "Compare replacing a melted fuse wire with flipping a tripped circuit breaker switch.",
+    ))
+    qs.append(make_fill(
+        2, "EASY",
+        "According to Ohm's Law, Voltage (V) equals Current (I) multiplied by ____ (R).",
+        ["Resistance", "resistance"],
+        "Ohm's Law is written V = I x R, where V is in volts, I in amperes, and R in ohms.",
+        "The 'R' in V = I x R.",
+    ))
+    # Ohm's law: V = I * R = 2 A * 6 ohms = 12 V
+    v7 = 2 * 6
+    qs.append(make_num(
+        2, "EASY",
+        "A current of 2 A flows through a resistor of resistance 6 ohms. Using V = IR, calculate the voltage across the resistor in volts (V).",
+        [str(v7)],
+        f"V = I x R = 2 x 6 = {v7} V.",
+        "Multiply current (2 A) by resistance (6 ohms).",
+        unit="V",
+    ))
+    qs.append(make_matching(
+        0, "EASY",
+        "Match each electronic component or safety device to its primary function.",
+        [
+            ("Resistor", "Limits electric current to safe levels in a circuit"),
+            ("Diode", "Allows electric current to flow in one direction only"),
+            ("Switch", "Safely opens or closes a circuit to control power"),
+            ("Fuse / MCB", "Disconnects power automatically during an overload or short circuit"),
+        ],
+        "Understanding both circuit components and protection devices is essential for safe electronics work.",
+        "Pair current limiter, one-way valve, on/off control, and overload protector.",
+    ))
+
+    # MEDIUM (8)
+    # R = V / I = 12 / 0.5 = 24 ohms
+    r9 = int(12 / 0.5)
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "A 12 V solar battery drives a current of 0.5 A through a small DC lamp. What is the resistance of the lamp?",
+        f"{r9} ohms",
+        ["6 ohms", "12.5 ohms", "2.4 ohms"],
+        f"Rearranging V = IR gives R = V / I = 12 / 0.5 = {r9} ohms.",
+        "Use R = V / I: divide 12 by 0.5.",
+        recomputed=str(r9),
+    ))
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "In standard Kenyan 3-pin plug wiring (BS 1363), which colour insulation identifies the LIVE wire, and which pin is the fuse connected to?",
+        "Brown insulation; the fuse is always connected in series with the LIVE wire",
+        [
+            "Blue insulation; fuse on the Earth wire",
+            "Green-and-yellow insulation; fuse on the Neutral wire",
+            "Black insulation; no fuse is used",
+        ],
+        "Brown = Live (right pin, fused), Blue = Neutral (left pin), Green/Yellow = Earth (top longest pin). Placing the fuse on the live wire isolates lethal voltage when it blows.",
+        "Remember: Brown = Live (Bottom Right), Blue = Neutral (Bottom Left), Green/Yellow = Earth (Top).",
+    ))
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "Why must a small protective resistor always be wired in series with an LED when powering it from a 9 V battery?",
+        "An LED has very low forward resistance once lit, so without a current-limiting resistor excessive current would instantly burn it out",
+        [
+            "To reverse the battery polarity",
+            "To make the LED invisible",
+            "Because LEDs only work on 240 V mains",
+        ],
+        "A series resistor drops excess voltage and caps current around 15-20 mA so the LED shines brightly and lasts for years.",
+        "Think about what happens to a tiny LED if huge uncontrolled current rushes through it.",
+    ))
+    # Power P = V * I = 240 * 5 = 1200 W
+    p12 = 240 * 5
+    qs.append(make_scenario(
+        2, "MEDIUM",
+        "An electric iron box in a Kenyan home operates on the 240 V mains supply and draws a current of 5 A.",
+        "What is the electrical power rating of the iron box in watts (P = V x I)?",
+        f"{p12:,} W",
+        ["48 W", "245 W", "2,400 W"],
+        f"Power P = V x I = 240 x 5 = {p12:,} W (1.2 kW).",
+        "Multiply voltage (240 V) by current (5 A).",
+        recomputed=str(p12),
+    ))
+    qs.append(make_tf(
+        1, "MEDIUM",
+        "True or False: Touching electrical switches or sockets with wet hands is dangerous because water with dissolved salts lowers skin resistance and increases the risk of severe electric shock.",
+        True,
+        "Wet skin drops resistance drastically, allowing much higher current to pass through the body at 240 V. True.",
+        "Dry skin has high resistance; wet skin conducts electricity much more easily.",
+    ))
+    qs.append(make_fill(
+        1, "MEDIUM",
+        "Plugging too many high-power appliances (like a kettle, heater, and iron) into one multi-way extension socket causes circuit ____, which can overheat wires and spark a fire.",
+        ["overloading", "Overloading", "overload", "Overload"],
+        "Total current drawn exceeds the extension cable's safe amp rating, causing dangerous resistive heating.",
+        "Drawing more current than a socket is rated to carry is called ____.",
+    ))
+    # Current I = V / R = 24 / 8 = 3 A
+    i15 = 24 // 8
+    qs.append(make_num(
+        2, "MEDIUM",
+        "A 24 V battery is connected across a heating coil of resistance 8 ohms. Calculate the current flowing in amperes (A).",
+        [str(i15)],
+        f"I = V / R = 24 / 8 = {i15} A.",
+        "Use I = V / R: divide 24 by 8.",
+        unit="A",
+    ))
+    qs.append(make_ordering(
+        1, "MEDIUM",
+        "Arrange the safe steps for wiring a standard 3-pin plug in a Pre-Technical workshop.",
+        [
+            "Ensure the appliance is completely unplugged from mains and open the plug cover",
+            "Strip the outer sheath and inner insulation neatly to the exact lengths needed",
+            "Connect Brown to Live (fused pin), Blue to Neutral, and Green/Yellow to Earth, tightening screws firmly",
+            "Secure the outer cable under the cord grip, close the cover, and have the teacher inspect before testing",
+        ],
+        "Unplug -> strip neatly -> wire colour-coded pins -> clamp cord grip & inspect ensures safe mains connections.",
+        "Never work live; strip, connect pins, clamp the cord grip, and inspect before plugging in.",
+    ))
+
+    # HARD (4)
+    # Fuse selection: 2400 W kettle on 240 V -> I = 2400 / 240 = 10 A -> select 13 A fuse (not 3A or 5A)
+    i17 = 2400 // 240
+    qs.append(make_mcq(
+        2, "HARD",
+        "A 2,400 W electric kettle runs on Kenya's 240 V mains supply. First calculate its operating current (I = P / V), then choose the safest standard UK/Kenya plug fuse from 3 A, 5 A, or 13 A.",
+        f"{i17} A operating current; choose a 13 A fuse",
+        [
+            "10 A operating current; choose a 5 A fuse",
+            "10 A operating current; choose a 3 A fuse",
+            "24 A operating current; use thick copper wire instead of a fuse",
+        ],
+        f"I = 2,400 / 240 = {i17} A. A 3 A or 5 A fuse would blow immediately under normal use, so a 13 A fuse is the next safe standard rating above 10 A.",
+        "Compute I = 2400 / 240, then pick the standard fuse just above that current.",
+        recomputed=str(i17),
+    ))
+    qs.append(make_mcq(
+        1, "HARD",
+        "Why is the Earth pin on a Kenyan 3-pin plug intentionally made longer and thicker than the Live and Neutral pins?",
+        "It connects the appliance to Earth FIRST before power pins touch, and it mechanically pushes open the protective shutters covering the Live and Neutral socket holes",
+        [
+            "So it carries the highest voltage to the appliance",
+            "To make the plug harder to fit into sockets",
+            "Because copper is cheaper than plastic",
+        ],
+        "The longer Earth pin both guarantees earthing precedes energising and child-proofs wall sockets via shuttered live/neutral ports.",
+        "Notice what the longest top pin touches first when pushed into a wall socket.",
+    ))
+    qs.append(make_scenario(
+        0, "HARD",
+        "A learner wires an LED and a 330-ohm resistor to a 6 V battery, but the LED does not light up even though the battery is fresh and wires are tight.",
+        "What is the MOST likely simple mistake in the circuit?",
+        "The LED is connected backwards (reverse-biased), because a diode only conducts in one direction",
+        [
+            "The battery has too much voltage",
+            "The copper wires are insulators",
+            "Resistors block all DC current completely",
+        ],
+        "Reversing the LED so its longer positive leg (anode) faces the positive battery terminal immediately fixes reverse-bias non-conduction.",
+        "Remember that an LED is a polarised diode with a + and - leg.",
+    ))
+    qs.append(make_tf(
+        1, "HARD",
+        "True or False: Appliances with completely insulated plastic casings marked with the 'double-square' symbol (double insulated) do not require an Earth wire connection.",
+        True,
+        "Double-insulated appliances (like phone chargers and plastic hairdryers) prevent any internal wire from touching an exposed metal surface, so they safely use 2-core (Live + Neutral) cables. True.",
+        "Check whether an all-plastic double-insulated casing can become live on the outside.",
+    ))
+    return qs
+
+
+def gen_pretech_ict_01() -> list[dict]:
+    """Spreadsheets, Data Security and Visual Programming."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "In a spreadsheet (like Excel or LibreOffice Calc), which formula correctly calculates the total of cells B2 through B10?",
+        "=SUM(B2:B10)",
+        ["SUM(B2+B10)", "=ADD(B2-B10)", "TOTAL(B2:B10)"],
+        "Every spreadsheet formula must begin with an equals sign (=), and a colon (:) defines a continuous cell range.",
+        "Remember the mandatory '=' sign at the start and the ':' range separator.",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "A Grade 8 learner receives an SMS claiming 'Your M-PESA account is blocked—click this strange link and enter your PIN immediately.' What cybersecurity threat is this?",
+        "Phishing (a form of social engineering)",
+        ["Hardware overheating", "Spreadsheet sorting", "Data backup"],
+        "Phishing uses urgent fake messages to trick victims into revealing passwords, PINs, or personal financial details.",
+        "Scammers 'fish' for your PIN or password using fake urgent alerts.",
+    ))
+    qs.append(make_mcq(
+        2, "EASY",
+        "In visual programming (such as Scratch), which control structure executes a block of code ONLY IF a specific condition is true, otherwise running an alternative block?",
+        "Selection (if / else statement)",
+        ["Sequence only", "Variable renaming", "Comment block"],
+        "Selection lets a program make decisions and branch along different paths based on conditions.",
+        "Think of the 'if ... then ... else ...' decision block.",
+    ))
+    qs.append(make_scenario(
+        0, "EASY",
+        "A school canteen manager enters daily lunch sales in cells C2 to C6: 4,200; 3,800; 5,100; 4,600; and 4,300.",
+        "Which spreadsheet function automatically returns the HIGHEST single-day sales figure in that range?",
+        "=MAX(C2:C6)",
+        ["=MIN(C2:C6)", "=AVERAGE(C2:C6)", "=COUNT(C2:C6)"],
+        "=MAX(C2:C6) finds the largest numeric value (5,100) in the selected range.",
+        "Which function name is short for 'maximum'?",
+    ))
+    qs.append(make_tf(
+        1, "EASY",
+        "True or False: Using a strong unique password (combining upper/lowercase letters, numbers, and symbols) and enabling Two-Factor Authentication (2FA) greatly improves online account security.",
+        True,
+        "Strong passwords resist brute-force guessing, and 2FA blocks attackers even if a password is leaked. True.",
+        "Consider why a second verification step (like an OTP) strengthens login security.",
+    ))
+    qs.append(make_fill(
+        2, "EASY",
+        "In programming, a control structure that repeats a block of instructions multiple times (such as 'repeat 10' or 'while') is called a ____.",
+        ["loop", "Loop", "iteration"],
+        "Loops eliminate repetitive code by running the same set of instructions until a counter or condition finishes.",
+        "A four-letter word for repeating code in a circle.",
+    ))
+    # AVERAGE of 60, 72, 84, 64 -> sum = 280 / 4 = 70
+    avg7 = (60 + 72 + 84 + 64) // 4
+    qs.append(make_num(
+        0, "EASY",
+        "Cells A1 to A4 in a spreadsheet contain test scores: 60, 72, 84, and 64. What value does the formula =AVERAGE(A1:A4) return?",
+        [str(avg7)],
+        f"Sum = 60 + 72 + 84 + 64 = 280. Average = 280 / 4 = {avg7}.",
+        "Add the four scores and divide by 4.",
+        unit="",
+    ))
+    qs.append(make_matching(
+        1, "EASY",
+        "Match each cybersecurity threat to how it operates.",
+        [
+            ("Phishing", "Fake emails, SMS, or websites tricking users into giving away passwords or PINs"),
+            ("Ransomware", "Malware that encrypts files and demands payment to unlock them"),
+            ("Trojan horse", "Harmful program disguised as a harmless free game or app"),
+            ("Social engineering", "Manipulating human trust or urgency rather than breaking software directly"),
+        ],
+        "Recognising common cyber threats helps learners protect devices, school data, and mobile money accounts.",
+        "Link fake login links, file-locking extortion, disguised apps, and human manipulation.",
+    ))
+
+    # MEDIUM (8)
+    # Trace loop: total = 0; for i in [2, 4, 6, 8]: total = total + i -> 20
+    tot9 = sum([2, 4, 6, 8])
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "Trace this simple pseudocode:\n  total = 0\n  repeat for n in [2, 4, 6, 8]:\n      total = total + n\nWhat is the final value of total?",
+        str(tot9),
+        ["8", "12", "24"],
+        f"The loop adds 2 + 4 + 6 + 8 step by step: 2 -> 6 -> 12 -> {tot9}.",
+        "Add each number in [2, 4, 6, 8] to total one by one.",
+        recomputed=str(tot9),
+    ))
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "In a school budget spreadsheet, cell D2 contains Unit Price (KES 150) and cell E2 contains Quantity (12). Which formula in F2 computes the row total so it updates automatically if Quantity changes?",
+        "=D2*E2",
+        ["=150*12", "D2 x E2", "=SUM(D2,E2)"],
+        "Using cell references (=D2*E2) instead of hard-coded numbers ensures dynamic recalculation whenever prices or quantities change.",
+        "Use cell addresses with '*' for multiplication so the formula updates dynamically.",
+    ))
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "Why is connecting to an open, password-free public Wi-Fi hotspot at a bus stage risky for accessing online banking or school admin portals?",
+        "Attackers on the same unencrypted network can intercept unencrypted traffic or set up fake 'evil twin' hotspots to steal credentials",
+        [
+            "Public Wi-Fi automatically repairs broken screens",
+            "Free Wi-Fi encrypts every user's password permanently",
+            "Hackers cannot connect to open networks",
+        ],
+        "Avoid sensitive transactions on untrusted public Wi-Fi, verify HTTPS padlocks, and use trusted mobile data or a VPN when necessary.",
+        "Think about who else can listen in on an unencrypted shared public network.",
+    ))
+    qs.append(make_scenario(
+        2, "MEDIUM",
+        "A learner writes an if/else rule for an automated grade-checker program:\n  if score >= 50:\n      output 'Pass'\n  else:\n      output 'Revise'",
+        "What will the program output when score = 50?",
+        "Pass",
+        ["Revise", "Error", "Nothing"],
+        "Because the condition uses '>=' (greater than OR equal to 50), score = 50 evaluates to True and outputs 'Pass'.",
+        "Pay close attention to the '>=' operator when score is exactly 50.",
+    ))
+    qs.append(make_tf(
+        0, "MEDIUM",
+        "True or False: In a spreadsheet, the formula =MIN(B2:B20) returns the smallest numeric value in the range B2 to B20.",
+        True,
+        "MIN scans the specified range and outputs the lowest number, useful for finding the lowest price or shortest sprint time. True.",
+        "MIN stands for 'minimum'.",
+    ))
+    qs.append(make_fill(
+        1, "MEDIUM",
+        "Keeping regular encrypted copies of important school or business files on an external drive or secure cloud storage so data survives ransomware or hardware failure is called creating a ____.",
+        ["backup", "Backup", "back-up"],
+        "Offline or cloud backups are the single strongest recovery defence against ransomware and accidental deletion.",
+        "A copy saved safely 'back' in another location.",
+    ))
+    # Trace selection + loop: count how many numbers in [12, 45, 78, 33, 90, 50] are >= 50 -> 3 (78, 90, 50)
+    cnt15 = sum(1 for x in [12, 45, 78, 33, 90, 50] if x >= 50)
+    qs.append(make_num(
+        2, "MEDIUM",
+        "Trace this program: it loops through the list [12, 45, 78, 33, 90, 50] and adds 1 to 'passed' whenever a number is >= 50. What is the final value of 'passed'?",
+        [str(cnt15)],
+        f"The values >= 50 are 78, 90, and 50, so 'passed' ends at {cnt15}.",
+        "Count how many numbers in [12, 45, 78, 33, 90, 50] are 50 or greater.",
+        unit="",
+    ))
+    qs.append(make_ordering(
+        2, "MEDIUM",
+        "Arrange the three fundamental programming control structures from simplest linear execution to repeating execution.",
+        [
+            "Sequence (executing instructions one after another in order)",
+            "Selection (choosing a branch using if / else conditions)",
+            "Iteration / Loop (repeating a block of instructions while a condition holds)",
+            "Debugging & Testing (verifying outputs across normal and boundary inputs)",
+        ],
+        "Every algorithm is built from sequence, selection, and iteration, then verified through testing.",
+        "Start with straight-line sequence, then decisions, then loops, then testing.",
+    ))
+
+    # HARD (4)
+    # Spreadsheet formula logic: B2=80, B3=65, B4=95, B5=40 -> =MAX(B2:B5)-MIN(B2:B5) = 95 - 40 = 55
+    rng17 = max([80, 65, 95, 40]) - min([80, 65, 95, 40])
+    qs.append(make_mcq(
+        0, "HARD",
+        "In a spreadsheet, cells B2:B5 hold 80, 65, 95, and 40. What is the result of the formula =MAX(B2:B5) - MIN(B2:B5)?",
+        str(rng17),
+        ["35", "40", "70"],
+        f"MAX(B2:B5) = 95 and MIN(B2:B5) = 40. Their difference (the range) is 95 - 40 = {rng17}.",
+        "Subtract the smallest number (40) from the largest number (95).",
+        recomputed=str(rng17),
+    ))
+    qs.append(make_mcq(
+        0, "HARD",
+        "In a school markbook spreadsheet, cell C2 stores a learner's score (68). What does the conditional formula =IF(C2>=50, \"Pass\", \"Revise\") display?",
+        "Pass",
+        [
+            "Revise",
+            "68",
+            "50",
+        ],
+        "The IF function tests C2>=50; since 68 >= 50 is true, it returns the first branch ('Pass').",
+        "Evaluate the condition 68 >= 50 inside the IF(condition, true_value, false_value) function.",
+    ))
+    qs.append(make_scenario(
+        1, "HARD",
+        "An email supposedly from a school headteacher's Gmail asks the bursar to urgently wire KES 150,000 to a new supplier account and says 'Do not call me, I am in a meeting.'",
+        "What red flags signal a social-engineering scam, and what must the bursar do?",
+        "Urgency, secrecy ('do not call'), and an unverified account change; verify out-of-band by calling the headteacher on a known official number before paying anything",
+        [
+            "Send the money immediately because the email sounds urgent",
+            "Reply with the school bank password",
+            "Forward the bank PIN to everyone",
+        ],
+        "Business Email Compromise (BEC) relies on manufactured urgency and blocking voice verification; out-of-band verification defeats it.",
+        "Always verify unusual urgent payment requests via a trusted independent phone call.",
+    ))
+    qs.append(make_tf(
+        2, "HARD",
+        "True or False: An infinite loop occurs when a loop's stopping condition never becomes false, causing a program to run forever or freeze.",
+        True,
+        "Forgetting to increment a loop counter or writing an always-true condition causes an infinite loop bug. True.",
+        "What happens if a 'while x > 0' loop never decreases x?",
+    ))
+    return qs
+
+
+def gen_pretech_ict_02() -> list[dict]:
+    """Bookkeeping, Marketing and Consumer Rights."""
+    qs = []
+    # EASY (8)
+    # Markup: cost 400, selling 500 -> profit 100 -> markup = 100/400 = 25%
+    mk1 = int((100 / 400) * 100)
+    qs.append(make_mcq(
+        0, "EASY",
+        "A stationery shop in Kisumu buys a geometry set at a cost price of KES 400 and sells it for KES 500. What is the percentage markup on cost?",
+        f"{mk1}%",
+        ["20%", "10%", "40%"],
+        f"Profit = 500 - 400 = KES 100. Markup = (Profit / Cost Price) x 100 = (100 / 400) x 100 = {mk1}%.",
+        "Divide profit (100) by COST price (400) and multiply by 100.",
+        recomputed=str(mk1),
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "What are the classic '4 Ps' of the marketing mix?",
+        "Product, Price, Place, and Promotion",
+        [
+            "Paper, Pencil, Printer, and Phone",
+            "Profit, Penalty, Tax, and Rent",
+            "People, Plants, Planets, and Power",
+        ],
+        "Businesses balance what they sell (Product), what they charge (Price), where/how buyers access it (Place), and how they communicate value (Promotion).",
+        "Recall the four P-words that define a marketing strategy.",
+    ))
+    qs.append(make_mcq(
+        2, "EASY",
+        "Which Kenyan statutory agency sets product quality standards and issues the Diamond Mark and Standardisation Mark (S-Mark) on safe goods?",
+        "Kenya Bureau of Standards (KEBS)",
+        ["Kenya Forest Service (KFS)", "Kenya National Highways Authority", "Kenya Ports Authority"],
+        "KEBS inspects local and imported products to protect Kenyan consumers from unsafe, fake, or substandard goods.",
+        "Think of the four-letter Kenyan standards body stamped on maize flour and bottled water.",
+    ))
+    qs.append(make_scenario(
+        2, "EASY",
+        "At a supermarket in Thika, Wanjiku checks a packet of yoghurt and notices the expiry date passed three days ago.",
+        "Which consumer right and responsibility should Wanjiku exercise?",
+        "Her right to safe, quality goods—she should NOT buy it and should politely alert the shop manager to remove expired stock",
+        [
+            "Buy it anyway and feed it to young children",
+            "Hide the expired packet behind fresh milk",
+            "Erase the expiry date with ink",
+        ],
+        "Informed consumers inspect expiry dates and KEBS marks, protecting both their own health and other shoppers.",
+        "Consumers have a right to safety and a responsibility to check labels before paying.",
+    ))
+    qs.append(make_tf(
+        0, "EASY",
+        "True or False: Issuing and keeping receipts for every sale and purchase is a core bookkeeping habit that prevents cash leakage and supports tax and profit tracking.",
+        True,
+        "Source documents (receipts, invoices, M-PESA statements) provide verifiable proof for accurate cash books. True.",
+        "Why do well-run shops always keep receipts and invoices?",
+    ))
+    qs.append(make_fill(
+        1, "EASY",
+        "In the 4 Ps of marketing, choosing whether to sell school bags in a physical stall, via wholesalers, or through online delivery relates to ____.",
+        ["Place", "place"],
+        "'Place' (distribution) determines how and where customers conveniently obtain the product.",
+        "Which of the 4 Ps covers distribution channels and location?",
+    ))
+    # Selling price = Cost 800 + 25% markup (200) = 1000
+    sp7 = int(800 * 1.25)
+    qs.append(make_num(
+        0, "EASY",
+        "A shoe vendor buys a pair of school shoes for KES 800 and applies a 25% markup on cost. What is the selling price in KES?",
+        [str(sp7), f"{sp7:,}"],
+        f"Markup = 25% of 800 = KES 200. Selling price = 800 + 200 = {fmt_kes(sp7)}.",
+        "Find 25% of 800 and add it to 800.",
+        unit="KES",
+    ))
+    qs.append(make_matching(
+        1, "EASY",
+        "Match each of the 4 Ps of marketing to a practical Kenyan business decision.",
+        [
+            ("Product", "Designing durable, waterproof school backpacks with padded straps"),
+            ("Price", "Setting an affordable KES 1,200 tag with a back-to-school discount"),
+            ("Place", "Stocking bags in town bookshops and offering county parcel delivery"),
+            ("Promotion", "Sharing customer testimonials on local radio and social media"),
+        ],
+        "Aligning all 4 Ps ensures customers want the item, can afford it, can find it, and know about it.",
+        "Match features (Product), cost (Price), distribution (Place), and advertising (Promotion).",
+    ))
+
+    # MEDIUM (8)
+    # Profit margin on selling price: cost 600, selling 750 -> profit 150 -> margin = 150/750 = 20%
+    mg9 = int((150 / 750) * 100)
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "A trader buys a solar lantern for KES 600 and sells it for KES 750. What is the PROFIT MARGIN (profit as a percentage of the SELLING price)?",
+        f"{mg9}%",
+        ["25%", "15%", "30%"],
+        f"Profit = 750 - 600 = KES 150. Profit Margin = (Profit / Selling Price) x 100 = (150 / 750) x 100 = {mg9}% (whereas markup on cost is 25%).",
+        "Remember: Markup divides by COST price; Margin divides by SELLING price (750).",
+        recomputed=str(mg9),
+    ))
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "Under Kenya's Consumer Protection Act and Article 46 of the Constitution, what right protects a buyer who is sold a defective electric iron that fails on day one?",
+        "The right to redress—meaning repair, replacement, or a fair refund for faulty goods",
+        [
+            "No right at all once money leaves the buyer's hand",
+            "The right to smash the shop windows",
+            "The obligation to buy a second broken iron",
+        ],
+        "Article 46 guarantees Kenyan consumers quality goods, honest information, protection of health/safety, and compensation for defective products.",
+        "Look for the constitutional right to a fair remedy (refund, repair, or replacement).",
+    ))
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "In a simple two-column cash book, on which side are cash RECEIPTS (money coming in) recorded, and on which side are cash PAYMENTS (money going out) recorded?",
+        "Receipts on the left (Debit) side; Payments on the right (Credit) side",
+        [
+            "Both receipts and payments on the same single line",
+            "Payments on the left (Debit) and Receipts on the right (Credit)",
+            "Only payments are ever recorded",
+        ],
+        "Standard bookkeeping records cash inflows on the Debit (left) side and outflows on the Credit (right) side so the closing cash balance is clear.",
+        "In a cash book: Debit (left) = Cash IN; Credit (right) = Cash OUT.",
+    ))
+    qs.append(make_scenario(
+        2, "MEDIUM",
+        "A shopper in Nairobi wants to confirm whether a bottle of cooking oil carries a genuine KEBS permit rather than a counterfeit sticker.",
+        "How can Kenyan consumers quickly verify a KEBS Standardisation Mark using a mobile phone?",
+        "Send the permit code shown beneath the KEBS S-Mark via SMS to KEBS's official verification shortcode (20023) to confirm authenticity",
+        [
+            "Taste the oil inside the supermarket before paying",
+            "Guess based on how shiny the cap looks",
+            "Assume every cheap bottle is automatically genuine",
+        ],
+        "KEBS provides an SMS verification code (SM#permit number to 20023) so citizens can spot counterfeit goods instantly.",
+        "Recall KEBS's mobile SMS verification check for standardisation permits.",
+    ))
+    qs.append(make_tf(
+        0, "MEDIUM",
+        "True or False: For any profitable sale, the percentage markup (based on cost price) is always numerically larger than the percentage profit margin (based on selling price).",
+        True,
+        "Because selling price is larger than cost price when earning profit, dividing the same profit by a smaller cost yields a higher percentage than dividing by a larger selling price. True.",
+        "Compare Profit/Cost against Profit/SellingPrice when SellingPrice > Cost.",
+    ))
+    qs.append(make_fill(
+        0, "MEDIUM",
+        "A written bill sent by a supplier to a business listing goods delivered on credit and the amount owed is called an ____.",
+        ["invoice", "Invoice"],
+        "An invoice records credit purchases/sales, whereas a receipt confirms cash has already been paid.",
+        "Starts with 'in-' and requests payment for goods delivered.",
+    ))
+    # Closing cash balance: opening 4,500 + sales 12,800 - rent 3,000 - stock 6,300 = 8,000
+    bal15 = 4500 + 12800 - 3000 - 6300
+    qs.append(make_num(
+        0, "MEDIUM",
+        "A small kiosk starts the week with KES 4,500 cash. During the week it receives KES 12,800 from sales, pays KES 3,000 for rent, and spends KES 6,300 on new stock. What is the closing cash balance in KES?",
+        [str(bal15), f"{bal15:,}"],
+        f"Closing balance = 4,500 + 12,800 - 3,000 - 6,300 = {fmt_kes(bal15)}.",
+        "Add opening cash and sales, then subtract rent and stock expenses.",
+        unit="KES",
+    ))
+    qs.append(make_ordering(
+        0, "MEDIUM",
+        "Order the steps of recording a daily small-business bookkeeping cycle accurately.",
+        [
+            "Collect and file every source document (receipts, invoices, M-PESA logs)",
+            "Enter all cash inflows (Debit) and outflows (Credit) into the cash book",
+            "Total both columns and compute the closing cash balance",
+            "Compare the closing balance against actual physical cash and M-PESA balance",
+        ],
+        "Collecting receipts -> posting entries -> balancing -> reconciling against real cash catches errors immediately.",
+        "Start with source receipts and finish by counting real cash against the book.",
+    ))
+
+    # HARD (4)
+    # Reverse cost from selling price & markup: selling = KES 1,320 includes 20% markup on cost -> cost = 1320 / 1.2 = 1100
+    cost17 = int(1320 / 1.2)
+    qs.append(make_mcq(
+        0, "HARD",
+        "A retailer sells a school blazer for KES 1,320, which includes a 20% markup on cost price. What was the retailer's cost price?",
+        fmt_kes(cost17),
+        ["KES 1,056", "KES 1,120", "KES 1,584"],
+        f"Selling price = 120% of cost = 1.2 x Cost. Cost = 1,320 / 1.2 = {fmt_kes(cost17)}.",
+        "KES 1,320 represents 120% of cost, so divide 1,320 by 1.2 (do NOT subtract 20% of 1,320).",
+        recomputed=str(cost17),
+    ))
+    qs.append(make_mcq(
+        2, "HARD",
+        "Why is deceptive advertising—such as advertising a '50% off' sale after secretly doubling the original price the night before—illegal under Kenya's Consumer Protection Act?",
+        "It constitutes false and misleading representation that violates the consumer's right to honest, accurate information",
+        [
+            "Because discounts are banned in Kenya",
+            "Because shops are not allowed to display prices",
+            "It is actually encouraged by KEBS",
+        ],
+        "Transparent pricing and truthful claims are legal obligations; deceptive pricing can be reported to the Competition Authority of Kenya (CAK).",
+        "Connect fake 'before' prices to misleading consumer information.",
+    ))
+    qs.append(make_scenario(
+        1, "HARD",
+        "A Grade 8 Junior Achievement club makes eco-friendly recycled-paper notebooks in Nakuru. Their notebook quality is excellent, yet sales are very slow because shoppers outside the school do not know the product exists.",
+        "Which element of the 4 Ps needs immediate attention?",
+        "Promotion (and expanding Place to local stationery shops)",
+        ["Destroying product quality", "Hiding the price completely", "Closing bookkeeping records"],
+        "When a strong Product at a fair Price still sells slowly due to low awareness, targeted Promotion and wider Place distribution bridge the gap.",
+        "Diagnose which P solves 'customers don't know our product exists'.",
+    ))
+    qs.append(make_tf(
+        0, "HARD",
+        "True or False: Keeping business money strictly separate from the owner's personal household cash (the Business Entity Concept) is essential for measuring true business profit.",
+        True,
+        "Mixing personal spending with shop cash hides losses and makes accurate bookkeeping impossible. True.",
+        "Recall why a shopkeeper should never mix household groceries with shop inventory cash.",
+    ))
+    return qs
+
+
+# ============================================================================
+# 8. CREATIVE ARTS AND SPORTS (6 sub-strands x 20 = 120 questions)
+# ============================================================================
+
+def gen_creative_vis_01() -> list[dict]:
+    """Perspective Drawing, Shading and Value."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "In one-point perspective drawing of a straight Kenyan tarmac road stretching toward the Rift Valley, where do the parallel edges of the road appear to meet?",
+        "At a single vanishing point on the horizon line",
+        [
+            "At the bottom corners of the paper",
+            "Above the top margin in two opposite directions",
+            "They curve into circles near the viewer",
+        ],
+        "One-point perspective uses one vanishing point on the eye-level horizon line to create realistic depth along straight roads or corridors.",
+        "Think of the single point in the distance where parallel rails or roads seem to converge.",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "Which pencil shading technique builds darker tonal values using layers of parallel lines crossed by a second set of angled lines?",
+        "Cross-hatching",
+        ["Stippling", "Smudging", "Wash painting"],
+        "Hatching uses single-direction parallel strokes, while cross-hatching overlaps sets of intersecting strokes to deepen shadows.",
+        "Parallel lines 'crossed' by another layer of lines.",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "Which shading method creates tonal light and shadow purely by placing tiny dots closer together in dark areas and farther apart in bright areas?",
+        "Stippling",
+        ["Cross-hatching", "Smudging", "Calligraphy"],
+        "Stippling (pointillist dot shading) produces crisp texture and smooth value transitions using ink pens or sharp pencils.",
+        "Dot-by-dot shading starts with 'stip-'.",
+    ))
+    qs.append(make_scenario(
+        0, "EASY",
+        "A Grade 8 art learner stands at the corner of a Nairobi street looking at the angled corner edge of a tall rectangular building, seeing both its left wall and right wall receding away.",
+        "Which type of linear perspective is needed to draw this corner view accurately?",
+        "Two-point perspective (with two vanishing points on the horizon line, one left and one right)",
+        [
+            "One-point perspective only",
+            "Flat zero-point silhouette",
+            "Circular perspective",
+        ],
+        "Whenever you view an object's vertical corner head-on so two walls recede in opposite directions, two-point perspective is required.",
+        "Left wall recedes to a left vanishing point; right wall recedes to a right vanishing point.",
+    ))
+    qs.append(make_tf(
+        2, "EASY",
+        "True or False: In a standard adult human portrait drawn front-on, the eyes sit approximately halfway down the total vertical height of the head (not near the very top of the forehead).",
+        True,
+        "Beginners often place eyes too high, forgetting the skull and hair above the eyebrows; the eye line bisects the head height roughly in half. True.",
+        "Check portrait proportion: eyes sit at the vertical midpoint of the head.",
+    ))
+    qs.append(make_fill(
+        0, "EASY",
+        "In perspective landscape drawing, the horizontal line representing the viewer's eye level where sky meets distant land or sea is called the ____ line.",
+        ["horizon", "Horizon"],
+        "All vanishing points for horizontal ground-level objects rest directly on the horizon (eye-level) line.",
+        "Where the distant sky meets the earth or ocean.",
+    ))
+    qs.append(make_fill(
+        1, "EASY",
+        "In visual art, the lightness or darkness of a colour or grey tone on a scale from pure white to deep black is called tonal ____.",
+        ["value", "Value", "tone"],
+        "Controlling value (highlights, midtones, core shadow, and cast shadow) makes flat 2D drawings look solid and three-dimensional.",
+        "The art element measuring lightness to darkness.",
+    ))
+    qs.append(make_matching(
+        1, "EASY",
+        "Match each shading technique to how the artist applies it.",
+        [
+            ("Hatching", "Closely spaced parallel pencil or pen strokes in one direction"),
+            ("Cross-hatching", "Overlapping angled layers of parallel lines for richer darks"),
+            ("Stippling", "Building tone with varying densities of tiny dots"),
+            ("Smudging / Blending", "Softly rubbing graphite with a paper stump or tissue for smooth gradients"),
+        ],
+        "Artists choose shading techniques to match surface textures—crisp lines for bark, smooth blending for clay pots.",
+        "Match parallel lines, crossed lines, dots, and rubbed smooth gradients.",
+    ))
+
+    # MEDIUM (8)
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "In a still-life composition of a Kenyan clay water pot (nyungu), gourd, and mangoes, what is the 'focal point'?",
+        "The primary area of visual interest designed to attract the viewer's eye first through contrast, placement, or detail",
+        [
+            "The empty white margin around the paper",
+            "The back of the drawing board",
+            "A random accidental smudge in the corner",
+        ],
+        "A clear focal point anchors a composition and guides the viewer's gaze harmoniously across the artwork.",
+        "Where does the artist want your eyes to land first?",
+    ))
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "When shading a round calabash lit from the upper-left, which five tonal zones create convincing 3D form from brightest to darkest?",
+        "Highlight, light midtone, core shadow, reflected light along the lower shadow edge, and cast shadow on the table",
+        [
+            "Flat solid black across the whole calabash",
+            "Pure white everywhere with a thick black outline",
+            "Darkest shadow directly facing the bright lamp",
+        ],
+        "Including subtle reflected light bouncing off the table back onto the shadow edge makes curved forms pop convincingly off the page.",
+        "Notice how light hits the upper-left and casts a shadow to the lower-right.",
+    ))
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "Which graphite drawing pencil grade produces the DARKEST, softest charcoal-like shadows for deep shading?",
+        "6B",
+        ["4H", "2H", "HB"],
+        "In pencil grading, 'H' stands for hard/light lines (used for technical sketches) while higher 'B' numbers (2B, 4B, 6B) contain softer, darker graphite.",
+        "Remember: B = Black/Soft (higher number = darker); H = Hard/Light.",
+    ))
+    qs.append(make_scenario(
+        0, "MEDIUM",
+        "While drawing a row of acacia trees lining a straight lane in Naivasha, Akinyi draws the distant trees the exact same size and brightness as the foreground tree.",
+        "Which two perspective principles did Akinyi miss?",
+        "Diminishing size (distant trees look smaller) and atmospheric perspective (distant objects look lighter, hazier, and less detailed)",
+        [
+            "Making distant trees taller than nearby trees",
+            "Drawing distant trees with heavier black ink",
+            "Placing every tree upside down",
+        ],
+        "Objects appear progressively smaller, closer together, and softer in contrast as they recede toward the horizon.",
+        "Think about how both size and clarity change with distance.",
+    ))
+    qs.append(make_tf(
+        2, "MEDIUM",
+        "True or False: Using the 'Rule of Thirds'—placing the main focal point near one of the four intersections of a 3 x 3 grid rather than dead centre—often creates a more dynamic, balanced landscape.",
+        True,
+        "Off-centre Rule-of-Thirds placement feels natural and engaging in both drawing and photography. True.",
+        "Picture a 3 x 3 camera grid overlay used to compose dynamic scenes.",
+    ))
+    qs.append(make_fill(
+        2, "MEDIUM",
+        "Comparing the relative size of one part of an object to another (such as the width of a nose compared to an eye, or a cup's height to its width) is called ____.",
+        ["proportion", "Proportion"],
+        "Artists hold a pencil at arm's length to sight and measure proportions accurately before shading.",
+        "Getting the relative sizes of body or still-life parts accurate.",
+    ))
+    # Value scale intervals: 9-step value scale from 1 (white) to 9 (black) -> middle value = (1+9)/2 = 5
+    mid15 = (1 + 9) // 2
+    qs.append(make_num(
+        1, "MEDIUM",
+        "An art class creates a numbered 9-step tonal value scale where 1 is pure white and 9 is pure black. Which step number represents the exact middle grey tone?",
+        [str(mid15)],
+        f"The midpoint of 1 to 9 is (1 + 9) / 2 = {mid15}.",
+        "Find the exact middle number between 1 and 9.",
+        unit="",
+    ))
+    qs.append(make_ordering(
+        0, "MEDIUM",
+        "Order the steps for drawing a two-point perspective box sitting below eye level.",
+        [
+            "Draw a light horizontal horizon line and mark two widely spaced vanishing points (VP1 and VP2)",
+            "Draw the closest vertical front corner edge below the horizon line",
+            "Connect the top and bottom of that vertical edge lightly to both VP1 and VP2",
+            "Mark left and right vertical side edges, close the top plane to opposite VPs, and darken final outlines",
+        ],
+        "Horizon & VPs -> front vertical edge -> receding lines -> closing top and darkening creates accurate 3D form.",
+        "Start with horizon and vanishing points, then front corner, then receding walls.",
+    ))
+
+    # HARD (4)
+    qs.append(make_mcq(
+        0, "HARD",
+        "In two-point perspective, what visual distortion happens if an artist places the two vanishing points much too close together on the paper?",
+        "The corners of the drawn building look unnaturally sharp and warped (extreme wide-angle distortion)",
+        [
+            "The building becomes perfectly flat like a square",
+            "Vertical lines turn horizontal",
+            "The horizon line disappears completely",
+        ],
+        "Spacing vanishing points far apart (often even outside the drawing frame) preserves natural, comfortable 90° architectural corners.",
+        "Think about squeezing two vanishing points close together—the receding angles become overly steep.",
+    ))
+    qs.append(make_mcq(
+        2, "HARD",
+        "In classical human portrait proportions, how wide is the space between the two eyes compared to the width of one eye?",
+        "Approximately one eye-width apart (and the total width of the head is about five eye-widths)",
+        [
+            "Zero gap—the two eyes touch at the bridge of the nose",
+            "Four full eye-widths apart",
+            "Half the total height of the head",
+        ],
+        "The 'five-eye rule' across the face (one eye width between the eyes, one on each outer side) helps learners avoid crowding or over-spacing facial features.",
+        "Use the width of one eye as the natural measuring unit across the face.",
+    ))
+    qs.append(make_scenario(
+        1, "HARD",
+        "A learner's pencil drawing of a shiny metallic sufuria looks muddy and flat grey all over, even though she shaded carefully.",
+        "What tonal adjustment will instantly restore a realistic metallic look?",
+        "Increase tonal contrast—preserve crisp pure-white specular highlights right next to deep 6B dark reflections",
+        [
+            "Smudge the entire drawing into uniform medium grey",
+            "Erase all shadows so only an outline remains",
+            "Use only a hard 4H pencil everywhere",
+        ],
+        "Reflective metal surfaces are defined by sharp, high-contrast jumps between bright specular highlights and deep dark values.",
+        "Compare matte clay (soft gradients) with shiny metal (sharp white-next-to-black contrast).",
+    ))
+    qs.append(make_tf(
+        0, "HARD",
+        "True or False: When an object sits ABOVE the horizon line (above the viewer's eye level, like a high balcony), you can see its underside rather than its top surface.",
+        True,
+        "Below eye level you see tops of objects; above eye level (worm's-eye view) you see their undersides. True.",
+        "Look up at a high classroom ceiling beam—do you see its top or its bottom?",
+    ))
+    return qs
+
+
+def gen_creative_vis_02() -> list[dict]:
+    """Textile Design, Tie-Dye and Sculpture."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "How does 'resist dyeing' (such as tie-dye and batik) create patterns on white cotton fabric?",
+        "Bound strings, folds, or melted wax block liquid dye from penetrating covered areas, leaving bright patterned designs when removed",
+        [
+            "By cutting holes through the cloth with scissors",
+            "By gluing coloured paper onto plastic",
+            "By painting thick oil paint over wet mud",
+        ],
+        "The resist agent (tightly tied string in tie-dye; hot wax in batik) physically prevents dye absorption in selected zones.",
+        "Think about the word 'resist'—the tied string or wax resists the dye.",
+    ))
+    qs.append(make_mcq(
+        0, "EASY",
+        "Which resist material is traditionally melted and applied with a tjanting tool or brush onto fabric in East African BATIK textile art?",
+        "Hot wax (beeswax and/or paraffin wax)",
+        ["Wet cement", "Cold water", "Table salt only"],
+        "Melted wax hardens on cotton, resists cold-water dyes, and is later removed by ironing between absorbent paper or boiling.",
+        "Batik uses melted ____ to draw lines and shapes that block dye.",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "Carving a giraffe or Maasai warrior statue out of Kisii soapstone or jacaranda wood by chipping away excess material is an example of:",
+        "Subtractive sculpture",
+        ["Additive sculpture", "Origami paper folding", "Mosaic tile gluing"],
+        "Subtractive sculpture starts with a solid block (stone, wood) and removes material until the final form emerges.",
+        "Chipping away removes (subtracts) material from a solid block.",
+    ))
+    qs.append(make_scenario(
+        1, "EASY",
+        "A Grade 8 learner builds a clay bust of Wangari Maathai by pinching, coiling, and adding wet clay pieces onto a wire armature.",
+        "Which sculptural process is this learner using?",
+        "Additive sculpture (modelling)",
+        ["Subtractive carving", "Batik waxing", "Screen printing"],
+        "Additive sculpture builds form gradually by adding and joining soft materials like clay, papier-mache, or welded metal.",
+        "Building up clay piece by piece adds (additive) material.",
+    ))
+    qs.append(make_tf(
+        0, "EASY",
+        "True or False: Natural cotton and linen fibres absorb tie-dye and batik dyes far better than synthetic polyester fabrics.",
+        True,
+        "Cellulose fibres like 100% cotton bond strongly with fibre-reactive and vat dyes, producing rich, wash-fast East African textiles. True.",
+        "Check whether natural cotton or plastic-based polyester absorbs water-based dye better.",
+    ))
+    qs.append(make_fill(
+        0, "EASY",
+        "A famous bright East African printed cotton cloth worn across Kenya and Tanzania that often carries a Kiswahili proverb along its lower border is called a ____ (or leso).",
+        ["kanga", "Kanga", "khanga", "Khanga"],
+        "Kangas combine bold geometric borders, central motifs, and wise Kiswahili sayings gifted at celebrations.",
+        "Starts with 'kan-' and is also known as a leso.",
+    ))
+    qs.append(make_fill(
+        1, "EASY",
+        "A lightweight internal wire or wooden skeleton placed inside a tall clay or papier-mache sculpture to stop it from collapsing while wet is called an ____.",
+        ["armature", "Armature"],
+        "An armature provides structural support during modelling so limbs and tall figures stay upright.",
+        "Starts with 'arm-'—the hidden support frame inside a sculpture.",
+    ))
+    qs.append(make_matching(
+        1, "EASY",
+        "Match each art technique or Kenyan craft material to its category.",
+        [
+            ("Tie-dye", "Resist dyeing using folds, pleats, and tightly bound string"),
+            ("Batik", "Resist dyeing using melted wax applied before cold-dye baths"),
+            ("Kisii soapstone carving", "Subtractive sculpture chipped and polished from soft metamorphic stone"),
+            ("Clay coiling / Papier-mache", "Additive sculpture built up layer by layer"),
+        ],
+        "East Africa has a rich heritage spanning both textile resist crafts and three-dimensional sculpture.",
+        "Match string resist, wax resist, stone removal, and clay building.",
+    ))
+
+    # MEDIUM (8)
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "When dyeing a multi-colour batik or tie-dye cloth (for example, yellow, red, and dark blue), in which colour order should the fabric be dipped?",
+        "From LIGHTEST colour (yellow) first to DARKEST colour (dark blue/black) last",
+        [
+            "From darkest black first to lightest yellow last",
+            "Mix all three dyes into one grey bucket immediately",
+            "Order never makes any difference",
+        ],
+        "Dark dyes easily cover lighter dyes, whereas yellow cannot show over dark blue—always progress light -> medium -> dark.",
+        "Think about what happens if you try to dye black cloth yellow versus dyeing yellow cloth blue.",
+    ))
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "Why must batik dye baths be kept COOL (cold-water dyes) rather than boiling hot?",
+        "Hot dye water would melt the protective wax resist off the fabric and ruin the crisp pattern",
+        [
+            "Cold water turns cotton into silk",
+            "Wax only melts in ice water",
+            "Dyes disappear in warm air",
+        ],
+        "Cold-water reactive dyes colour exposed cotton fibres cleanly while leaving the wax barrier solid and intact.",
+        "What happens to solid wax if you dip it into a boiling pot?",
+    ))
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "When critiquing a classmate's sculpture or batik wall hanging constructively, what three key art-evaluation criteria should you examine?",
+        "Composition (balance/unity), Craftsmanship (neat technical skill/finish), and Meaning (expressive message or cultural idea)",
+        [
+            "Only how expensive the materials were",
+            "Whether the artist is your best friend",
+            "How quickly the project was rushed in 5 minutes",
+        ],
+        "Balanced art criticism evaluates visual arrangement, technical care, and communicative depth respectfully.",
+        "Recall the three pillars of art evaluation: arrangement, skill, and message.",
+    ))
+    qs.append(make_scenario(
+        0, "MEDIUM",
+        "In a batik workshop in Mombasa, a learner deliberately crumples her fully waxed dry cloth gently before dipping it into a dark indigo bath.",
+        "What signature batik visual effect does gently crackling the hardened wax create?",
+        "Fine spider-web 'crackle' veins of indigo dye seeping through tiny hairline fractures in the wax",
+        [
+            "It erases all previous colours completely",
+            "It turns the cloth into solid plastic",
+            "It prevents any dye from touching the cloth",
+        ],
+        "Controlled wax crackling is a celebrated decorative hallmark of hand-crafted East African batik.",
+        "Think of dye sneaking through tiny cracks in brittle hardened wax.",
+    ))
+    qs.append(make_tf(
+        1, "MEDIUM",
+        "True or False: 'Relief sculpture' projects outward from a flat background panel and is meant to be viewed primarily from the front, whereas 'sculpture in the round' is freestanding and viewable from all 360°.",
+        True,
+        "Carved Swahili wooden doors in Lamu showcase intricate relief carving, while freestanding soapstone animals are sculptures in the round. True.",
+        "Compare a carved door panel (viewed from the front) with a freestanding statue.",
+    ))
+    qs.append(make_fill(
+        1, "MEDIUM",
+        "When joining two pieces of wet clay together permanently in additive sculpture, artists scratch criss-cross grooves ('scoring') and brush on liquid clay glue called ____.",
+        ["slip", "Slip"],
+        "The 'score and slip' method locks clay parts together so handles or limbs do not crack off during drying or firing.",
+        "A four-letter pottery word for creamy liquid clay glue.",
+    ))
+    # Dye bath ratio: 15 g dye per 3 litres water -> for 12 litres water = (12/3)*15 = 60 g
+    dye15 = (12 // 3) * 15
+    qs.append(make_num(
+        0, "MEDIUM",
+        "A tie-dye recipe requires 15 grams of dye powder for every 3 litres of water. How many grams of dye powder are needed to prepare a 12-litre dye bath for the class?",
+        [str(dye15)],
+        f"12 / 3 = 4 batches. Dye needed = 4 x 15 = {dye15} grams.",
+        "Find how many 3-litre portions fit into 12 litres, then multiply by 15 g.",
+        unit="grams",
+    ))
+    qs.append(make_ordering(
+        0, "MEDIUM",
+        "Arrange the practical stages of creating a two-colour batik cloth safely.",
+        [
+            "Wash and iron clean white cotton fabric and sketch the design lightly in pencil",
+            "Apply hot melted wax to areas meant to stay white, then dip in the first light cold-dye bath and dry",
+            "Wax over areas meant to keep the first colour, then dip in the second darker cold-dye bath and dry",
+            "Remove all wax by ironing between layers of absorbent newspaper and rinse/finish neatly",
+        ],
+        "Prep fabric -> wax & light dye -> re-wax & dark dye -> dewax by ironing yields crisp multi-tone batik.",
+        "Always wash cloth first, dye light before dark, and remove wax last.",
+    ))
+
+    # HARD (4)
+    qs.append(make_mcq(
+        0, "HARD",
+        "Why is salt (sodium chloride) or soda ash (sodium carbonate) commonly added to a cotton dye bath in tie-dye and batik?",
+        "Soda ash raises pH so reactive dye bonds chemically to cotton cellulose, while salt helps drive dye molecules evenly out of water onto the fibres",
+        [
+            "To bleach all colour out of the cloth",
+            "To melt the cotton into liquid",
+            "To replace the dye pigment completely",
+        ],
+        "Proper dye fixatives ensure vibrant colours stay locked inside cotton fibres instead of washing down the drain.",
+        "Think about fixing dye permanently onto cotton fibres so it stays bright after washing.",
+    ))
+    qs.append(make_mcq(
+        1, "HARD",
+        "Why must thick clay sculptures be hollowed out (or dried slowly under damp plastic) before firing in a kiln?",
+        "Trapped air pockets or uneven moisture turn to steam inside the hot kiln, causing thick solid clay pieces to crack or explode",
+        [
+            "Hollow clay weighs ten times more than solid clay",
+            "Kilns only fire plastic, never clay",
+            "Water freezes inside a hot kiln",
+        ],
+        "Even wall thickness and thorough 'bone-dry' curing prevent explosive steam pressure during bisque firing.",
+        "What happens to trapped water inside clay when a kiln heats past 100°C?",
+    ))
+    qs.append(make_scenario(
+        2, "HARD",
+        "A Kenyan sculptor creates a striking freestanding figure welded from discarded metal bicycle chains and scrap bolts collected around Nairobi, titled 'Resilience in Motion'.",
+        "How does this 'assemblage' sculpture demonstrate strong artistic meaning alongside craftsmanship?",
+        "It transforms local urban waste into an expressive symbol of sustainability, ingenuity, and human determination using skilled welding",
+        [
+            "It has no meaning because it is not carved from imported marble",
+            "Recycled metal can never qualify as fine art",
+            "Craftsmanship does not matter in assemblage",
+        ],
+        "Contemporary Kenyan sculptors frequently use found-object assemblage to comment powerfully on recycling, urban life, and resilience.",
+        "Connect the recycled local materials directly to the artwork's message and skill.",
+    ))
+    qs.append(make_tf(
+        0, "HARD",
+        "True or False: In a tie-dye safety checklist, learners should wear protective rubber gloves, work in a well-ventilated space, and never use cooking pots intended for food to melt batik wax or mix chemical dyes.",
+        True,
+        "Dedicated craft utensils, gloves, and ventilation prevent skin irritation, burns, and accidental chemical contamination of food. True.",
+        "Never mix craft dyes or wax in pots used for family cooking.",
+    ))
+    return qs
+
+
+def gen_creative_perf_01() -> list[dict]:
+    """Scales, Chords and Melody Composition."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "What is the exact sequence of Tones (T) and Semitones (S) that defines EVERY major scale in music?",
+        "T - T - S - T - T - T - S",
+        ["T - S - T - T - S - T - T", "S - S - T - T - T - S - T", "T - T - T - S - T - T - S"],
+        "Every major scale follows Tone-Tone-Semitone-Tone-Tone-Tone-Semitone (e.g., C-D-E-F-G-A-B-C).",
+        "Notice where the two semitones fall: between notes 3-4 and 7-8.",
+    ))
+    qs.append(make_mcq(
+        0, "EASY",
+        "Which note in the G Major scale must be raised by a sharp (#) to preserve the major scale pattern T-T-S-T-T-T-S?",
+        "F sharp (F#)",
+        ["B flat (Bb)", "C sharp (C#)", "No sharps or flats at all"],
+        "Starting on G: G-A(T)-B(T)-C(S)-D(T)-E(T)-F#(T)-G(S). Raising F to F# creates the required semitone leading into G.",
+        "G Major has exactly ONE sharp—the seventh note just below G.",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "In sheet music, what does the Italian tempo marking 'Allegro' instruct performers to do?",
+        "Play or sing fast, lively, and bright",
+        ["Play very slowly and solemnly", "Stop singing immediately", "Sing as softly as a whisper"],
+        "Allegro means brisk and lively, whereas Andante means at a steady walking pace and Adagio means slow.",
+        "Think of cheerful, brisk music—contrast Allegro (fast) with Andante (walking pace).",
+    ))
+    qs.append(make_scenario(
+        2, "EASY",
+        "During the Kenya Music Festival, a choir soloist sings a bright opening phrase in Kikuyu, and the entire choir immediately answers with a rich four-part refrain.",
+        "Which traditional African musical structure is the choir performing?",
+        "Call-and-response",
+        ["Silent mime", "Unaccompanied solo monologue", "Atonal serialism"],
+        "Call-and-response (solo leader answered by chorus) is a foundational interactive structure across Kenyan folk and choral music.",
+        "One leader 'calls', and the whole group 'responds'.",
+    ))
+    qs.append(make_tf(
+        0, "EASY",
+        "True or False: The C Major scale (C-D-E-F-G-A-B-C) has no sharps and no flats in its key signature.",
+        True,
+        "On a piano keyboard, C Major uses exclusively the natural white keys with zero sharps or flats. True.",
+        "Think of playing C to C using only the white keys on a keyboard.",
+    ))
+    qs.append(make_fill(
+        1, "EASY",
+        "In music dynamics, the Italian letter 'f' stands for ____, instructing musicians to play or sing loudly.",
+        ["forte", "Forte"],
+        "Forte (f) means loud/strong, while piano (p) means soft/quiet.",
+        "Starts with 'for-' and means loud.",
+    ))
+    # Semitones in one octave = 12
+    qs.append(make_num(
+        0, "EASY",
+        "How many semitones make up one complete octave (for example, from Middle C up to the next C)?",
+        ["12"],
+        "Count all 7 white-key steps and 5 black-key steps in T-T-S-T-T-T-S: 2+2+1+2+2+2+1 = 12 semitones.",
+        "Sum the semitones in T-T-S-T-T-T-S (where T = 2 and S = 1).",
+        unit="semitones",
+    ))
+    qs.append(make_matching(
+        1, "EASY",
+        "Match each Italian musical term or dynamic symbol to its meaning.",
+        [
+            ("Allegro", "Fast, lively tempo"),
+            ("Andante", "Moderate, steady walking pace"),
+            ("f (forte)", "Loud / strong volume"),
+            ("p (piano)", "Soft / gentle volume"),
+        ],
+        "Standard Italian markings help choirs and instrumentalists interpret tempo and expression accurately.",
+        "Separate speed words (Allegro, Andante) from volume symbols (f, p).",
+    ))
+
+    # MEDIUM (8)
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "Which three notes form the C Major tonic triad (chord I)?",
+        "C, E, and G",
+        ["C, D, and F", "C, F, and B", "D, F#, and A"],
+        "A major triad stacks the 1st (root), 3rd, and 5th degrees of its major scale: in C Major, that is C - E - G.",
+        "Pick notes 1, 3, and 5 of the C Major scale (C-D-E-F-G-A-B-C).",
+    ))
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "What is 'harmony' in Kenyan choral music (such as SATB choir singing)?",
+        "Two or more different vocal pitches sounding simultaneously to create rich chords supporting the main melody",
+        [
+            "Everyone singing the exact same single pitch in unison",
+            "Clapping loudly without singing any notes",
+            "Stopping the song mid-verse",
+        ],
+        "Combining Soprano, Alto, Tenor, and Bass lines in consonant intervals creates lush choral harmony.",
+        "Contrast singing one single line (unison) with multiple complementary pitches sounding together.",
+    ))
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "What does the dynamic marking 'crescendo' (or the hairpin symbol '<') tell a choir to do?",
+        "Gradually grow louder",
+        ["Gradually grow softer", "Speed up twice as fast", "Repeat from the beginning"],
+        "Crescendo (<) builds musical excitement by increasing volume smoothly; diminuendo/decrescendo (>) fades softer.",
+        "Watch the hairpin '<' opening wider as sound gets bigger.",
+    ))
+    qs.append(make_scenario(
+        0, "MEDIUM",
+        "A music learner composes a cheerful 4-bar melody in G Major (key signature: one sharp, F#).",
+        "To make the ending sound finished and resolved, which note should the final long note land on?",
+        "G (the tonic / home note of G Major)",
+        ["F# (the unsettled leading tone)", "C#", "A random spoken shout"],
+        "Resolving a melody onto its tonic (home note G in G Major) gives listeners a satisfying sense of closure.",
+        "What is the 'home' (tonic) note of the G Major scale?",
+    ))
+    qs.append(make_tf(
+        0, "MEDIUM",
+        "True or False: In the G Major scale, the tonic triad (chord I) consists of the notes G, B, and D.",
+        True,
+        "Taking the 1st, 3rd, and 5th notes of G-A-B-C-D-E-F#-G gives G, B, and D. True.",
+        "Count degrees 1, 3, and 5 starting from G.",
+    ))
+    qs.append(make_fill(
+        1, "MEDIUM",
+        "The symbol placed right after the clef at the start of a musical staff showing which notes are consistently sharp or flat throughout the piece is called the ____ signature.",
+        ["key", "Key"],
+        "A key signature saves clutter by declaring the scale's sharps or flats once at the beginning of each line.",
+        "It tells you which musical 'key' the song is written in.",
+    ))
+    # Beats in 4 bars of 3/4 time = 4 * 3 = 12 beats
+    bt15 = 4 * 3
+    qs.append(make_num(
+        1, "MEDIUM",
+        "A Kenyan folk melody is written in 3/4 time signature (3 crotchet beats per bar) and lasts for 4 complete bars. How many crotchet beats are in the melody altogether?",
+        [str(bt15)],
+        f"Total beats = 4 bars x 3 beats/bar = {bt15} beats.",
+        "Multiply 4 bars by 3 beats per bar.",
+        unit="beats",
+    ))
+    qs.append(make_ordering(
+        1, "MEDIUM",
+        "Order these musical dynamic markings from SOFTEST to LOUDEST.",
+        ["pp (pianissimo — very soft)", "p (piano — soft)", "mf (mezzo-forte — moderately loud)", "ff (fortissimo — very loud)"],
+        "Dynamic intensity climbs smoothly from pp -> p -> mf -> ff.",
+        "Start with very soft (pp) and climb to very loud (ff).",
+    ))
+
+    # HARD (4)
+    qs.append(make_mcq(
+        0, "HARD",
+        "In the key of C Major, which three chords are the PRIMARY triads (I, IV, and V) that can harmonise almost any simple Kenyan folk melody?",
+        "C Major (I), F Major (IV), and G Major (V)",
+        ["C Major, D minor, and B diminished", "A minor, E minor, and F# major", "G Major, Bb Major, and Eb Major"],
+        "The tonic (I = C), subdominant (IV = F), and dominant (V = G) chords contain all seven notes of the C Major scale.",
+        "Count the 1st (C), 4th (F), and 5th (G) degrees of C Major.",
+    ))
+    qs.append(make_mcq(
+        2, "HARD",
+        "Many traditional Kenyan songs from Western and Nyanza regions use a 5-note 'pentatonic' scale rather than a 7-note diatonic scale. Why does a pentatonic scale blend easily in group improvisation?",
+        "It omits the tense semitone intervals (4th and 7th degrees), so overlapping vocal or nyatiti notes rarely clash harshly",
+        [
+            "It has only one single repeated pitch",
+            "It forbids anyone from singing harmony",
+            "It cannot be played on traditional instruments",
+        ],
+        "Removing semitone friction makes major pentatonic scales (like C-D-E-G-A) naturally consonant and joyful for communal singing.",
+        "Think about why leaving out the two half-step tensions prevents clashing notes.",
+    ))
+    qs.append(make_scenario(
+        1, "HARD",
+        "A school choir director notices that the choir sings the entire Kenya National Anthem at one flat, monotonous volume from start to finish.",
+        "How can applying dynamic contrast improve their musical expression?",
+        "Shape phrases with gentle mezzo-piano openings, swelling via crescendo toward climactic lines in forte so the lyrics feel alive and dignified",
+        [
+            "Shout every single syllable at maximum strain",
+            "Sing faster every bar until out of breath",
+            "Ignore the conductor's hand gestures",
+        ],
+        "Thoughtful dynamic phrasing brings emotional contour, clarity, and musicality to choral performance.",
+        "Contrast flat monotone volume with purposeful soft-to-loud expressive phrasing.",
+    ))
+    qs.append(make_tf(
+        0, "HARD",
+        "True or False: In any major scale, the distance between the 3rd and 4th scale degrees (e.g., E to F in C Major, or B to C in G Major) is always one semitone.",
+        True,
+        "Following T-T-S-T-T-T-S, the first semitone always falls between degree 3 and degree 4, and the second between degree 7 and degree 8. True.",
+        "Check position 3-to-4 in the formula T-T-S-T-T-T-S.",
+    ))
+    return qs
+
+
+def gen_creative_perf_02() -> list[dict]:
+    """Playwriting, Stagecraft and Kenyan Folk Dance."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "In theatre production, what is 'blocking'?",
+        "Planning and rehearsing the exact movements, entrances, exits, and stage positions of actors during a play",
+        [
+            "Preventing the audience from entering the hall",
+            "Forgetting all dialogue lines on stage",
+            "Building a brick wall across the front of the stage",
+        ],
+        "Thoughtful blocking ensures every actor is visible to the audience, avoids clutter, and communicates character relationships visually.",
+        "Directors 'block' where actors walk, stand, and turn on stage.",
+    ))
+    qs.append(make_mcq(
+        0, "EASY",
+        "Hand-held items used by actors during a scene—such as a wooden walking stick, woven kiondo basket, or sealed letter—are called:",
+        "Props (stage properties)",
+        ["Footlights", "Backdrops", "Soundtracks"],
+        "Props add realism and give actors purposeful physical actions that support the story.",
+        "Short for 'theatrical properties' handled by actors.",
+    ))
+    qs.append(make_mcq(
+        2, "EASY",
+        "Which energetic traditional Kenyan dance of the Luhya community is performed to the rhythmic beat of long wooden drums at harvests, weddings, and celebrations?",
+        "Isukuti dance",
+        ["Ballet", "Tango", "Flamenco"],
+        "Recognised by UNESCO as Intangible Cultural Heritage, Isukuti unites drummers, singers, and dancers in vibrant communal celebration.",
+        "Named after the iconic Luhya drum ensemble from Western Kenya.",
+    ))
+    qs.append(make_scenario(
+        1, "EASY",
+        "In a short Grade 8 play about environmental conservation, a stubborn village elder begins the story wanting to cut down a sacred fig tree, but after seeing the stream dry up, he leads the youth in planting 200 seedlings.",
+        "What dramatic concept does this elder's meaningful change from beginning to end illustrate?",
+        "Character development (character arc)",
+        ["Stage lighting failure", "Static cardboard acting", "Unrelated subplot"],
+        "Strong character development shows believable growth or transformation triggered by the play's central conflict.",
+        "When a character learns and changes over the course of a play, it is called character ____.",
+    ))
+    qs.append(make_tf(
+        0, "EASY",
+        "True or False: Stage lighting does more than just make actors visible—it also sets time of day, creates emotional mood, and directs the audience's attention to key moments.",
+        True,
+        "Warm amber light suggests sunny morning or joy, cool blue suggests night or sadness, and a spotlight isolates a key soliloquy. True.",
+        "Think about how warm golden light feels different from dim blue night light on stage.",
+    ))
+    qs.append(make_fill(
+        1, "EASY",
+        "Spoken conversation exchanged between two or more characters in a play script is called ____.",
+        ["dialogue", "Dialogue"],
+        "Effective dialogue reveals each character's personality, motives, and conflict naturally without boring narration.",
+        "Starts with 'dia-' meaning spoken lines between characters.",
+    ))
+    qs.append(make_fill(
+        2, "EASY",
+        "The famous rhythmic jumping dance of Maasai morans (warriors), showcasing strength, endurance, and brotherhood during ceremonies, is called ____.",
+        ["Adumu", "adumu"],
+        "Adumu is accompanied by resonant vocal chants as dancers leap vertically without letting their heels touch the ground.",
+        "A five-letter Maa name for the Maasai jumping dance.",
+    ))
+    qs.append(make_matching(
+        2, "EASY",
+        "Match each traditional Kenyan dance to its community of origin.",
+        [
+            ("Isukuti", "Luhya community (Western Kenya)"),
+            ("Adumu", "Maasai community (Rift Valley)"),
+            ("Chakacha", "Mijikenda / Swahili coastal communities"),
+            ("Mwomboko", "Agikuyu community (Central Kenya)"),
+        ],
+        "Kenya's diverse folk dances preserve history, values, rites of passage, and social cohesion across communities.",
+        "Connect each traditional dance name to Western, Rift Valley, Coastal, or Central Kenya.",
+    ))
+
+    # MEDIUM (8)
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "In stagecraft directions, why is the front area closest to the audience called 'DOWNSTAGE' and the back wall farthest from the audience called 'UPSTAGE'?",
+        "Historic theatre stages were sloped (raked) downward toward the audience so viewers in the back could see clearly",
+        [
+            "Because actors climb ladders at the front edge",
+            "Because audiences always sit behind the back curtain",
+            "Because lighting rigs sit on the floor",
+        ],
+        "Knowing upstage, downstage, stage left, and stage right (always from the ACTOR'S perspective facing the audience) keeps rehearsals smooth.",
+        "Recall historic sloped stages that tilted 'down' toward the audience.",
+    ))
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "In a play script, how are 'stage directions' (such as '[Enters hurriedly, wiping sweat from her brow]') written so actors do not accidentally speak them aloud?",
+        "Placed in italics or inside brackets/parentheses, separate from the spoken dialogue",
+        [
+            "Mixed invisibly into spoken sentences",
+            "Deleted before giving scripts to actors",
+            "Sung by the audience",
+        ],
+        "Stage directions guide movement, facial expression, tone, and lighting cues without being read aloud.",
+        "Notice how actions like [Exits left] are formatted differently from spoken lines.",
+    ))
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "Beyond entertainment, what vital cultural role do traditional Kenyan folk dances play in society?",
+        "They mark rites of passage, celebrate harvests, transmit oral history and moral values, and strengthen community unity",
+        [
+            "They are performed only for silent solo exams",
+            "They erase local languages",
+            "They forbid elders and youth from interacting",
+        ],
+        "Folk dance is living heritage that binds generations together across weddings, naming ceremonies, harvests, and national festivals.",
+        "Think about the social, historical, and ceremonial purposes of community dances.",
+    ))
+    qs.append(make_scenario(
+        0, "MEDIUM",
+        "During dress rehearsal for a Kenya Schools Drama Festival play, an actor playing a rural farmer wears brand-new shiny tuxedo shoes and a neon wristwatch while holding a plastic toy hoe.",
+        "Which element of stagecraft needs revision to make the performance believable?",
+        "Costume and prop authenticity—match clothing and tools realistically to the character's setting, era, and role",
+        [
+            "Turning off all stage lights completely",
+            "Removing all dialogue from the script",
+            "Replacing the farmer with a robot",
+        ],
+        "Authentic costumes and props instantly anchor time, place, and social context before a character even speaks.",
+        "Ask whether tuxedo shoes fit a rural farmer character.",
+    ))
+    qs.append(make_tf(
+        0, "MEDIUM",
+        "True or False: 'Stage Left' and 'Stage Right' are always defined from the actor's point of view when standing on stage facing the audience.",
+        True,
+        "Using the actor's perspective avoids confusion during blocking; 'House Left/Right' refers to the audience's perspective. True.",
+        "Whose left and right do directors mean by 'Stage Left' and 'Stage Right'?",
+    ))
+    qs.append(make_fill(
+        1, "MEDIUM",
+        "The turning point of highest dramatic tension in a short play—where the central conflict comes to a head—is called the ____.",
+        ["climax", "Climax"],
+        "A well-structured play builds rising action toward a gripping climax before resolving smoothly.",
+        "The peak moment of tension in a story or play.",
+    ))
+    # Rehearsal schedule: 3 scenes x 25 min each + 15 min costume/lighting check = 90 min
+    reh15 = 3 * 25 + 15
+    qs.append(make_num(
+        0, "MEDIUM",
+        "A drama club rehearses 3 short scenes for 25 minutes each, followed by a 15-minute lighting and costume check. How many minutes does the full rehearsal take?",
+        [str(reh15)],
+        f"3 x 25 = 75 minutes; 75 + 15 = {reh15} minutes.",
+        "Multiply 3 scenes by 25 minutes, then add 15 minutes.",
+        unit="minutes",
+    ))
+    qs.append(make_ordering(
+        1, "MEDIUM",
+        "Arrange the classic dramatic plot structure of a one-act play in order from start to finish.",
+        [
+            "Exposition (introducing characters, setting, and initial situation)",
+            "Rising action (conflict intensifies through dialogue and choices)",
+            "Climax (decisive turning point of peak tension)",
+            "Resolution (aftermath and clear outcome of the conflict)",
+        ],
+        "Exposition -> rising action -> climax -> resolution gives a short play compelling momentum.",
+        "Start by setting the scene and end by resolving the conflict.",
+    ))
+
+    # HARD (4)
+    qs.append(make_mcq(
+        0, "HARD",
+        "What does it mean when one actor accidentally 'upstages' another actor during a live theatre performance?",
+        "The actor moves farther upstage (toward the back), forcing the speaking actor to turn their back to the audience to talk to them",
+        [
+            "The actor speaks loudly and clearly toward the audience",
+            "The actor helps adjust a fallen prop smoothly",
+            "The actor exits cleanly on cue",
+        ],
+        "Good blocking uses 'cheating out' (angling bodies slightly toward the audience) so no actor steals focus or turns their back awkwardly.",
+        "Think about what happens when someone stands behind you on stage while you try to talk to them.",
+    ))
+    qs.append(make_mcq(
+        1, "HARD",
+        "Why is 'subtext'—what a character truly feels beneath their spoken words—so important in well-written Grade 8 playwriting?",
+        "It adds emotional depth and realism, allowing actors to use tone, pauses, and body language to reveal hidden motives",
+        [
+            "It forces characters to announce every emotion like a robot",
+            "It removes all conflict from the play",
+            "It eliminates the need for rehearsals",
+        ],
+        "Real people rarely say bluntly 'I am jealous of you'; subtext makes dialogue vivid, nuanced, and captivating to act.",
+        "Compare blunt robotic statements with realistic hidden feelings shown through tone and action.",
+    ))
+    qs.append(make_scenario(
+        2, "HARD",
+        "A mixed-county school in Nairobi prepares a Kenyan cultural dance showcase celebrating national unity during Madaraka Day.",
+        "How should the dance troupe stage traditional dances from different Kenyan communities respectfully?",
+        "Research authentic steps, rhythms, regalia, and cultural meanings with community elders or cultural trainers rather than mocking or mixing stereotypes",
+        [
+            "Invent random silly moves and claim they are traditional",
+            "Ban all traditional drums and attire",
+            "Mock the pronunciation of local songs",
+        ],
+        "Cultural appreciation honours authentic heritage, context, and dignity across all Kenyan communities.",
+        "Distinguish respectful researched heritage performance from careless stereotyping.",
+    ))
+    qs.append(make_tf(
+        0, "HARD",
+        "True or False: In a 'proscenium arch' theatre, the audience views the play through an imaginary 'fourth wall' frame at the front, whereas in 'theatre-in-the-round' the audience surrounds the acting space on all sides.",
+        True,
+        "Different stage layouts (proscenium, thrust, arena/in-the-round) require directors to adapt blocking and set heights so sightlines stay clear. True.",
+        "Compare a framed front-facing school hall stage with an open circular arena stage.",
+    ))
+    return qs
+
+
+def gen_creative_sport_01() -> list[dict]:
+    """Tactics and Rules in Football, Basketball and Volleyball."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "In basketball, how many points are awarded for a successful field goal shot made from OUTSIDE the three-point arc?",
+        "3 points",
+        ["1 point", "2 points", "4 points"],
+        "In basketball: free throw = 1 point, shot inside the arc = 2 points, and shot behind the three-point arc = 3 points.",
+        "The curved line is literally named the 'three-point arc'.",
+    ))
+    qs.append(make_mcq(
+        0, "EASY",
+        "In volleyball, what is the MAXIMUM number of hits a team is allowed before sending the ball back over the net (not counting a block)?",
+        "3 hits",
+        ["1 hit", "5 hits", "Unlimited hits"],
+        "Teams normally use 3 coordinated touches: pass (dig/bump) -> set -> spike (attack).",
+        "Think of the classic volleyball rhythm: pass, set, spike!",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "In a football (soccer) formation written as '4-4-2', what do the three numbers represent (excluding the goalkeeper)?",
+        "4 defenders, 4 midfielders, and 2 forwards (strikers)",
+        [
+            "4 goalkeepers, 4 strikers, and 2 referees",
+            "4 coaches, 4 substitutes, and 2 captains",
+            "2 defenders, 4 midfielders, and 4 forwards",
+        ],
+        "Football formations are always read from back to front (defenders - midfielders - forwards), totalling 10 outfield players plus 1 goalkeeper = 11.",
+        "Read football formations from your own goal outward: defence -> midfield -> attack.",
+    ))
+    qs.append(make_scenario(
+        0, "EASY",
+        "During a school football match in Kakamega, an attacking striker stands closer to the opponent's goal line than BOTH the ball and the second-last opponent at the exact moment a teammate passes the ball forward to him.",
+        "Which football rule violation has occurred when the striker gets involved in active play?",
+        "Offside",
+        ["Corner kick", "Throw-in", "Clean goal"],
+        "An attacker cannot gain an unfair advantage by camping behind the opposing defence waiting for a pass; the assistant referee raises the flag for offside.",
+        "Name the rule that stops strikers from camping permanently next to the opponent's goalkeeper.",
+    ))
+    qs.append(make_tf(
+        2, "EASY",
+        "True or False: Fair play and sportsmanship include respecting the referee's final decision, shaking opponents' hands after a match, and never faking injuries or fouls.",
+        True,
+        "Integrity and respect make competitive school sports safe, joyful, and character-building for everyone. True.",
+        "Does true sportsmanship respect officials and opponents win or lose?",
+    ))
+    qs.append(make_fill(
+        0, "EASY",
+        "In basketball, taking more than two steps while holding the ball without dribbling is a violation called ____.",
+        ["travelling", "traveling", "Travelling", "Traveling"],
+        "Players must bounce (dribble) the ball while moving across the court; walking with the ball turns possession over to the opponents.",
+        "Walking around with the ball without dribbling is called ____.",
+    ))
+    # Basketball score: four 3-pointers (12) + seven 2-pointers (14) + five free throws (5) = 31 points
+    pts7 = 4 * 3 + 7 * 2 + 5 * 1
+    qs.append(make_num(
+        0, "EASY",
+        "In a school basketball quarter, a team scores four 3-pointers, seven 2-point baskets, and five 1-point free throws. How many points did the team score in total?",
+        [str(pts7)],
+        f"(4 x 3) + (7 x 2) + (5 x 1) = 12 + 14 + 5 = {pts7} points.",
+        "Compute (4 x 3) + (7 x 2) + (5 x 1).",
+        unit="points",
+    ))
+    qs.append(make_matching(
+        2, "EASY",
+        "Match each officiating signal or card to its official meaning.",
+        [
+            ("Football: Yellow card raised", "Formal caution/warning for unsporting conduct or reckless foul"),
+            ("Football: Red card raised", "Sending-off (ejection) for serious foul play or second yellow card"),
+            ("Basketball: Both arms rotating around each other", "Travelling violation (turnover to opponent)"),
+            ("Volleyball: Open hand pointing to side of court", "Point and service awarded to the winning side"),
+        ],
+        "Clear standardised referee signals allow players and spectators to understand decisions instantly despite crowd noise.",
+        "Link caution, ejection, travelling rotation, and volleyball point signal.",
+    ))
+
+    # MEDIUM (8)
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "In basketball, what is the key difference between 'man-to-man defence' and 'zone defence'?",
+        "In man-to-man defence each defender guards a specific opponent, whereas in zone defence each defender guards a designated area of the court",
+        [
+            "In zone defence players are not allowed to move their feet",
+            "Man-to-man defence uses 11 players per side",
+            "Zone defence means everyone guards only the referee",
+        ],
+        "Coaches switch between man-to-man (tight individual pressure) and zone (protecting the paint and conserving energy) based on opponents' strengths.",
+        "Compare guarding a specific PERSON versus guarding a specific SPACE (zone).",
+    ))
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "In volleyball, when a team wins back the right to serve (a side-out), in which direction must the six players on court rotate?",
+        "Clockwise by one position",
+        ["Anticlockwise by two positions", "Players never rotate in volleyball", "Only the captain moves"],
+        "Clockwise rotation ensures every player takes turns serving and playing both front-row and back-row roles.",
+        "Picture the hands of a clock moving around the 6 volleyball court positions.",
+    ))
+    qs.append(make_mcq(
+        0, "MEDIUM",
+        "Under football Laws of the Game, can a player be penalised for being in an offside position directly from a throw-in, corner kick, or goal kick?",
+        "No—there is no offside offence directly from a throw-in, corner kick, or goal kick",
+        [
+            "Yes, every throw-in is automatically offside",
+            "Only if the goalkeeper touches the ball first",
+            "Yes, corner kicks always trigger offside",
+        ],
+        "Knowing the three offside exceptions (throw-in, corner kick, goal kick) helps attackers make smart legal runs.",
+        "Recall the three restart situations where offside does NOT apply.",
+    ))
+    qs.append(make_scenario(
+        1, "MEDIUM",
+        "A school football team is leading 1-0 with 10 minutes left against a fast attacking opponent in the county finals.",
+        "Which tactical shift helps the team protect its narrow lead responsibly?",
+        "Switch to a compact defensive shape (such as 4-5-1 or 5-4-1), stay disciplined in midfield, and keep calm ball possession",
+        [
+            "Send the goalkeeper up to play as a permanent striker",
+            "Commit reckless red-card tackles",
+            "Leave all defenders standing near the opponent's corner flag",
+        ],
+        "Adding midfield/defensive density closes down passing lanes and protects the lead cleanly within the rules.",
+        "To protect a 1-0 lead late on, pack midfield/defence rather than leaving the back open.",
+    ))
+    qs.append(make_tf(
+        0, "MEDIUM",
+        "True or False: In basketball, if a player stops dribbling, holds the ball with both hands, and then starts dribbling a second time, it is a 'double dribble' violation.",
+        True,
+        "Once a player picks up their dribble, they must either pass or shoot—starting a new dribble turns the ball over. True.",
+        "Can you dribble, catch with two hands, and dribble again in basketball?",
+    ))
+    qs.append(make_fill(
+        0, "MEDIUM",
+        "In standard volleyball, a regular set (sets 1 to 4) is won by the first team to reach ____ points with at least a 2-point lead.",
+        ["25", "twenty-five", "twenty five"],
+        "Rally scoring awards a point on every rally; sets 1-4 play to 25 (win by 2), while a deciding 5th set plays to 15 (win by 2).",
+        "Standard volleyball set target score (between 20 and 30).",
+    ))
+    # Total players on court in volleyball (6v6=12) + basketball (5v5=10) + football (11v11=22) -> let's ask just basketball + volleyball = 22
+    pl15 = (5 * 2) + (6 * 2)
+    qs.append(make_num(
+        1, "MEDIUM",
+        "During a school sports afternoon, one full 5-a-side basketball game and one full 6-a-side volleyball game are played simultaneously. How many players are actively on court across both matches combined?",
+        [str(pl15)],
+        f"Basketball = 5 + 5 = 10 players; Volleyball = 6 + 6 = 12 players. Total = 10 + 12 = {pl15} players.",
+        "Add two basketball teams (10) and two volleyball teams (12).",
+        unit="players",
+    ))
+    qs.append(make_ordering(
+        1, "MEDIUM",
+        "Order the classic three-touch offensive sequence in volleyball from receiving a serve to attacking.",
+        [
+            "Forearm pass (bump/dig) cleanly toward the setter near the net",
+            "Overhead set placing the ball high and accurate near the antenna",
+            "Timed approach jump and downward spike into open court",
+            "Immediate transition to defensive coverage in case the spike is blocked",
+        ],
+        "Pass -> set -> spike -> cover is the heartbeat of effective team volleyball.",
+        "Start with receiving the ball and finish with covering after the spike.",
+    ))
+
+    # HARD (4)
+    qs.append(make_mcq(
+        0, "HARD",
+        "In basketball, what happens when a shooter is fouled while attempting a 3-point shot and the shot MISSES?",
+        "The fouled shooter is awarded 3 free throws from the free-throw line",
+        [
+            "Only 1 free throw is awarded",
+            "No free throws—play restarts with a jump ball",
+            "The defending team gets 2 bonus points",
+        ],
+        "A shooting foul on a missed 3-pointer awards 3 free throws (and if the shot goes in, it counts for 3 plus 1 bonus free throw—a four-point play).",
+        "Match the number of free throws to the point value of the missed shot.",
+    ))
+    qs.append(make_mcq(
+        1, "HARD",
+        "In volleyball, what is the specialised role of the 'Libero' (the player wearing a different-coloured jersey)?",
+        "A back-row defensive specialist who excels at serve-receive and digging, may substitute freely for back-row players, but cannot attack-hit above net height or block",
+        [
+            "The tallest front-row blocker who must jump at the net every play",
+            "The team referee",
+            "The only player allowed to touch the net intentionally",
+        ],
+        "The libero anchors passing and defence so the setter gets crisp first balls to run fast attacks.",
+        "Think of the contrasting-jersey back-row defensive specialist in volleyball.",
+    ))
+    qs.append(make_scenario(
+        2, "HARD",
+        "In a tense county football semi-final, a defender accidentally handles the ball inside his own penalty area, and the referee blows the whistle for a penalty kick. The defender's teammates start shouting angrily at the referee.",
+        "How should the team captain demonstrate leadership and fair play?",
+        "Calm teammates down immediately, accept the referee's decision respectfully without dissent, and organise the team for the penalty and remaining play",
+        [
+            "Lead the whole team in surrounding and pushing the referee",
+            "Walk off the pitch and refuse to finish the match",
+            "Encourage players to kick opponents in retaliation",
+        ],
+        "Captains model emotional control and respect for officials, preventing yellow/red cards for dissent and keeping the team focused.",
+        "Good captains de-escalate dissent and keep teammates focused on fair play.",
+    ))
+    qs.append(make_tf(
+        0, "HARD",
+        "True or False: In basketball, the 'backcourt violation' (over-and-back) rule prevents the offensive team from carrying or passing the ball back into their own defensive half once they have crossed the mid-court line into the frontcourt.",
+        True,
+        "Once frontcourt status is established, returning the ball across the centre line into the backcourt forfeits possession to the opponent. True.",
+        "Can an attacking basketball team retreat across half-court once they have entered the frontcourt?",
+    ))
+    return qs
+
+
+def gen_creative_sport_02() -> list[dict]:
+    """Fitness Components, Injury Prevention and Anti-Doping."""
+    qs = []
+    # EASY (8)
+    qs.append(make_mcq(
+        0, "EASY",
+        "Which fitness component enables Kenyan long-distance runners from Eldoret and Iten to sustain running for 10,000 m or a marathon without rapid exhaustion?",
+        "Cardiovascular (aerobic) endurance",
+        ["Static flexibility only", "Single-lift handgrip strength", "Standing balance only"],
+        "Cardiovascular endurance measures how efficiently the heart, lungs, and blood vessels supply oxygen to working muscles over prolonged exercise.",
+        "Heart-and-lung stamina over long distances.",
+    ))
+    qs.append(make_mcq(
+        0, "EASY",
+        "A football striker quickly dodges past two defenders, changing direction at speed without losing balance. Which skill-related fitness component is she demonstrating?",
+        "Agility",
+        ["Resting heart rate", "Body mass index", "Static sitting posture"],
+        "Agility is the ability to change body direction rapidly and accurately while staying under control.",
+        "Quick, controlled changes of direction on the pitch.",
+    ))
+    qs.append(make_mcq(
+        1, "EASY",
+        "In first aid for a minor ankle sprain on the school field, what does the acronym R.I.C.E. stand for?",
+        "Rest, Ice, Compression, Elevation",
+        [
+            "Run, Ignore, Climb, Exercise",
+            "Rub, Inflate, Cut, Eat",
+            "Rotate, Jump, Clap, Extend",
+        ],
+        "Resting the joint, applying a wrapped ice pack, wrapping gently with an elastic bandage, and elevating above heart level reduce swelling and pain.",
+        "Recall the four immediate first-aid steps for a twisted ankle.",
+    ))
+    qs.append(make_scenario(
+        2, "EASY",
+        "Before a county athletics championship, an unregistered stranger offers a young Kenyan 800 m runner an unlabelled 'energy injection' promising instant record-breaking speed.",
+        "What is the safe and ethical decision for the athlete?",
+        "Refuse the substance completely and report the approach to the coach, school games teacher, or Anti-Doping Agency of Kenya (ADAK)",
+        [
+            "Take the mystery injection in secret",
+            "Share it with the whole relay team",
+            "Assume any unlabelled bottle is harmless water",
+        ],
+        "Banned performance-enhancing drugs endanger organ health, destroy fair sport, and result in multi-year competition bans.",
+        "Protect both athlete health and clean sport by refusing and reporting unknown substances.",
+    ))
+    qs.append(make_tf(
+        1, "EASY",
+        "True or False: Performing a 5-10 minute dynamic warm-up (light jogging and gentle mobility swings) before intense training increases muscle blood flow and helps prevent strains and tears.",
+        True,
+        "Warm muscles and lubricated joints stretch and contract safely, sharply lowering pull and tear injuries compared to sprinting cold. True.",
+        "Compare sprinting with cold stiff muscles versus warmed-up muscles.",
+    ))
+    qs.append(make_fill(
+        0, "EASY",
+        "The range of motion available around a joint—improved through regular gentle stretching—is called ____.",
+        ["flexibility", "Flexibility"],
+        "Good flexibility improves athletic reach, posture, and injury resistance across sports from gymnastics to football.",
+        "How easily your joints bend and stretch.",
+    ))
+    qs.append(make_fill(
+        2, "EASY",
+        "The Kenyan national body that educates athletes, conducts testing, and enforces clean sport alongside WADA is the Anti-Doping Agency of Kenya, abbreviated ____.",
+        ["ADAK", "adak"],
+        "ADAK works with WADA (World Anti-Doping Agency) to uphold Kenya's proud legacy of clean athletics.",
+        "Four-letter acronym for Anti-Doping Agency of Kenya.",
+    ))
+    qs.append(make_matching(
+        0, "EASY",
+        "Match each fitness component to an activity that best develops or tests it.",
+        [
+            ("Cardiovascular endurance", "20-minute steady cross-country run or brisk swimming"),
+            ("Muscular strength", "Controlled push-ups, squats, or lifting resistance safely"),
+            ("Flexibility", "Sit-and-reach stretching and gentle yoga/mobility drills"),
+            ("Agility", "Shuttle-run zigzag sprints weaving around cones"),
+        ],
+        "A balanced training plan develops endurance, strength, flexibility, and agility together.",
+        "Pair steady running, resistance exercises, stretching, and zigzag cone drills.",
+    ))
+
+    # MEDIUM (8)
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "When applying the 'I' (Ice) step of R.I.C.E. to a sprained ankle, why should ice ALWAYS be wrapped in a clean cloth and applied for only 15-20 minutes at a time?",
+        "Direct ice on bare skin for too long can cause ice burns (frostbite) and tissue damage, whereas wrapped 15-20 minute intervals safely numb pain and limit swelling",
+        [
+            "Ice wrapped in cloth heats the ankle to 50°C",
+            "Ice must stay directly on bare skin for 6 continuous hours",
+            "Cloth stops cold from cooling the ankle at all",
+        ],
+        "Safe cold therapy uses a damp towel barrier for 15-20 minutes every 2 hours during the first 24-48 hours.",
+        "Protect bare skin from cold burn while cooling the swollen joint safely.",
+    ))
+    qs.append(make_mcq(
+        2, "MEDIUM",
+        "Why do global anti-doping rules (WADA Code) strictly ban performance-enhancing substances like anabolic steroids and EPO?",
+        "They cause severe health risks (heart, liver, hormonal damage, blood clots) and cheat honest athletes out of fair competition",
+        [
+            "Because training hard is banned in athletics",
+            "Because banned drugs have zero side effects",
+            "To make athletes run slower than spectators",
+        ],
+        "Anti-doping protects two core values simultaneously: athlete health and the spirit of fair, honest sport.",
+        "Remember the twin goals of anti-doping: athlete health AND fair competition.",
+    ))
+    qs.append(make_mcq(
+        1, "MEDIUM",
+        "Why is a gradual 5-10 minute 'cool-down' (slow jogging/walking plus static stretching) recommended right after a hard race or football match?",
+        "It lets heart rate return gradually toward resting levels, prevents blood pooling/dizziness, and eases post-exercise muscle stiffness",
+        [
+            "It doubles heart rate instantly",
+            "It causes immediate muscle cramps",
+            "It replaces drinking water",
+        ],
+        "Stopping suddenly after maximal exertion can cause light-headedness; gentle cooling down aids recovery.",
+        "Think about transitioning your heart and legs smoothly from sprint speed back to rest.",
+    ))
+    qs.append(make_scenario(
+        1, "MEDIUM",
+        "During a netball match in Kisumu, a player twists her ankle cleanly and the joint swells slightly, though she can wiggle her toes without severe deformity.",
+        "How should the 'E' (Elevation) step of R.I.C.E. be performed while she rests?",
+        "Prop the injured ankle comfortably on folded jackets or a pillow ABOVE the level of her heart so gravity helps drain excess fluid",
+        [
+            "Hang her foot straight down off a tall bench",
+            "Force her to sprint 400 metres immediately",
+            "Tie a rigid wire tightly until her toes turn blue",
+        ],
+        "Elevating the injured limb above heart level uses gravity to reduce throbbing swelling; if severe pain or deformity exists, seek medical X-ray promptly.",
+        "Gravity drains swelling best when the ankle rests HIGHER than the heart.",
+    ))
+    qs.append(make_tf(
+        0, "MEDIUM",
+        "True or False: 'Muscular strength' refers to the maximum force a muscle can exert in a single effort, whereas 'muscular endurance' is the ability of muscles to perform repeated contractions over time without tiring.",
+        True,
+        "Lifting a heavy box once tests strength; doing 30 steady squats or cycling uphill for 20 minutes tests muscular endurance. True.",
+        "Contrast one maximal push (strength) with repeating movements over time (endurance).",
+    ))
+    qs.append(make_fill(
+        2, "MEDIUM",
+        "Under WADA's principle of '____ liability', an athlete is personally responsible for any banned substance found in their body sample, even if taken accidentally.",
+        ["strict", "Strict"],
+        "Strict liability means athletes must always verify medicines and supplements with a qualified sports doctor before taking them.",
+        "____ liability: athletes must check every medicine and supplement they take.",
+    ))
+    # Target training heart rate: Max HR for a 14-year-old = 220 - 14 = 206 bpm; 70% aerobic zone = 0.7 * 206 = 144.2 -> let's use 220 - 20 = 200 for clean exact integer: 14-year-old max HR = 220 - 14 = 206
+    mhr15 = 220 - 14
+    qs.append(make_num(
+        0, "MEDIUM",
+        "Using the standard fitness estimate Maximum Heart Rate = 220 - age, what is the estimated Maximum Heart Rate (in beats per minute) for a 14-year-old Grade 8 athlete?",
+        [str(mhr15)],
+        f"Estimated Max HR = 220 - 14 = {mhr15} beats per minute.",
+        "Subtract the athlete's age (14) from 220.",
+        unit="bpm",
+    ))
+    qs.append(make_ordering(
+        1, "MEDIUM",
+        "Arrange the phases of a safe, well-structured 45-minute Grade 8 physical education training session.",
+        [
+            "Dynamic warm-up (light jog and joint mobility exercises)",
+            "Skill drills and main conditioning activity (e.g., agility and endurance)",
+            "Gradual cool-down (slow walk and gentle static stretches)",
+            "Rehydration with clean water and balanced post-training nutrition",
+        ],
+        "Warm-up -> main activity -> cool-down -> rehydration maximises fitness gains while preventing injury.",
+        "Always warm up before intense work and cool down/rehydrate afterward.",
+    ))
+
+    # HARD (4)
+    qs.append(make_mcq(
+        2, "HARD",
+        "If a clean competitive Kenyan athlete has a genuine medical condition like asthma that requires a prescribed inhaler containing a regulated substance, what legal WADA process allows safe treatment?",
+        "Applying for a Therapeutic Use Exemption (TUE) approved by medical experts before competing",
+        [
+            "Hiding the inhaler secretly without telling anyone",
+            "Stopping all medical treatment and risking an asthma attack",
+            "Buying unprescribed pills from a street vendor",
+        ],
+        "A Therapeutic Use Exemption (TUE) balances athlete health with fair play under strict independent medical verification.",
+        "Recall the official medical exemption acronym: TUE.",
+    ))
+    qs.append(make_mcq(
+        0, "HARD",
+        "In sports training science, what does the F.I.T.T. principle stand for when designing a safe fitness progression plan?",
+        "Frequency, Intensity, Time, and Type",
+        [
+            "Fast, Instant, Tired, and Tough",
+            "Feet, Ice, Tape, and Track",
+            "Food, Income, Travel, and Trophy",
+        ],
+        "Adjusting Frequency (days/week), Intensity (how hard), Time (duration), and Type (mode of exercise) gradually builds fitness without overtraining injuries.",
+        "How often (Frequency), how hard (Intensity), how long (Time), and what kind (Type).",
+    ))
+    qs.append(make_scenario(
+        1, "HARD",
+        "During a compression wrap ('C' in R.I.C.E.) on a sprained ankle, the injured learner reports that her toes feel numb, cold, and tingling.",
+        "What must the first-aider do IMMEDIATELY?",
+        "Loosen and re-wrap the bandage gently right away, because the wrap is too tight and is restricting blood circulation",
+        [
+            "Pull the bandage even tighter to stop tingling",
+            "Leave it tight overnight",
+            "Pour boiling water over the bandage",
+        ],
+        "Compression should feel snug and supportive, NEVER tight enough to cause numbness, throbbing, or discolouration of the toes.",
+        "Numb or cold toes mean circulation is being cut off—loosen immediately.",
+    ))
+    qs.append(make_tf(
+        0, "HARD",
+        "True or False: Adequate sleep (8-10 hours for adolescents), proper hydration, and rest days between intense workouts are essential for muscle repair and preventing overuse injuries.",
+        True,
+        "Muscles actually rebuild and grow stronger during rest and sleep; skipping recovery leads to fatigue, poor grades, and stress fractures. True.",
+        "Training breaks muscles down slightly; recovery and sleep rebuild them stronger.",
+    ))
+    return qs
+
+
+# ============================================================================
+# REGISTRY, QA ENGINE, AND EXPORTERS (ALL 52 GRADE 8 SUB-STRANDS = 1,040 ITEMS)
+# ============================================================================
+
+GENERATORS = {
+    # 1. Mathematics (10)
+    "substrand-math-g8-numbers-01": gen_math_numbers_01,
+    "substrand-math-g8-numbers-02": gen_math_numbers_02,
+    "substrand-math-g8-algebra-01": gen_math_algebra_01,
+    "substrand-math-g8-algebra-02": gen_math_algebra_02,
+    "substrand-math-g8-measurements-01": gen_math_measurements_01,
+    "substrand-math-g8-measurements-02": gen_math_measurements_02,
+    "substrand-math-g8-geometry-01": gen_math_geometry_01,
+    "substrand-math-g8-geometry-02": gen_math_geometry_02,
+    "substrand-math-g8-data-handling-01": gen_math_data_01,
+    "substrand-math-g8-data-handling-02": gen_math_data_02,
+    # 2. English (6)
+    "substrand-english-g8-grammar-01": gen_eng_grammar_01,
+    "substrand-english-g8-grammar-02": gen_eng_grammar_02,
+    "substrand-english-g8-reading-01": gen_eng_reading_01,
+    "substrand-english-g8-reading-02": gen_eng_reading_02,
+    "substrand-english-g8-writing-communication-01": gen_eng_writing_01,
+    "substrand-english-g8-writing-communication-02": gen_eng_writing_02,
+    # 3. Kiswahili (6)
+    "substrand-kiswahili-g8-sarufi-01": gen_kis_sarufi_01,
+    "substrand-kiswahili-g8-sarufi-02": gen_kis_sarufi_02,
+    "substrand-kiswahili-g8-ufahamu-fasihi-01": gen_kis_ufahamu_01,
+    "substrand-kiswahili-g8-ufahamu-fasihi-02": gen_kis_ufahamu_02,
+    "substrand-kiswahili-g8-uandishi-01": gen_kis_uandishi_01,
+    "substrand-kiswahili-g8-uandishi-02": gen_kis_uandishi_02,
+    # 4. Integrated Science (6)
+    "substrand-int-sci-g8-matter-chemistry-01": gen_sci_matter_01,
+    "substrand-int-sci-g8-matter-chemistry-02": gen_sci_matter_02,
+    "substrand-int-sci-g8-biology-01": gen_sci_biology_01,
+    "substrand-int-sci-g8-biology-02": gen_sci_biology_02,
+    "substrand-int-sci-g8-physics-energy-01": gen_sci_physics_01,
+    "substrand-int-sci-g8-physics-energy-02": gen_sci_physics_02,
+    # 5. Social Studies (6)
+    "substrand-social-g8-history-trade-01": gen_social_history_01,
+    "substrand-social-g8-history-trade-02": gen_social_history_02,
+    "substrand-social-g8-geography-population-01": gen_social_geo_01,
+    "substrand-social-g8-geography-population-02": gen_social_geo_02,
+    "substrand-social-g8-civics-governance-01": gen_social_civics_01,
+    "substrand-social-g8-civics-governance-02": gen_social_civics_02,
+    # 6. Agriculture (6)
+    "substrand-agri-g8-soil-water-01": gen_agri_soil_01,
+    "substrand-agri-g8-soil-water-02": gen_agri_soil_02,
+    "substrand-agri-g8-crop-livestock-01": gen_agri_crop_01,
+    "substrand-agri-g8-crop-livestock-02": gen_agri_crop_02,
+    "substrand-agri-g8-food-nutrition-01": gen_agri_food_01,
+    "substrand-agri-g8-food-nutrition-02": gen_agri_food_02,
+    # 7. Pre-Technical Studies (6)
+    "substrand-pre-tech-g8-technical-drawing-01": gen_pretech_draw_01,
+    "substrand-pre-tech-g8-technical-drawing-02": gen_pretech_draw_02,
+    "substrand-pre-tech-g8-materials-production-01": gen_pretech_mat_01,
+    "substrand-pre-tech-g8-materials-production-02": gen_pretech_mat_02,
+    "substrand-pre-tech-g8-ict-business-01": gen_pretech_ict_01,
+    "substrand-pre-tech-g8-ict-business-02": gen_pretech_ict_02,
+    # 8. Creative Arts and Sports (6)
+    "substrand-creative-g8-visual-arts-01": gen_creative_vis_01,
+    "substrand-creative-g8-visual-arts-02": gen_creative_vis_02,
+    "substrand-creative-g8-performing-arts-01": gen_creative_perf_01,
+    "substrand-creative-g8-performing-arts-02": gen_creative_perf_02,
+    "substrand-creative-g8-sports-fitness-01": gen_creative_sport_01,
+    "substrand-creative-g8-sports-fitness-02": gen_creative_sport_02,
+}
+
+
+def norm_prompt(text: str) -> str:
+    return re.sub(r"\s+", " ", (text or "").strip().lower())
+
+
+def load_existing_prompts() -> set[str]:
+    prompts: set[str] = set()
+    # 1. data/cbe_database.json
+    if EXISTING_DB_PATH.exists():
+        data = json.loads(EXISTING_DB_PATH.read_text(encoding="utf-8"))
+        for q in data.get("questions", []):
+            p = q.get("prompt") or q.get("question") or ""
+            if p:
+                prompts.add(norm_prompt(p))
+    # 2. Other generated grade banks (G7 pilot, G1, G2)
+    extra_banks = [
+        REPO_ROOT / "docs" / "content" / "generated" / "grade-7" / "mathematics" / "pilot-120-questions.json",
+        REPO_ROOT / "docs" / "content" / "generated" / "grade-1" / "bulk-questions.json",
+        REPO_ROOT / "docs" / "content" / "generated" / "grade-2" / "bulk-questions.json",
+    ]
+    for path in extra_banks:
+        if path.exists():
+            raw = json.loads(path.read_text(encoding="utf-8"))
+            items = raw if isinstance(raw, list) else raw.get("questions", [])
+            for q in items:
+                p = q.get("prompt") or ""
+                if p:
+                    prompts.add(norm_prompt(p))
+    return prompts
+
+
+def load_g8_scope() -> dict[str, dict]:
+    scope = json.loads(SCOPE_PATH.read_text(encoding="utf-8"))
+    g8 = scope["grades"]["grade-8"]
+    out: dict[str, dict] = {}
+    for la in g8["learning_areas"]:
+        for st in la["strands"]:
+            for ss in st["sub_strands"]:
+                out[ss["id"]] = {
+                    "sub_strand_id": ss["id"],
+                    "title": ss["title"],
+                    "code": ss["code"],
+                    "learning_area": la["name"],
+                    "learning_area_id": la["id"],
+                    "strand": st["title"],
+                    "strand_id": st["id"],
+                    "source_reference": ss["source_reference"],
+                    "outcomes": [lo["id"] for lo in ss["learning_outcomes"]],
+                }
+    return out
+
+
+def sql_str(v: str | None) -> str:
+    if v is None:
+        return "NULL"
+    return "'" + v.replace("'", "''") + "'"
+
+
+def sql_json(v) -> str:
+    return "'" + json.dumps(v, ensure_ascii=False).replace("'", "''") + "'::jsonb"
+
+
+def build_insert_values_tuple(it: dict) -> str:
+    meta = dict(it.get("metadata") or {})
+    return (
+        "("
+        f"{sql_str(it['id'])}, {sql_str(it['grade_id'])}, {sql_str(it['sub_strand_id'])}, "
+        f"{sql_str(it['learning_outcome_id'])}, {sql_str(it['type'])}, {sql_str(it['prompt'])}, "
+        f"{sql_str(it['story_scenario'])}, {sql_str(it['difficulty'])}, "
+        f"{sql_json(it['options'])}, {sql_str(it['correct_option_id'])}, "
+        f"{'NULL' if it['correct_boolean'] is None else ('true' if it['correct_boolean'] else 'false')}, "
+        f"{sql_json(it['matching_pairs'])}, {sql_json(it['correct_order_ids'])}, "
+        f"{sql_json(it['fill_blank_answers'])}, {sql_str(it['blank_template'])}, "
+        f"{sql_str(it['explanation'])}, {sql_str(it['hint'])}, {it['points']}, "
+        "'REVIEW', 'UNVERIFIED', "
+        f"{sql_str(it['source_reference'])}, {sql_json(meta)}"
+        ")"
+    )
+
+
+def materialize_item(raw: dict, ss_meta: dict, q_idx: int) -> dict:
+    ss_id = ss_meta["sub_strand_id"]
+    short_key = ss_id.replace("substrand-", "")
+    qid = f"q-{short_key}-{q_idx:03d}"
+    lo_id = ss_meta["outcomes"][raw["lo_idx"]]
+    qtype = raw["type"]
+    diff = raw["difficulty"]
+
+    options: list[dict] = []
+    correct_option_id: str | None = None
+    correct_boolean: bool | None = None
+    matching_pairs: list[dict] = []
+    correct_order_ids: list[str] = []
+    fill_blank_answers: list[str] = []
+    blank_template: str | None = None
+    correct_answer_display = str(raw["recomputed_answer"])
+
+    metadata: dict = {
+        "batch": "grade_8_bulk_1040",
+        "recomputed_answer": str(raw["recomputed_answer"]),
+        "oer_scope_only": True,
+    }
+
+    if qtype in ("MULTIPLE_CHOICE", "SCENARIO"):
+        options, correct_option_id = _shuffled_options(raw["correct_text"], raw["distractors"], qid)
+        correct_answer_display = f"{correct_option_id}: {raw['correct_text']}"
+    elif qtype == "TRUE_FALSE":
+        correct_boolean = bool(raw["correct_boolean"])
+        correct_answer_display = "True" if correct_boolean else "False"
+    elif qtype == "FILL_BLANK":
+        fill_blank_answers = list(raw["fill_blank_answers"])
+        blank_template = raw["blank_template"]
+        correct_answer_display = fill_blank_answers[0]
+    elif qtype == "NUMBER_ENTRY":
+        fill_blank_answers = list(raw["fill_blank_answers"])
+        blank_template = raw["blank_template"]
+        metadata["numericAnswer"] = raw["numeric_answer"]
+        correct_answer_display = str(raw["numeric_answer"]["value"])
+    elif qtype == "MATCHING":
+        matching_pairs = list(raw["matching_pairs"])
+        correct_answer_display = "; ".join(f"{p['leftText']} => {p['rightText']}" for p in matching_pairs)
+    elif qtype == "ORDERING":
+        ordered_texts = list(raw["ordered_texts"])
+        tagged = [(f"o{i+1}", txt) for i, txt in enumerate(ordered_texts)]
+        correct_order_ids = [oid for oid, _ in tagged]
+        rng = _rng_for(qid)
+        shuffled = list(tagged)
+        rng.shuffle(shuffled)
+        if [oid for oid, _ in shuffled] == correct_order_ids:
+            shuffled.reverse()
+        options = [{"id": oid, "text": txt} for oid, txt in shuffled]
+        correct_answer_display = " -> ".join(ordered_texts)
+    else:
+        raise ValueError(f"Unsupported question type: {qtype}")
+
+    return {
+        "id": qid,
+        "grade_id": "grade-8",
+        "learning_area": ss_meta["learning_area"],
+        "strand": ss_meta["strand"],
+        "sub_strand_id": ss_id,
+        "learning_outcome_id": lo_id,
+        "type": qtype,
+        "prompt": raw["prompt"].strip(),
+        "story_scenario": raw["story_scenario"].strip() if raw.get("story_scenario") else None,
+        "difficulty": diff,
+        "options": options,
+        "correct_option_id": correct_option_id,
+        "correct_boolean": correct_boolean,
+        "matching_pairs": matching_pairs,
+        "correct_order_ids": correct_order_ids,
+        "fill_blank_answers": fill_blank_answers,
+        "blank_template": blank_template,
+        "explanation": raw["explanation"].strip(),
+        "hint": raw["hint"].strip(),
+        "points": POINTS_MAP[diff],
+        "content_status": "REVIEW",
+        "verification_status": "UNVERIFIED",
+        "source_reference": ss_meta["source_reference"],
+        "recomputed_answer": str(raw["recomputed_answer"]),
+        "correct_answer": correct_answer_display,
+        "metadata": metadata,
+    }
+
+
+def run_qa_and_export() -> None:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    CHUNK_DIR.mkdir(parents=True, exist_ok=True)
+
+    scope_map = load_g8_scope()
+    assert len(scope_map) == 52, f"Expected 52 G8 sub-strands in scope, got {len(scope_map)}"
+    assert set(GENERATORS.keys()) == set(scope_map.keys()), (
+        f"Generator/scope mismatch: missing={set(scope_map) - set(GENERATORS)}, extra={set(GENERATORS) - set(scope_map)}"
+    )
+
+    existing_prompts = load_existing_prompts()
+    all_generated: list[dict] = []
+
+    for ss_id, ss_meta in scope_map.items():
+        raw_qs = GENERATORS[ss_id]()
+        assert len(raw_qs) == 20, f"{ss_id}: expected 20 questions, got {len(raw_qs)}"
+        diffs = Counter(q["difficulty"] for q in raw_qs)
+        assert diffs == {"EASY": 8, "MEDIUM": 8, "HARD": 4}, f"{ss_id}: bad diff distribution {dict(diffs)}"
+        for idx, raw in enumerate(raw_qs, start=1):
+            all_generated.append(materialize_item(raw, ss_meta, idx))
+
+    assert len(all_generated) == 1040, f"Expected 1040 generated, got {len(all_generated)}"
+
+    passed_items: list[dict] = []
+    rejected_items: list[dict] = []
+    rejection_reasons: Counter[str] = Counter()
+    seen_batch: set[str] = set()
+    dup_count = 0
+
+    valid_types = set(qa_engine_v2.VALID_QUESTION_TYPES)
+    valid_diffs = set(qa_engine_v2.VALID_DIFFICULTIES)
+
+    for item in all_generated:
+        reasons: list[str] = []
+        qtype = item["type"]
+
+        # 1. Valid type & difficulty
+        if qtype not in valid_types:
+            reasons.append(f"disallowed_type:{qtype}")
+        if item["difficulty"] not in valid_diffs or item["difficulty"] == "CHALLENGING":
+            reasons.append(f"disallowed_difficulty:{item['difficulty']}")
+
+        # 2. Curriculum link & governance
+        ss_meta = scope_map.get(item["sub_strand_id"])
+        if not ss_meta:
+            reasons.append(f"unknown_substrand:{item['sub_strand_id']}")
+        elif item["learning_outcome_id"] not in ss_meta["outcomes"]:
+            reasons.append(f"invalid_lo:{item['learning_outcome_id']}")
+        elif item["source_reference"] != ss_meta["source_reference"]:
+            reasons.append("source_reference_not_verbatim")
+
+        if item["content_status"] != "REVIEW" or item["verification_status"] != "UNVERIFIED":
+            reasons.append("invalid_review_status")
+        if not item["explanation"] or not item["hint"]:
+            reasons.append("missing_explanation_or_hint")
+
+        # 3. Type-specific schema compliance
+        if qtype in ("MULTIPLE_CHOICE", "SCENARIO"):
+            opts_map = {o["id"]: o["text"] for o in item["options"]}
+            if len(opts_map) != 4 or len(set(t.strip().lower() for t in opts_map.values())) != 4:
+                reasons.append("non_distinct_options")
+            elif item["correct_option_id"] not in opts_map:
+                reasons.append("invalid_correct_option_id")
+        elif qtype == "MATCHING":
+            pairs = item["matching_pairs"]
+            if not isinstance(pairs, list) or len(pairs) < 2:
+                reasons.append("matching_pairs_lt_2")
+            else:
+                right_vals = [p.get("rightText", "").strip().lower() for p in pairs]
+                left_vals = [p.get("leftText", "").strip().lower() for p in pairs]
+                if len(set(right_vals)) != len(right_vals):
+                    reasons.append("duplicate_matching_right_values")
+                if len(set(left_vals)) != len(left_vals):
+                    reasons.append("duplicate_matching_left_values")
+                for p in pairs:
+                    if not all(p.get(k) for k in ("id", "leftId", "rightId", "leftText", "rightText")) or "left" in p or "right" in p:
+                        reasons.append("invalid_matching_pair_keys")
+                        break
+        elif qtype == "ORDERING":
+            opt_ids = {o["id"] for o in item["options"]}
+            if len(item["options"]) < 2 or set(item["correct_order_ids"]) != opt_ids:
+                reasons.append("invalid_ordering_ids")
+        elif qtype == "TRUE_FALSE":
+            if not isinstance(item["correct_boolean"], bool):
+                reasons.append("missing_correct_boolean")
+        elif qtype in ("FILL_BLANK", "NUMBER_ENTRY"):
+            if not item["fill_blank_answers"] or not all(isinstance(a, str) and a.strip() for a in item["fill_blank_answers"]):
+                reasons.append("missing_fill_blank_answers")
+            if not item["blank_template"]:
+                reasons.append("missing_blank_template")
+            if qtype == "FILL_BLANK" and "____" not in item["blank_template"]:
+                reasons.append("fill_blank_missing_placeholder")
+            if qtype == "NUMBER_ENTRY":
+                na = (item.get("metadata") or {}).get("numericAnswer")
+                if not isinstance(na, dict) or not all(k in na for k in ("value", "tolerance", "unit")):
+                    reasons.append("missing_numeric_answer_metadata")
+
+        # 4. Kenyan context check
+        full_text = f"{item.get('story_scenario') or ''} {item['prompt']} {item['explanation']}"
+        kenya_ok, kenya_msg = checker.check_kenyan_context(full_text)
+        if not kenya_ok:
+            reasons.append(f"kenyan_context:{kenya_msg}")
+
+        # 5. Currency misuse check (no KES on non-money quantities)
+        if re.search(r"\bKES\b", full_text) or any(re.search(r"\bKES\b", o["text"]) for o in item["options"]):
+            money_kw = (
+                "price", "cost", "shilling", "buy", "bought", "sell", "sold", "pay", "paid",
+                "bill", "budget", "interest", "hire purchase", "deposit", "instalment",
+                "installment", "profit", "loss", "discount", "salary", "wage", "fare", "save",
+                "saved", "saving", "money", "loan", "bank", "m-pesa", "mpesa", "shop", "market",
+                "spend", "spent", "fee", "tax", "vat", "commission", "rent", "income", "expense",
+                "change", "total", "cash", "revenue", "margin", "markup", "bribe", "bribery",
+                "contractor", "desk", "charity", "electricity", "unit", "increasing", "decreasing",
+                "wire", "supplier", "bursar", "poultry", "eggs", "tray", "tomatoes", "kale",
+                "blazer", "shoes", "lantern", "kiosk", "stock", "sales",
+            )
+            if not any(w in full_text.lower() for w in money_kw):
+                reasons.append("currency_misuse_kes")
+
+        # 6. Duplicate check (within-batch + cross-grade / existing DB)
+        np = norm_prompt(item["prompt"])
+        if np in seen_batch:
+            dup_count += 1
+            reasons.append("duplicate_in_batch")
+        elif np in existing_prompts:
+            dup_count += 1
+            reasons.append("duplicate_in_existing_db")
+        seen_batch.add(np)
+
+        if reasons:
+            item["checker_result"] = "FAIL: " + "; ".join(reasons)
+            rejected_items.append(item)
+            for r in reasons:
+                rejection_reasons[r] += 1
+        else:
+            item["checker_result"] = "PASS (checker.py + qa_engine_v2)"
+            item["metadata"]["checker_result"] = item["checker_result"]
+            passed_items.append(item)
+
+    # Check 1,040/1,040 distinct hints
+    hint_counts = Counter(i["hint"] for i in all_generated)
+    dup_hints = {h: c for h, c in hint_counts.items() if c > 1}
+    if dup_hints:
+        print(f"DUPLICATE HINTS ({len(dup_hints)}):")
+        for h, c in list(dup_hints.items())[:20]:
+            ids = [i["id"] for i in all_generated if i["hint"] == h]
+            print(f"  ({c}x) {h} -> {ids}")
+        sys.exit(1)
+
+    if rejected_items:
+        print(f"REJECTED {len(rejected_items)} items:")
+        for r in rejected_items[:30]:
+            print("  ", r["id"], r["checker_result"], "||", r["prompt"][:90])
+        sys.exit(1)
+
+    diff_counts = Counter(i["difficulty"] for i in passed_items)
+    assert diff_counts == {"EASY": 416, "MEDIUM": 416, "HARD": 208}, f"Bad difficulty totals: {diff_counts}"
+    ss_counts = Counter(i["sub_strand_id"] for i in passed_items)
+    assert len(ss_counts) == 52 and all(c == 20 for c in ss_counts.values()), f"Bad sub-strand counts: {ss_counts}"
+
+    # 1. Export bulk-questions.json
+    json_path = OUT_DIR / "bulk-questions.json"
+    json_path.write_text(json.dumps(passed_items, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # 2. Export teacher-review.csv
+    csv_path = OUT_DIR / "teacher-review.csv"
+    with csv_path.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow([
+            "id", "grade", "area", "strand", "sub-strand", "learning_outcome_id", "type", "difficulty",
+            "prompt", "options", "correct answer", "explanation", "hint", "checker result", "source_reference",
+        ])
+        for it in passed_items:
+            opts_str = (
+                " | ".join(f"{o['id']}: {o['text']}" for o in it["options"])
+                if it["options"]
+                else (
+                    " | ".join(f"{p['leftText']} => {p['rightText']}" for p in it["matching_pairs"])
+                    if it["matching_pairs"]
+                    else ""
+                )
+            )
+            full_prompt = f"{it['story_scenario']} {it['prompt']}".strip() if it.get("story_scenario") else it["prompt"]
+            w.writerow([
+                it["id"], it["grade_id"], it["learning_area"], it["strand"], it["sub_strand_id"],
+                it["learning_outcome_id"], it["type"], it["difficulty"], full_prompt, opts_str,
+                it["correct_answer"], it["explanation"], it["hint"], it["checker_result"], it["source_reference"],
+            ])
+
+    # 3. Export staging_import_grade_8.sql + compact ~50-row chunks
+    col_header = (
+        "INSERT INTO public.questions "
+        "(id, grade_id, sub_strand_id, learning_outcome_id, type, prompt, story_scenario, difficulty, "
+        "options, correct_option_id, correct_boolean, matching_pairs, correct_order_ids, "
+        "fill_blank_answers, blank_template, explanation, hint, points, content_status, "
+        "verification_status, source_reference, metadata) VALUES\n"
+    )
+
+    chunk_size = 35
+    full_sql_parts = [
+        "-- Grade 8 Bulk Question Import (1,040 items, REVIEW / UNVERIFIED, OER_SCOPE_ONLY)",
+        "-- Target: jifuno-staging (hmbpethyexejjvvizqpo) ONLY. Do NOT apply to production.",
+        "BEGIN;",
+    ]
+    for old in CHUNK_DIR.glob("chunk_*.sql"):
+        old.unlink()
+
+    chunk_files: list[Path] = []
+    for c_idx in range(0, len(passed_items), chunk_size):
+        batch = passed_items[c_idx : c_idx + chunk_size]
+        rows_sql = ",\n".join(build_insert_values_tuple(it) for it in batch)
+        stmt = col_header + rows_sql + "\nON CONFLICT (id) DO NOTHING;"
+        full_sql_parts.append(stmt)
+
+        chunk_num = (c_idx // chunk_size) + 1
+        chunk_path = CHUNK_DIR / f"chunk_{chunk_num:02d}.sql"
+        chunk_path.write_text(stmt + "\n", encoding="utf-8")
+        chunk_files.append(chunk_path)
+
+    full_sql_parts.append("COMMIT;")
+    sql_path = OUT_DIR / "staging_import_grade_8.sql"
+    sql_path.write_text("\n".join(full_sql_parts) + "\n", encoding="utf-8")
+
+    # 4. Export pipeline-report.md
+    type_counts = Counter(i["type"] for i in passed_items)
+    area_counts = Counter(i["learning_area"] for i in passed_items)
+    sample_rng = random.Random(202612088)
+    sampled = sample_rng.sample(passed_items, 10)
+
+    rep_lines = [
+        "# Grade 8 Bulk Question Production Report (`OER_SCOPE_ONLY`)",
+        "",
+        f"- **Generated At:** {datetime.now(timezone.utc).isoformat()}",
+        "- **Target Database:** `jifuno-staging` (`hmbpethyexejjvvizqpo`) ONLY — never production.",
+        "- **Governance:** All 1,040 items saved with `content_status = 'REVIEW'` and `verification_status = 'UNVERIFIED'`.",
+        f"- **Totals:** Generated = `{len(all_generated)}` | Passed = `{len(passed_items)}` | Rejected = `{len(rejected_items)}` | Distinct Hints = `{len(hint_counts)}/{len(all_generated)}` | Duplicates = `{dup_count}` (checked against `{len(existing_prompts)}` existing DB + Grade 1/2/7 prompts + within-batch).",
+        "",
+        "## 1. Per Learning Area Summary",
+        "",
+        "| Learning Area | Sub-Strands | Questions |",
+        "|---|---:|---:|",
+    ]
+    for area, cnt in sorted(area_counts.items()):
+        rep_lines.append(f"| {area} | {cnt // 20} | {cnt} |")
+
+    rep_lines.extend([
+        "",
+        "## 2. Per Sub-Strand Counts (52 Sub-Strands)",
+        "",
+        "| Sub-Strand ID | Learning Area | Title | Generated | Passed | Rejected |",
+        "|---|---|---|---:|---:|---:|",
+    ])
+    for ss_id, ss_meta in scope_map.items():
+        g_cnt = sum(1 for x in all_generated if x["sub_strand_id"] == ss_id)
+        p_cnt = sum(1 for x in passed_items if x["sub_strand_id"] == ss_id)
+        r_cnt = sum(1 for x in rejected_items if x["sub_strand_id"] == ss_id)
+        rep_lines.append(f"| `{ss_id}` | {ss_meta['learning_area']} | {ss_meta['title']} | {g_cnt} | {p_cnt} | {r_cnt} |")
+
+    rep_lines.extend([
+        "",
+        "## 3. Question Type Distribution",
+        "",
+        "| Question Type | Count | Share |",
+        "|---|---:|---:|",
+    ])
+    for t, c in sorted(type_counts.items()):
+        rep_lines.append(f"| `{t}` | {c} | {c / len(passed_items) * 100:.1f}% |")
+
+    rep_lines.extend([
+        "",
+        "## 4. Difficulty Distribution",
+        "",
+        "| Difficulty | Count | Share | Target |",
+        "|---|---:|---:|---:|",
+    ])
+    targets = {"EASY": "40%", "MEDIUM": "40%", "HARD": "20%"}
+    for d in ("EASY", "MEDIUM", "HARD"):
+        c = diff_counts[d]
+        rep_lines.append(f"| `{d}` | {c} | {c / len(passed_items) * 100:.1f}% | {targets[d]} |")
+
+    rep_lines.extend([
+        "",
+        "## 5. 10 Randomly Sampled Items",
+        "",
+    ])
+    for idx_s, it in enumerate(sampled, start=1):
+        full_prompt = f"{it['story_scenario']} {it['prompt']}".strip() if it.get("story_scenario") else it["prompt"]
+        rep_lines.extend([
+            f"### Sample {idx_s}: `{it['id']}` (`{it['type']}` · `{it['difficulty']}` · `{it['learning_area']}`)",
+            f"- **Sub-Strand / Outcome:** `{it['sub_strand_id']}` / `{it['learning_outcome_id']}`",
+            f"- **Prompt:** {full_prompt}",
+            f"- **Correct Answer:** `{it['correct_answer']}`",
+            f"- **Explanation:** {it['explanation']}",
+            f"- **QA Result:** `{it['checker_result']}`",
+            "",
+        ])
+
+    report_path = OUT_DIR / "pipeline-report.md"
+    report_path.write_text("\n".join(rep_lines) + "\n", encoding="utf-8")
+
+    print(f"Grade 8 Bulk COMPLETE: generated={len(all_generated)}, passed={len(passed_items)}, rejected={len(rejected_items)}, distinct_hints={len(hint_counts)}, duplicates={dup_count}")
+    print(f"Chunks written: {len(chunk_files)} -> {[f'{p.name} ({p.stat().st_size} B)' for p in chunk_files]}")
+
+
+if __name__ == "__main__":
+    run_qa_and_export()

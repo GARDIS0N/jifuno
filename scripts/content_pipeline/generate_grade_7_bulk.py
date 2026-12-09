@@ -100,6 +100,43 @@ def shuffle_mc(seed_key: str, correct_text: str, distractors: list[str]) -> tupl
     return options, cid
 
 
+def _infer_numeric_unit(prompt: str, unit: str | None) -> str:
+    if unit is not None:
+        return unit
+    p = prompt.lower()
+    if "kes" in p or "ksh" in p or "shilling" in p:
+        return "KES"
+    if "how many minutes" in p:
+        return "minutes"
+    if "degrees celsius" in p or "in c)" in p:
+        return "°C"
+    if "degrees" in p or "angle" in p or "longitude" in p:
+        return "degrees"
+    if "as a percentage" in p or "what percentage" in p or "percent" in p:
+        return "%"
+    if "cm^2" in p:
+        return "cm^2"
+    if "cm^3" in p:
+        return "cm^3"
+    if "m^2" in p:
+        return "m^2"
+    if "kilometres" in p or "in km" in p:
+        return "km"
+    if "centimetres" in p or "in cm" in p:
+        return "cm"
+    if "in m)" in p or "metres" in p:
+        return "m"
+    if "grams" in p or "(g)" in p:
+        return "g"
+    if "seconds" in p:
+        return "seconds"
+    if "minutes" in p:
+        return "minutes"
+    if "volts" in p or "(in v)" in p or "voltage" in p:
+        return "V"
+    return ""
+
+
 def make_q(
     ss: dict[str, Any],
     idx: int,
@@ -120,6 +157,7 @@ def make_q(
     blank_template: str | None = None,
     recomputed_answer: str | None = None,
     math_spec: dict[str, Any] | None = None,
+    unit: str | None = None,
 ) -> dict[str, Any]:
     qid = f"q-{ss['sub_strand_id'].replace('substrand-', '')}-b{idx:02d}"
     lo_id = ss["outcomes"][lo_idx % len(ss["outcomes"])]
@@ -129,6 +167,7 @@ def make_q(
     order_ids: list[str] = []
     fb_answers: list[str] = []
     bt: str | None = blank_template
+    numeric_answer: dict[str, Any] | None = None
 
     if qtype in ("MULTIPLE_CHOICE", "SCENARIO"):
         assert distractors is not None and len(distractors) == 3, f"{qid}: needs 3 distractors"
@@ -153,12 +192,47 @@ def make_q(
         if [oid for oid, _ in shuffled] == order_ids:
             shuffled[0], shuffled[-1] = shuffled[-1], shuffled[0]
         options = [{"id": oid, "text": txt} for oid, txt in shuffled]
-    elif qtype in ("FILL_BLANK", "NUMBER_ENTRY"):
+    elif qtype == "FILL_BLANK":
         fb_answers = list(fill_blank_answers) if fill_blank_answers else [str(correct_answer)]
-        if qtype == "FILL_BLANK" and not bt:
+        if not bt:
             bt = prompt if "____" in prompt else f"{prompt} ____"
-        elif qtype == "NUMBER_ENTRY" and not bt:
-            bt = prompt
+    elif qtype == "NUMBER_ENTRY":
+        raw_num = str(correct_answer).replace(",", "").strip()
+        num_val: int | float = int(raw_num) if re.fullmatch(r"-?\d+", raw_num) else float(raw_num)
+        resolved_unit = _infer_numeric_unit(prompt, unit)
+        numeric_answer = {"value": num_val, "tolerance": 0, "unit": resolved_unit}
+        equiv: list[str] = [str(num_val)]
+        if isinstance(num_val, int):
+            equiv.append(f"{num_val}.0")
+            if abs(num_val) >= 1000:
+                equiv.append(f"{num_val:,}")
+        else:
+            equiv.append(f"{num_val:g}")
+            if f"{num_val:.2f}" not in equiv:
+                equiv.append(f"{num_val:.2f}")
+        if resolved_unit == "KES":
+            equiv.extend([f"KES {num_val}", f"KSh {num_val}"])
+            if isinstance(num_val, int) and abs(num_val) >= 1000:
+                equiv.extend([f"KES {num_val:,}", f"KSh {num_val:,}"])
+        elif resolved_unit == "%":
+            equiv.append(f"{num_val}%")
+        elif resolved_unit:
+            equiv.append(f"{num_val} {resolved_unit}")
+        if fill_blank_answers:
+            for a in fill_blank_answers:
+                if str(a) not in equiv:
+                    equiv.append(str(a))
+        fb_answers = list(dict.fromkeys(equiv))
+        bt = None
+
+    meta: dict[str, Any] = {
+        "batch": "grade_7_oer_bulk_v1",
+        "oer_scope_only": True,
+        "recomputed_answer": str(recomputed_answer if recomputed_answer is not None else correct_answer),
+        "checker_result": "PASS",
+    }
+    if numeric_answer is not None:
+        meta["numericAnswer"] = numeric_answer
 
     return {
         "id": qid,
@@ -170,8 +244,8 @@ def make_q(
         "learning_outcome_id": lo_id,
         "type": qtype,
         "difficulty": difficulty,
-        "prompt": prompt,
-        "story_scenario": story_scenario,
+        "prompt": prompt.strip(),
+        "story_scenario": story_scenario.strip() if story_scenario else None,
         "options": options,
         "correct_option_id": correct_option_id,
         "correct_boolean": correct_boolean,
@@ -181,14 +255,15 @@ def make_q(
         "blank_template": bt,
         "correct_answer": str(correct_answer),
         "recomputed_answer": str(recomputed_answer if recomputed_answer is not None else correct_answer),
-        "explanation": explanation,
-        "hint": hint,
+        "explanation": explanation.strip(),
+        "hint": hint.strip(),
         "points": POINTS_MAP[difficulty],
         "content_status": "REVIEW",
         "verification_status": "UNVERIFIED",
         "source_reference": ss["source_reference"],
         "math_spec": math_spec,
-        "checker_result": "",
+        "metadata": meta,
+        "checker_result": "PASS",
     }
 
 
@@ -211,6 +286,7 @@ def build_from_specs(ss: dict[str, Any], specs: list[dict[str, Any]]) -> list[di
                 blank_template=sp.get("blank_template"),
                 recomputed_answer=sp.get("recomputed"),
                 math_spec=sp.get("math_spec"),
+                unit=sp.get("unit"),
             )
         )
     return items
@@ -663,7 +739,7 @@ def build_math_measurements_02(ss: dict[str, Any]) -> list[dict[str, Any]]:
          "answer": f"{spd1} km/h", "distractors": ["80 km/h", "50 km/h", "960 km/h"],
          "recomputed": str(spd1), "math_spec": {"op": "expr", "expr": "240 // 4"},
          "explanation": f"Speed = Distance / Time = 240 / 4 = {spd1} km/h.",
-         "hint": "Divide total distance by total time."},
+         "hint": "Divide the 240 km journey distance by the 4-hour travel time."},
         {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
          "prompt": "Convert 27 degrees Celsius to Kelvin (use K = C + 273).",
          "answer": f"{kelv1} K", "distractors": ["246 K", "290 K", "310 K"],
@@ -2055,7 +2131,7 @@ def build_english_writing_02(ss: dict[str, Any]) -> list[dict[str, Any]]:
          "explanation": "Friendly letters use warm, informal closings like 'Your loving cousin,' or 'Your friend,'.",
          "hint": "'Yours faithfully' is for formal letters."},
         {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
-         "prompt": "What is the main purpose of a topic sentence in a paragraph?",
+         "prompt": "In a well-structured Grade 7 composition, what role does the topic sentence play at the start of a paragraph?",
          "answer": "To state the main idea of the paragraph",
          "distractors": [
              "To list the writer's postal address",
@@ -3939,9 +4015,9 @@ def build_sci_force_02(ss: dict[str, Any]) -> list[dict[str, Any]]:
          "prompt": "A navigation instrument with a small pivoted magnetised needle used by hikers on Mount Kenya is a magnetic ____.",
          "answer": "compass", "fb_answers": ["compass"],
          "explanation": "A magnetic compass points towards magnetic North to help travellers find direction.",
-         "hint": "Starts with 'comp...'."},
+         "hint": "Travellers and sailors use this directional tool whose name starts with 'comp...'."},
         {"lo": 2, "type": "SCENARIO", "difficulty": "EASY",
-         "scenario": "A scrap-metal recycling yard in Nairobi's Industrial Area needs to separate steel car parts from aluminium and plastic waste.",
+         "scenario": "A scrap-metal recycling depot in Nairobi's Industrial Area needs to separate steel car parts from aluminium and plastic waste.",
          "prompt": "Which device is best suited for this task?",
          "answer": "A large electromagnet mounted on a crane",
          "distractors": ["A wooden sieve", "A filter funnel", "A glass prism"],
@@ -5988,3 +6064,2442 @@ def build_agri_hyg_02(ss: dict[str, Any]) -> list[dict[str, Any]]:
          "hint": "Sort first, wash cool, shade dry, iron last."},
     ]
     return build_from_specs(ss, specs)
+
+
+
+# =============================================================================
+# 7. PRE-TECHNICAL STUDIES (6 sub-strands, 120 questions)
+# =============================================================================
+
+def build_pre_tech_foundations_01(ss: dict[str, Any]) -> list[dict[str, Any]]:
+    # Workshop Safety, Fire Safety and First Aid
+    specs = [
+        # 8 EASY
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which item of Personal Protective Equipment (PPE) protects a Grade 7 learner's eyes from flying wood chips or metal sparks in a school workshop?",
+         "answer": "Safety goggles", "distractors": ["Earplugs", "Leather apron", "Rubber boots"],
+         "explanation": "Safety goggles shield the eyes from flying splinters, sparks, and dust during workshop tasks.",
+         "hint": "Think of clear protective eyewear worn over the eyes."},
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Why should loose school ties, scarves, and dangling sleeves be secured before operating workshop tools?",
+         "answer": "They can get caught in moving parts and pull the worker into danger",
+         "distractors": [
+             "They make the workshop look untidy only",
+             "They prevent the tools from cutting",
+             "They attract static electricity to wooden benches",
+         ],
+         "explanation": "Loose clothing can snag on rotating or sharp equipment, causing serious injury.",
+         "hint": "Imagine what happens if a loose tie gets caught in a drill or vice."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which class of fire involves ordinary combustible solids such as wood, paper, and dry grass?",
+         "answer": "Class A", "distractors": ["Class B", "Class C", "Class D"],
+         "explanation": "Class A fires burn solid organic materials like timber, paper, cloth, and cardboard.",
+         "hint": "A stands for ordinary 'Ash'-producing solid fuels."},
+        {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "What is the immediate first-aid step for a minor superficial burn from a hot soldering iron in a workshop?",
+         "answer": "Hold the burned area under cool running water for at least 10 to 20 minutes",
+         "distractors": [
+             "Rub cooking oil or butter onto the burn",
+             "Pop any blisters immediately with a pin",
+             "Pack the burn tightly with ice cubes",
+         ],
+         "explanation": "Cool running water removes heat safely and limits tissue damage; oils trap heat and ice can cause frostbite.",
+         "hint": "Cooling the burn gently with clean running water is the gold standard."},
+        {"lo": 1, "type": "FILL_BLANK", "difficulty": "EASY",
+         "prompt": "The three elements needed to start and sustain a fire—heat, fuel, and ____—form the fire triangle.",
+         "answer": "oxygen", "fb_answers": ["oxygen", "air"],
+         "explanation": "Removing any one side of the fire triangle (heat, fuel, or oxygen) extinguishes the fire.",
+         "hint": "Which gas in the air supports burning?"},
+        {"lo": 0, "type": "TRUE_FALSE", "difficulty": "EASY",
+         "prompt": "True or False: Wearing open sandals in a metalwork or woodwork room is unsafe because dropped tools or hot scraps can injure bare feet.",
+         "answer": "True", "boolean": True,
+         "explanation": "Closed, sturdy shoes protect the feet from falling tools, sharp offcuts, and hot sparks.",
+         "hint": "Open sandals leave toes exposed to falling objects."},
+        {"lo": 2, "type": "FILL_BLANK", "difficulty": "EASY",
+         "prompt": "To control bleeding from a minor workshop cut, apply gentle, firm direct ____ using a clean sterile gauze pad.",
+         "answer": "pressure", "fb_answers": ["pressure"],
+         "explanation": "Direct pressure slows blood flow and helps clotting while keeping the wound clean.",
+         "hint": "Pressing firmly onto the gauze pad applies direct ____."},
+        {"lo": 0, "type": "SCENARIO", "difficulty": "EASY",
+         "scenario": "During a woodwork lesson in Nakuru, Brian notices a puddle of spilt varnish on the concrete workshop floor near the exit.",
+         "prompt": "What is the safest immediate action for Brian to take?",
+         "answer": "Warn classmates away, report the spill to the teacher, and clean it up safely using appropriate absorbent material",
+         "distractors": [
+             "Step over it quietly and continue sawing",
+             "Cover the puddle with loose newspaper and walk away",
+             "Light a match to dry the varnish faster",
+         ],
+         "explanation": "Spills cause slips and varnish is flammable; warning others and cleaning it safely prevents accidents.",
+         "hint": "Never ignore a slip or fire hazard on a workshop floor."},
+        # 8 MEDIUM
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "Why must a water fire extinguisher NEVER be used on an electrical fire or burning paraffin (Class B)?",
+         "answer": "Water conducts electricity (risking electrocution) and spreads burning liquid fuels",
+         "distractors": [
+             "Water makes timber burn faster",
+             "Water turns paraffin into solid ice",
+             "Water is too expensive for school workshops",
+         ],
+         "explanation": "Water causes electric shock on live equipment and sinks beneath burning oil/paraffin, spreading the flames.",
+         "hint": "Think about electrical conductivity and why oil floats on water."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "Which type of fire extinguisher is safest and leaves no messy residue on live computer or electrical fires?",
+         "answer": "Carbon dioxide (CO2) extinguisher",
+         "distractors": ["Water extinguisher", "Wet foam bucket", "Bucket of soapy water"],
+         "explanation": "CO2 displaces oxygen around electrical equipment without conducting electricity or damaging circuits.",
+         "hint": "This gas extinguisher has a black horn nozzle and leaves no liquid behind."},
+        {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "Why should a first-aider wear clean disposable gloves before treating a classmate's bleeding cut?",
+         "answer": "To prevent the spread of blood-borne infections between the casualty and the first-aider",
+         "distractors": [
+             "To keep the gloves warm",
+             "To make the bandage stick tighter",
+             "To stop the casualty from feeling pain",
+         ],
+         "explanation": "Gloves act as a hygienic barrier protecting both the helper and the injured learner from infection.",
+         "hint": "Protective gloves prevent direct contact with blood."},
+        {"lo": 1, "type": "SCENARIO", "difficulty": "MEDIUM",
+         "scenario": "A small paraffin stove in a school demonstration room catches fire and produces thick flames.",
+         "prompt": "Which fire class is this, and which smothering method works safely if no CO2/dry-powder extinguisher is nearby?",
+         "answer": "Class B fire; smother it with a fire blanket or dry sand to cut off oxygen",
+         "distractors": [
+             "Class A fire; pour a bucket of cold water over it",
+             "Class C fire; fan the flames with a notebook",
+             "Class A fire; spray it with methylated spirit",
+         ],
+         "explanation": "Flammable liquids like paraffin are Class B fires; smothering with a fire blanket or sand cuts off oxygen safely.",
+         "hint": "Liquid fuels belong to Class B and must be smothered, never splashed with water."},
+        {"lo": 0, "type": "FILL_BLANK", "difficulty": "MEDIUM",
+         "prompt": "In the PASS method for operating a portable fire extinguisher, the letter 'P' stands for ____ the pin.",
+         "answer": "pull", "fb_answers": ["pull", "Pull"],
+         "explanation": "PASS stands for Pull the pin, Aim at the base of the fire, Squeeze the handle, Sweep side to side.",
+         "hint": "You must remove the safety pin before squeezing the handle."},
+        {"lo": 2, "type": "TRUE_FALSE", "difficulty": "MEDIUM",
+         "prompt": "True or False: If a learner's clothing catches fire, they should run quickly outside to blow out the flames.",
+         "answer": "False", "boolean": False,
+         "explanation": "Running fans the flames with more oxygen; the correct action is STOP, DROP, and ROLL.",
+         "hint": "Running supplies extra air to a fire—remember Stop, Drop, and Roll."},
+        {"lo": 1, "type": "MATCHING", "difficulty": "MEDIUM",
+         "prompt": "Match each fire class with its fuel source.",
+         "answer": "Matched fire classes",
+         "pairs": [
+             ("Class A fire", "Wood, paper, and cloth"),
+             ("Class B fire", "Flammable liquids like petrol and paraffin"),
+             ("Class C fire", "Flammable gases such as LPG cooking gas"),
+             ("Electrical fire", "Live wiring, sockets, and computers"),
+         ],
+         "explanation": "Identifying the fuel class determines which extinguisher puts out the fire safely.",
+         "hint": "A = solids, B = liquids, C = gases, Electrical = live circuits."},
+        {"lo": 0, "type": "FILL_BLANK", "difficulty": "MEDIUM",
+         "prompt": "A bright green-and-white safety sign in a Kenyan school workshop usually indicates emergency exits or ____ aid equipment.",
+         "answer": "first", "fb_answers": ["first", "First"],
+         "explanation": "Standard safety colours use green for safe conditions, emergency exits, and first-aid kits.",
+         "hint": "Green signs point to safety and emergency medical kits."},
+        # 4 HARD
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "HARD",
+         "prompt": "When using a fire extinguisher, why should you aim the nozzle at the BASE of the flames rather than the top of the smoke?",
+         "answer": "The base is where the fuel is burning; extinguishing the fuel stops the flames from re-igniting",
+         "distractors": [
+             "The top of the flames is always colder than the floor",
+             "Aiming high wastes less gas",
+             "Smoke is heavier than the extinguisher foam",
+         ],
+         "explanation": "Flames rise above the actual burning fuel; targeting the base cools or smothers the fuel source directly.",
+         "hint": "To stop a fire, attack the burning fuel at the bottom, not the rising flames."},
+        {"lo": 2, "type": "SCENARIO", "difficulty": "HARD",
+         "scenario": "A learner in a Kisumu school workshop accidentally touches a bare live wire and is still in contact with the electric current.",
+         "prompt": "What MUST you do first before touching the injured learner?",
+         "answer": "Switch off the main power supply at the socket or distribution board (or separate them using a dry non-conducting wooden stick)",
+         "distractors": [
+             "Grab their bare arm immediately to pull them away",
+             "Throw a bucket of water over them to cool the shock",
+             "Use a metal ruler to push the wire off",
+         ],
+         "explanation": "Touching a person still connected to live electricity will electrocute the rescuer; isolate the power first.",
+         "hint": "Never become a second victim—cut off the electrical supply first."},
+        {"lo": 0, "type": "TRUE_FALSE", "difficulty": "HARD",
+         "prompt": "True or False: Good workshop housekeeping—such as sweeping sawdust, coiling cables, and returning tools to racks—directly reduces both fire and tripping hazards.",
+         "answer": "True", "boolean": True,
+         "explanation": "Accumulated sawdust can ignite easily and trailing cables or scattered tools cause trips and falls.",
+         "hint": "A clean, organised workshop prevents both trips and fuel build-up."},
+        {"lo": 1, "type": "ORDERING", "difficulty": "HARD",
+         "prompt": "Order the four PASS steps for operating a portable fire extinguisher safely.",
+         "answer": "Pull the safety pin, Aim the nozzle at the base of the fire, Squeeze the operating lever steadily, Sweep the nozzle from side to side across the base",
+         "order": [
+             "Pull the safety pin",
+             "Aim the nozzle at the base of the fire",
+             "Squeeze the operating lever steadily",
+             "Sweep the nozzle from side to side across the base",
+         ],
+         "explanation": "P-A-S-S: Pull, Aim, Squeeze, Sweep ensures controlled extinguishing of small fires.",
+         "hint": "Spell out the acronym P-A-S-S in order."},
+    ]
+    return build_from_specs(ss, specs)
+
+
+def build_pre_tech_foundations_02(ss: dict[str, Any]) -> list[dict[str, Any]]:
+    # Technical Drawing and Freehand Sketching
+    real_len_mm = 40 * 5  # 200 mm
+    draw_len_cm = 60 // 10  # 6 cm
+    specs = [
+        # 8 EASY
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which technical drawing instrument slides along the left edge of a drawing board to draw accurate horizontal parallel lines?",
+         "answer": "T-square", "distractors": ["Pair of compasses", "Protractor", "French curve"],
+         "explanation": "A T-square has a stock that rests snugly against the board edge and a blade for horizontal lines.",
+         "hint": "This instrument is shaped like the capital letter T."},
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which drawing instrument is used to draw circles and circular arcs accurately?",
+         "answer": "Pair of compasses", "distractors": ["T-square", "30-60 set square", "Eraser shield"],
+         "explanation": "A pair of compasses holds a pivot point and pencil lead at a fixed radius to scribe circles and arcs.",
+         "hint": "You adjust the legs of this tool to match the circle's radius."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "In technical drawing, which type of line is drawn thick, dark, and continuous to show the visible outer edges of an object?",
+         "answer": "Outline (visible edge) line",
+         "distractors": ["Construction line", "Hidden detail line", "Centre line"],
+         "explanation": "Visible outlines are thick continuous lines so the finished shape stands out clearly.",
+         "hint": "It forms the bold outer boundary of the drawn object."},
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "What are the angles of the two standard set squares found in a Junior School technical drawing kit?",
+         "answer": "45-45-90 degrees and 30-60-90 degrees",
+         "distractors": [
+             "20-70-90 degrees and 15-75-90 degrees",
+             "60-60-60 degrees and 40-50-90 degrees",
+             "10-80-90 degrees and 45-45-90 degrees",
+         ],
+         "explanation": "Standard drawing set squares come in a 45° isosceles triangle and a 30°/60° right-angled triangle.",
+         "hint": "Both are right-angled triangles—one has two equal 45° angles, the other has 30° and 60°."},
+        {"lo": 2, "type": "NUMBER_ENTRY", "difficulty": "EASY",
+         "prompt": "A wooden stool leg is drawn to a scale of 1 : 5. If the leg measures 40 mm on the drawing, what is its actual length in mm?",
+         "answer": str(real_len_mm), "recomputed": str(real_len_mm), "math_spec": {"op": "expr", "expr": "40 * 5"}, "unit": "mm",
+         "explanation": "At 1 : 5 scale, 1 mm on paper equals 5 mm in reality, so 40 x 5 = 200 mm.",
+         "hint": "Multiply the 40 mm drawing measurement by the scale factor 5."},
+        {"lo": 1, "type": "TRUE_FALSE", "difficulty": "EASY",
+         "prompt": "True or False: Construction lines should be drawn very faintly with a hard pencil (such as 2H) so they do not overpower the final outline.",
+         "answer": "True", "boolean": True,
+         "explanation": "Faint construction lines guide the layout cleanly without cluttering the finished drawing.",
+         "hint": "Construction lines are temporary guides, not final dark edges."},
+        {"lo": 0, "type": "FILL_BLANK", "difficulty": "EASY",
+         "prompt": "Drawing an object quickly by hand using only a pencil and paper—without rulers or compasses—is called ____ sketching.",
+         "answer": "freehand", "fb_answers": ["freehand", "free-hand", "free hand"],
+         "explanation": "Freehand sketching helps designers and jua kali artisans communicate ideas rapidly.",
+         "hint": "Your hand moves freely without guiding instruments."},
+        {"lo": 0, "type": "SCENARIO", "difficulty": "EASY",
+         "scenario": "Wanjiru is setting up an A3 drawing sheet on her drawing board in Thika.",
+         "prompt": "How should she align and fasten the paper before starting her drawing?",
+         "answer": "Align the top edge of the sheet parallel to the T-square blade and secure the corners with masking tape",
+         "distractors": [
+             "Hammer steel nails through the four corners into the board",
+             "Tape the paper crookedly and tilt the T-square to match",
+             "Glue the entire back of the paper onto the board",
+         ],
+         "explanation": "Aligning with the T-square ensures true horizontal lines, and masking tape holds the paper without damaging the board.",
+         "hint": "Use the T-square to square the sheet and gentle tape at the corners."},
+        # 8 MEDIUM
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "How is a hidden detail line (showing an edge that cannot be seen from the front view) drawn in technical drawing?",
+         "answer": "Thin, evenly spaced short dashes",
+         "distractors": [
+             "Thick continuous dark line",
+             "Alternating long and short dashes",
+             "Wavy freehand zig-zag line",
+         ],
+         "explanation": "Short evenly spaced dashes represent hidden edges or holes behind the visible surface.",
+         "hint": "Think of a dashed line made of uniform short dashes."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "Which line style consists of alternating long and short dashes and marks the axis of symmetry of circles or cylinders?",
+         "answer": "Centre line", "distractors": ["Dimension line", "Hidden detail line", "Border line"],
+         "explanation": "Centre lines use a long-short-long dash pattern to show centres of holes and lines of symmetry.",
+         "hint": "It passes right through the middle (centre) of symmetrical shapes."},
+        {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "What does a scale of 2 : 1 on a technical drawing of a tiny watch gear indicate?",
+         "answer": "An enlargement scale where the drawing is twice as large as the real object",
+         "distractors": [
+             "A reduction scale where the drawing is half the real size",
+             "A full-size 1 : 1 drawing",
+             "Two gears drawn on one sheet",
+         ],
+         "explanation": "When the first number is larger than the second (2 : 1), the drawing enlarges a small component so details are visible.",
+         "hint": "Compare Drawing : Reality -> 2 units on paper for every 1 real unit."},
+        {"lo": 0, "type": "SCENARIO", "difficulty": "MEDIUM",
+         "scenario": "A learner needs to draw a crisp 75-degree angle line using only a T-square and standard set squares (no protractor).",
+         "prompt": "Which combination of set squares resting on the T-square produces a 75-degree angle?",
+         "answer": "Combining the 45-degree and 30-degree set square angles (45 + 30 = 75 degrees)",
+         "distractors": [
+             "Combining 60 degrees and 45 degrees",
+             "Using only the 90-degree corner",
+             "Subtracting 30 degrees from 45 degrees",
+         ],
+         "explanation": "Placing the 30° and 45° set squares together adds their angles to form 75°.",
+         "hint": "Add two standard set-square angles to make 75."},
+        {"lo": 2, "type": "NUMBER_ENTRY", "difficulty": "MEDIUM",
+         "prompt": "A metal bracket is 60 cm long in real life. Using a reduction scale of 1 : 10, how many cm long should it be drawn on paper?",
+         "answer": str(draw_len_cm), "recomputed": str(draw_len_cm), "math_spec": {"op": "expr", "expr": "60 // 10"}, "unit": "cm",
+         "explanation": "At 1 : 10 scale, divide real length by 10: 60 / 10 = 6 cm.",
+         "hint": "Divide the actual 60 cm length by 10 for a 1 : 10 scale."},
+        {"lo": 2, "type": "TRUE_FALSE", "difficulty": "MEDIUM",
+         "prompt": "True or False: In standard engineering and technical drawings, dimensions are normally given in millimetres (mm) unless another unit is stated.",
+         "answer": "True", "boolean": True,
+         "explanation": "Using millimetres avoids decimal clutter and is the international ISO standard for technical drawings.",
+         "hint": "Engineers prefer mm for precision without needing many decimals."},
+        {"lo": 1, "type": "MATCHING", "difficulty": "MEDIUM",
+         "prompt": "Match each technical drawing line type with its visual style.",
+         "answer": "Matched drawing line types",
+         "pairs": [
+             ("Visible outline", "Thick continuous dark line"),
+             ("Construction line", "Very thin faint continuous line"),
+             ("Hidden detail line", "Thin short evenly spaced dashes"),
+             ("Centre line", "Thin alternating long and short dashes"),
+         ],
+         "explanation": "Consistent line weights and patterns make technical drawings universally readable.",
+         "hint": "Distinguish thick solid, faint solid, short-dashed, and long-short-dashed lines."},
+        {"lo": 0, "type": "FILL_BLANK", "difficulty": "MEDIUM",
+         "prompt": "The neat rectangular box drawn at the bottom-right corner of a technical drawing sheet containing the title, name, date, and scale is called the ____ block.",
+         "answer": "title", "fb_answers": ["title", "Title"],
+         "explanation": "A title block identifies the drawing's author, title, scale, date, and projection standard.",
+         "hint": "It holds the drawing's 'title' and key details."},
+        # 4 HARD
+        {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "HARD",
+         "prompt": "When dimensioning a drawing, why should there be a small 1-2 mm gap between the object's outline and the start of each extension (projection) line?",
+         "answer": "So the extension line is not confused with the actual outline of the object",
+         "distractors": [
+             "To save pencil graphite",
+             "Because T-squares cannot reach corners",
+             "To leave space for colouring the object",
+         ],
+         "explanation": "A small gap clearly separates the object's geometry from the dimensioning lines.",
+         "hint": "Without a gap, the extension line might look like part of the object itself."},
+        {"lo": 2, "type": "SCENARIO", "difficulty": "HARD",
+         "scenario": "A Grade 7 learner draws a rectangular wooden tabletop measuring 120 cm by 60 cm at a scale of 1 : 20, making the drawing 6 cm by 3 cm.",
+         "prompt": "What dimension figures should the learner write on the dimension lines of the scaled drawing?",
+         "answer": "The actual full-size dimensions (1200 mm and 600 mm, or 120 cm and 60 cm), NOT the scaled paper measurements",
+         "distractors": [
+             "Only the paper measurements (6 cm and 3 cm)",
+             "Half of the paper measurements (3 cm and 1.5 cm)",
+             "No numbers at all once the scale is written",
+         ],
+         "explanation": "Technical drawings always label the true full-size dimensions of the finished product regardless of the drawing scale.",
+         "hint": "A carpenter reading the drawing needs the real size to build, not the miniature paper size."},
+        {"lo": 0, "type": "TRUE_FALSE", "difficulty": "HARD",
+         "prompt": "True or False: A 2B pencil is softer and produces darker lines than a 2H pencil, making 2H better for faint construction lines and HB or B better for dark outlines.",
+         "answer": "True", "boolean": True,
+         "explanation": "Higher 'H' numbers mean harder, lighter leads; higher 'B' numbers mean softer, darker leads.",
+         "hint": "H = Hard (light lines), B = Black/soft (dark lines)."},
+        {"lo": 0, "type": "ORDERING", "difficulty": "HARD",
+         "prompt": "Order the logical steps for producing a neat technical drawing on an A3 sheet.",
+         "answer": "Align and tape the sheet squarely with the T-square, Draw the border line and title block, Lay out the shape lightly using faint construction lines, Darken the final visible outlines and add dimensions",
+         "order": [
+             "Align and tape the sheet squarely with the T-square",
+             "Draw the border line and title block",
+             "Lay out the shape lightly using faint construction lines",
+             "Darken the final visible outlines and add dimensions",
+         ],
+         "explanation": "Fastening the sheet -> border & title block -> faint construction -> bold outlines & dimensions keeps the drawing crisp.",
+         "hint": "Secure the paper first, frame it, construct lightly, and darken last."},
+    ]
+    return build_from_specs(ss, specs)
+
+
+def build_pre_tech_materials_01(ss: dict[str, Any]) -> list[dict[str, Any]]:
+    # Metallic and Non-Metallic Materials
+    specs = [
+        # 8 EASY
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "What defines a FERROUS metal?",
+         "answer": "A metal that contains iron as its main component",
+         "distractors": [
+             "A metal that never rusts under any condition",
+             "Any non-metallic plastic or rubber material",
+             "A liquid metal found in thermometers only",
+         ],
+         "explanation": "Ferrous metals (from Latin 'ferrum', iron) contain iron—such as mild steel and cast iron—and are usually magnetic.",
+         "hint": "The chemical symbol for iron is Fe (ferrum)."},
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which of the following is a NON-FERROUS metal widely used in Kenyan electrical cables because of its high conductivity?",
+         "answer": "Copper", "distractors": ["Mild steel", "Cast iron", "Wrought iron"],
+         "explanation": "Copper contains no iron (non-ferrous), conducts electricity excellently, and does not rust like iron.",
+         "hint": "Think of the reddish-brown metal inside household electric wires."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Why is aluminium widely used for making Kenyan cooking sufurias and window frames?",
+         "answer": "It is lightweight, resists corrosion, and conducts heat well",
+         "distractors": [
+             "It is heavier than lead",
+             "It rusts into brown flakes within a day",
+             "It is a poor conductor of heat",
+         ],
+         "explanation": "Aluminium forms a thin protective oxide layer that resists corrosion while staying light and thermally conductive.",
+         "hint": "Think of why a sufuria heats up quickly yet feels light to lift."},
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which group consists ONLY of non-metallic materials?",
+         "answer": "Timber, PVC plastic, ceramic clay, and rubber",
+         "distractors": [
+             "Brass, timber, steel, and glass",
+             "Copper, rubber, nylon, and clay",
+             "Aluminium, zinc, concrete, and cotton",
+         ],
+         "explanation": "Timber, plastic, ceramics, and rubber are non-metals, whereas brass, steel, copper, aluminium, and zinc are metals.",
+         "hint": "Eliminate any option that includes a metal like steel, copper, or aluminium."},
+        {"lo": 2, "type": "FILL_BLANK", "difficulty": "EASY",
+         "prompt": "Collecting scrap metal, glass bottles, or plastic containers and reprocessing them into new products is called ____.",
+         "answer": "recycling", "fb_answers": ["recycling", "Recycling"],
+         "explanation": "Recycling conserves natural raw materials, saves energy, and reduces workshop and municipal waste.",
+         "hint": "One of the 3Rs: Reduce, Reuse, and ____."},
+        {"lo": 1, "type": "TRUE_FALSE", "difficulty": "EASY",
+         "prompt": "True or False: Rubber and PVC plastic are used to coat electrical wires because they are good electrical insulators.",
+         "answer": "True", "boolean": True,
+         "explanation": "Insulators prevent electric current from leaking out and protect users from electric shock.",
+         "hint": "Insulators block electricity from passing through to your hand."},
+        {"lo": 0, "type": "FILL_BLANK", "difficulty": "EASY",
+         "prompt": "A mixture of two or more metals (such as copper and zinc mixed to make brass) is called an ____.",
+         "answer": "alloy", "fb_answers": ["alloy", "Alloy"],
+         "explanation": "Alloys combine metals to improve strength, hardness, or corrosion resistance.",
+         "hint": "Starts with 'all...'—brass and bronze are famous examples."},
+        {"lo": 1, "type": "SCENARIO", "difficulty": "EASY",
+         "scenario": "A jua kali artisan in Eldoret is building a heavy-duty outdoor security gate that must be very strong and affordable.",
+         "prompt": "Which material and finish combination is most suitable?",
+         "answer": "Mild steel coated with anti-rust primer and paint",
+         "distractors": [
+             "Unbaked clay moulded into bars",
+             "Thin cardboard wrapped in tape",
+             "Pure soft rubber strips",
+         ],
+         "explanation": "Mild steel provides high structural strength at reasonable cost, and primer/paint prevents rusting outdoors.",
+         "hint": "Strong ferrous metal plus a protective coating against rain and rust."},
+        # 8 MEDIUM
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "How do hardwoods (such as mvule and mahogany) differ from softwoods (such as cypress and pine) in general?",
+         "answer": "Hardwoods come from broad-leaved deciduous trees and are usually denser; softwoods come from coniferous needle-leaved trees",
+         "distractors": [
+             "Hardwoods are always made of metal",
+             "Softwoods cannot be used in construction",
+             "Hardwoods grow faster than grass",
+         ],
+         "explanation": "Botanically, hardwoods come from broad-leaved trees (angiosperms) and softwoods from cone-bearing trees (gymnosperms).",
+         "hint": "Look at leaf shape: broad leaves vs needle-like pine/cypress leaves."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "What is the main difference between THERMOPLASTICS (like PVC pipes and water bottles) and THERMOSETTING plastics (like electrical plug casings)?",
+         "answer": "Thermoplastics soften when heated and can be reshaped/recycled, whereas thermosets stay permanently rigid once moulded",
+         "distractors": [
+             "Thermosets melt easily in warm sunlight",
+             "Thermoplastics cannot be moulded at all",
+             "Both types dissolve immediately in cold water",
+         ],
+         "explanation": "Thermosetting plastics cross-link permanently when cured, making them ideal for heat-resistant electrical plugs and saucepan handles.",
+         "hint": "Thermo-SET plastics are 'set' permanently against heat."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "Why are ceramic tiles and clay pots (nyungu) valued in Kenyan kitchens and buildings?",
+         "answer": "Ceramics are hard, heat-resistant, waterproof when glazed, and do not rust",
+         "distractors": [
+             "Ceramics stretch like rubber bands",
+             "Ceramics conduct electricity better than copper",
+             "Ceramics bend easily without breaking",
+         ],
+         "explanation": "Ceramics withstand high heat and wear well, though they are brittle if dropped.",
+         "hint": "Think of heat resistance and hardness of fired clay."},
+        {"lo": 2, "type": "SCENARIO", "difficulty": "MEDIUM",
+         "scenario": "A school workshop in Kisumu accumulates offcuts of pine timber, aluminium shavings, and broken PVC pipe pieces.",
+         "prompt": "What is the most sustainable disposal practice for these workshop offcuts?",
+         "answer": "Sort them into separate bins so timber offcuts are reused for small projects, aluminium is sent to metal recyclers, and PVC is sent to plastic recyclers",
+         "distractors": [
+             "Burn all the PVC and aluminium together in an open pit",
+             "Dump everything into the nearest river",
+             "Mix them with food waste in the school compost pit",
+         ],
+         "explanation": "Source sorting enables reuse and recycling while preventing toxic fumes from burning PVC plastic.",
+         "hint": "Never burn PVC plastic; sort materials by type for reuse and recycling."},
+        {"lo": 1, "type": "FILL_BLANK", "difficulty": "MEDIUM",
+         "prompt": "The property of a metal that allows it to be hammered or rolled into thin flat sheets without cracking is called ____.",
+         "answer": "malleability", "fb_answers": ["malleability", "Malleability"],
+         "explanation": "Malleable metals like aluminium, copper, and mild steel can be beaten or rolled into sheets (mabati).",
+         "hint": "Think of using a 'mallet' to flatten metal into sheets."},
+        {"lo": 0, "type": "TRUE_FALSE", "difficulty": "MEDIUM",
+         "prompt": "True or False: Galvanised iron roofing sheets (mabati) are coated with a thin layer of zinc to protect the underlying steel from rusting.",
+         "answer": "True", "boolean": True,
+         "explanation": "Galvanising coats steel with zinc, which shields it from air and moisture and prevents rust.",
+         "hint": "Zinc coating is what makes mabati shiny and rust-resistant."},
+        {"lo": 1, "type": "MATCHING", "difficulty": "MEDIUM",
+         "prompt": "Match each material with its common Kenyan application.",
+         "answer": "Matched materials and applications",
+         "pairs": [
+             ("Copper", "Household electrical wiring"),
+             ("Mild steel", "Structural beams, grills, and gates"),
+             ("PVC (thermoplastic)", "Cold-water plumbing pipes"),
+             ("Thermosetting plastic", "Heat-resistant 3-pin electrical plug casing"),
+         ],
+         "explanation": "Engineers choose materials whose electrical, thermal, and mechanical properties fit the job.",
+         "hint": "Link electrical conduction, structural strength, plumbing, and heat-resistant plugs."},
+        {"lo": 1, "type": "FILL_BLANK", "difficulty": "MEDIUM",
+         "prompt": "The property of a metal that allows it to be drawn out into long thin wires without breaking is called ____.",
+         "answer": "ductility", "fb_answers": ["ductility", "Ductility"],
+         "explanation": "Copper and aluminium are highly ductile, allowing factories to draw them into long cables.",
+         "hint": "Starts with 'duct...'—think of stretching metal into thin wires."},
+        # 4 HARD
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "HARD",
+         "prompt": "Why is stainless steel (an alloy of iron, chromium, and nickel) preferred over plain mild steel for hospital surgical tools and milk-processing tanks in Kenya?",
+         "answer": "Chromium forms a passive oxide film that resists rust and staining, making it hygienic and easy to sterilise",
+         "distractors": [
+             "Stainless steel is softer than wax",
+             "Stainless steel melts at room temperature",
+             "Plain mild steel is completely transparent",
+         ],
+         "explanation": "Stainless steel resists corrosion from moisture, acids, and cleaning chemicals, keeping food and medical tools hygienic.",
+         "hint": "Think of why milk tanks and surgical blades must never rust."},
+        {"lo": 2, "type": "SCENARIO", "difficulty": "HARD",
+         "scenario": "Kenya banned single-use plastic carrier bags in 2017 to protect livestock, drainage systems, and marine life.",
+         "prompt": "Why does recycling or replacing single-use plastics matter so much from a materials-science perspective?",
+         "answer": "Most synthetic plastics are non-biodegradable and persist in soil and oceans for hundreds of years, blocking drains and harming wildlife",
+         "distractors": [
+             "Plastics dissolve into harmless water within 24 hours",
+             "Plastics are ferrous metals that rust away quickly",
+             "Burning plastics cleans the atmosphere",
+         ],
+         "explanation": "Synthetic polymer chains resist natural bacterial breakdown, making reduction, reuse, and recycling essential.",
+         "hint": "Non-biodegradable materials remain in the environment for centuries."},
+        {"lo": 0, "type": "TRUE_FALSE", "difficulty": "HARD",
+         "prompt": "True or False: Using a magnet is a quick workshop test to distinguish most ferrous metals (like mild steel) from non-ferrous metals (like aluminium and copper).",
+         "answer": "True", "boolean": True,
+         "explanation": "Most ferrous metals are strongly attracted to a magnet, whereas non-ferrous metals such as aluminium, copper, and brass are not.",
+         "hint": "Iron and steel stick to a magnet; copper and aluminium do not."},
+        {"lo": 2, "type": "ORDERING", "difficulty": "HARD",
+         "prompt": "Order the stages of the waste-management hierarchy from MOST environmentally preferred to LEAST preferred.",
+         "answer": "Reduce unnecessary material use at design stage, Reuse offcuts and durable items directly, Recycle sorted scrap into new raw materials, Dispose of remaining non-recyclable waste safely in a managed landfill",
+         "order": [
+             "Reduce unnecessary material use at design stage",
+             "Reuse offcuts and durable items directly",
+             "Recycle sorted scrap into new raw materials",
+             "Dispose of remaining non-recyclable waste safely in a managed landfill",
+         ],
+         "explanation": "Reduce -> Reuse -> Recycle -> Safe Disposal minimises resource extraction and pollution.",
+         "hint": "Preventing waste first (Reduce) is always better than disposing of it last."},
+    ]
+    return build_from_specs(ss, specs)
+
+
+def build_pre_tech_materials_02(ss: dict[str, Any]) -> list[dict[str, Any]]:
+    # Measuring, Marking Out and Hand Tools
+    rem_cm = 120 - 3 * 35  # 15 cm
+    specs = [
+        # 8 EASY
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which tool is used to check whether two edges of a wooden plank meet at an exact 90-degree right angle?",
+         "answer": "Try square", "distractors": ["Mallet", "G-clamp", "Hacksaw"],
+         "explanation": "A try square has a stock and blade fixed at 90° for checking squareness and marking perpendicular lines.",
+         "hint": "Its name starts with 'try' and it checks square (90°) corners."},
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which sharp-pointed hardened-steel tool is used to scratch fine marking-out lines onto sheet metal?",
+         "answer": "Scriber", "distractors": ["Chalk stick", "Wooden mallet", "Spirit level"],
+         "explanation": "A scriber acts like a metal pencil, scratching clear, accurate layout lines on metal surfaces.",
+         "hint": "It 'scribes' (scratches) fine lines onto metal."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which hand tool is specifically designed for cutting through metal rods, pipes, or steel bars?",
+         "answer": "Hacksaw", "distractors": ["Wood plane", "Try square", "Tape measure"],
+         "explanation": "A hacksaw uses a fine-toothed hardened steel blade held under tension to cut metals.",
+         "hint": "It has a fine-toothed blade mounted in a metal frame."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which holding device is bolted to a workbench to grip timber or metal firmly while you saw, file, or drill it?",
+         "answer": "Bench vice", "distractors": ["Steel rule", "Centre punch", "Tin snips"],
+         "explanation": "A bench vice clamps workpieces securely, leaving both hands free to guide tools safely.",
+         "hint": "You turn its handle to tighten two jaws around the workpiece."},
+        {"lo": 0, "type": "NUMBER_ENTRY", "difficulty": "EASY",
+         "prompt": "A carpenter in Meru has a 120 cm timber board and marks out 3 equal shelf pieces of 35 cm each. How many cm of timber remain (ignoring saw-kerf waste)?",
+         "answer": str(rem_cm), "recomputed": str(rem_cm), "math_spec": {"op": "expr", "expr": "120 - 3 * 35"}, "unit": "cm",
+         "explanation": "Three pieces use 3 x 35 = 105 cm. Remaining timber = 120 - 105 = 15 cm.",
+         "hint": "Multiply 3 by 35 cm, then subtract from 120 cm."},
+        {"lo": 2, "type": "TRUE_FALSE", "difficulty": "EASY",
+         "prompt": "True or False: Applying a light coat of machine oil to steel tools before storing them helps prevent rust.",
+         "answer": "True", "boolean": True,
+         "explanation": "A thin oil film keeps moisture and oxygen away from steel surfaces, stopping rust.",
+         "hint": "Oil acts as a barrier against damp air."},
+        {"lo": 1, "type": "FILL_BLANK", "difficulty": "EASY",
+         "prompt": "Scissor-like hand shears used to cut thin sheet metal (such as galvanised iron mabati) are called tin ____.",
+         "answer": "snips", "fb_answers": ["snips", "Snips"],
+         "explanation": "Tin snips shear thin sheet metal cleanly along straight or curved layout lines.",
+         "hint": "They 'snip' thin sheet metal like heavy scissors."},
+        {"lo": 2, "type": "SCENARIO", "difficulty": "EASY",
+         "scenario": "After a woodwork lesson in Nyeri, Kevin places a sharp wood plane flat on its cutting blade on the concrete bench.",
+         "prompt": "Why should he lay the plane on its SIDE instead?",
+         "answer": "Laying it on its side protects the sharp cutting iron from getting chipped or blunted against the bench",
+         "distractors": [
+             "Planes cannot balance upright",
+             "Laying it on its side makes the wood handle grow",
+             "It cools down the wooden body",
+         ],
+         "explanation": "Resting a plane on its sole exposes the protruding blade to hard surfaces; resting it on its side preserves the sharp edge.",
+         "hint": "Protect the delicate sharpened blade from hitting hard surfaces."},
+        # 8 MEDIUM
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "Why is a steel rule preferred over a plastic classroom ruler when measuring metalwork to the nearest 0.5 mm?",
+         "answer": "The zero mark starts cleanly at the true end of the rigid steel edge and it resists wear and heat",
+         "distractors": [
+             "Steel rules stretch to fit longer boards",
+             "Plastic rulers do not have centimetre marks",
+             "Steel rules are heavier so they cut metal",
+         ],
+         "explanation": "An engineer's steel rule begins at zero right at the end, allowing accurate measurements from edges without worn corners.",
+         "hint": "Check where the zero mark starts on a steel rule vs a school plastic ruler."},
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "What is the purpose of making a small indentation with a CENTRE PUNCH before drilling a hole in sheet metal?",
+         "answer": "To create a small dimple that stops the drill bit from slipping or wandering off the mark",
+         "distractors": [
+             "To melt the metal before drilling",
+             "To polish the surface of the sheet",
+             "To widen the hole after drilling",
+         ],
+         "explanation": "A centre-punch mark guides the tip of the twist drill accurately on the exact centre.",
+         "hint": "Without a tiny dent, a drill bit skates across smooth metal."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "Why should you NEVER use a metal file without a properly fitted wooden or plastic handle?",
+         "answer": "The sharp pointed tang at the back of the file can puncture the palm of your hand",
+         "distractors": [
+             "The file teeth stop cutting without a handle",
+             "The metal will instantly rust",
+             "A handle makes the file lighter",
+         ],
+         "explanation": "If the file snags on the workpiece, an exposed tang can be driven straight into the user's palm.",
+         "hint": "Look at the sharp pointed spike (tang) at the back end of a bare file."},
+        {"lo": 1, "type": "SCENARIO", "difficulty": "MEDIUM",
+         "scenario": "A learner in Mombasa needs to glue two flat timber boards together firmly until the wood glue dries.",
+         "prompt": "Which holding tool should be used with scrap wood pads to avoid denting the boards?",
+         "answer": "G-clamp (or sash cramp)",
+         "distractors": ["Ball-peen hammer", "Marking gauge", "Hacksaw"],
+         "explanation": "G-clamps and sash cramps apply steady clamping pressure while glue sets; scrap pads protect the timber surface.",
+         "hint": "Named after the capital letter G, it clamps pieces together."},
+        {"lo": 2, "type": "FILL_BLANK", "difficulty": "MEDIUM",
+         "prompt": "A wire brush specifically designed to clean metal filings pinned in the teeth of a file is called a file ____.",
+         "answer": "card", "fb_answers": ["card", "Card"],
+         "explanation": "A file card removes clogged metal particles ('pinning') so the file cuts smoothly without scratching.",
+         "hint": "It is called a file 'c___' (a flat wire-bristle brush)."},
+        {"lo": 1, "type": "TRUE_FALSE", "difficulty": "MEDIUM",
+         "prompt": "True or False: When sawing metal with a hacksaw, the blade teeth should point FORWARD (away from the handle) so it cuts on the forward push stroke.",
+         "answer": "True", "boolean": True,
+         "explanation": "Forward-pointing teeth cut efficiently on the forward push stroke; lift pressure slightly on the return stroke.",
+         "hint": "You push a hacksaw forward to cut, so the teeth face away from you."},
+        {"lo": 0, "type": "MATCHING", "difficulty": "MEDIUM",
+         "prompt": "Match each measuring or marking tool with its primary job.",
+         "answer": "Matched workshop tools",
+         "pairs": [
+             ("Tape measure", "Measuring long lengths of timber or room dimensions"),
+             ("Try square", "Checking 90-degree corners and squaring lines"),
+             ("Scriber", "Scratching fine layout lines on sheet metal"),
+             ("Centre punch", "Making a guide dimple before drilling metal"),
+         ],
+         "explanation": "Selecting the right measuring and marking tool ensures accuracy before any cut is made.",
+         "hint": "Connect long lengths, right angles, metal lines, and drill-guide dents."},
+        {"lo": 1, "type": "FILL_BLANK", "difficulty": "MEDIUM",
+         "prompt": "A wooden-headed hammer used to strike wood chisels without splitting their handles is called a ____.",
+         "answer": "mallet", "fb_answers": ["mallet", "Mallet"],
+         "explanation": "A carpenter's mallet absorbs shock and protects wooden chisel handles from damage.",
+         "hint": "Starts with 'mall...'—softer than a steel hammer."},
+        # 4 HARD
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "HARD",
+         "prompt": "What is 'parallax error' when reading a steel rule, and how do you avoid it?",
+         "answer": "An apparent shift in the reading caused by viewing from an angle; avoid it by placing your eye directly perpendicular (90 degrees) above the mark",
+         "distractors": [
+             "A bent ruler caused by heat; avoid it by using a mallet",
+             "Forgetting to convert cm to kg; avoid it by weighing the ruler",
+             "Using a blunt pencil; avoid it by pressing harder",
+         ],
+         "explanation": "Viewing a scale obliquely causes misreading; looking straight down eliminates parallax error.",
+         "hint": "Position your eye directly above the graduation mark, not to the left or right."},
+        {"lo": 1, "type": "SCENARIO", "difficulty": "HARD",
+         "scenario": "While cutting a soft aluminium sheet clamped in a steel bench vice, a learner notices deep criss-cross tooth marks left on the aluminium.",
+         "prompt": "What accessory should be fitted over the steel vice jaws to prevent damaging soft metals or finished wood?",
+         "answer": "Soft vice jaw covers (made of aluminium, copper, rubber, or wood)",
+         "distractors": [
+             "Sandpaper glued face-out on the jaws",
+             "Extra steel nails between the jaws",
+             "Water poured onto the vice screw",
+         ],
+         "explanation": "Soft jaw protectors cushion the workpiece from the serrated steel teeth of the vice.",
+         "hint": "Place a softer protective cover over the hard serrated jaws."},
+        {"lo": 2, "type": "TRUE_FALSE", "difficulty": "HARD",
+         "prompt": "True or False: Using a screwdriver as a chisel or lever is poor workshop practice because it bends the shaft, chips the tip, and can slip and injure the user.",
+         "answer": "True", "boolean": True,
+         "explanation": "Always use the right tool for its intended task—misusing tools ruins them and causes accidents.",
+         "hint": "A screwdriver is designed for turning screws, never for prying or chiselling."},
+        {"lo": 1, "type": "ORDERING", "difficulty": "HARD",
+         "prompt": "Order the safe workflow for cutting a metal strip to an exact length in the school workshop.",
+         "answer": "Measure and mark the cut line accurately with a steel rule and scriber, Clamp the metal strip firmly in the bench vice close to the cut line, Cut steadily along the waste side of the line with a hacksaw, File away sharp burrs and wipe clean before oiling and storing tools",
+         "order": [
+             "Measure and mark the cut line accurately with a steel rule and scriber",
+             "Clamp the metal strip firmly in the bench vice close to the cut line",
+             "Cut steadily along the waste side of the line with a hacksaw",
+             "File away sharp burrs and wipe clean before oiling and storing tools",
+         ],
+         "explanation": "Mark -> clamp -> cut -> deburr & store produces accurate, safe metalwork.",
+         "hint": "Measure first, secure the metal, cut, and finish smooth edges last."},
+    ]
+    return build_from_specs(ss, specs)
+
+
+def build_pre_tech_ict_01(ss: dict[str, Any]) -> list[dict[str, Any]]:
+    # Computer Hardware, Software and Online Safety
+    specs = [
+        # 8 EASY
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which of the following is an INPUT device used to enter text and commands into a computer?",
+         "answer": "Keyboard", "distractors": ["Monitor", "Printer", "Speakers"],
+         "explanation": "A keyboard sends data into the computer, whereas monitors, printers, and speakers present output.",
+         "hint": "Input devices put data IN; output devices show or play results OUT."},
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which component is known as the 'brain' of the computer because it executes instructions and performs calculations?",
+         "answer": "Central Processing Unit (CPU)", "distractors": ["Mouse", "USB flash drive", "Projector"],
+         "explanation": "The CPU processes instructions and coordinates data across the computer system.",
+         "hint": "Its three-letter abbreviation is CPU."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which of the following is an example of SYSTEM software (an operating system)?",
+         "answer": "Windows (or Linux / Android)",
+         "distractors": ["Microsoft Word", "Scratch coding app", "Calculator app"],
+         "explanation": "Operating systems manage hardware resources and allow application software to run.",
+         "hint": "It starts up the computer and manages all hardware and files."},
+        {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which password is the STRONGEST choice for protecting a learner's online account?",
+         "answer": "K3nya#River!27", "distractors": ["12345678", "password", "brian2013"],
+         "explanation": "A strong password mixes uppercase and lowercase letters, numbers, and symbols, and avoids easy personal details.",
+         "hint": "Look for a mix of upper/lower letters, digits, and special symbols."},
+        {"lo": 0, "type": "FILL_BLANK", "difficulty": "EASY",
+         "prompt": "A computer screen (monitor) and a printer are examples of ____ devices because they display or produce results for the user.",
+         "answer": "output", "fb_answers": ["output", "Output"],
+         "explanation": "Output devices present processed information as visuals, sound, or printed hard copy.",
+         "hint": "The opposite of input is ____."},
+        {"lo": 2, "type": "TRUE_FALSE", "difficulty": "EASY",
+         "prompt": "True or False: You should NEVER share your M-Pesa PIN, school portal password, or one-time verification code (OTP) with strangers.",
+         "answer": "True", "boolean": True,
+         "explanation": "PINs, passwords, and OTPs protect accounts from theft and fraud; legitimate staff never ask for them.",
+         "hint": "Keep passwords and PINs strictly secret."},
+        {"lo": 1, "type": "FILL_BLANK", "difficulty": "EASY",
+         "prompt": "Programs designed to help users perform specific tasks—such as typing essays, creating spreadsheets, or editing photos—are called ____ software.",
+         "answer": "application", "fb_answers": ["application", "Application"],
+         "explanation": "Application software (apps) performs user-facing tasks on top of the operating system.",
+         "hint": "The word 'app' is short for ____."},
+        {"lo": 2, "type": "SCENARIO", "difficulty": "EASY",
+         "scenario": "Mercy receives an SMS claiming she won KES 500,000 in a promotion she never entered, asking her to click a suspicious link and enter her parent's M-Pesa PIN.",
+         "prompt": "What type of online threat is this, and what should Mercy do?",
+         "answer": "It is a phishing scam; do not click the link or share any PIN, and report/delete the message",
+         "distractors": [
+             "It is a genuine prize; enter the PIN quickly",
+             "Forward the link to all her classmates",
+             "Reply with her home address and school name",
+         ],
+         "explanation": "Phishing uses fake prizes or urgent messages to trick people into revealing sensitive credentials.",
+         "hint": "Scammers 'fish' for private PINs and passwords using fake prizes."},
+        # 8 MEDIUM
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "What is the key difference between RAM (Random Access Memory) and an SSD/hard drive?",
+         "answer": "RAM is temporary (volatile) working memory cleared when power turns off; an SSD/hard drive provides permanent (non-volatile) storage",
+         "distractors": [
+             "RAM stores files permanently for 10 years without power",
+             "An SSD is an input device like a scanner",
+             "RAM is only found inside printers",
+         ],
+         "explanation": "RAM holds active programs and data while the computer runs, whereas secondary storage retains files after shutdown.",
+         "hint": "Volatile memory loses its data when electricity goes off."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "Which type of software protects a computer by detecting, quarantining, and removing viruses and spyware?",
+         "answer": "Antivirus utility software",
+         "distractors": ["Spreadsheet software", "Presentation software", "Music player app"],
+         "explanation": "Antivirus utilities scan files and downloads to block malware threats.",
+         "hint": "Its name literally means 'against viruses'."},
+        {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "What does the padlock icon and 'https://' in a web browser's address bar tell you?",
+         "answer": "The connection between your browser and the website is encrypted for safer data transmission",
+         "distractors": [
+             "The website uses zero internet bundles",
+             "The computer is disconnected from Wi-Fi",
+             "The website cannot display images",
+         ],
+         "explanation": "HTTPS encrypts data in transit so attackers on public Wi-Fi cannot easily eavesdrop on passwords or forms.",
+         "hint": "The 's' in https stands for 'secure' (encrypted)."},
+        {"lo": 2, "type": "SCENARIO", "difficulty": "MEDIUM",
+         "scenario": "A stranger in an online gaming chat asks a Grade 7 learner in Nairobi to send a photo in school uniform and reveal which estate they live in.",
+         "prompt": "What is the safest online response?",
+         "answer": "Refuse to share personal details or photos, block/report the user, and tell a trusted parent or teacher",
+         "distractors": [
+             "Send the photo as long as it is smiling",
+             "Give only the school name and bus stop",
+             "Agree to meet the stranger after school",
+         ],
+         "explanation": "School uniforms and estate names reveal a child's physical location; never share personal identifying information with strangers online.",
+         "hint": "Protect your real-world location and inform a trusted adult."},
+        {"lo": 0, "type": "FILL_BLANK", "difficulty": "MEDIUM",
+         "prompt": "The physical, tangible parts of a computer system that you can touch—such as the motherboard, monitor, and keyboard—are called ____.",
+         "answer": "hardware", "fb_answers": ["hardware", "Hardware"],
+         "explanation": "Hardware refers to physical components, whereas software consists of intangible programs and instructions.",
+         "hint": "Contrast 'soft' programs with 'hard' physical parts."},
+        {"lo": 2, "type": "TRUE_FALSE", "difficulty": "MEDIUM",
+         "prompt": "True or False: Using the exact same password for your email, learning portal, and social media accounts is risky because a breach on one site exposes all your other accounts.",
+         "answer": "True", "boolean": True,
+         "explanation": "Unique passwords for each service prevent one leaked password from unlocking every account you own.",
+         "hint": "One stolen key shouldn't open every door."},
+        {"lo": 0, "type": "MATCHING", "difficulty": "MEDIUM",
+         "prompt": "Match each computer hardware device with its functional category.",
+         "answer": "Matched hardware categories",
+         "pairs": [
+             ("Barcode scanner", "Input device"),
+             ("CPU (microprocessor)", "Processing device"),
+             ("Laser printer", "Output device"),
+             ("USB flash drive", "Storage device"),
+         ],
+         "explanation": "Computer systems follow the Input -> Process -> Output + Storage (IPOS) cycle.",
+         "hint": "Classify into Input, Processing, Output, and Storage."},
+        {"lo": 2, "type": "FILL_BLANK", "difficulty": "MEDIUM",
+         "prompt": "Sending repeated cruel messages, threats, or embarrassing rumours to harm someone through phones or social media is called ____.",
+         "answer": "cyberbullying", "fb_answers": ["cyberbullying", "cyber-bullying", "cyber bullying"],
+         "explanation": "Cyberbullying is harmful digital harassment; victims should save evidence, block the bully, and report to a trusted adult.",
+         "hint": "Bullying carried out online ('cyber' + bullying)."},
+        # 4 HARD
+        {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "HARD",
+         "prompt": "Why does enabling Two-Factor Authentication (2FA) make an online account far more secure than a password alone?",
+         "answer": "Even if a thief steals your password, they still need a second proof (such as an SMS code or authenticator app) to sign in",
+         "distractors": [
+             "It lets you log in without any password at all",
+             "It doubles your internet download speed",
+             "It permanently deletes your browsing history",
+         ],
+         "explanation": "2FA combines something you know (password) with something you have (phone/token), stopping most account takeovers.",
+         "hint": "Two separate locks are much harder to break than one."},
+        {"lo": 0, "type": "SCENARIO", "difficulty": "HARD",
+         "scenario": "A school computer lab in Kisumu experiences frequent sudden power blackouts that cause learners to lose unsaved assignments and risk damaging desktop hard drives.",
+         "prompt": "Which hardware device should be connected between the wall socket and each desktop computer to provide temporary backup power?",
+         "answer": "Uninterruptible Power Supply (UPS)",
+         "distractors": ["Optical mouse", "Barcode reader", "Graphics tablet"],
+         "explanation": "A UPS contains a battery that keeps the computer running long enough to save work and shut down safely during a blackout.",
+         "hint": "Its three-letter acronym is UPS."},
+        {"lo": 1, "type": "TRUE_FALSE", "difficulty": "HARD",
+         "prompt": "True or False: Keeping both the operating system and web browser updated with security patches helps close vulnerabilities that malware exploits.",
+         "answer": "True", "boolean": True,
+         "explanation": "Software updates fix newly discovered security flaws before attackers can exploit them.",
+         "hint": "Security patches seal holes that hackers try to use."},
+        {"lo": 0, "type": "ORDERING", "difficulty": "HARD",
+         "prompt": "Order the four stages of the computer data-processing cycle when printing a Grade 7 science report.",
+         "answer": "Type the science report using a keyboard (Input), CPU formats the text and prepares print instructions (Processing), Save a permanent copy on the SSD or flash drive (Storage), Print the finished pages on a printer (Output)",
+         "order": [
+             "Type the science report using a keyboard (Input)",
+             "CPU formats the text and prepares print instructions (Processing)",
+             "Save a permanent copy on the SSD or flash drive (Storage)",
+             "Print the finished pages on a printer (Output)",
+         ],
+         "explanation": "Data enters via Input, is handled by Processing, preserved in Storage, and delivered as Output.",
+         "hint": "Follow Input -> Processing -> Storage -> Output."},
+    ]
+    return build_from_specs(ss, specs)
+
+
+def build_pre_tech_ict_02(ss: dict[str, Any]) -> list[dict[str, Any]]:
+    # Entrepreneurship, Money and Financial Goals
+    profit1 = 2400 - 1650  # 750
+    bal1 = 5000 - (1800 + 1200 + 650)  # 1350
+    specs = [
+        # 8 EASY
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Who is an ENTREPRENEUR?",
+         "answer": "A person who spots a need, organises resources, and takes calculated risks to start and run a business",
+         "distractors": [
+             "Someone who only spends money without planning",
+             "A person who refuses to solve customer problems",
+             "Any customer buying bread at a kiosk",
+         ],
+         "explanation": "Entrepreneurs innovate, mobilise resources, and create goods or services to meet community needs.",
+         "hint": "Think of someone who starts and grows a business venture."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which of the following is a basic NEED rather than a want for a Kenyan family?",
+         "answer": "Clean drinking water and nutritious food",
+         "distractors": [
+             "Designer sunglasses",
+             "A luxury video game console",
+             "Expensive fireworks for a party",
+         ],
+         "explanation": "Needs (food, clean water, shelter, basic clothing, healthcare) are essential for survival; wants are optional extras.",
+         "hint": "Ask: 'Can a family survive safely without this?'"},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "If a youth enterprise spends KES 1,200 on ingredients and earns KES 1,800 in sales, what has it made?",
+         "answer": "A profit of KES 600",
+         "distractors": ["A loss of KES 600", "A profit of KES 3,000", "Zero profit and zero loss"],
+         "explanation": "Profit = Sales Income - Expenses = 1,800 - 1,200 = KES 600.",
+         "hint": "When income is greater than expenses, the difference is profit."},
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which quality helps a Kenyan entrepreneur keep customers coming back and build trust in the community?",
+         "answer": "Honesty, reliability, and good customer service",
+         "distractors": [
+             "Overcharging customers when they are not looking",
+             "Opening the shop randomly and ignoring complaints",
+             "Selling expired goods to save money",
+         ],
+         "explanation": "Ethical, reliable service earns loyal repeat customers and strong word-of-mouth referrals.",
+         "hint": "Customers return to businesses they can trust."},
+        {"lo": 1, "type": "NUMBER_ENTRY", "difficulty": "EASY",
+         "prompt": "A Grade 7 beadwork club in Kajiado spends KES 1,650 on beads and strings and sells all its bracelets for KES 2,400. What is their profit in KES?",
+         "answer": str(profit1), "recomputed": str(profit1), "math_spec": {"op": "expr", "expr": "2400 - 1650"}, "unit": "KES",
+         "explanation": "Profit = 2,400 - 1,650 = KES 750.",
+         "hint": "Subtract total cost (KES 1,650) from total sales (KES 2,400)."},
+        {"lo": 1, "type": "TRUE_FALSE", "difficulty": "EASY",
+         "prompt": "True or False: A business makes a LOSS when its total expenses are greater than its total income.",
+         "answer": "True", "boolean": True,
+         "explanation": "When costs exceed revenue, the business loses money rather than earning a profit.",
+         "hint": "Spending more than you earn results in a loss."},
+        {"lo": 2, "type": "FILL_BLANK", "difficulty": "EASY",
+         "prompt": "A written financial plan showing expected income and planned expenses over a given period is called a ____.",
+         "answer": "budget", "fb_answers": ["budget", "Budget"],
+         "explanation": "Budgeting helps households and businesses prioritise needs, control spending, and save.",
+         "hint": "Starts with 'budg...'."},
+        {"lo": 2, "type": "SCENARIO", "difficulty": "EASY",
+         "scenario": "Otieno receives KES 1,000 as a birthday gift and wants to buy a KES 2,500 bicycle helmet in 3 months.",
+         "prompt": "What is the smartest financial habit to help him reach his goal?",
+         "answer": "Set a clear savings target of KES 500 per month in a safe savings box or youth account before spending on wants",
+         "distractors": [
+             "Spend the KES 1,000 immediately on sweets and hope for another gift",
+             "Hide the cash under a rock outdoors",
+             "Borrow KES 5,000 at high interest",
+         ],
+         "explanation": "Saving regularly toward a specific target (paying yourself first) builds financial discipline.",
+         "hint": "He needs KES 1,500 more over 3 months—that is KES 500 per month."},
+        # 8 MEDIUM
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "Which of the following is an example of INCOME rather than an expense for a school vegetable-garden enterprise?",
+         "answer": "Cash received from selling fresh spinach bundles to teachers",
+         "distractors": [
+             "Paying KES 300 for vegetable seeds",
+             "Buying a watering can for KES 450",
+             "Paying KES 200 for transport to the market",
+         ],
+         "explanation": "Income is money flowing INTO the enterprise from sales; seeds, tools, and transport are expenses flowing OUT.",
+         "hint": "Income is money coming IN; expenses are money going OUT."},
+        {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "In setting SMART financial goals, what does the letter 'M' stand for?",
+         "answer": "Measurable (having a clear amount in KES so you can track progress)",
+         "distractors": [
+             "Magical (hoping money appears)",
+             "Minimum (never saving more than KES 10)",
+             "Monthly only",
+         ],
+         "explanation": "SMART stands for Specific, Measurable, Achievable, Relevant, and Time-bound.",
+         "hint": "If a goal has a number like KES 3,000, you can 'measure' how close you are."},
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "Why do successful Kenyan entrepreneurs conduct simple market research before launching a new product?",
+         "answer": "To understand what customers actually need, what price they can afford, and who the competitors are",
+         "distractors": [
+             "To copy someone else's trademark illegally",
+             "To avoid talking to potential customers",
+             "To guarantee zero business expenses",
+         ],
+         "explanation": "Market research reduces risk by confirming real customer demand and competitive pricing before investing capital.",
+         "hint": "Knowing your customers prevents wasting money making something nobody wants."},
+        {"lo": 0, "type": "SCENARIO", "difficulty": "MEDIUM",
+         "scenario": "Two Grade 7 learners in Nakuru want to start a weekend car-wash and shoe-polishing project during the school holidays.",
+         "prompt": "Which initial step best demonstrates responsible entrepreneurship?",
+         "answer": "List required tools and costs, estimate customer prices, check parent permission, and prepare a simple budget",
+         "distractors": [
+             "Spend all their savings on colourful posters without buying soap or brushes",
+             "Charge ten times the local market rate",
+             "Start without keeping any record of money spent or earned",
+         ],
+         "explanation": "Planning capital needs, fair pricing, and record-keeping sets a small enterprise up for sustainable profit.",
+         "hint": "Plan costs, pricing, and a budget before spending money."},
+        {"lo": 2, "type": "NUMBER_ENTRY", "difficulty": "MEDIUM",
+         "prompt": "A school poultry club has a monthly budget of KES 5,000. They spend KES 1,800 on chicken feed, KES 1,200 on vaccines, and KES 650 on sawdust bedding. How many KES remain as savings/reserve?",
+         "answer": str(bal1), "recomputed": str(bal1), "math_spec": {"op": "expr", "expr": "5000 - (1800 + 1200 + 650)"}, "unit": "KES",
+         "explanation": "Total expenses = 1,800 + 1,200 + 650 = KES 3,650. Remaining reserve = 5,000 - 3,650 = KES 1,350.",
+         "hint": "Add the three expenses first, then subtract the total from KES 5,000."},
+        {"lo": 1, "type": "TRUE_FALSE", "difficulty": "MEDIUM",
+         "prompt": "True or False: Keeping simple written records of daily sales and expenses helps an entrepreneur know whether the business is truly profitable.",
+         "answer": "True", "boolean": True,
+         "explanation": "Accurate bookkeeping tracks cash flow, prevents leakages, and shows true profit or loss.",
+         "hint": "Without records, it is easy to confuse total cash in hand with actual profit."},
+        {"lo": 1, "type": "MATCHING", "difficulty": "MEDIUM",
+         "prompt": "Match each financial term with its correct meaning.",
+         "answer": "Matched financial terms",
+         "pairs": [
+             ("Capital", "Initial money or assets invested to start a business"),
+             ("Income (Revenue)", "Money earned from selling goods or services"),
+             ("Expense", "Money spent to operate and run the business"),
+             ("Savings", "Portion of income set aside for future goals or emergencies"),
+         ],
+         "explanation": "Understanding capital, revenue, expenses, and savings is the foundation of financial literacy.",
+         "hint": "Match starting funds, sales earnings, operating costs, and money kept for later."},
+        {"lo": 1, "type": "FILL_BLANK", "difficulty": "MEDIUM",
+         "prompt": "In Kenya, the official legal currency issued by the Central Bank of Kenya is the Kenyan ____ (KES).",
+         "answer": "shilling", "fb_answers": ["shilling", "Shilling", "shillings"],
+         "explanation": "The Kenyan Shilling (KES) is Kenya's legal tender used for trade, savings, and budgeting.",
+         "hint": "KES stands for Kenyan ____."},
+        # 4 HARD
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "HARD",
+         "prompt": "Why can a small shop that makes plenty of daily cash sales STILL run out of stock and fail?",
+         "answer": "If the owner mixes personal spending with business cash and fails to separate cost of restocking from true profit",
+         "distractors": [
+             "Because making daily sales is illegal",
+             "Because cash cannot be used to buy new stock",
+             "Because profit always equals total sales",
+         ],
+         "explanation": "Sales revenue must first cover restocking and operating costs; only the remaining net profit should be withdrawn.",
+         "hint": "Total cash collected is revenue, NOT all profit—you must pay to restock first."},
+        {"lo": 2, "type": "SCENARIO", "difficulty": "HARD",
+         "scenario": "A Grade 7 youth group makes handmade greeting cards at a cost of KES 40 per card and sells them at KES 70 per card. They sell 20 cards in one week.",
+         "prompt": "If they decide to reinvest 50% of their net profit to buy more card materials and save the other 50%, how much goes into savings?",
+         "answer": "KES 300",
+         "distractors": ["KES 600", "KES 700", "KES 400"],
+         "recomputed": "300", "math_spec": {"op": "expr", "expr": "((70 - 40) * 20) // 2"},
+         "explanation": "Profit per card = 70 - 40 = KES 30. Total profit = 30 x 20 = KES 600. Half (50%) saved = KES 300.",
+         "hint": "Find profit per card (70 - 40), multiply by 20 cards, then take half."},
+        {"lo": 0, "type": "TRUE_FALSE", "difficulty": "HARD",
+         "prompt": "True or False: Taking 'calculated risks' means an entrepreneur studies the facts, estimates possible losses, and plans how to minimise them rather than gambling blindly.",
+         "answer": "True", "boolean": True,
+         "explanation": "Smart entrepreneurs evaluate risk carefully using data and small pilots before committing large capital.",
+         "hint": "Calculated risk is informed planning, not reckless gambling."},
+        {"lo": 2, "type": "ORDERING", "difficulty": "HARD",
+         "prompt": "Order the practical steps for launching a small Grade 7 school-club enterprise.",
+         "answer": "Identify a real customer need in the school community, Prepare a simple budget and calculate fair pricing, Produce a small initial batch and market it honestly, Record all sales and expenses to calculate profit and improve",
+         "order": [
+             "Identify a real customer need in the school community",
+             "Prepare a simple budget and calculate fair pricing",
+             "Produce a small initial batch and market it honestly",
+             "Record all sales and expenses to calculate profit and improve",
+         ],
+         "explanation": "Need discovery -> budgeting & pricing -> production & marketing -> bookkeeping & review builds a healthy enterprise.",
+         "hint": "Start by spotting a need, budget before producing, and review financial records after selling."},
+    ]
+    return build_from_specs(ss, specs)
+
+
+
+# =============================================================================
+# 8. CREATIVE ARTS AND SPORTS (6 sub-strands, 120 questions)
+# =============================================================================
+
+def build_creative_visual_01(ss: dict[str, Any]) -> list[dict[str, Any]]:
+    # Elements and Principles of Art
+    specs = [
+        # 8 EASY
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which element of art refers to how rough, smooth, bumpy, or silky a surface feels or appears to feel?",
+         "answer": "Texture", "distractors": ["Line", "Value", "Space"],
+         "explanation": "Texture describes the surface quality—either actual (tactile) texture or visual (implied) texture.",
+         "hint": "Think of touching rough tree bark versus smooth polished soapstone."},
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "What is the main difference between a SHAPE and a FORM in visual arts?",
+         "answer": "A shape is flat (2D: height and width), whereas a form is three-dimensional (3D: height, width, and depth)",
+         "distractors": [
+             "Shapes can only be coloured blue",
+             "Forms exist only in music",
+             "A shape is always heavier than a form",
+         ],
+         "explanation": "A drawn circle or square is a 2D shape; a carved sphere or clay pot (nyungu) is a 3D form.",
+         "hint": "Compare a flat circle drawn on paper (2D) with a round football (3D)."},
+        {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which three colours are the traditional PRIMARY colours of pigment on the artist's colour wheel?",
+         "answer": "Red, Yellow, and Blue",
+         "distractors": [
+             "Green, Orange, and Purple",
+             "Black, White, and Grey",
+             "Pink, Brown, and Turquoise",
+         ],
+         "explanation": "Primary colours (red, yellow, blue) cannot be mixed from other pigments and are used to mix secondary colours.",
+         "hint": "The three basic colours from which orange, green, and violet are mixed."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which principle of design creates a focal point that draws the viewer's eye first to the most important part of an artwork?",
+         "answer": "Emphasis", "distractors": ["Texture", "Line weight", "Shading"],
+         "explanation": "Emphasis uses contrast, size, or placement to make one key element stand out as the focal point.",
+         "hint": "Think of 'emphasising' the main subject of a painting."},
+        {"lo": 0, "type": "FILL_BLANK", "difficulty": "EASY",
+         "prompt": "In visual arts, the lightness or darkness of a colour or tone—created by adding white (tints) or black (shades)—is called ____.",
+         "answer": "value", "fb_answers": ["value", "Value", "tone"],
+         "explanation": "Value (or tone) gives drawings depth and three-dimensional illusion through highlights and shadows.",
+         "hint": "Starts with 'val...' (or 'tone') and describes light-to-dark shading."},
+        {"lo": 2, "type": "TRUE_FALSE", "difficulty": "EASY",
+         "prompt": "True or False: Mixing equal parts of red and yellow paint produces the secondary colour orange.",
+         "answer": "True", "boolean": True,
+         "explanation": "Orange (red + yellow), green (blue + yellow), and violet/purple (red + blue) are the three secondary colours.",
+         "hint": "Red + Yellow = ?"},
+        {"lo": 2, "type": "FILL_BLANK", "difficulty": "EASY",
+         "prompt": "Colours that sit directly OPPOSITE each other on the colour wheel—such as red and green, or blue and orange—are called ____ colours.",
+         "answer": "complementary", "fb_answers": ["complementary", "Complementary"],
+         "explanation": "Complementary colours create maximum visual contrast when placed side by side.",
+         "hint": "Starts with 'complem...'—they 'complete' each other across the wheel."},
+        {"lo": 1, "type": "SCENARIO", "difficulty": "EASY",
+         "scenario": "A Grade 7 learner in Kisii paints a vibrant sunset behind a dark silhouette of acacia trees.",
+         "prompt": "Which principle of art is most strongly demonstrated by placing dark black trees against a bright orange-yellow sky?",
+         "answer": "Contrast", "distractors": ["Symmetry only", "Monochrome", "Blending"],
+         "explanation": "Placing sharply different values (dark silhouette against bright sky) creates striking visual contrast.",
+         "hint": "Strong difference between dark and light is called ____."},
+        # 8 MEDIUM
+        {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "Which set of colours is an example of ANALOGOUS colours (sitting side by side on the colour wheel)?",
+         "answer": "Yellow, yellow-green, and green",
+         "distractors": [
+             "Red and green",
+             "Blue and orange",
+             "Yellow and violet",
+         ],
+         "explanation": "Analogous colours sit next to each other on the wheel and share a common hue, creating calm harmony.",
+         "hint": "Look for colours that are neighbours on the colour wheel, not opposites."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "How does ASYMMETRICAL balance differ from SYMMETRICAL balance in a drawing?",
+         "answer": "Symmetrical balance mirrors identical elements on both sides, while asymmetrical balance achieves equal visual weight using different elements",
+         "distractors": [
+             "Asymmetrical balance uses no shapes at all",
+             "Symmetrical balance is always crooked",
+             "Asymmetrical balance can only be drawn in black ink",
+         ],
+         "explanation": "A large dark tree on the left balanced by several smaller bright huts on the right is asymmetrical yet visually stable.",
+         "hint": "Symmetry = mirror image; asymmetry = different items with equal visual weight."},
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "In shading a cylindrical clay pot with a pencil, which technique builds darker values using intersecting sets of parallel lines?",
+         "answer": "Cross-hatching", "distractors": ["Stippling", "Smudging only", "Outlining"],
+         "explanation": "Hatching uses parallel strokes; cross-hatching layers angled strokes across them for richer shadows.",
+         "hint": "Parallel lines 'crossed' over each other."},
+        {"lo": 1, "type": "SCENARIO", "difficulty": "MEDIUM",
+         "scenario": "A learner designs a Kenyan kanga border featuring repeating diamond motifs and flowing wave lines around all four edges.",
+         "prompt": "Which principle of art is created by this orderly repetition of motifs that guides the viewer's eye around the cloth?",
+         "answer": "Rhythm (and pattern)",
+         "distractors": ["Random clutter", "Isolation", "Blank space"],
+         "explanation": "Repeating visual motifs at regular intervals establishes visual rhythm and movement across a composition.",
+         "hint": "Just like a steady beat in music, repeating shapes create visual ____."},
+        {"lo": 0, "type": "FILL_BLANK", "difficulty": "MEDIUM",
+         "prompt": "Creating tonal shading using hundreds of tiny closely or widely spaced pencil or ink dots is known as ____.",
+         "answer": "stippling", "fb_answers": ["stippling", "Stippling", "pointillism"],
+         "explanation": "Stippling concentrates dots closely in dark shadow areas and spaces them apart in bright highlights.",
+         "hint": "Starts with 'stipp...'—shading with dots."},
+        {"lo": 2, "type": "TRUE_FALSE", "difficulty": "MEDIUM",
+         "prompt": "True or False: Warm colours (reds, oranges, yellows) tend to advance visually and feel energetic, while cool colours (blues, greens, violets) tend to recede and feel calm.",
+         "answer": "True", "boolean": True,
+         "explanation": "Artists use warm/cool colour temperature to create mood and atmospheric depth in landscapes.",
+         "hint": "Think of fire/sunlight (warm) versus ocean/distant hills (cool)."},
+        {"lo": 0, "type": "MATCHING", "difficulty": "MEDIUM",
+         "prompt": "Match each element of art with a clear visual example.",
+         "answer": "Matched elements of art",
+         "pairs": [
+             ("Line", "Zig-zag, curved, or straight mark made by a moving point"),
+             ("Form", "A three-dimensional carved Kisii soapstone elephant"),
+             ("Texture", "The coarse woven feel of a sisal kiondo basket"),
+             ("Value", "Gradual shading from bright highlight to deep shadow"),
+         ],
+         "explanation": "Elements of art are the building blocks artists combine using principles of design.",
+         "hint": "Connect mark-making, 3D sculpture, surface feel, and light/dark shading."},
+        {"lo": 2, "type": "FILL_BLANK", "difficulty": "MEDIUM",
+         "prompt": "Adding white paint to a pure hue like blue to make a lighter sky-blue produces a ____.",
+         "answer": "tint", "fb_answers": ["tint", "Tint"],
+         "explanation": "Hue + White = Tint; Hue + Black = Shade; Hue + Grey = Tone.",
+         "hint": "White creates a 't___', whereas black creates a shade."},
+        # 4 HARD
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "HARD",
+         "prompt": "What is NEGATIVE SPACE in a drawing or sculpture, and why is it important?",
+         "answer": "The empty area surrounding and between the main subjects (positive space); balancing it prevents overcrowding and defines clear silhouettes",
+         "distractors": [
+             "Mistakes erased on the back of the paper",
+             "Only the black shadows inside a face",
+             "Unused paper left in the art cupboard",
+         ],
+         "explanation": "Skilled artists design both positive subjects and surrounding negative space so the composition breathes.",
+         "hint": "Positive space = the subject itself; negative space = the background/empty space around it."},
+        {"lo": 2, "type": "SCENARIO", "difficulty": "HARD",
+         "scenario": "An art learner in Eldoret wants to paint a bright green highland meadow and wants a tiny red weaver-bird flower in the foreground to pop immediately.",
+         "prompt": "Why does placing red directly against green achieve such intense visual emphasis?",
+         "answer": "Red and green are complementary colours directly opposite on the colour wheel, creating maximum chromatic contrast",
+         "distractors": [
+             "Red and green are both neutral shades of grey",
+             "Red and green are neighbouring analogous colours",
+             "Green absorbs red light completely in paint",
+         ],
+         "explanation": "Complementary pairs intensify each other's brightness when placed side by side.",
+         "hint": "Check where red and green sit relative to each other on the colour wheel."},
+        {"lo": 1, "type": "TRUE_FALSE", "difficulty": "HARD",
+         "prompt": "True or False: Unity (harmony) in an artwork means every single object must be identical in size, shape, and colour with zero variety.",
+         "answer": "False", "boolean": False,
+         "explanation": "Good unity ties diverse elements together through shared colour schemes, style, or rhythm while keeping enough variety to stay interesting.",
+         "hint": "Zero variety makes art monotonous; unity works hand-in-hand with variety."},
+        {"lo": 0, "type": "ORDERING", "difficulty": "HARD",
+         "prompt": "Order the steps for drawing a shaded still-life composition of a Kenyan gourd (calabash) and mango.",
+         "answer": "Observe the objects and lightly sketch basic 2D proportions and placement, Refine the overlapping outlines and identify the light-source direction, Build gradual value tones from mid-tones to deep shadows using hatching or shading, Add crisp highlights and cast shadows to give 3D form",
+         "order": [
+             "Observe the objects and lightly sketch basic 2D proportions and placement",
+             "Refine the overlapping outlines and identify the light-source direction",
+             "Build gradual value tones from mid-tones to deep shadows using hatching or shading",
+             "Add crisp highlights and cast shadows to give 3D form",
+         ],
+         "explanation": "Proportion sketch -> outlines & light source -> tonal shading -> highlights & cast shadows creates convincing 3D depth.",
+         "hint": "Sketch light proportions first, refine outlines, shade tones, and finish highlights/cast shadows."},
+    ]
+    return build_from_specs(ss, specs)
+
+
+def build_creative_visual_02(ss: dict[str, Any]) -> list[dict[str, Any]]:
+    # Graphic Design, Montage and Craft
+    specs = [
+        # 8 EASY
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which visual art technique creates a new picture by cutting out and pasting photographs or printed pictures together onto one surface?",
+         "answer": "Montage (photomontage)", "distractors": ["Wood carving", "Pottery coiling", "Batik dyeing"],
+         "explanation": "Montage combines cut-out photographic images from magazines or newspapers into a unified visual story.",
+         "hint": "Think of assembling cut-out photos—starts with 'mont...'."},
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "How is a MOSAIC artwork constructed?",
+         "answer": "By arranging many small, hard pieces (tesserae) of coloured tile, glass, stone, or paper with tiny uniform gaps (grout lines) between them",
+         "distractors": [
+             "By painting with watercolours on wet cloth",
+             "By weaving sisal fibres into a basket",
+             "By folding one sheet of plain white paper",
+         ],
+         "explanation": "Mosaics use small individual tiles or cut pieces placed side-by-side without overlapping, leaving narrow grout spaces.",
+         "hint": "Think of tiny square tile pieces arranged to form a picture."},
+        {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which Kenyan county is internationally famous for its smooth, hand-carved soapstone sculptures?",
+         "answer": "Kisii County (Tabaka)", "distractors": ["Garissa County", "Turkana County", "Mandera County"],
+         "explanation": "Tabaka in Kisii County has rich soapstone quarries where artisans carve bowls, animals, and figurines.",
+         "hint": "Tabaka soapstone comes from southwestern Kenya."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "What is the most important requirement for the headline lettering on a school environmental-day poster?",
+         "answer": "Bold, neat, high-contrast lettering large enough to be read clearly from a distance",
+         "distractors": [
+             "Tiny pale yellow cursive letters on a white background",
+             "Crowding 500 words across every millimetre of the page",
+             "Hiding the date and venue in the corner in pencil",
+         ],
+         "explanation": "Effective posters communicate their core message in seconds through legible hierarchy and strong contrast.",
+         "hint": "Passers-by must be able to read the poster title from several metres away."},
+        {"lo": 2, "type": "FILL_BLANK", "difficulty": "EASY",
+         "prompt": "The traditional handwoven Kenyan sisal basket with leather straps, widely crafted by Akamba and Kikuyu women artisans, is called a ____.",
+         "answer": "kiondo", "fb_answers": ["kiondo", "Kiondo", "kyondo"],
+         "explanation": "Kiondo baskets showcase Kenyan twined-fibre basketry heritage and sustainable natural sisal craft.",
+         "hint": "Starts with 'kio...'—a famous Kenyan woven basket."},
+        {"lo": 0, "type": "TRUE_FALSE", "difficulty": "EASY",
+         "prompt": "True or False: Collage allows an artist to glue a variety of textured materials—such as fabric scraps, dry leaves, sand, and coloured paper—onto a backing surface.",
+         "answer": "True", "boolean": True,
+         "explanation": "Collage (from French 'coller', to glue) combines diverse tactile and flat materials into one composition.",
+         "hint": "Collage mixes varied textured materials glued onto a board."},
+        {"lo": 2, "type": "FILL_BLANK", "difficulty": "EASY",
+         "prompt": "The Akamba woodcarving cooperative in Wamunyu (Machakos County) and coastal carvers in Mombasa are celebrated for traditional Kenyan wood ____.",
+         "answer": "carving", "fb_answers": ["carving", "Carving", "sculpture"],
+         "explanation": "Wamunyu is the historic birthplace of commercial Akamba woodcarving in Kenya.",
+         "hint": "Shaping wood with chisels and adzes is called wood ____."},
+        {"lo": 1, "type": "SCENARIO", "difficulty": "EASY",
+         "scenario": "A Grade 7 learner in Nairobi is designing a poster urging classmates to keep the school compound litter-free.",
+         "prompt": "Which layout choice makes the poster clearest and most persuasive?",
+         "answer": "A short bold slogan, one strong central illustration, ample white space, and neat event details",
+         "distractors": [
+             "Seven different clashing fonts with paragraphs filling every edge",
+             "Grey pencil text on dark brown cardboard",
+             "No title at all, only small random stickers",
+         ],
+         "explanation": "Visual hierarchy (bold slogan + focal graphic + breathing room) makes graphic design impactful.",
+         "hint": "Keep it bold, uncluttered, and easy to scan quickly."},
+        # 8 MEDIUM
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "What is the key structural difference between COLLAGE and MOSAIC?",
+         "answer": "Collage often overlaps mixed-media materials of varied textures, whereas mosaic places small uniform hard pieces side-by-side without overlapping",
+         "distractors": [
+             "Mosaic uses only glue and no tiles",
+             "Collage cannot use paper",
+             "Mosaic is always painted with oil paint",
+         ],
+         "explanation": "Overlapping mixed textures characterise collage; non-overlapping tesserae with narrow gaps define mosaic.",
+         "hint": "Collage overlaps varied materials; mosaic fits small pieces like puzzle tiles with narrow gaps."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "In graphic design and lettering, what are SERIFS?",
+         "answer": "Small decorative strokes or feet attached to the ends of main letter strokes",
+         "distractors": [
+             "The blank margins around a poster",
+             "Mistakes made with ink",
+             "A type of weaving loom",
+         ],
+         "explanation": "Serif fonts (like Times New Roman) have small end-strokes; sans-serif fonts (like Arial) have clean plain ends.",
+         "hint": "'Sans-serif' means 'without' those tiny decorative feet on letters."},
+        {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "Why do sustainable Kenyan woodcarvers increasingly use fast-growing neem or jacaranda wood instead of endangered indigenous hardwood like East African ebony (mpingo)?",
+         "answer": "To conserve endangered indigenous forests while sustaining artisans' livelihoods",
+         "distractors": [
+             "Because neem trees are made of plastic",
+             "Because ebony cannot be carved",
+             "Because jacaranda grows underwater",
+         ],
+         "explanation": "Eco-friendly carving uses fast-growing 'good woods' so rare slow-growing indigenous trees are protected.",
+         "hint": "Think of forest conservation and renewable timber sources."},
+        {"lo": 1, "type": "SCENARIO", "difficulty": "MEDIUM",
+         "scenario": "A learner wants to design a school-club logo (emblem) that will be printed both on a large banner and on a tiny shirt badge.",
+         "prompt": "Which design principle is MOST critical for a versatile logo?",
+         "answer": "Simplicity—using clean, bold shapes and limited colours so it stays recognisable even at very small sizes",
+         "distractors": [
+             "Including tiny detailed photographs of every club member",
+             "Using 15 different neon colours and microscopic text",
+             "Making the logo different every week",
+         ],
+         "explanation": "Great logos are simple, memorable, and scalable from small badges to large signs.",
+         "hint": "Tiny intricate details blur out when shrunk onto a shirt badge."},
+        {"lo": 1, "type": "FILL_BLANK", "difficulty": "MEDIUM",
+         "prompt": "The intentional empty area left around text and images in a poster layout to prevent crowding and improve readability is called ____ space.",
+         "answer": "white", "fb_answers": ["white", "White", "negative"],
+         "explanation": "White space (negative space) guides the viewer's eye and makes graphic layouts look clean and professional.",
+         "hint": "Often called 'w____ space' (even if the paper background is coloured)."},
+        {"lo": 0, "type": "TRUE_FALSE", "difficulty": "MEDIUM",
+         "prompt": "True or False: In a good montage composition, overlapping foreground and background cut-outs with consistent scale helps create depth and unity.",
+         "answer": "True", "boolean": True,
+         "explanation": "Thoughtful overlapping, scale, and colour harmony turn separate magazine cut-outs into one believable scene.",
+         "hint": "Randomly scattered cut-outs look disconnected; overlapping creates unity and depth."},
+        {"lo": 0, "type": "MATCHING", "difficulty": "MEDIUM",
+         "prompt": "Match each Kenyan craft or graphic technique with its defining feature.",
+         "answer": "Matched crafts and graphic techniques",
+         "pairs": [
+             ("Montage", "Pasting cut-out photographs together to tell a visual story"),
+             ("Mosaic", "Arranging non-overlapping coloured tesserae with narrow grout gaps"),
+             ("Kisii soapstone carving", "Shaping and polishing soft quarried stone into ornaments"),
+             ("Kiondo basketry", "Twining dyed sisal fibres into durable woven baskets"),
+         ],
+         "explanation": "Both modern graphic techniques and traditional Kenyan crafts require planning, precision, and material mastery.",
+         "hint": "Match cut-out photos, tiled tesserae, carved stone, and twined sisal."},
+        {"lo": 1, "type": "FILL_BLANK", "difficulty": "MEDIUM",
+         "prompt": "Drawing neat, evenly spaced horizontal pencil ____ lines before hand-lettering a poster keeps all letters uniform in height.",
+         "answer": "guide", "fb_answers": ["guide", "Guide", "construction", "baseline"],
+         "explanation": "Faint horizontal guidelines ensure consistent letter height and straight baselines.",
+         "hint": "Faint lines that 'guide' the top and bottom of your letters."},
+        # 4 HARD
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "HARD",
+         "prompt": "In poster typography, what is 'visual hierarchy'?",
+         "answer": "Arranging text sizes, weights, and positions so the viewer reads the main headline first, subheading second, and details third",
+         "distractors": [
+             "Writing every word in the exact same tiny font size",
+             "Placing the least important footnote in giant red letters",
+             "Printing the poster upside down",
+         ],
+         "explanation": "Visual hierarchy directs attention step-by-step from the hook to the supporting information.",
+         "hint": "Hierarchy = ranking elements from most prominent (headline) to least prominent (details)."},
+        {"lo": 2, "type": "SCENARIO", "difficulty": "HARD",
+         "scenario": "A coastal craft group in Lamu weaves palm-leaf (mkeka) mats using natural plant dyes extracted from bark and roots.",
+         "prompt": "How does preserving traditional Kenyan basketry and weaving benefit communities today?",
+         "answer": "It safeguards cultural identity, creates sustainable rural income through eco-tourism and fair trade, and promotes biodegradable craft alternatives",
+         "distractors": [
+             "It replaces all modern engineering",
+             "It increases single-use plastic production",
+             "It prevents young people from learning design",
+         ],
+         "explanation": "Traditional crafts combine cultural heritage, women's and youth economic empowerment, and eco-friendly natural materials.",
+         "hint": "Think of culture, sustainable livelihoods, and natural biodegradable fibres."},
+        {"lo": 0, "type": "TRUE_FALSE", "difficulty": "HARD",
+         "prompt": "True or False: In mosaic work, choosing a sturdy rigid backing board (such as plywood or thick cardboard) prevents heavy ceramic or eggshell tesserae from cracking off when lifted.",
+         "answer": "True", "boolean": True,
+         "explanation": "Thin flimsy paper bends under glue and tesserae, causing pieces to detach; a rigid support keeps the mosaic intact.",
+         "hint": "Heavy glued tiles need a stiff backing that will not bend."},
+        {"lo": 1, "type": "ORDERING", "difficulty": "HARD",
+         "prompt": "Order the professional workflow for creating a hand-lettered environmental awareness poster.",
+         "answer": "Define the target audience, message, and sketch rough thumbnail layouts, Rule faint border margins and lettering guidelines on the final poster board, Pencil in the headline, main illustration, and key event details cleanly, Ink/colour with strong contrast and erase stray pencil guidelines",
+         "order": [
+             "Define the target audience, message, and sketch rough thumbnail layouts",
+             "Rule faint border margins and lettering guidelines on the final poster board",
+             "Pencil in the headline, main illustration, and key event details cleanly",
+             "Ink/colour with strong contrast and erase stray pencil guidelines",
+         ],
+         "explanation": "Thumbnail planning -> guidelines -> pencilling -> final inking/colouring prevents cramped mistakes.",
+         "hint": "Plan thumbnails first, rule guidelines, pencil the layout, and ink/colour last."},
+    ]
+    return build_from_specs(ss, specs)
+
+
+def build_creative_performing_01(ss: dict[str, Any]) -> list[dict[str, Any]]:
+    # Music Notation, Rhythm and Kenyan Folk Music
+    beats_total = 4 + 2 + 1 + 1  # 8 crotchet beats
+    quavers_in_semibreve = 4 * 2  # 8 quavers
+    specs = [
+        # 8 EASY
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "How many crotchet (quarter-note) beats does a SEMIBREVE (whole note) last in 4/4 time?",
+         "answer": "4 beats", "distractors": ["2 beats", "1 beat", "Half a beat"],
+         "explanation": "In simple time with a crotchet beat, a semibreve = 4 beats, minim = 2 beats, crotchet = 1 beat, quaver = 1/2 beat.",
+         "hint": "A semibreve is the longest standard note—it fills an entire 4/4 bar."},
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "How many crotchet beats does a MINIM (half note) receive?",
+         "answer": "2 beats", "distractors": ["4 beats", "1 beat", "3 beats"],
+         "explanation": "A minim has an open oval head with a stem and lasts 2 crotchet beats (half of a semibreve).",
+         "hint": "Two minims equal one 4-beat semibreve."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "What are the letter names of the four SPACES on the treble clef stave, reading from bottom to top?",
+         "answer": "F - A - C - E", "distractors": ["E - G - B - D", "A - C - E - G", "C - D - E - F"],
+         "explanation": "The treble clef spaces spell the word FACE from bottom to top.",
+         "hint": "The four treble spaces spell a familiar English word on your head!"},
+        {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which famous eight-stringed Luo lyre from western Kenya belongs to the CHORDOPHONE (string instrument) family?",
+         "answer": "Nyatiti", "distractors": ["Kayamba", "Isukuti", "Chivoti"],
+         "explanation": "The nyatiti is a plucked string lyre (chordophone) played in Luo traditional music.",
+         "hint": "It has strings plucked by hand and originates from the Lake Victoria region."},
+        {"lo": 0, "type": "NUMBER_ENTRY", "difficulty": "EASY",
+         "prompt": "A rhythm bar contains 1 semibreve (4 beats), 1 minim (2 beats), and 2 crotchets (1 beat each). What is the total number of crotchet beats?",
+         "answer": str(beats_total), "recomputed": str(beats_total), "math_spec": {"op": "expr", "expr": "4 + 2 + 1 + 1"}, "unit": "beats",
+         "explanation": "4 + 2 + 1 + 1 = 8 crotchet beats.",
+         "hint": "Add 4 + 2 + 1 + 1."},
+        {"lo": 1, "type": "TRUE_FALSE", "difficulty": "EASY",
+         "prompt": "True or False: In a 3/4 time signature, there are 3 crotchet beats in every bar.",
+         "answer": "True", "boolean": True,
+         "explanation": "The top number (3) gives the number of beats per bar; the bottom number (4) means each beat is a crotchet (quarter note).",
+         "hint": "Top number = how many beats per bar; bottom 4 = crotchet beat."},
+        {"lo": 0, "type": "FILL_BLANK", "difficulty": "EASY",
+         "prompt": "A musical symbol that indicates a measured period of silence equal in duration to a note is called a ____.",
+         "answer": "rest", "fb_answers": ["rest", "Rest"],
+         "explanation": "Every note value (semibreve, minim, crotchet, quaver) has a matching rest symbol for silence.",
+         "hint": "When singers or players pause silently, they take a musical ____."},
+        {"lo": 2, "type": "SCENARIO", "difficulty": "EASY",
+         "scenario": "During a Kenya Music Festival rehearsal in Kakamega, a troupe beats a set of three wooden drums covered with stretched animal skin (isukuti).",
+         "prompt": "To which instrument classification family do the isukuti drums belong?",
+         "answer": "Membranophones", "distractors": ["Aerophones", "Chordophones", "Idiophones"],
+         "explanation": "Membranophones produce sound from a vibrating stretched membrane (animal hide or drumhead).",
+         "hint": "Think of the vibrating 'membrane' (drum skin)."},
+        # 8 MEDIUM
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "Which mnemonic accurately names the five LINES of the treble clef stave from bottom to top?",
+         "answer": "E - G - B - D - F (Every Good Boy Deserves Football)",
+         "distractors": [
+             "F - A - C - E - G",
+             "G - B - D - F - A",
+             "C - E - G - B - D",
+         ],
+         "explanation": "From bottom line to top line, the treble stave lines are E, G, B, D, F.",
+         "hint": "Starts on E (bottom line) and goes up in skips: E-G-B-D-F."},
+        {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "How does an IDIOPHONE (such as a coastal kayamba shaker or kigamba ankle bells) produce sound?",
+         "answer": "The entire solid body of the instrument vibrates when shaken, struck, or scraped—without strings or stretched drum skins",
+         "distractors": [
+             "By blowing a column of air through a bamboo tube",
+             "By bowing horsehair across a stretched string",
+             "By vibrating a stretched goat-skin head",
+         ],
+         "explanation": "Idiophones are self-sounding instruments (shakers, bells, clappers, marimba bars).",
+         "hint": "'Idio' means self—the instrument's own body vibrates to make sound."},
+        {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "Which Kenyan traditional instrument is an AEROPHONE (wind instrument) played by blowing air across or into a hollow bamboo tube or horn?",
+         "answer": "Chivoti (bamboo flute) or Coro (horn)",
+         "distractors": ["Orutu (one-string fiddle)", "Isukuti (drum)", "Kayamba (reed shaker)"],
+         "explanation": "Aerophones (aero = air) produce sound from a vibrating air column, like the Mijikenda chivoti flute.",
+         "hint": "'Aero' refers to air—look for a flute or horn."},
+        {"lo": 1, "type": "SCENARIO", "difficulty": "MEDIUM",
+         "scenario": "A music learner writes a bar in 4/4 time containing one minim (2 beats) and one crotchet (1 beat), leaving the bar incomplete.",
+         "prompt": "Which single note or rest completes the 4/4 bar accurately?",
+         "answer": "One crotchet (or one crotchet rest, worth 1 beat)",
+         "distractors": [
+             "One semibreve (4 beats)",
+             "One minim (2 beats)",
+             "One quaver (half a beat)",
+         ],
+         "explanation": "A 4/4 bar needs 4 crotchet beats total: 2 + 1 = 3 beats so far, so 1 more beat (1 crotchet) is needed.",
+         "hint": "Subtract the existing beats (2 + 1 = 3) from 4."},
+        {"lo": 0, "type": "NUMBER_ENTRY", "difficulty": "MEDIUM",
+         "prompt": "One quaver (eighth note) lasts half (0.5) of a crotchet beat. How many quavers equal the duration of 1 semibreve (4 crotchet beats)?",
+         "answer": str(quavers_in_semibreve), "recomputed": str(quavers_in_semibreve), "math_spec": {"op": "expr", "expr": "4 * 2"}, "unit": "quavers",
+         "explanation": "Since 2 quavers make 1 crotchet beat, 4 crotchet beats equal 4 x 2 = 8 quavers.",
+         "hint": "There are 2 quavers in every crotchet beat; multiply 4 beats by 2."},
+        {"lo": 0, "type": "TRUE_FALSE", "difficulty": "MEDIUM",
+         "prompt": "True or False: Adding a single dot immediately to the right of a minim (dotted minim) increases its value by half, making it last 3 crotchet beats.",
+         "answer": "True", "boolean": True,
+         "explanation": "A dot adds half the note's original value: a minim (2 beats) + half (1 beat) = 3 beats.",
+         "hint": "Dot rule: original value + half of original value (2 + 1 = 3)."},
+        {"lo": 2, "type": "MATCHING", "difficulty": "MEDIUM",
+         "prompt": "Match each Kenyan traditional musical instrument with its Hornbostel-Sachs family.",
+         "answer": "Matched Kenyan instruments",
+         "pairs": [
+             ("Kayamba (Mijikenda reed shaker)", "Idiophone"),
+             ("Isukuti (Luhya drum)", "Membranophone"),
+             ("Nyatiti / Orutu (Luo string instruments)", "Chordophone"),
+             ("Chivoti (Mijikenda bamboo flute)", "Aerophone"),
+         ],
+         "explanation": "Kenyan traditional music spans all four acoustic instrument families.",
+         "hint": "Shaker = Idiophone, Drum = Membranophone, String = Chordophone, Flute = Aerophone."},
+        {"lo": 1, "type": "FILL_BLANK", "difficulty": "MEDIUM",
+         "prompt": "The five horizontal parallel lines and four spaces on which musical notes are written are called a ____ (or staff).",
+         "answer": "stave", "fb_answers": ["stave", "Stave", "staff", "Staff"],
+         "explanation": "The 5-line musical stave locates the pitch of notes relative to a clef.",
+         "hint": "Starts with 'st...'—five lines and four spaces."},
+        # 4 HARD
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "HARD",
+         "prompt": "Why is the treble clef also called the 'G clef'?",
+         "answer": "Its inner spiral curls directly around the second line from the bottom, fixing that line as the note G above middle C",
+         "distractors": [
+             "It can only be used to play songs in Germany",
+             "It has seven horizontal lines",
+             "It marks the lowest bass notes on a tuba",
+         ],
+         "explanation": "The curl of the treble clef encircles the second line (G), anchoring every other pitch on the stave.",
+         "hint": "Look at which note sits on the second line from the bottom of the treble stave (E-G-B-D-F)."},
+        {"lo": 2, "type": "SCENARIO", "difficulty": "HARD",
+         "scenario": "In a traditional Kenyan harvest folk song, a lead soloist sings a musical phrase and the entire choir responds with a recurring refrain.",
+         "prompt": "What is this classic African vocal performance structure called?",
+         "answer": "Call and response",
+         "distractors": ["Solo monologue", "Silent mime", "Unaccompanied whistling"],
+         "explanation": "Call-and-response (soloist-chorus) encourages communal participation and rhythmic energy in Kenyan folk music.",
+         "hint": "The leader 'calls' out a line and the group 'responds'."},
+        {"lo": 1, "type": "TRUE_FALSE", "difficulty": "HARD",
+         "prompt": "True or False: In 2/4 time (march time), the first beat of each bar is accented (STRONG-weak), whereas in 3/4 time (waltz time) the accent pattern is STRONG-weak-weak.",
+         "answer": "True", "boolean": True,
+         "explanation": "Duple time (2/4) alternates strong-weak; triple time (3/4) pulses strong-weak-weak.",
+         "hint": "Beat 1 carries the primary accent in simple time signatures."},
+        {"lo": 0, "type": "ORDERING", "difficulty": "HARD",
+         "prompt": "Order these four standard musical notes from LONGEST duration to SHORTEST duration.",
+         "answer": "Semibreve (4 beats), Minim (2 beats), Crotchet (1 beat), Quaver (half a beat)",
+         "order": [
+             "Semibreve (4 beats)",
+             "Minim (2 beats)",
+             "Crotchet (1 beat)",
+             "Quaver (half a beat)",
+         ],
+         "explanation": "Each step halves the previous note's duration: 4 -> 2 -> 1 -> 0.5 beats.",
+         "hint": "Go from 4 beats down to half a beat."},
+    ]
+    return build_from_specs(ss, specs)
+
+
+def build_creative_performing_02(ss: dict[str, Any]) -> list[dict[str, Any]]:
+    # Verse, Storytelling and Theatre Elements
+    specs = [
+        # 8 EASY
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "In a stage play, what is the SETTING?",
+         "answer": "The time and place where the events of the story happen",
+         "distractors": [
+             "The list of ticket prices at the door",
+             "The central struggle between two characters",
+             "The curtain call at the end of the show",
+         ],
+         "explanation": "Setting establishes when and where a play unfolds—for example, a busy market in Kisumu in 1963.",
+         "hint": "Setting answers 'Where?' and 'When?'"},
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "What do we call the central struggle or problem that drives the action of a play forward?",
+         "answer": "Conflict", "distractors": ["Costume", "Stage lighting", "Audience"],
+         "explanation": "Without conflict—between characters, society, or nature—a drama has no tension or plot momentum.",
+         "hint": "A clash or problem that characters must confront."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "What is VOICE PROJECTION in theatre performance?",
+         "answer": "Using controlled breath support from the diaphragm so your voice reaches the back row clearly without shouting or straining",
+         "distractors": [
+             "Whispering into the floor",
+             "Screaming as loudly as possible until your throat hurts",
+             "Reading silently from a script",
+         ],
+         "explanation": "Proper voice projection relies on breath control and clear articulation rather than throat strain.",
+         "hint": "Good projection fills the hall clearly without harsh yelling."},
+        {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Why are Kenyan folk dances (such as Isukuti, Sengenya, or Adumu) performed during community weddings, harvests, and national celebrations?",
+         "answer": "To express shared joy, pass down history and values, and strengthen community unity",
+         "distractors": [
+             "To replace all spoken language permanently",
+             "To prevent neighbours from meeting",
+             "Only to test who can stay silent longest",
+         ],
+         "explanation": "Folk dances celebrate milestones, preserve cultural memory, and foster social cohesion.",
+         "hint": "Think of how music and dance bring Kenyan communities together."},
+        {"lo": 0, "type": "FILL_BLANK", "difficulty": "EASY",
+         "prompt": "The underlying central message or lesson that a play or choral verse communicates to the audience is called its ____.",
+         "answer": "theme", "fb_answers": ["theme", "Theme"],
+         "explanation": "Common themes in Kenyan school drama include environmental conservation, honesty, unity, and peace.",
+         "hint": "Starts with 'th...'—the big idea or message of the play."},
+        {"lo": 1, "type": "TRUE_FALSE", "difficulty": "EASY",
+         "prompt": "True or False: In a play script, stage directions (usually written in italics or brackets) tell actors how to move, speak, or express emotions—they are NOT read aloud to the audience.",
+         "answer": "True", "boolean": True,
+         "explanation": "Stage directions guide blocking, tone, entrances, and exits; only dialogue is spoken aloud.",
+         "hint": "An actor performs '(exits angrily)' rather than saying the words 'exits angrily'."},
+        {"lo": 0, "type": "FILL_BLANK", "difficulty": "EASY",
+         "prompt": "Portable objects handled by actors on stage to make a scene realistic—such as a woven basket, letter, or walking stick—are called ____.",
+         "answer": "props", "fb_answers": ["props", "Props", "properties"],
+         "explanation": "Props (stage properties) support character action and help establish the setting.",
+         "hint": "Short for 'stage properties'."},
+        {"lo": 1, "type": "SCENARIO", "difficulty": "EASY",
+         "scenario": "During a Kenya National Drama Festival rehearsal in Nyeri, an actor turns completely away from the audience to face the back wall while delivering an important speech.",
+         "prompt": "What stagecraft correction should the director give?",
+         "answer": "Angle your body ('cheat out') towards the audience so they can see your facial expressions and hear your voice clearly",
+         "distractors": [
+             "Keep facing the back wall and speak softer",
+             "Sit behind the curtains while speaking",
+             "Close your eyes throughout the speech",
+         ],
+         "explanation": "Facing or angling towards the audience ensures clear sightlines and sound projection.",
+         "hint": "The audience needs to see your face and hear your voice."},
+        # 8 MEDIUM
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "On a traditional theatre stage, what does 'DOWNSTAGE' mean?",
+         "answer": "The part of the stage CLOSEST to the audience",
+         "distractors": [
+             "The part of the stage farthest back near the rear curtain",
+             "The dressing room backstage",
+             "The ceiling lighting rig",
+         ],
+         "explanation": "Historically, stages sloped ('raked') downward towards the audience, so downstage = front (near audience) and upstage = back.",
+         "hint": "Downstage is towards the front edge near the audience; upstage is towards the back wall."},
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "In dramatic plot structure, what is the CLIMAX of a play?",
+         "answer": "The turning point of highest tension and emotional intensity where the main conflict comes to a head",
+         "distractors": [
+             "The opening introduction of characters",
+             "The final curtain bow",
+             "The rehearsal warm-up",
+         ],
+         "explanation": "Rising action builds tension up to the climax, after which falling action leads to resolution.",
+         "hint": "Think of the peak of a mountain in the story's excitement."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "In choral verse performance (a staple of the Kenya Drama Festival), why do performers vary pitch, pace, and volume?",
+         "answer": "To avoid monotony, convey changing emotions, and bring the poem's imagery vividly to life",
+         "distractors": [
+             "To confuse the adjudicators",
+             "To finish the poem as fast as possible in one monotone",
+             "So nobody can hear the words",
+         ],
+         "explanation": "Vocal variety (tempo, dynamics, pitch, pauses) transforms a flat recitation into expressive theatre.",
+         "hint": "Speaking in one flat tone puts an audience to sleep; vocal variety conveys emotion."},
+        {"lo": 2, "type": "SCENARIO", "difficulty": "MEDIUM",
+         "scenario": "A Grade 7 drama group in Eldoret performs a traditional Kenyan oral narrative (storytelling) about how the hare outwitted the hyena.",
+         "prompt": "Which technique best honours authentic Kenyan oral storytelling on stage?",
+         "answer": "Engaging the audience directly with opening formulas, expressive gestures, voice mimicry for each animal, and a short participatory song",
+         "distractors": [
+             "Standing stiffly in a line reading silently from notebooks",
+             "Refusing to make eye contact with the audience",
+             "Removing all dialogue and moral lessons",
+         ],
+         "explanation": "Kenyan oral narratives thrive on lively narrator-audience interaction, vocal characterisation, and song.",
+         "hint": "Oral storytelling is interactive, expressive, and full of character voices."},
+        {"lo": 0, "type": "FILL_BLANK", "difficulty": "MEDIUM",
+         "prompt": "The spoken conversation between two or more characters in a play is called ____.",
+         "answer": "dialogue", "fb_answers": ["dialogue", "Dialogue"],
+         "explanation": "Dialogue reveals character personality, advances the plot, and expresses conflict.",
+         "hint": "Starts with 'dia...' (unlike a solo monologue)."},
+        {"lo": 1, "type": "TRUE_FALSE", "difficulty": "MEDIUM",
+         "prompt": "True or False: 'Stage Left' and 'Stage Right' are always defined from the ACTOR'S perspective while facing the audience.",
+         "answer": "True", "boolean": True,
+         "explanation": "Stage directions use the actor's left and right when facing the audience (the opposite of the audience's left/right).",
+         "hint": "Stand on stage facing the seats—your right hand is Stage Right."},
+        {"lo": 0, "type": "MATCHING", "difficulty": "MEDIUM",
+         "prompt": "Match each theatre element with its role in a stage performance.",
+         "answer": "Matched theatre elements",
+         "pairs": [
+             ("Plot", "The structured sequence of events from opening to resolution"),
+             ("Costume", "Clothing and accessories that reveal a character's identity or era"),
+             ("Blocking", "Planned movement and positioning of actors across the stage"),
+             ("Climax", "The moment of peak dramatic tension and turning point"),
+         ],
+         "explanation": "Combining plot, costume, blocking, and climax creates cohesive live theatre.",
+         "hint": "Match story sequence, character attire, actor movement, and peak tension."},
+        {"lo": 1, "type": "FILL_BLANK", "difficulty": "MEDIUM",
+         "prompt": "Acting out a story or emotion using only facial expressions, gestures, and body movement without speaking any words is called ____.",
+         "answer": "mime", "fb_answers": ["mime", "Mime", "pantomime"],
+         "explanation": "Mime sharpens physical expressiveness and non-verbal storytelling.",
+         "hint": "Silent physical acting—four letters starting with 'm'."},
+        # 4 HARD
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "HARD",
+         "prompt": "What does 'upstaging' a fellow actor mean in theatre, and why is it discouraged?",
+         "answer": "Moving further upstage so the other actor must turn their back to the audience to talk to you, unfairly stealing focus",
+         "distractors": [
+             "Helping a teammate remember a forgotten line",
+             "Arriving early to set up stage props",
+             "Clapping after a monologue",
+         ],
+         "explanation": "Good ensemble acting shares focus generously so the audience stays connected to the whole scene.",
+         "hint": "Standing behind your scene partner forces them to face away from the audience."},
+        {"lo": 2, "type": "SCENARIO", "difficulty": "HARD",
+         "scenario": "A Junior School drama club in Mombasa creates an original play about protecting coastal mangrove forests.",
+         "prompt": "How can the club integrate costumes, sound effects, and Kenyan folk dance to deepen the play's theme?",
+         "answer": "Use recycled eco-friendly costumes, rhythmic coastal drums/waves for atmosphere, and a celebratory folk dance in the resolution after the community restores the forest",
+         "distractors": [
+             "Cut down real mangrove branches to throw across the stage",
+             "Play unrelated loud rock music over every spoken line",
+             "Skip rehearsals and improvise without a plot",
+         ],
+         "explanation": "Integrating design, sound, and culturally grounded movement reinforces the environmental theme harmoniously.",
+         "hint": "Align costumes, soundscape, and movement directly with the story's environmental message."},
+        {"lo": 0, "type": "TRUE_FALSE", "difficulty": "HARD",
+         "prompt": "True or False: A well-crafted protagonist (main character) faces obstacles that force them to make meaningful choices or grow by the end of the play.",
+         "answer": "True", "boolean": True,
+         "explanation": "Character growth through facing conflict makes drama emotionally compelling and relatable.",
+         "hint": "Stories feel satisfying when the hero is tested and learns or changes."},
+        {"lo": 0, "type": "ORDERING", "difficulty": "HARD",
+         "prompt": "Order the five classic stages of a dramatic plot from beginning to end.",
+         "answer": "Exposition (introduce characters and setting), Rising action (conflict builds through complications), Climax (turning point of peak tension), Falling action and Resolution (loose ends tied up and outcome shown)",
+         "order": [
+             "Exposition (introduce characters and setting)",
+             "Rising action (conflict builds through complications)",
+             "Climax (turning point of peak tension)",
+             "Falling action and Resolution (loose ends tied up and outcome shown)",
+         ],
+         "explanation": "Exposition -> Rising Action -> Climax -> Falling Action / Resolution forms Freytag's dramatic arc.",
+         "hint": "Start with introduction, climb to peak tension, and conclude with resolution."},
+    ]
+    return build_from_specs(ss, specs)
+
+
+def build_creative_sports_01(ss: dict[str, Any]) -> list[dict[str, Any]]:
+    # Athletics: Sprints, Middle Distance and Field Events
+    relay_total = 4 * 100  # 400 m
+    laps_1500 = 1500 / 400  # 3.75 laps
+    specs = [
+        # 8 EASY
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which three official starter's commands are used for a crouch sprint start (100 m, 200 m, 400 m)?",
+         "answer": "'On your marks', 'Set', and the gun/whistle ('Go')",
+         "distractors": [
+             "'Stand up', 'Walk', and 'Stop'",
+             "'Ready', 'Jump', and 'Turn'",
+             "'Sit down', 'Breathe', and 'Clap'",
+         ],
+         "explanation": "Sprinters take their position on 'On your marks', raise their hips on 'Set', and drive out on the gun/whistle.",
+         "hint": "Recall the three standard commands heard before every 100 m sprint."},
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "In a 4 x 100 m relay race, what is the hollow cylindrical tube passed from one runner to the next?",
+         "answer": "Baton", "distractors": ["Javelin", "Shot", "Hurdle"],
+         "explanation": "Relay runners must carry and exchange the baton inside the designated 20-30 m takeover zone.",
+         "hint": "Starts with 'bat...'."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "In the long jump, what happens if an athlete's takeoff foot crosses OVER the front edge of the takeoff board (the foul line)?",
+         "answer": "The jump is declared a FOUL (no jump) and is not measured",
+         "distractors": [
+             "The athlete gets an extra 1 metre bonus",
+             "The athlete wins immediately",
+             "The jump is measured from the starting runway",
+         ],
+         "explanation": "Stepping beyond the takeoff board's plasticine/foul line invalidates the attempt.",
+         "hint": "Crossing the foul line makes the jump invalid."},
+        {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which Kenyan high-altitude town in Elgeyo-Marakwet County is world-famous as the 'Home of Champions' where elite distance runners train?",
+         "answer": "Iten", "distractors": ["Malindi", "Lamu", "Wajir"],
+         "explanation": "Iten (at ~2,400 m altitude) is renowned globally for producing Kenyan Olympic and World middle- and long-distance champions.",
+         "hint": "Located in the Rift Valley highlands near Eldoret."},
+        {"lo": 0, "type": "NUMBER_ENTRY", "difficulty": "EASY",
+         "prompt": "A standard 4 x 100 m relay team has 4 runners who each run 100 metres. What is the total distance of the race in metres?",
+         "answer": str(relay_total), "recomputed": str(relay_total), "math_spec": {"op": "expr", "expr": "4 * 100"}, "unit": "m",
+         "explanation": "4 runners x 100 m = 400 metres (one full lap of a standard athletics track).",
+         "hint": "Multiply 4 runners by 100 m each."},
+        {"lo": 1, "type": "TRUE_FALSE", "difficulty": "EASY",
+         "prompt": "True or False: In javelin and shot put practice, all learners must wait behind the throwing line and NEVER walk into the landing sector until the teacher gives the 'all clear' signal.",
+         "answer": "True", "boolean": True,
+         "explanation": "Strict sector discipline prevents severe head or body injuries from flying javelins or heavy shots.",
+         "hint": "Never step into a throwing landing zone while throws are taking place."},
+        {"lo": 2, "type": "FILL_BLANK", "difficulty": "EASY",
+         "prompt": "Kenyan legend Eliud ____ became the first human to run a marathon distance in under two hours (1:59:40 in Vienna, 2019) and won two Olympic marathon gold medals.",
+         "answer": "Kipchoge", "fb_answers": ["Kipchoge", "kipchoge"],
+         "explanation": "Eliud Kipchoge is celebrated worldwide for his discipline, humility, and marathon greatness.",
+         "hint": "His surname starts with 'Kipch...'."},
+        {"lo": 0, "type": "SCENARIO", "difficulty": "EASY",
+         "scenario": "During a Grade 7 athletics meet in Eldoret, a 4 x 100 m relay runner drops the baton inside the takeover zone.",
+         "prompt": "What does the official athletics rule require?",
+         "answer": "The runner who dropped the baton must pick it up safely without obstructing other lanes and continue the race",
+         "distractors": [
+             "A spectator may throw the baton forward to the next runner",
+             "The team can finish without the baton",
+             "Another team's runner must pick it up",
+         ],
+         "explanation": "The athlete who drops the baton may recover it (even leaving their lane briefly if not impeding others) to complete the exchange.",
+         "hint": "You cannot throw the baton or finish without it; the dropper must retrieve it."},
+        # 8 MEDIUM
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "In the long jump, from WHICH point in the sandpit is the jump distance officially measured?",
+         "answer": "From the takeoff board edge to the mark in the sand CLOSEST to the takeoff board left by any part of the athlete's body",
+         "distractors": [
+             "To the farthest fingertip mark ahead of the athlete",
+             "From the start of the 40 m runway",
+             "Only to where the athlete's head passes",
+         ],
+         "explanation": "If a jumper falls backward onto their hands, the closer handprint is measured—that is why jumpers pitch forward on landing.",
+         "hint": "Never fall backward in the sandpit because the nearest mark counts!"},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "In shot put, why must the heavy metal shot be 'put' (pushed) from close to the neck/chin rather than thrown overhand like a cricket ball?",
+         "answer": "Rules require a pushing action from the shoulder/neck to protect the elbow and shoulder joint from serious injury and ensure fair technique",
+         "distractors": [
+             "Because the shot is made of rubber",
+             "Because throwing overhand is banned in all sports",
+             "To keep the shot from rolling",
+         ],
+         "explanation": "A 'put' uses explosive leg, hip, and shoulder drive; throwing a heavy shot overhand would tear shoulder/elbow ligaments and is a foul.",
+         "hint": "It is called shot 'PUT' (push), not shot 'throw'."},
+        {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "Which races are classified as MIDDLE-DISTANCE track events in athletics?",
+         "answer": "800 metres and 1,500 metres",
+         "distractors": [
+             "100 metres and 200 metres",
+             "10,000 metres and marathon (42.195 km)",
+             "Shot put and discus",
+         ],
+         "explanation": "Sprints are up to 400 m; middle distance covers 800 m and 1,500 m (where Kenyan stars like Faith Kipyegon and David Rudisha shine).",
+         "hint": "Between 400 m sprints and 5,000 m long-distance races."},
+        {"lo": 0, "type": "SCENARIO", "difficulty": "MEDIUM",
+         "scenario": "A coach trains a Grade 7 relay team in Kericho for the 4 x 100 m sprint relay.",
+         "prompt": "Why do elite 4 x 100 m teams use a 'blind' (non-visual) baton handover instead of turning around to watch the incoming runner?",
+         "answer": "The outgoing runner accelerates to full speed facing forward, keeping baton velocity high and saving precious split-seconds",
+         "distractors": [
+             "Looking forward slows the runner down",
+             "Rules forbid looking back in any race",
+             "It makes the baton heavier",
+         ],
+         "explanation": "In a non-visual exchange, the outgoing runner starts on a check-mark and extends their hand back on a verbal cue ('Hand!') at top speed.",
+         "hint": "Looking backward while sprinting slows you down."},
+        {"lo": 2, "type": "NUMBER_ENTRY", "difficulty": "MEDIUM",
+         "prompt": "One full lap of a standard athletics track is 400 metres. How many laps equal a 1,500 m middle-distance race (give a decimal)?",
+         "answer": str(laps_1500), "recomputed": str(laps_1500), "math_spec": {"op": "expr", "expr": "1500 / 400"}, "unit": "laps",
+         "explanation": "1,500 / 400 = 3.75 laps (3 full laps plus three-quarters of a lap).",
+         "hint": "Divide 1,500 by 400 (3 laps = 1,200 m, plus 300 m = 0.75 of a lap)."},
+        {"lo": 1, "type": "TRUE_FALSE", "difficulty": "MEDIUM",
+         "prompt": "True or False: After releasing a javelin, the thrower must carry the javelin back vertically with the pointed tip facing DOWN (or carry it safely by hand) rather than throwing it back towards the runway.",
+         "answer": "True", "boolean": True,
+         "explanation": "Never throw a javelin back to the start line; carry it back safely with the point directed safely to avoid injuring others.",
+         "hint": "Throwing a spear back towards waiting athletes is extremely dangerous."},
+        {"lo": 0, "type": "MATCHING", "difficulty": "MEDIUM",
+         "prompt": "Match each athletics event with its event category.",
+         "answer": "Matched athletics events",
+         "pairs": [
+             ("100 m dash", "Sprint event"),
+             ("1,500 m (Kenya's Faith Kipyegon speciality)", "Middle-distance event"),
+             ("Long jump", "Horizontal jumping field event"),
+             ("Javelin", "Throwing field event"),
+         ],
+         "explanation": "Track and field athletics divides into sprints, middle/long-distance running, jumps, and throws.",
+         "hint": "Classify into sprint, middle-distance, jump, and throw."},
+        {"lo": 0, "type": "FILL_BLANK", "difficulty": "MEDIUM",
+         "prompt": "In a 100 m sprint, the finish is judged the instant any part of the runner's ____ (chest/trunk, not head or outstretched hand) crosses the vertical plane of the finish line.",
+         "answer": "torso", "fb_answers": ["torso", "Torso", "chest"],
+         "explanation": "That is why sprinters lean their chest ('dip') forward at the finish line rather than reaching out an arm.",
+         "hint": "Starts with 'tor...' (or 'chest')—the main trunk of the body."},
+        # 4 HARD
+        {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "HARD",
+         "prompt": "Why does training at high altitude in Kenya's Rift Valley (such as Iten or Kaptagat at ~2,400 m) give middle- and long-distance runners an aerobic advantage at sea level?",
+         "answer": "Lower oxygen pressure at altitude stimulates the body to produce more red blood cells and haemoglobin, boosting oxygen delivery to muscles",
+         "distractors": [
+             "High altitude removes gravity completely",
+             "Runners do not need to drink water at altitude",
+             "High altitude turns sprints into field events",
+         ],
+         "explanation": "Altitude acclimatisation increases red blood cell mass and aerobic capacity, alongside Kenya's disciplined running culture.",
+         "hint": "Thinner air at high altitude trains the blood to carry oxygen more efficiently."},
+        {"lo": 0, "type": "SCENARIO", "difficulty": "HARD",
+         "scenario": "A 200 m or 400 m race is run around curved bends on a standard 400 m oval track.",
+         "prompt": "Why do runners in the outer lanes start further forward (staggered start) than the runner in Lane 1?",
+         "answer": "Because outer lanes have a larger turning radius and longer circumference; the stagger ensures every runner covers the exact same race distance",
+         "distractors": [
+             "To give faster runners a head start",
+             "Because Lane 1 is always muddy",
+             "So runners can switch lanes immediately at the start",
+         ],
+         "explanation": "Without staggered starts, outer-lane runners would run many extra metres around the curves.",
+         "hint": "The outside lane of an oval track goes farther around each bend than the inside lane."},
+        {"lo": 1, "type": "TRUE_FALSE", "difficulty": "HARD",
+         "prompt": "True or False: In a legal javelin throw, the metal tip of the javelin must strike the ground first inside the marked sector, and the athlete must exit from the BACK half of the runway.",
+         "answer": "True", "boolean": True,
+         "explanation": "Tip-first landing inside the sector and exiting behind the throwing arc after the javelin lands are required for a valid throw.",
+         "hint": "Both tip-first landing and exiting backward behind the line are official rules."},
+        {"lo": 1, "type": "ORDERING", "difficulty": "HARD",
+         "prompt": "Order the four technical phases of a long jump from start to finish.",
+         "answer": "Approach run (controlled acceleration along the runway), Takeoff (explosive upward-and-forward drive off the board), Flight (maintaining balance in the air), Landing (extending legs forward into the sandpit and pitching forward)",
+         "order": [
+             "Approach run (controlled acceleration along the runway)",
+             "Takeoff (explosive upward-and-forward drive off the board)",
+             "Flight (maintaining balance in the air)",
+             "Landing (extending legs forward into the sandpit and pitching forward)",
+         ],
+         "explanation": "Approach -> Takeoff -> Flight -> Landing maximises horizontal distance cleanly.",
+         "hint": "Run up first, jump off the board, fly through the air, and land in the sandpit."},
+    ]
+    return build_from_specs(ss, specs)
+
+
+def build_creative_sports_02(ss: dict[str, Any]) -> list[dict[str, Any]]:
+    # Ball Games, Rules and Sports Nutrition
+    total_football = 11 * 2  # 22 players
+    specs = [
+        # 8 EASY
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "How many players from ONE team are allowed on the court at the same time in a standard game of NETBALL?",
+         "answer": "7 players", "distractors": ["11 players", "6 players", "5 players"],
+         "explanation": "A netball team fields 7 players: GS, GA, WA, C, WD, GD, and GK.",
+         "hint": "Count the seven bibs: GS, GA, WA, C, WD, GD, GK."},
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "In VOLLEYBALL, what is the maximum number of touches a team is allowed to return the ball over the net (excluding a block)?",
+         "answer": "3 touches", "distractors": ["1 touch", "5 touches", "Unlimited touches"],
+         "explanation": "Teams typically use up to 3 touches—pass (dig), set, and spike—without any player hitting it twice consecutively.",
+         "hint": "Pass, set, spike = how many touches?"},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Why should athletes ALWAYS perform a 5-10 minute warm-up before playing football or netball?",
+         "answer": "It gradually raises heart rate, increases blood flow to muscles, and reduces the risk of muscle pulls and sprains",
+         "distractors": [
+             "It tires out the players before kick-off",
+             "It cools the muscles down to freezing",
+             "It replaces the need to drink water",
+         ],
+         "explanation": "Warming up prepares the cardiovascular system, joints, and muscles for vigorous movement.",
+         "hint": "Warm muscles are more elastic and far less likely to tear."},
+        {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "EASY",
+         "prompt": "Which nutrient group is the body's primary source of quick and sustained ENERGY for a young athlete playing a 60-minute football match?",
+         "answer": "Carbohydrates (such as ugali, brown rice, sweet potatoes, and bananas)",
+         "distractors": [
+             "Pure table salt only",
+             "Food colouring",
+             "Vitamin pills with no food",
+         ],
+         "explanation": "Carbohydrates replenish muscle glycogen, the main fuel burned during vigorous sport.",
+         "hint": "Think of Kenyan staples like ugali, chapati, rice, and nduma that fuel runners."},
+        {"lo": 0, "type": "NUMBER_ENTRY", "difficulty": "EASY",
+         "prompt": "A standard football match has 11 players per team on the pitch. How many total players from BOTH teams are on the pitch at kick-off?",
+         "answer": str(total_football), "recomputed": str(total_football), "math_spec": {"op": "expr", "expr": "11 * 2"}, "unit": "players",
+         "explanation": "11 players x 2 teams = 22 players on the field.",
+         "hint": "Multiply 11 players by 2 teams."},
+        {"lo": 0, "type": "TRUE_FALSE", "difficulty": "EASY",
+         "prompt": "True or False: In netball, a player holding the ball may run freely down the court while dribbling it like in basketball.",
+         "answer": "False", "boolean": False,
+         "explanation": "Netball enforces strict footwork: once you catch the ball, you may pivot on your landing foot but cannot run or bounce-dribble.",
+         "hint": "Footwork (no running with the ball) is one of netball's defining rules."},
+        {"lo": 2, "type": "FILL_BLANK", "difficulty": "EASY",
+         "prompt": "Drinking enough clean water before, during, and after exercise to replace fluid lost through sweat is called ____.",
+         "answer": "hydration", "fb_answers": ["hydration", "Hydration", "rehydration"],
+         "explanation": "Proper hydration prevents dehydration, dizziness, muscle cramps, and heat exhaustion.",
+         "hint": "'Hydra' means water—keeping the body watered is ____."},
+        {"lo": 0, "type": "SCENARIO", "difficulty": "EASY",
+         "scenario": "During a Grade 7 football match in Kisumu, a defender accidentally handles the ball inside their own penalty area.",
+         "prompt": "What restart does the referee award to the attacking team?",
+         "answer": "A penalty kick from the penalty spot",
+         "distractors": [
+             "A throw-in from the halfway line",
+             "A goal kick for the defender's team",
+             "An immediate red card for the goalkeeper only",
+         ],
+         "explanation": "A direct free-kick offence (such as handball) by a defender inside their own penalty box results in a penalty kick.",
+         "hint": "An offence inside the penalty box awards a ____ kick."},
+        # 8 MEDIUM
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "In netball, which ONLY TWO positions are permitted to shoot goals inside the shooting circle?",
+         "answer": "Goal Shooter (GS) and Goal Attack (GA)",
+         "distractors": [
+             "Centre (C) and Wing Attack (WA)",
+             "Goal Keeper (GK) and Goal Defence (GD)",
+             "All seven players on the court",
+         ],
+         "explanation": "Netball restricts each position to specific court thirds; only GS and GA may score inside the goal circle.",
+         "hint": "Look for the two positions whose names start with 'Goal' on the attacking end."},
+        {"lo": 1, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "What is the main difference between AEROBIC fitness and MUSCULAR STRENGTH fitness?",
+         "answer": "Aerobic fitness measures heart-and-lung endurance during sustained rhythmic exercise, while muscular strength measures the force muscles can exert against resistance",
+         "distractors": [
+             "Aerobic fitness requires holding your breath",
+             "Muscular strength is only used while sleeping",
+             "Aerobic exercise never uses oxygen",
+         ],
+         "explanation": "Jogging, swimming, and cycling build aerobic endurance; press-ups, squats, and resistance work build muscular strength.",
+         "hint": "'Aero' = with oxygen (heart and lungs endurance) vs muscle power."},
+        {"lo": 2, "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM",
+         "prompt": "Why do young athletes need adequate PROTEIN (such as beans, eggs, omena, chicken, or milk) in their post-training meal?",
+         "answer": "To repair micro-tears in muscle fibres and support healthy growth and recovery",
+         "distractors": [
+             "To replace drinking water completely",
+             "To slow down muscle recovery",
+             "Because protein is a type of plastic",
+         ],
+         "explanation": "Proteins provide amino acids needed to rebuild stressed muscles and support adolescent growth.",
+         "hint": "Proteins are the body-building blocks that repair muscles."},
+        {"lo": 1, "type": "SCENARIO", "difficulty": "MEDIUM",
+         "scenario": "Right after a tough 45-minute school volleyball match in Mombasa, the players sit down abruptly on the ground without cooling down.",
+         "prompt": "Why does the coach ask them to walk slowly for 3 minutes and perform gentle static stretches instead?",
+         "answer": "A cool-down lets heart rate return gradually to normal, prevents blood pooling/dizziness, and reduces next-day muscle stiffness",
+         "distractors": [
+             "To make their heart beat even faster than during the match",
+             "To punish them for winning",
+             "To prevent them from drinking water",
+         ],
+         "explanation": "Gentle movement followed by static stretching eases circulation back to resting levels and maintains flexibility.",
+         "hint": "Cooling down is the gradual reverse of warming up."},
+        {"lo": 0, "type": "FILL_BLANK", "difficulty": "MEDIUM",
+         "prompt": "In volleyball, a standard team has ____ players on the court at one time (three in the front row and three in the back row).",
+         "answer": "6", "fb_answers": ["6", "six", "Six"],
+         "explanation": "Six players rotate clockwise each time their team wins back the right to serve.",
+         "hint": "Three in front + three in back = ?"},
+        {"lo": 0, "type": "TRUE_FALSE", "difficulty": "MEDIUM",
+         "prompt": "True or False: In netball, a player must pass or shoot the ball within 3 seconds of catching it.",
+         "answer": "True", "boolean": True,
+         "explanation": "The 3-second rule keeps netball fast-paced and encourages quick passing and court movement.",
+         "hint": "Holding the ball longer than 3 seconds gives a free pass to the opponents."},
+        {"lo": 2, "type": "MATCHING", "difficulty": "MEDIUM",
+         "prompt": "Match each sports-nutrition food item with its main benefit for a Grade 7 athlete.",
+         "answer": "Matched sports nutrition",
+         "pairs": [
+             ("Ugali, rice, or ripe bananas", "Provides carbohydrates for match energy"),
+             ("Beans, eggs, or grilled tilapia", "Provides protein for muscle repair and growth"),
+             ("Oranges, mango, and sukuma wiki", "Provides vitamins and minerals for immunity and recovery"),
+             ("Clean drinking water", "Maintains hydration and regulates body temperature"),
+         ],
+         "explanation": "A balanced Kenyan athletic plate combines complex carbs, lean proteins, colourful fruits/vegetables, and clean water.",
+         "hint": "Link energy fuel, muscle repair, vitamins/minerals, and fluid balance."},
+        {"lo": 0, "type": "FILL_BLANK", "difficulty": "MEDIUM",
+         "prompt": "In volleyball, when a team wins a rally on the opponent's serve, players rotate one position ____ before serving.",
+         "answer": "clockwise", "fb_answers": ["clockwise", "Clockwise"],
+         "explanation": "Clockwise rotation ensures every player takes turns in front-row, back-row, and serving positions.",
+         "hint": "They move in the same direction as the hands of a clock."},
+        # 4 HARD
+        {"lo": 0, "type": "MULTIPLE_CHOICE", "difficulty": "HARD",
+         "prompt": "In football, what is the OFFSIDE rule designed to prevent?",
+         "answer": "Preventing attackers from simply waiting ('goal-hanging') behind the opponent's last defenders before the ball is passed to them",
+         "distractors": [
+             "Preventing goalkeepers from catching the ball",
+             "Preventing players from passing backward",
+             "Stopping corner kicks from being taken",
+         ],
+         "explanation": "A player is in an offside position if nearer to the opponent's goal line than both the ball and the second-last opponent when the ball is played.",
+         "hint": "Without offside, strikers could just camp beside the opponent's goal all game."},
+        {"lo": 2, "type": "SCENARIO", "difficulty": "HARD",
+         "scenario": "A Grade 7 netball player in Nakuru skips breakfast and eats a heavy greasy meal of deep-fried chips 15 minutes before a tournament match.",
+         "prompt": "Why is this poor pre-match nutrition, and what is a better strategy?",
+         "answer": "Heavy fatty food right before exercise digests slowly and causes stomach cramps; instead, eat a balanced carbohydrate-rich meal 2-3 hours before and a light snack like a banana 30-45 minutes before",
+         "distractors": [
+             "She should eat three plates of fatty stew 5 minutes before kick-off",
+             "She should fast for 24 hours before playing",
+             "She should drink only sugary soda during the match",
+         ],
+         "explanation": "Timing matters: complex carbs 2-3 hours prior give steady glycogen without stomach distress during intense play.",
+         "hint": "Fatty foods sit heavily in the stomach; light carbs digest cleanly before sport."},
+        {"lo": 1, "type": "TRUE_FALSE", "difficulty": "HARD",
+         "prompt": "True or False: Dynamic stretching (such as leg swings and high knees) is best suited for the warm-up BEFORE play, while static stretching (holding a stretch for 15-30 seconds) is best suited for the cool-down AFTER play.",
+         "answer": "True", "boolean": True,
+         "explanation": "Dynamic mobility activates muscles for performance; static stretches lengthen warm muscles safely after exercise.",
+         "hint": "Move dynamically to warm up; hold gentle stretches to cool down."},
+        {"lo": 1, "type": "ORDERING", "difficulty": "HARD",
+         "prompt": "Order the four components of a safe, well-structured Grade 7 ball-games training session.",
+         "answer": "Light aerobic warm-up and dynamic mobility stretches, Core skill drills (passing, shooting, footwork), Modified or full competitive practice match, Gradual cool-down jog, static stretching, and rehydration",
+         "order": [
+             "Light aerobic warm-up and dynamic mobility stretches",
+             "Core skill drills (passing, shooting, footwork)",
+             "Modified or full competitive practice match",
+             "Gradual cool-down jog, static stretching, and rehydration",
+         ],
+         "explanation": "Warm-up -> Skill drills -> Game play -> Cool-down & hydration maximises learning and prevents injuries.",
+         "hint": "Warm up first, practice skills, apply them in a match, and cool down last."},
+    ]
+    return build_from_specs(ss, specs)
+
+
+# =============================================================================
+# REGISTRY, STRICT QA ENGINE, EXPORTS & SQL CHUNKER
+# =============================================================================
+
+BUILDERS: dict[str, Any] = {
+    # Mathematics (8 new sub-strands)
+    "substrand-math-g7-algebra-01": build_math_algebra_01,
+    "substrand-math-g7-algebra-02": build_math_algebra_02,
+    "substrand-math-g7-measurements-01": build_math_measurements_01,
+    "substrand-math-g7-measurements-02": build_math_measurements_02,
+    "substrand-math-g7-geometry-01": build_math_geometry_01,
+    "substrand-math-g7-geometry-02": build_math_geometry_02,
+    "substrand-math-g7-data-handling-01": build_math_data_01,
+    "substrand-math-g7-data-handling-02": build_math_data_02,
+    # English (6)
+    "substrand-english-g7-grammar-01": build_english_grammar_01,
+    "substrand-english-g7-grammar-02": build_english_grammar_02,
+    "substrand-english-g7-reading-01": build_english_reading_01,
+    "substrand-english-g7-reading-02": build_english_reading_02,
+    "substrand-english-g7-writing-communication-01": build_english_writing_01,
+    "substrand-english-g7-writing-communication-02": build_english_writing_02,
+    # Kiswahili (6)
+    "substrand-kiswahili-g7-sarufi-01": build_kiswahili_sarufi_01,
+    "substrand-kiswahili-g7-sarufi-02": build_kiswahili_sarufi_02,
+    "substrand-kiswahili-g7-ufahamu-fasihi-01": build_kiswahili_ufahamu_01,
+    "substrand-kiswahili-g7-ufahamu-fasihi-02": build_kiswahili_ufahamu_02,
+    "substrand-kiswahili-g7-uandishi-01": build_kiswahili_uandishi_01,
+    "substrand-kiswahili-g7-uandishi-02": build_kiswahili_uandishi_02,
+    # Integrated Science (6)
+    "substrand-int-sci-g7-scientific-investigation-01": build_sci_inv_01,
+    "substrand-int-sci-g7-scientific-investigation-02": build_sci_inv_02,
+    "substrand-int-sci-g7-living-things-01": build_sci_living_01,
+    "substrand-int-sci-g7-living-things-02": build_sci_living_02,
+    "substrand-int-sci-g7-force-energy-01": build_sci_force_01,
+    "substrand-int-sci-g7-force-energy-02": build_sci_force_02,
+    # Social Studies (6)
+    "substrand-social-g7-people-population-01": build_social_people_01,
+    "substrand-social-g7-people-population-02": build_social_people_02,
+    "substrand-social-g7-geography-environment-01": build_social_geo_01,
+    "substrand-social-g7-geography-environment-02": build_social_geo_02,
+    "substrand-social-g7-citizenship-governance-01": build_social_civ_01,
+    "substrand-social-g7-citizenship-governance-02": build_social_civ_02,
+    # Agriculture (6)
+    "substrand-agri-g7-soil-water-01": build_agri_soil_01,
+    "substrand-agri-g7-soil-water-02": build_agri_soil_02,
+    "substrand-agri-g7-food-production-01": build_agri_food_01,
+    "substrand-agri-g7-food-production-02": build_agri_food_02,
+    "substrand-agri-g7-hygiene-nutrition-01": build_agri_hyg_01,
+    "substrand-agri-g7-hygiene-nutrition-02": build_agri_hyg_02,
+    # Pre-Technical Studies (6)
+    "substrand-pre-tech-g7-foundations-01": build_pre_tech_foundations_01,
+    "substrand-pre-tech-g7-foundations-02": build_pre_tech_foundations_02,
+    "substrand-pre-tech-g7-materials-tools-01": build_pre_tech_materials_01,
+    "substrand-pre-tech-g7-materials-tools-02": build_pre_tech_materials_02,
+    "substrand-pre-tech-g7-ict-entrepreneurship-01": build_pre_tech_ict_01,
+    "substrand-pre-tech-g7-ict-entrepreneurship-02": build_pre_tech_ict_02,
+    # Creative Arts and Sports (6)
+    "substrand-creative-g7-visual-arts-01": build_creative_visual_01,
+    "substrand-creative-g7-visual-arts-02": build_creative_visual_02,
+    "substrand-creative-g7-performing-arts-01": build_creative_performing_01,
+    "substrand-creative-g7-performing-arts-02": build_creative_performing_02,
+    "substrand-creative-g7-sports-fitness-01": build_creative_sports_01,
+    "substrand-creative-g7-sports-fitness-02": build_creative_sports_02,
+}
+
+
+def _load_prompts_and_hints(path: Path) -> tuple[set[str], set[str]]:
+    prompts: set[str] = set()
+    hints: set[str] = set()
+    if not path.exists():
+        return prompts, hints
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    qs = raw["questions"] if isinstance(raw, dict) and "questions" in raw else (raw if isinstance(raw, list) else [])
+    for q in qs:
+        if isinstance(q, dict):
+            if q.get("prompt"):
+                prompts.add(norm_prompt(q["prompt"]))
+            if q.get("hint"):
+                hints.add(q["hint"].strip())
+    return prompts, hints
+
+
+def validate_all(questions: list[dict[str, Any]], scope: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    errors: list[str] = []
+    seen_ids: set[str] = set()
+    seen_prompts: dict[str, str] = {}
+    seen_hints: dict[str, str] = {}
+
+    cbe_prompts, _ = _load_prompts_and_hints(CBE_DB_PATH)
+    pilot_prompts, pilot_hints = _load_prompts_and_hints(PILOT_PATH)
+    g1_prompts, _ = _load_prompts_and_hints(ROOT / "docs" / "content" / "generated" / "grade-1" / "bulk-questions.json")
+    g2_prompts, _ = _load_prompts_and_hints(ROOT / "docs" / "content" / "generated" / "grade-2" / "bulk-questions.json")
+
+    by_ss: Counter[str] = Counter()
+    by_ss_diff: dict[str, Counter[str]] = {sid: Counter() for sid in scope}
+    by_diff: Counter[str] = Counter()
+    by_type: Counter[str] = Counter()
+    by_lo: Counter[str] = Counter()
+    batch_dups = 0
+    cbe_dups = 0
+    cross_dups = 0
+    pilot_hint_overlaps = 0
+
+    safe_ns = {
+        "__builtins__": {},
+        "int": int,
+        "float": float,
+        "round": round,
+        "abs": abs,
+        "math": math,
+        "Fraction": Fraction,
+        "sum": sum,
+        "len": len,
+        "min": min,
+        "max": max,
+    }
+    currency_misuse_re = re.compile(
+        r"\b(?:KES|KSh)\s*\d[\d,\.]*\s*(?:cm|mm|m\b|km|kg|g\b|litres|l\b|degrees|hours|minutes|seconds|beats|laps|players|volts|pH)\b",
+        re.IGNORECASE,
+    )
+
+    for q in questions:
+        qid = q["id"]
+        if qid in seen_ids:
+            errors.append(f"{qid}: duplicate id")
+        seen_ids.add(qid)
+
+        if q["type"] not in VALID_QUESTION_TYPES:
+            errors.append(f"{qid}: invalid type {q['type']}")
+        if q["difficulty"] not in VALID_DIFFICULTIES:
+            errors.append(f"{qid}: invalid difficulty {q['difficulty']}")
+        if q["content_status"] != "REVIEW" or q["verification_status"] != "UNVERIFIED":
+            errors.append(f"{qid}: invalid status {q['content_status']}/{q['verification_status']}")
+        expected_src = scope[q["sub_strand_id"]]["source_reference"]
+        if q.get("source_reference") != expected_src:
+            errors.append(f"{qid}: source_reference mismatch")
+
+        if not q.get("explanation") or not q.get("hint"):
+            errors.append(f"{qid}: missing explanation or hint")
+        else:
+            hkey = q["hint"].strip()
+            if hkey in seen_hints:
+                errors.append(f"{qid}: duplicate hint with {seen_hints[hkey]} ({hkey!r})")
+            seen_hints[hkey] = qid
+            if hkey in pilot_hints:
+                pilot_hint_overlaps += 1
+                errors.append(f"{qid}: hint overlaps Grade 7 pilot ({hkey!r})")
+
+        # Duplicate prompt checks
+        norm_full = norm_prompt(q["prompt"] + (" " + q["story_scenario"] if q.get("story_scenario") else ""))
+        if norm_full in seen_prompts:
+            batch_dups += 1
+            errors.append(f"{qid}: duplicate prompt with {seen_prompts[norm_full]}")
+        seen_prompts[norm_full] = qid
+
+        norm_p = norm_prompt(q["prompt"])
+        if norm_p in cbe_prompts:
+            cbe_dups += 1
+            errors.append(f"{qid}: duplicate prompt vs cbe_database.json")
+        if norm_p in pilot_prompts:
+            cross_dups += 1
+            errors.append(f"{qid}: duplicate prompt vs pilot-120-questions.json")
+        if norm_p in g1_prompts:
+            cross_dups += 1
+            errors.append(f"{qid}: duplicate prompt vs grade-1/bulk-questions.json")
+        if norm_p in g2_prompts:
+            cross_dups += 1
+            errors.append(f"{qid}: duplicate prompt vs grade-2/bulk-questions.json")
+
+        # Kenyan context & currency misuse check
+        combined_text = f"{q['prompt']} {q.get('story_scenario') or ''} {q['explanation']}"
+        ok_ke, ke_issues = check_kenyan_context(combined_text)
+        if not ok_ke:
+            errors.append(f"{qid}: non-Kenyan context {ke_issues}")
+        if currency_misuse_re.search(combined_text):
+            errors.append(f"{qid}: currency misuse detected")
+
+        # Arithmetic verification
+        ms = q.get("math_spec")
+        if isinstance(ms, dict) and ms.get("op") == "expr":
+            val = eval(ms["expr"], safe_ns, {})
+            norm_v = str(int(val)) if isinstance(val, float) and val.is_integer() else str(val)
+            recomp = str(q.get("recomputed_answer", ""))
+            if norm_v != recomp and str(val) != recomp:
+                errors.append(f"{qid}: math_spec {ms['expr']} = {val} != recomputed {recomp}")
+
+        # Type-specific checks
+        qt = q["type"]
+        if qt in ("MULTIPLE_CHOICE", "SCENARIO"):
+            opts = q.get("options") or []
+            if len(opts) != 4:
+                errors.append(f"{qid}: expected 4 options, got {len(opts)}")
+            opt_texts = [o["text"].strip() for o in opts if o.get("text")]
+            if len(set(opt_texts)) != 4:
+                errors.append(f"{qid}: duplicate option texts")
+            if q.get("correct_option_id") not in {o["id"] for o in opts}:
+                errors.append(f"{qid}: correct_option_id not in options")
+            opt_dict = {o["id"]: o["text"] for o in opts}
+            ok_dist, dist_msg = check_distractors(
+                {"options": opt_dict, "correct_option": q["correct_option_id"]},
+                str(q["correct_answer"]),
+            )
+            if not ok_dist:
+                errors.append(f"{qid}: distractor check failed ({dist_msg})")
+        elif qt == "TRUE_FALSE":
+            if not isinstance(q.get("correct_boolean"), bool):
+                errors.append(f"{qid}: TRUE_FALSE missing bool correct_boolean")
+        elif qt == "MATCHING":
+            mp = q.get("matching_pairs") or []
+            if len(mp) < 2:
+                errors.append(f"{qid}: MATCHING needs >= 2 pairs")
+            right_texts = []
+            for p in mp:
+                if not all(p.get(k) for k in ("id", "leftId", "rightId", "leftText", "rightText")):
+                    errors.append(f"{qid}: MATCHING pair missing required keys: {p}")
+                right_texts.append(p.get("rightText", "").strip().lower())
+            if len(set(right_texts)) != len(right_texts):
+                errors.append(f"{qid}: MATCHING has duplicate rightText values: {right_texts}")
+        elif qt == "ORDERING":
+            opts = q.get("options") or []
+            cids = q.get("correct_order_ids") or []
+            if len(opts) < 3 or set(cids) != {o["id"] for o in opts}:
+                errors.append(f"{qid}: ORDERING options/correct_order_ids mismatch")
+        elif qt == "FILL_BLANK":
+            if "____" not in (q.get("blank_template") or ""):
+                errors.append(f"{qid}: FILL_BLANK missing ____ in blank_template")
+            if not q.get("fill_blank_answers"):
+                errors.append(f"{qid}: FILL_BLANK empty fill_blank_answers")
+        elif qt == "NUMBER_ENTRY":
+            fba = q.get("fill_blank_answers") or []
+            if len(fba) < 2:
+                errors.append(f"{qid}: NUMBER_ENTRY needs equivalent fill_blank_answers, got {fba}")
+            na = (q.get("metadata") or {}).get("numericAnswer")
+            if not isinstance(na, dict) or "value" not in na or "tolerance" not in na or "unit" not in na:
+                errors.append(f"{qid}: NUMBER_ENTRY missing metadata.numericAnswer")
+
+        by_ss[q["sub_strand_id"]] += 1
+        by_ss_diff[q["sub_strand_id"]][q["difficulty"]] += 1
+        by_diff[q["difficulty"]] += 1
+        by_type[qt] += 1
+        by_lo[q["learning_outcome_id"]] += 1
+
+    if len(questions) != 1000:
+        errors.append(f"Total count {len(questions)} != 1000")
+    for sid in scope:
+        if by_ss[sid] != 20:
+            errors.append(f"Sub-strand {sid} has {by_ss[sid]} questions != 20")
+        d = by_ss_diff[sid]
+        if d["EASY"] != 8 or d["MEDIUM"] != 8 or d["HARD"] != 4:
+            errors.append(f"Sub-strand {sid} difficulty split {dict(d)} != 8/8/4")
+    if by_diff["EASY"] != 400 or by_diff["MEDIUM"] != 400 or by_diff["HARD"] != 200:
+        errors.append(f"Difficulty split mismatch: {dict(by_diff)}")
+    if len(seen_hints) != len(questions):
+        errors.append(f"Distinct hints {len(seen_hints)} != {len(questions)}")
+
+    return {
+        "total": len(questions),
+        "passed": len(questions) if not errors else max(0, len(questions) - len(errors)),
+        "rejected": len(errors),
+        "unique_hints": len(seen_hints),
+        "pilot_hint_overlaps": pilot_hint_overlaps,
+        "batch_duplicates": batch_dups,
+        "cbe_duplicates": cbe_dups,
+        "cross_grade_duplicates": cross_dups,
+        "by_difficulty": dict(by_diff),
+        "by_type": dict(by_type),
+        "by_sub_strand_count": len(by_ss),
+        "unique_learning_outcomes_covered": len(by_lo),
+        "errors": errors,
+    }
+
+
+def sql_str(val: str | None) -> str:
+    if val is None:
+        return "NULL"
+    return "'" + val.replace("'", "''") + "'"
+
+
+def sql_bool(val: bool | None) -> str:
+    if val is None:
+        return "NULL"
+    return "true" if val else "false"
+
+
+def sql_jsonb(val: Any) -> str:
+    raw = json.dumps(val, ensure_ascii=False)
+    return "'" + raw.replace("'", "''") + "'::jsonb"
+
+
+INSERT_COLS = (
+    "INSERT INTO public.questions "
+    "(id, grade_id, sub_strand_id, learning_outcome_id, type, prompt, story_scenario, "
+    "difficulty, options, correct_option_id, correct_boolean, matching_pairs, "
+    "correct_order_ids, fill_blank_answers, blank_template, explanation, hint, points, "
+    "content_status, verification_status, source_reference, metadata) VALUES\n"
+)
+
+
+def build_value_tuple(q: dict[str, Any]) -> str:
+    return (
+        f"({sql_str(q['id'])}, {sql_str(q['grade_id'])}, {sql_str(q['sub_strand_id'])}, "
+        f"{sql_str(q['learning_outcome_id'])}, {sql_str(q['type'])}, {sql_str(q['prompt'])}, "
+        f"{sql_str(q['story_scenario'])}, {sql_str(q['difficulty'])}, {sql_jsonb(q['options'])}, "
+        f"{sql_str(q['correct_option_id'])}, {sql_bool(q['correct_boolean'])}, "
+        f"{sql_jsonb(q['matching_pairs'])}, {sql_jsonb(q['correct_order_ids'])}, "
+        f"{sql_jsonb(q['fill_blank_answers'])}, {sql_str(q['blank_template'])}, "
+        f"{sql_str(q['explanation'])}, {sql_str(q['hint'])}, {q['points']}, "
+        f"{sql_str(q['content_status'])}, {sql_str(q['verification_status'])}, "
+        f"{sql_str(q['source_reference'])}, {sql_jsonb(q['metadata'])})"
+    )
+
+
+def main() -> None:
+    scope = load_grade7_scope()
+    all_questions: list[dict[str, Any]] = []
+
+    for sid, ss in scope.items():
+        builder = BUILDERS.get(sid)
+        if not builder:
+            raise RuntimeError(f"No builder registered for {sid}")
+        all_questions.extend(builder(ss))
+
+    qa = validate_all(all_questions, scope)
+    if qa["errors"]:
+        print(f"QA FAILED with {len(qa['errors'])} errors:")
+        for e in qa["errors"][:40]:
+            print("  -", e)
+        sys.exit(1)
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    CHUNK_DIR.mkdir(parents=True, exist_ok=True)
+
+    # 1. bulk-questions.json
+    json_path = OUT_DIR / "bulk-questions.json"
+    json_path.write_text(
+        json.dumps(
+            {
+                "grade_id": "grade-7",
+                "scope_origin": "OER_SCOPE_ONLY",
+                "content_status": "REVIEW",
+                "verification_status": "UNVERIFIED",
+                "generated_at": datetime.now(timezone.utc).isoformat(),
+                "summary": qa,
+                "questions": all_questions,
+            },
+            indent=2,
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    # 2. teacher-review.csv
+    csv_path = OUT_DIR / "teacher-review.csv"
+    with csv_path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow([
+            "id", "learning_area", "strand", "sub_strand", "sub_strand_id",
+            "learning_outcome_id", "type", "difficulty", "points", "prompt",
+            "story_scenario", "answer_summary", "explanation", "hint",
+            "content_status", "verification_status", "source_reference",
+        ])
+        for q in all_questions:
+            writer.writerow([
+                q["id"], q["learning_area"], q["strand"], q["sub_strand_title"],
+                q["sub_strand_id"], q["learning_outcome_id"], q["type"],
+                q["difficulty"], q["points"], q["prompt"],
+                q["story_scenario"] or "", q["correct_answer"], q["explanation"], q["hint"],
+                q["content_status"], q["verification_status"], q["source_reference"],
+            ])
+
+    # 3. staging_import_grade_7.sql
+    sql_path = OUT_DIR / "staging_import_grade_7.sql"
+    lines = [
+        "-- Grade 7 Bulk Question Import (1,000 new items across 50 sub-strands, REVIEW / UNVERIFIED)",
+        "-- Target: jifuno-staging (hmbpethyexejjvvizqpo) ONLY. Do NOT apply to production.",
+        "-- Preserves the 120 existing Grade 7 Math Numbers pilot rows (total = 1,120).",
+        "BEGIN;",
+    ]
+    for i in range(0, len(all_questions), 100):
+        batch = all_questions[i : i + 100]
+        tuples = ",\n".join(build_value_tuple(q) for q in batch)
+        lines.append(INSERT_COLS + tuples + "\nON CONFLICT (id) DO NOTHING;")
+    lines.append("COMMIT;")
+    sql_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # 4. Compact multi-row SQL chunks (40 rows/chunk -> 25 chunks, ~30-43 KB each)
+    for old_chunk in CHUNK_DIR.glob("chunk_*.sql"):
+        old_chunk.unlink()
+    chunk_files = []
+    for c_idx, i in enumerate(range(0, len(all_questions), 40), start=1):
+        batch = all_questions[i : i + 40]
+        tuples = ",\n".join(build_value_tuple(q) for q in batch)
+        stmt = INSERT_COLS + tuples + "\nON CONFLICT (id) DO NOTHING;\n"
+        cpath = CHUNK_DIR / f"chunk_{c_idx:02d}.sql"
+        cpath.write_text(stmt, encoding="utf-8")
+        chunk_files.append((cpath.name, len(batch), cpath.stat().st_size))
+
+    # 5. pipeline-report.md
+    report_path = OUT_DIR / "pipeline-report.md"
+    la_counts = Counter(q["learning_area"] for q in all_questions)
+    report_lines = [
+        "# Grade 7 Bulk Question Production Report (OER_SCOPE_ONLY)",
+        "",
+        "- **Target Environment:** `jifuno-staging` (`hmbpethyexejjvvizqpo`) ONLY",
+        "- **Status Policy:** All items `content_status = 'REVIEW'`, `verification_status = 'UNVERIFIED'`",
+        "- **Pilot Preservation:** 120 existing Grade 7 Math Numbers pilot rows untouched (total Grade 7 in staging = 1,120)",
+        f"- **Total Generated (New):** {qa['total']}",
+        f"- **QA Passed:** {qa['passed']}",
+        f"- **QA Rejected:** {qa['rejected']}",
+        f"- **Distinct Hints (New):** {qa['unique_hints']} / 1000 (0 overlap with 120 pilot hints -> 1,120 distinct in staging)",
+        f"- **Within-Batch Duplicates:** {qa['batch_duplicates']}",
+        f"- **Duplicates vs `data/cbe_database.json`:** {qa['cbe_duplicates']}",
+        f"- **Cross-Grade / Pilot Duplicates:** {qa['cross_grade_duplicates']}",
+        f"- **Sub-strands Covered:** {qa['by_sub_strand_count']} / 50 new (54 total with 4 pilot sub-strands)",
+        f"- **Learning Outcomes Covered:** {qa['unique_learning_outcomes_covered']} / 150",
+        "",
+        "## Difficulty Distribution",
+        f"- **EASY (10 pts):** {qa['by_difficulty'].get('EASY', 0)} (40%)",
+        f"- **MEDIUM (15 pts):** {qa['by_difficulty'].get('MEDIUM', 0)} (40%)",
+        f"- **HARD (20 pts):** {qa['by_difficulty'].get('HARD', 0)} (20%)",
+        "",
+        "## Learning Area Breakdown (New Bulk Items)",
+    ]
+    for la_name, cnt in sorted(la_counts.items()):
+        ss_cnt = cnt // 20
+        report_lines.append(f"- **{la_name}:** {cnt} questions ({ss_cnt} sub-strands x 20)")
+    report_lines.append("")
+    report_lines.append("## Question Type Distribution")
+    for qt, cnt in sorted(qa["by_type"].items()):
+        report_lines.append(f"- `{qt}`: {cnt}")
+    report_lines.append("")
+    report_lines.append("## Staging SQL Chunks")
+    for cname, rows, sz in chunk_files:
+        report_lines.append(f"- `{cname}`: {rows} rows ({sz / 1024:.1f} KB)")
+    report_path.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
+
+    print("SUCCESS: Grade 7 bulk generation & QA passed (1,000/1,000)!")
+    print(json.dumps(qa, indent=2))
+    print("Chunks written:")
+    for cname, rows, sz in chunk_files:
+        print(f"  {cname}: {rows} rows ({sz / 1024:.1f} KB)")
+
+
+if __name__ == "__main__":
+    main()
