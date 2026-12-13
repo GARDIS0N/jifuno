@@ -1845,15 +1845,82 @@ apiRouter.get('/admin/analytics-summary', async (req: Request, res: Response) =>
  * In production: strictly requires `Authorization: Bearer <CRON_SECRET>`. All other callers are rejected (401).
  * In development / test: permits valid CRON_SECRET, admin session, or demo mode fallback.
  */
+const STAGING_SUPABASE_REF = 'hmbpethyexejjvvizqpo';
+const PROD_SUPABASE_REF = 'gvddvgscydjzpqffwxrn';
+const PROD_APP_ORIGINS = new Set(['https://jifuno.com', 'https://www.jifuno.com']);
+
+/**
+ * Pure server-only policy for scheduled /jobs/* execution (Phase 22).
+ * Never reads browser-exposed VITE_* variables.
+ * - Staging (or missing/ambiguous config in NODE_ENV=production) fails closed (403).
+ * - ENABLE_STAGING_CRONS=true alone is insufficient; requires STAGING_CRONS_AUTHORIZED=true
+ *   AND refuses if any production URL/Supabase/M-Pesa config is present.
+ * - Production (NODE_ENV=production + canonical production APP_URL / APP_ENV=production)
+ *   preserves existing Bearer CRON_SECRET / admin auth behavior unchanged.
+ */
+export function evaluateCronExecutionPolicy(env: NodeJS.ProcessEnv = process.env): {
+  allowed: boolean;
+  status?: number;
+  code?: string;
+  error?: string;
+} {
+  const nodeEnv = (env.NODE_ENV || '').toLowerCase();
+  const appEnv = (env.APP_ENV || '').toLowerCase();
+  const appUrl = (env.APP_URL || '').trim().replace(/\/+$/, '').toLowerCase();
+  const supabaseUrl = (env.SUPABASE_URL || '').trim().toLowerCase();
+  const mpesaEnv = (env.MPESA_ENV || '').trim().toLowerCase();
+
+  const isExplicitStaging =
+    appEnv === 'staging' ||
+    appUrl.includes('staging.') ||
+    supabaseUrl.includes(STAGING_SUPABASE_REF);
+
+  const isProductionIdentity =
+    appEnv === 'production' ||
+    PROD_APP_ORIGINS.has(appUrl);
+
+  // Fail closed in NODE_ENV=production if environment identity is missing/ambiguous
+  const isAmbiguousProd = nodeEnv === 'production' && !isExplicitStaging && !isProductionIdentity;
+
+  if (isExplicitStaging || isAmbiguousProd) {
+    const enableFlag = (env.ENABLE_STAGING_CRONS || '').toLowerCase() === 'true';
+    const explicitAuth = (env.STAGING_CRONS_AUTHORIZED || '').toLowerCase() === 'true';
+
+    if (!enableFlag || !explicitAuth) {
+      return {
+        allowed: false,
+        status: 403,
+        code: isAmbiguousProd ? 'CRON_CONFIG_MISSING' : 'STAGING_CRONS_DISABLED',
+        error: isAmbiguousProd
+          ? 'Scheduled cron jobs blocked (fail-closed): server APP_ENV / APP_URL configuration is missing.'
+          : 'Scheduled cron jobs are disabled by default in staging.'
+      };
+    }
+
+    // Even when explicitly authorized, refuse if production integrations are present
+    if (
+      supabaseUrl.includes(PROD_SUPABASE_REF) ||
+      PROD_APP_ORIGINS.has(appUrl) ||
+      mpesaEnv === 'production'
+    ) {
+      return {
+        allowed: false,
+        status: 403,
+        code: 'STAGING_PROD_INTEGRATION_BLOCKED',
+        error: 'Scheduled cron jobs blocked: staging cannot execute with production Supabase, domain, or M-Pesa settings.'
+      };
+    }
+  }
+
+  return { allowed: true };
+}
+
 function verifyCronJobAuth(req: Request, res: Response): boolean {
-  // Phase 21: Disable all scheduled cron jobs by default in staging environments
-  const isStagingEnv =
-    (process.env.VITE_APP_ENV || process.env.APP_ENV || '').toLowerCase() === 'staging' ||
-    (process.env.APP_URL || process.env.VITE_APP_URL || '').toLowerCase().includes('staging.');
-  if (isStagingEnv && process.env.ENABLE_STAGING_CRONS !== 'true') {
-    res.status(403).json({
-      error: 'Scheduled cron jobs are disabled by default in staging.',
-      code: 'STAGING_CRONS_DISABLED'
+  const policy = evaluateCronExecutionPolicy(process.env);
+  if (!policy.allowed) {
+    res.status(policy.status || 403).json({
+      error: policy.error,
+      code: policy.code
     });
     return false;
   }
