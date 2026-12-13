@@ -1,28 +1,78 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.7";
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-};
+const ALLOWED_ORIGINS = new Set([
+  'https://jifuno.com',
+  'https://www.jifuno.com',
+  'https://jifuno.vercel.app',
+  'http://localhost:5173',
+  'http://localhost:5175',
+  'http://127.0.0.1:5173',
+  'http://127.0.0.1:5175',
+]);
+
+function buildCorsHeaders(req: Request): Record<string, string> {
+  const origin = req.headers.get('Origin') ?? '';
+  const allowedOrigin = ALLOWED_ORIGINS.has(origin) ? origin : 'https://jifuno.com';
+  return {
+    'Access-Control-Allow-Origin': allowedOrigin,
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Vary': 'Origin',
+  };
+}
+
+// Per-isolate sliding-window rate limiter (60 submissions / 60s per caller key)
+const rateBuckets = new Map<string, number[]>();
+const RATE_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX = 60;
+
+function isRateLimited(key: string): boolean {
+  const now = Date.now();
+  const timestamps = (rateBuckets.get(key) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  if (timestamps.length >= RATE_LIMIT_MAX) {
+    rateBuckets.set(key, timestamps);
+    return true;
+  }
+  timestamps.push(now);
+  rateBuckets.set(key, timestamps);
+  return false;
+}
 
 /**
- * Hardened server-side answer validation Edge Function (Phase 15).
+ * Hardened server-side answer validation Edge Function (Phase 17).
  *
  * Security invariants:
- * - NEVER trusts client-supplied `questionData` or `learnerId`.
- * - Forwards the caller's Authorization JWT to `public.learner_submit_answer`
- *   so learner identity is derived strictly from `auth.uid()` in Postgres.
- * - Evaluates ONLY `PUBLISHED` questions privately inside the database.
- * - Enforces replay protection via `(sessionId, attemptNonce)`.
- * - Returns ONLY permitted post-submission feedback (no internal review metadata).
+ * - Requires valid Authorization Bearer JWT (returns 401 otherwise).
+ * - NEVER trusts client-supplied `questionData`, `learnerId`, `isCorrect`, or `points`.
+ * - NEVER uses the service-role key; uses caller-scoped anon client + JWT.
+ * - Requires non-null `sessionId` and `attemptNonce` (8-128 chars).
+ * - Enforces per-caller sliding-window rate limiting (429 on abuse).
+ * - Delegates strictly to `public.learner_submit_answer` RPC in Postgres.
  */
 serve(async (req: Request) => {
+  const corsHeaders = buildCorsHeaders(req);
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
   }
 
   try {
+    const authHeader = req.headers.get('Authorization') ?? '';
+    if (!authHeader.startsWith('Bearer ') || authHeader.length < 20) {
+      return new Response(
+        JSON.stringify({ error: 'Authentication required for server-verified grading.' }),
+        { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const callerKey = req.headers.get('x-forwarded-for') || authHeader.slice(-24);
+    if (isRateLimited(callerKey)) {
+      return new Response(
+        JSON.stringify({ error: 'Too many answer submissions. Please wait a moment.' }),
+        { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
     const body = await req.json();
     const { questionId, selectedAnswer, sessionId, attemptNonce, timeMs } = body ?? {};
 
@@ -33,23 +83,27 @@ serve(async (req: Request) => {
       });
     }
 
+    const cleanSession = typeof sessionId === 'string' ? sessionId.trim() : '';
+    const cleanNonce = typeof attemptNonce === 'string' ? attemptNonce.trim() : '';
+    if (cleanSession.length < 8 || cleanSession.length > 128 || cleanNonce.length < 8 || cleanNonce.length > 128) {
+      return new Response(
+        JSON.stringify({ error: 'Valid sessionId and attemptNonce (8-128 chars) are required.' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
     const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
     const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY') ?? '';
-    const authHeader = req.headers.get('Authorization') ?? '';
 
-    // Caller-scoped Supabase client: auth.uid() inside learner_submit_answer is
-    // strictly verified from the JWT (never from a client-supplied learnerId).
     const supabase = createClient(supabaseUrl, supabaseAnonKey, {
-      global: {
-        headers: authHeader ? { Authorization: authHeader } : {},
-      },
+      global: { headers: { Authorization: authHeader } },
     });
 
     const { data, error } = await supabase.rpc('learner_submit_answer', {
       p_question_id: String(questionId),
       p_response: selectedAnswer,
-      p_session_id: sessionId ? String(sessionId) : null,
-      p_attempt_nonce: attemptNonce ? String(attemptNonce) : null,
+      p_session_id: cleanSession,
+      p_attempt_nonce: cleanNonce,
       p_time_ms: typeof timeMs === 'number' && Number.isFinite(timeMs) ? Math.max(0, Math.round(timeMs)) : 0,
     });
 

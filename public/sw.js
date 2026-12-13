@@ -4,7 +4,8 @@
  * Optimized for low-end Android phones with patchy connectivity.
  */
 
-const CACHE_NAME = 'jifuno-core-v3-tokens';
+// Phase 17: Bumped cache name to purge legacy v3 caches containing answer-key-bearing packs/chunks.
+const CACHE_NAME = 'jifuno-core-v4-safe-content';
 
 const PRECACHE_ASSETS = [
   '/',

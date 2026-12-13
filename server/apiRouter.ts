@@ -580,122 +580,74 @@ apiRouter.post('/game/submit-session', answerCheckLimiter, (req: Request, res: R
   }
 });
 
-// Single Shared Answer Validation Endpoint (Backend / Serverless Source of Truth)
+// Single Shared Answer Validation Endpoint (Server-Authoritative, Fail-Closed — Phase 17)
 apiRouter.post('/check-answer', answerCheckLimiter, async (req: Request, res: Response) => {
   try {
-    const { questionId, selectedAnswer, learnerId, timeMs, questionData } = req.body;
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      return res.status(401).json({
+        error: 'Authentication required for server-verified grading.',
+        code: 'AUTH_REQUIRED'
+      });
+    }
+
+    // NEVER accept client-supplied questionData, learnerId, isCorrect, or points
+    const { questionId, selectedAnswer, sessionId, attemptNonce, timeMs } = req.body ?? {};
     if (!questionId || selectedAnswer === undefined) {
       return res.status(400).json({ error: 'Missing questionId or selectedAnswer' });
     }
-
-    if (isSupabaseConfigured()) {
-      try {
-        const { data: edgeData, error: edgeErr } = await supabase.functions.invoke('check-answer', {
-          body: req.body
-        });
-        if (!edgeErr && edgeData && typeof edgeData.isCorrect === 'boolean') {
-          if (!edgeData.isCorrect && learnerId) {
-            cbeDb.processReviewResult(learnerId, questionId, false);
-          }
-          return res.json(edgeData);
-        }
-      } catch (e) {
-        console.warn('[Check Answer] Edge Function fallback to local evaluation:', e);
-      }
+    if (!sessionId || String(sessionId).trim().length < 8 || !attemptNonce || String(attemptNonce).trim().length < 8) {
+      return res.status(400).json({ error: 'Valid sessionId and attemptNonce (min 8 chars) are required.' });
     }
 
-    const question = questionData || cbeDb.getQuestionById(questionId);
-    if (!question) {
-      return res.status(404).json({ error: 'Question not found' });
+    if (!isSupabaseConfigured()) {
+      return res.status(503).json({ error: 'Authoritative grading service unavailable.' });
     }
 
-    const isCorrect = evaluateAnswer(question, selectedAnswer);
-    const timeSpent = typeof timeMs === 'number' ? timeMs : 0;
+    // Caller-scoped Supabase client using anon key + caller JWT (never service role!)
+    const supabaseUrl = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || '';
+    const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || '';
+    const { createClient } = await import('@supabase/supabase-js');
+    const callerClient = createClient(supabaseUrl, supabaseAnonKey, {
+      global: { headers: { Authorization: authHeader } },
+      auth: { persistSession: false, autoRefreshToken: false }
+    });
 
-    // Log to Supabase attempts table
-    if (isSupabaseConfigured() && learnerId) {
-      try {
-        await supabaseServer.from('attempts').insert({
-          learner_id: learnerId,
-          question_id: questionId,
-          is_correct: isCorrect,
-          time_ms: timeSpent
-        });
-      } catch (logErr) {
-        console.warn('[Attempts Logging Warning]:', logErr);
-      }
-    }
+    const { data, error } = await callerClient.rpc('learner_submit_answer', {
+      p_question_id: String(questionId),
+      p_response: selectedAnswer,
+      p_session_id: String(sessionId).trim(),
+      p_attempt_nonce: String(attemptNonce).trim(),
+      p_time_ms: typeof timeMs === 'number' && Number.isFinite(timeMs) ? Math.max(0, Math.round(timeMs)) : 0
+    });
 
-    // If incorrect, queue for spaced repetition review and build mistake recovery
-    let mistakeRecovery = null;
-    if (!isCorrect) {
-      if (learnerId) {
-        cbeDb.processReviewResult(learnerId, questionId, false);
-      }
-      const curriculumQuestion = getCurriculumQuestionById(questionId);
-      if (curriculumQuestion) {
-        mistakeRecovery = buildMistakeRecovery({ failedQuestion: curriculumQuestion });
-      } else {
-        mistakeRecovery = buildMistakeRecovery({
-          failedQuestion: {
-            id: question.id,
-            subStrandId: question.subStrandId || 'substrand-whole-numbers',
-            type: question.type || 'MULTIPLE_CHOICE',
-            prompt: { en: question.prompt, sw: question.swahiliPrompt || question.prompt },
-            difficulty: 1,
-            strandTag: question.subStrandId || 'general',
-            explanation: {
-              en: question.explanation || 'Review the key concept carefully.',
-              sw: question.swahiliExplanation || question.explanation || 'Pitia dhana kuu kwa makini.'
-            },
-            socraticHint: {
-              en: question.socraticHint || 'Look closely at the clues in the question.',
-              sw: question.swahiliSocraticHint || question.socraticHint || 'Angalia vidokezo kwenye swali.'
-            },
-            kenyanCulturalContext: question.kenyanCulturalContext || 'Kenya CBC',
-            sourceStatus: 'OFFICIAL_KICD'
-          }
-        });
-      }
+    if (error) {
+      const status = error.code === '42501' ? 403 : error.code === 'P0002' ? 404 : 400;
+      return res.status(status).json({ error: error.message || 'Grading rejected.' });
     }
 
     return res.json({
-      isCorrect,
-      questionId,
-      explanation: question.explanation,
-      socraticHint: question.socraticHint,
-      correctAnswerText: resolveCorrectAnswerText(question),
-      mistakeRecovery
+      isCorrect: Boolean((data as any)?.is_correct),
+      questionId: (data as any)?.question_id ?? questionId,
+      pointsAwarded: Number((data as any)?.points_awarded ?? 0),
+      isReplay: Boolean((data as any)?.is_replay),
+      explanation: (data as any)?.explanation ?? undefined,
+      swahiliExplanation: (data as any)?.swahili_explanation ?? undefined,
+      socraticHint: (data as any)?.hint ?? undefined,
+      swahiliHint: (data as any)?.swahili_hint ?? undefined
     });
   } catch (err: any) {
     return sendServerError(res, err, 'Check answer failed');
   }
 });
 
-// Direct Attempt Logging Endpoint
-apiRouter.post('/attempts/log', async (req: Request, res: Response) => {
-  try {
-    const { learnerId, questionId, isCorrect, timeMs } = req.body;
-    if (!learnerId || !questionId || typeof isCorrect !== 'boolean') {
-      return res.status(400).json({ error: 'Missing required attempt fields' });
-    }
-
-    if (isSupabaseConfigured()) {
-      const { error } = await supabaseServer.from('attempts').insert({
-        learner_id: learnerId,
-        question_id: questionId,
-        is_correct: isCorrect,
-        time_ms: timeMs || 0
-      });
-      if (error) {
-        console.warn('[Supabase Attempt Insert Warning]:', error.message);
-      }
-    }
-
-    return res.json({ success: true });
-  } catch (err: any) {
-    return sendServerError(res, err);
-  }
+// Legacy Direct Attempt Logging Endpoint — DISABLED in Phase 17 (Fail-Closed)
+// Clients must NEVER submit self-graded isCorrect / learnerId directly.
+apiRouter.post('/attempts/log', async (_req: Request, res: Response) => {
+  return res.status(410).json({
+    error: 'Direct attempt logging is disabled. Submit raw responses to /api/check-answer or learner_submit_answer RPC.',
+    code: 'DIRECT_ATTEMPT_LOGGING_DISABLED'
+  });
 });
 
 // Problem Reporting Endpoint ("Report a problem" button)

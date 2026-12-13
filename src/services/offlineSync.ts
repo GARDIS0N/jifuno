@@ -13,13 +13,51 @@ import { errorTracker } from '../utils/errorTracking.js';
 
 export interface QueuedAttempt {
   id: string;
-  learnerId: string;
   questionId: string;
-  isCorrect: boolean;
+  selectedAnswer: unknown;
+  sessionId: string;
+  attemptNonce: string;
   timeMs: number;
   timestamp: string;
+  syncStatus?: 'pending' | 'synced' | 'rejected';
   retryCount?: number;
   nextRetryAt?: string;
+}
+
+/**
+ * Strips all answer keys, pre-submission explanations, and internal metadata
+ * before persisting questions to IndexedDB / localStorage for offline practice.
+ */
+export function sanitizeQuestionForOfflineCache(q: Question): Question {
+  const raw: any = { ...q };
+  delete raw.correctOptionId;
+  delete raw.correct_option_id;
+  delete raw.correctBoolean;
+  delete raw.correct_boolean;
+  delete raw.fillBlankAnswers;
+  delete raw.fill_blank_answers;
+  delete raw.matchingPairs;
+  delete raw.matching_pairs;
+  delete raw.correctOrderIds;
+  delete raw.correct_order_ids;
+  delete raw.numericAnswer;
+  delete raw.numeric_answer;
+  delete raw.explanation;
+  delete raw.swahiliExplanation;
+  delete raw.swahili_explanation;
+  delete raw.answer;
+  delete raw.correctAnswer;
+  if (Array.isArray(raw.options)) {
+    raw.options = raw.options.map((o: any, idx: number) => ({
+      id: typeof o === 'string' ? `opt-${idx + 1}` : o?.id || `opt-${idx + 1}`,
+      text: typeof o === 'string' ? o : o?.text || o?.label || ''
+    }));
+  }
+  if (raw.metadata && typeof raw.metadata === 'object') {
+    const { numericAnswer: _na, batch: _b, ...safeMeta } = raw.metadata;
+    raw.metadata = safeMeta;
+  }
+  return raw as Question;
 }
 
 export interface QueuedReport {
@@ -38,12 +76,13 @@ export interface CachedLessonData {
   cachedAt: string;
 }
 
-const ATTEMPTS_QUEUE_KEY = 'jifuno_offline_attempts_queue';
+const ATTEMPTS_QUEUE_KEY = 'jifuno_offline_attempts_queue_v2';
+const LEGACY_ATTEMPTS_QUEUE_KEY = 'jifuno_offline_attempts_queue';
 const REPORTS_QUEUE_KEY = 'jifuno_offline_reports_queue';
 const CACHED_LESSONS_PREFIX = 'jifuno_lesson_cache_';
 const MAX_CACHED_LESSONS = 30; // Maximum offline lesson storage cap
 const DB_NAME = 'jifuno_offline_db';
-const DB_VERSION = 1;
+const DB_VERSION = 2; // Phase 17: v2 purges legacy v1 answer-key-bearing cached_lessons
 const STORE_NAME = 'cached_lessons';
 
 class OfflineSyncService {
@@ -69,8 +108,37 @@ class OfflineSyncService {
         this.notifyListeners(false);
       });
 
+      this.purgeLegacyAnswerBearingLocalStorage();
       this.initIndexedDb();
     }
+  }
+
+  /**
+   * Removes legacy localStorage lesson caches containing answer keys and
+   * legacy self-graded attempt queues without touching account/progress keys.
+   */
+  public purgeLegacyAnswerBearingLocalStorage(): void {
+    try {
+      if (typeof localStorage === 'undefined') return;
+      localStorage.removeItem(LEGACY_ATTEMPTS_QUEUE_KEY);
+      const keysToRemove: string[] = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(CACHED_LESSONS_PREFIX)) {
+          const val = localStorage.getItem(k) || '';
+          if (
+            val.includes('"correctOptionId"') ||
+            val.includes('"correctBoolean"') ||
+            val.includes('"fillBlankAnswers"') ||
+            val.includes('"matchingPairs"') ||
+            val.includes('"correctOrderIds"')
+          ) {
+            keysToRemove.push(k);
+          }
+        }
+      }
+      keysToRemove.forEach((k) => localStorage.removeItem(k));
+    } catch (_) {}
   }
 
   private initIndexedDb(): Promise<IDBDatabase | null> {
@@ -80,8 +148,12 @@ class OfflineSyncService {
     this.dbPromise = new Promise((resolve) => {
       try {
         const req = indexedDB.open(DB_NAME, DB_VERSION);
-        req.onupgradeneeded = () => {
+        req.onupgradeneeded = (event) => {
           const db = req.result;
+          // Phase 17: On upgrade from v1 -> v2, recreate cached_lessons to purge old answer-bearing records
+          if (event.oldVersion > 0 && event.oldVersion < 2 && db.objectStoreNames.contains(STORE_NAME)) {
+            db.deleteObjectStore(STORE_NAME);
+          }
           if (!db.objectStoreNames.contains(STORE_NAME)) {
             const store = db.createObjectStore(STORE_NAME, { keyPath: 'lessonId' });
             store.createIndex('cachedAt', 'cachedAt', { unique: false });
@@ -127,7 +199,7 @@ class OfflineSyncService {
   public cacheLesson(lessonId: string, data: { lesson: Lesson; questions: Question[] }): void {
     const cachePayload: CachedLessonData = {
       lesson: data.lesson,
-      questions: data.questions,
+      questions: (data.questions || []).map(sanitizeQuestionForOfflineCache),
       cachedAt: new Date().toISOString()
     };
 
@@ -411,11 +483,15 @@ class OfflineSyncService {
         }
 
         try {
-          const ok = await sendPayload('/api/attempts/log', {
-            id: att.id,
-            learnerId: att.learnerId,
+          if (att.selectedAnswer === undefined || !att.sessionId || !att.attemptNonce) {
+            // Drop malformed/legacy entries lacking raw response or replay identifiers
+            continue;
+          }
+          const ok = await sendPayload('/api/check-answer', {
             questionId: att.questionId,
-            isCorrect: att.isCorrect,
+            selectedAnswer: att.selectedAnswer,
+            sessionId: att.sessionId,
+            attemptNonce: att.attemptNonce,
             timeMs: att.timeMs
           });
           if (ok) {

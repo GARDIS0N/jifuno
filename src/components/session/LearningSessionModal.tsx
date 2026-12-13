@@ -112,9 +112,9 @@ export const LearningSessionModal: React.FC<Props> = ({
     ];
     setAnswersList(newAnswers);
 
-    // Provide friendly in-session feedback
+    // Phase 17: Do not expose pre-submission explanation before server session grading
     setLastFeedback({
-      explanation: currentQ.explanation,
+      explanation: 'Answer recorded. Verified feedback and explanations unlock after server grading.',
       socraticHint: currentQ.socraticHint
     });
     setStage('FEEDBACK');

@@ -787,7 +787,7 @@ class CbeApiService {
     return { items: [], count: 0 };
   }
 
-  // --- Answer Logging & Problem Reporting (Supabase / Edge Functions) ---
+  // --- Answer Logging & Problem Reporting (Server-Authoritative, Fail-Closed — Phase 17) ---
   public async checkAnswer(payload: {
     questionId: string;
     selectedAnswer: any;
@@ -796,14 +796,50 @@ class CbeApiService {
     attemptNonce?: string;
     timeMs?: number;
     questionData?: Question;
-  }): Promise<{ isCorrect: boolean; pointsAwarded?: number; isReplay?: boolean; explanation?: string; socraticHint?: string }> {
+  }): Promise<{
+    isCorrect: boolean;
+    authoritative: boolean;
+    offlineQueued?: boolean;
+    pointsAwarded?: number;
+    isReplay?: boolean;
+    explanation?: string;
+    socraticHint?: string;
+    error?: string;
+  }> {
+    const cleanSessionId =
+      payload.sessionId && payload.sessionId.trim().length >= 8
+        ? payload.sessionId.trim()
+        : `sess_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+    const cleanNonce =
+      payload.attemptNonce && payload.attemptNonce.trim().length >= 8
+        ? payload.attemptNonce.trim()
+        : `att_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+
     const safePayload = {
       questionId: payload.questionId,
       selectedAnswer: payload.selectedAnswer,
-      sessionId: payload.sessionId,
-      attemptNonce: payload.attemptNonce,
+      sessionId: cleanSessionId,
+      attemptNonce: cleanNonce,
       timeMs: payload.timeMs || 0
     };
+
+    // Offline path: queue raw learner response (never client-graded isCorrect) for deferred server grading
+    if (!offlineSyncService.isOnline()) {
+      offlineSyncService.queueAttempt({
+        questionId: safePayload.questionId,
+        selectedAnswer: safePayload.selectedAnswer,
+        sessionId: safePayload.sessionId,
+        attemptNonce: safePayload.attemptNonce,
+        timeMs: safePayload.timeMs,
+        syncStatus: 'pending'
+      });
+      return {
+        isCorrect: false,
+        authoritative: false,
+        offlineQueued: true,
+        pointsAwarded: 0
+      };
+    }
 
     // 1. Primary: trusted server-side grading RPC (verifies auth.uid(), PUBLISHED only, replay guard)
     if (isSupabaseConfigured()) {
@@ -811,17 +847,26 @@ class CbeApiService {
         const { data, error } = await supabase.rpc('learner_submit_answer', {
           p_question_id: safePayload.questionId,
           p_response: safePayload.selectedAnswer,
-          p_session_id: safePayload.sessionId || null,
-          p_attempt_nonce: safePayload.attemptNonce || null,
+          p_session_id: safePayload.sessionId,
+          p_attempt_nonce: safePayload.attemptNonce,
           p_time_ms: safePayload.timeMs
         });
         if (!error && data && typeof (data as any).is_correct === 'boolean') {
           return {
             isCorrect: Boolean((data as any).is_correct),
+            authoritative: true,
             pointsAwarded: Number((data as any).points_awarded ?? 0),
             isReplay: Boolean((data as any).is_replay),
             explanation: (data as any).explanation ?? undefined,
             socraticHint: (data as any).hint ?? undefined
+          };
+        }
+        if (error?.code === '42501') {
+          return {
+            isCorrect: false,
+            authoritative: false,
+            pointsAwarded: 0,
+            error: 'Sign in required for server-verified grading.'
           };
         }
       } catch (err) {
@@ -834,70 +879,59 @@ class CbeApiService {
           body: safePayload
         });
         if (!error && data && typeof data.isCorrect === 'boolean') {
-          return data;
+          return {
+            ...data,
+            authoritative: true
+          };
         }
       } catch (err) {
         console.warn('[Check Answer Edge Function Notice]:', err);
       }
     }
 
-    // 3. Fallback to API router endpoint (never sends client-supplied answer keys)
+    // 3. Fallback to hardened /api/check-answer endpoint (fail-closed; never sends answer keys)
     try {
-      return await this.request('/api/check-answer', {
+      const apiRes = await this.request<{
+        isCorrect: boolean;
+        pointsAwarded?: number;
+        isReplay?: boolean;
+        explanation?: string;
+        socraticHint?: string;
+      }>('/api/check-answer', {
         method: 'POST',
         body: JSON.stringify(safePayload)
       });
-    } catch {
-      // 4. Offline-only fallback for legacy static questions
-      const q = payload.questionData || fallbackQuestions.find(fq => fq.id === payload.questionId);
-      const isCorrect = q ? evaluateAnswer(q, payload.selectedAnswer) : false;
+      if (apiRes && typeof apiRes.isCorrect === 'boolean') {
+        return { ...apiRes, authoritative: true };
+      }
+    } catch (err: any) {
       return {
-        isCorrect,
-        explanation: q?.explanation,
-        socraticHint: q?.socraticHint
+        isCorrect: false,
+        authoritative: false,
+        pointsAwarded: 0,
+        error: err?.message || 'Unable to verify answer with server. Please retry.'
       };
     }
+
+    return {
+      isCorrect: false,
+      authoritative: false,
+      pointsAwarded: 0,
+      error: 'Unable to verify answer with server. Please retry.'
+    };
   }
 
-  public async logAttempt(payload: {
+  /**
+   * Deprecated in Phase 17: Direct client-graded attempt logging is prohibited.
+   * Attempts are recorded exclusively by server-authoritative `learner_submit_answer`.
+   */
+  public async logAttempt(_payload: {
     learnerId: string;
     questionId: string;
     isCorrect: boolean;
     timeMs?: number;
   }): Promise<void> {
-    const record = {
-      learner_id: payload.learnerId,
-      question_id: payload.questionId,
-      is_correct: payload.isCorrect,
-      time_ms: payload.timeMs || 0
-    };
-
-    // 1. Direct Supabase insert if configured
-    if (isSupabaseConfigured()) {
-      try {
-        const { error } = await supabase.from('attempts').insert(record);
-        if (!error) return;
-        console.warn('[Attempts Logging]: Direct Supabase insert notice:', error.message);
-      } catch (err) {
-        console.warn('[Attempts Logging]: Direct Supabase insert exception:', err);
-      }
-    }
-
-    // 2. Fallback to API endpoint
-    try {
-      await this.request('/api/attempts/log', {
-        method: 'POST',
-        body: JSON.stringify(payload)
-      });
-    } catch (_) {
-      // Offline fallback: queue for sync upon reconnection
-      offlineSyncService.queueAttempt({
-        learnerId: payload.learnerId,
-        questionId: payload.questionId,
-        isCorrect: payload.isCorrect,
-        timeMs: payload.timeMs || 0
-      });
-    }
+    console.warn('[Attempts Logging] Direct client attempt logging is disabled; use cbeApi.checkAnswer().');
   }
 
   public async reportProblem(payload: {

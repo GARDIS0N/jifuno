@@ -224,68 +224,86 @@ export const DuolingoLessonModal: React.FC<Props> = ({
     setIsOutOfHearts(false);
   };
 
-  const handleCheckAnswer = () => {
-    if (!currentQ || currentAnswer === null || currentAnswer === undefined || currentAnswer === '') return;
-    sound.playClick();
+  const [isSubmittingAnswer, setIsSubmittingAnswer] = useState(false);
+  const [serverExplanation, setServerExplanation] = useState<string | null>(null);
+  const lessonSessionIdRef = React.useRef<string>(`sess_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`);
 
-    if (!hasUsableAnswerKey(currentQ)) {
-      console.error(`[Grading Error] Question ${currentQ.id} has no usable answer key! Skipping.`);
-      setSkippedNotice(`Question ${currentQ.id} had an invalid answer key and was skipped.`);
-      handleNextQuestion();
+  const handleCheckAnswer = async () => {
+    if (
+      isSubmittingAnswer ||
+      answerSubmitted ||
+      !currentQ ||
+      currentAnswer === null ||
+      currentAnswer === undefined ||
+      currentAnswer === ''
+    ) {
       return;
     }
+    sound.playClick();
+    setIsSubmittingAnswer(true);
+    setSkippedNotice(null);
 
     const timeMs = Math.max(100, Date.now() - questionStartTime.current);
-    const correct = evaluateAnswer(currentQ, currentAnswer);
-    setIsCurrentCorrect(correct);
-    setAnswerSubmitted(true);
-    if (!reducedMotion && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-      navigator.vibrate(15);
-    }
+    const attemptNonce = `att_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
 
-    // Step 2: Invoke authoritative check-answer (Supabase Edge Function) & log attempt
-    cbeApi.checkAnswer({
-      learnerId: studentId,
-      questionId: currentQ.id,
-      selectedAnswer: currentAnswer,
-      timeMs,
-      questionData: currentQ
-    }).catch(err => {
-      console.warn('[Check Answer Service Notice]:', err);
-      cbeApi.logAttempt({
-        learnerId: studentId,
+    try {
+      // Phase 17: Server-authoritative grading (never sends answer keys or trusts browser evaluation)
+      const result = await cbeApi.checkAnswer({
         questionId: currentQ.id,
-        isCorrect: correct,
+        selectedAnswer: currentAnswer,
+        sessionId: lessonSessionIdRef.current,
+        attemptNonce,
         timeMs
-      }).catch(logErr => {
-        console.warn('[Attempts Logging]: Background attempt logging deferred:', logErr);
       });
-    });
 
-    if (correct) {
-      sound.playCorrect();
-      setSolvedCount(prev => prev + 1);
-      triggerGradeCelebration(gradeUI.grade, reducedMotion);
-    } else {
-      sound.playIncorrect();
-      setMistakesCount(prev => prev + 1);
-
-      // Lose one heart only on a wrong answer (5 max, persistent in Supabase)
-      const nextHearts = Math.max(0, hearts - 1);
-      setHearts(nextHearts);
-      try {
-        localStorage.setItem('jifuno_hearts', String(nextHearts));
-      } catch (e) {}
-      if (onHeartsChange) {
-        onHeartsChange(nextHearts);
-      }
-      if (studentId) {
-        cbeApi.updateStudentHearts(studentId, nextHearts).catch(() => {});
+      if (result.offlineQueued) {
+        setServerExplanation('Saved for sync — your answer will be verified by the server when you reconnect.');
+        setIsCurrentCorrect(false);
+        setAnswerSubmitted(true);
+        return;
       }
 
-      if (nextHearts === 0) {
-        setIsOutOfHearts(true);
+      if (!result.authoritative) {
+        // Fail closed: do NOT falsely award points or consume a heart on server/auth error
+        setSkippedNotice(result.error || 'Could not verify your answer right now. Please try again.');
+        return;
       }
+
+      const correct = Boolean(result.isCorrect);
+      setServerExplanation(result.explanation || null);
+      setIsCurrentCorrect(correct);
+      setAnswerSubmitted(true);
+      if (!reducedMotion && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        navigator.vibrate(15);
+      }
+
+      if (correct) {
+        sound.playCorrect();
+        setSolvedCount(prev => prev + 1);
+        triggerGradeCelebration(gradeUI.grade, reducedMotion);
+      } else {
+        sound.playIncorrect();
+        setMistakesCount(prev => prev + 1);
+
+        // Lose one heart only on a server-verified wrong answer
+        const nextHearts = Math.max(0, hearts - 1);
+        setHearts(nextHearts);
+        try {
+          localStorage.setItem('jifuno_hearts', String(nextHearts));
+        } catch (e) {}
+        if (onHeartsChange) {
+          onHeartsChange(nextHearts);
+        }
+        if (studentId) {
+          cbeApi.updateStudentHearts(studentId, nextHearts).catch(() => {});
+        }
+
+        if (nextHearts === 0) {
+          setIsOutOfHearts(true);
+        }
+      }
+    } finally {
+      setIsSubmittingAnswer(false);
     }
   };
 
