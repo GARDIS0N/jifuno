@@ -2258,6 +2258,350 @@ export class AdminService {
     }
     return { questions: [], total: 0, serverPaginated: false };
   }
+
+  /**
+   * Live DB summary for the Admin Question Review dashboard (Phases 2 & 7).
+   */
+  public async getQuestionReviewSummary(): Promise<{
+    summary: QuestionReviewSummary | null;
+    error?: AdminServiceError;
+  }> {
+    if (await this.shouldQuerySupabase()) {
+      try {
+        const { data, error } = await supabase.rpc('admin_get_question_review_summary');
+        if (error) {
+          return { summary: null, error: handleSupabaseError(error) };
+        }
+        return { summary: (data as QuestionReviewSummary) ?? null };
+      } catch (err: any) {
+        return { summary: null, error: handleSupabaseError(err) };
+      }
+    }
+    return {
+      summary: null,
+      error: { isAccessDenied: false, message: 'Supabase session required to load live Question Review summary.' }
+    };
+  }
+
+  /**
+   * Server-side filtered, sorted, paginated list of public.questions for review.
+   */
+  public async listReviewQuestions(filters: QuestionReviewListFilters): Promise<{
+    items: any[];
+    total: number;
+    page: number;
+    pageSize: number;
+    error?: AdminServiceError;
+  }> {
+    const page = Math.max(1, filters.page || 1);
+    const pageSize = Math.min(100, Math.max(1, filters.pageSize || 25));
+    if (await this.shouldQuerySupabase()) {
+      try {
+        const { data, error } = await supabase.rpc('admin_list_review_questions', {
+          p_grade_id: filters.gradeId && filters.gradeId !== 'ALL' ? filters.gradeId : null,
+          p_learning_area_id: filters.learningAreaId && filters.learningAreaId !== 'ALL' ? filters.learningAreaId : null,
+          p_strand_id: filters.strandId && filters.strandId !== 'ALL' ? filters.strandId : null,
+          p_sub_strand_id: filters.subStrandId && filters.subStrandId !== 'ALL' ? filters.subStrandId : null,
+          p_type: filters.type && filters.type !== 'ALL' ? filters.type : null,
+          p_difficulty: filters.difficulty && filters.difficulty !== 'ALL' ? filters.difficulty : null,
+          p_content_status: filters.contentStatus && filters.contentStatus !== 'ALL' ? filters.contentStatus : null,
+          p_verification_status: filters.verificationStatus && filters.verificationStatus !== 'ALL' ? filters.verificationStatus : null,
+          p_review_status: filters.reviewStatus && filters.reviewStatus !== 'ALL' ? filters.reviewStatus : null,
+          p_batch: filters.batch && filters.batch !== 'ALL' ? filters.batch : null,
+          p_imported_date: filters.importedDate?.trim() || null,
+          p_only_errors: Boolean(filters.onlyErrors),
+          p_search: filters.search?.trim() || null,
+          p_sort_by: filters.sortBy || 'created_at',
+          p_sort_dir: filters.sortDir || 'desc',
+          p_page: page,
+          p_page_size: pageSize
+        });
+        if (error) {
+          return { items: [], total: 0, page, pageSize, error: handleSupabaseError(error) };
+        }
+        const payload = (data || {}) as { items?: any[]; total?: number; page?: number; page_size?: number };
+        return {
+          items: Array.isArray(payload.items) ? payload.items : [],
+          total: Number(payload.total ?? 0),
+          page: Number(payload.page ?? page),
+          pageSize: Number(payload.page_size ?? pageSize)
+        };
+      } catch (err: any) {
+        return { items: [], total: 0, page, pageSize, error: handleSupabaseError(err) };
+      }
+    }
+    return {
+      items: [],
+      total: 0,
+      page,
+      pageSize,
+      error: { isAccessDenied: false, message: 'Supabase session required to query Question Review queue.' }
+    };
+  }
+
+  /**
+   * Fetches a single question's full review detail + immutable review history events.
+   */
+  public async getReviewQuestionDetail(questionId: string): Promise<{
+    item: any | null;
+    events: QuestionReviewEventItem[];
+    error?: AdminServiceError;
+  }> {
+    if (await this.shouldQuerySupabase()) {
+      try {
+        const { data, error } = await supabase.rpc('admin_get_review_question_detail', {
+          p_question_id: questionId
+        });
+        if (error) {
+          return { item: null, events: [], error: handleSupabaseError(error) };
+        }
+        const payload = (data || {}) as { item?: any; events?: QuestionReviewEventItem[] };
+        return {
+          item: payload.item ?? null,
+          events: Array.isArray(payload.events) ? payload.events : []
+        };
+      } catch (err: any) {
+        return { item: null, events: [], error: handleSupabaseError(err) };
+      }
+    }
+    return {
+      item: null,
+      events: [],
+      error: { isAccessDenied: false, message: 'Supabase session required.' }
+    };
+  }
+
+  /**
+   * Executes a server-enforced review lifecycle transition (with audit trail).
+   */
+  public async transitionQuestionReview(
+    questionId: string,
+    action: QuestionReviewAction,
+    opts?: {
+      reason?: string;
+      checklist?: Record<string, boolean>;
+      assignedTo?: string | null;
+      curriculumFlag?: boolean;
+    }
+  ): Promise<{ success: boolean; data?: any; error?: AdminServiceError }> {
+    if (await this.shouldQuerySupabase()) {
+      try {
+        const { data, error } = await supabase.rpc('admin_transition_question_review', {
+          p_question_id: questionId,
+          p_action: action,
+          p_reason: opts?.reason?.trim() || null,
+          p_checklist: opts?.checklist ?? null,
+          p_assigned_to: opts?.assignedTo ?? null,
+          p_curriculum_flag: opts?.curriculumFlag ?? null
+        });
+        if (error) {
+          return { success: false, error: handleSupabaseError(error) };
+        }
+        this.invalidateCache('audit_logs');
+        return { success: true, data };
+      } catch (err: any) {
+        return { success: false, error: handleSupabaseError(err) };
+      }
+    }
+    return {
+      success: false,
+      error: { isAccessDenied: false, message: 'Supabase session required.' }
+    };
+  }
+
+  /**
+   * Edits question prompt, options, answer, explanation, hint, or metadata via audited RPC.
+   */
+  public async updateReviewQuestionContent(
+    questionId: string,
+    patch: Record<string, unknown>,
+    reason?: string
+  ): Promise<{ success: boolean; detectedErrors?: string[]; error?: AdminServiceError }> {
+    if (await this.shouldQuerySupabase()) {
+      try {
+        const { data, error } = await supabase.rpc('admin_update_question_content', {
+          p_question_id: questionId,
+          p_patch: patch,
+          p_reason: reason?.trim() || null
+        });
+        if (error) {
+          return { success: false, error: handleSupabaseError(error) };
+        }
+        this.invalidateCache('audit_logs');
+        return {
+          success: true,
+          detectedErrors: Array.isArray((data as any)?.detected_errors) ? (data as any).detected_errors : []
+        };
+      } catch (err: any) {
+        return { success: false, error: handleSupabaseError(err) };
+      }
+    }
+    return {
+      success: false,
+      error: { isAccessDenied: false, message: 'Supabase session required.' }
+    };
+  }
+
+  /**
+   * Safe bulk review operation with explicit confirmation and partial-failure reporting.
+   */
+  public async bulkReviewQuestions(
+    questionIds: string[],
+    action: QuestionReviewAction,
+    confirmed: boolean,
+    opts?: { reason?: string; assignedTo?: string | null }
+  ): Promise<{ result: BulkReviewResult | null; error?: AdminServiceError }> {
+    if (await this.shouldQuerySupabase()) {
+      try {
+        const { data, error } = await supabase.rpc('admin_bulk_review_questions', {
+          p_question_ids: questionIds,
+          p_action: action,
+          p_confirmed: confirmed,
+          p_reason: opts?.reason?.trim() || null,
+          p_assigned_to: opts?.assignedTo ?? null
+        });
+        if (error) {
+          return { result: null, error: handleSupabaseError(error) };
+        }
+        this.invalidateCache('audit_logs');
+        return { result: (data as BulkReviewResult) ?? null };
+      } catch (err: any) {
+        return { result: null, error: handleSupabaseError(err) };
+      }
+    }
+    return {
+      result: null,
+      error: { isAccessDenied: false, message: 'Supabase session required.' }
+    };
+  }
+
+  /**
+   * Loads cascading strand and sub-strand filter options for the Question Review dashboard.
+   */
+  public async getReviewHierarchyFacets(params: {
+    gradeId?: string;
+    learningAreaId?: string;
+    strandId?: string;
+  }): Promise<{
+    strands: Array<{ id: string; title: string; learning_area_id: string; grade_id: string }>;
+    subStrands: Array<{ id: string; title: string; strand_id: string }>;
+  }> {
+    if (!(await this.shouldQuerySupabase())) {
+      return { strands: [], subStrands: [] };
+    }
+    try {
+      let strandQ = supabase.from('strands').select('id, title, learning_area_id, grade_id').order('display_order');
+      if (params.gradeId && params.gradeId !== 'ALL') strandQ = strandQ.eq('grade_id', params.gradeId);
+      if (params.learningAreaId && params.learningAreaId !== 'ALL') strandQ = strandQ.eq('learning_area_id', params.learningAreaId);
+      const { data: strands } = await strandQ.limit(200);
+
+      let ssQ = supabase.from('sub_strands').select('id, title, strand_id').order('display_order');
+      if (params.strandId && params.strandId !== 'ALL') {
+        ssQ = ssQ.eq('strand_id', params.strandId);
+      } else if (Array.isArray(strands) && strands.length > 0 && (params.gradeId !== 'ALL' || params.learningAreaId !== 'ALL')) {
+        ssQ = ssQ.in('strand_id', strands.map((s: any) => s.id));
+      }
+      const { data: subStrands } = await ssQ.limit(300);
+      return {
+        strands: Array.isArray(strands) ? strands : [],
+        subStrands: Array.isArray(subStrands) ? subStrands : []
+      };
+    } catch {
+      return { strands: [], subStrands: [] };
+    }
+  }
+}
+
+export type QuestionReviewAction =
+  | 'START_REVIEW'
+  | 'SAVE_DRAFT'
+  | 'APPROVE'
+  | 'VERIFY'
+  | 'PUBLISH'
+  | 'UNPUBLISH'
+  | 'REJECT'
+  | 'REQUEST_CORRECTION'
+  | 'FLAG_CURRICULUM'
+  | 'REASSIGN';
+
+export interface QuestionReviewGradeSummary {
+  grade_id: string;
+  sort_num: number;
+  total: number;
+  awaiting_review: number;
+  under_review: number;
+  approved: number;
+  rejected: number;
+  correction_required: number;
+  verified: number;
+  published: number;
+  detected_errors: number;
+}
+
+export interface QuestionReviewSummary {
+  totals: {
+    total_imported: number;
+    awaiting_review: number;
+    under_review: number;
+    approved: number;
+    rejected: number;
+    correction_required: number;
+    verified: number;
+    published: number;
+    detected_errors: number;
+    curriculum_flagged: number;
+  };
+  by_grade: QuestionReviewGradeSummary[];
+  batches: string[];
+  learning_areas: Array<{ id: string; name: string; code: string }>;
+}
+
+export interface QuestionReviewListFilters {
+  gradeId?: string;
+  learningAreaId?: string;
+  strandId?: string;
+  subStrandId?: string;
+  type?: string;
+  difficulty?: string;
+  contentStatus?: string;
+  verificationStatus?: string;
+  reviewStatus?: string;
+  batch?: string;
+  importedDate?: string;
+  onlyErrors?: boolean;
+  search?: string;
+  sortBy?: 'created_at' | 'id' | 'grade_id' | 'type' | 'difficulty' | 'review_status';
+  sortDir?: 'asc' | 'desc';
+  page?: number;
+  pageSize?: number;
+}
+
+export interface QuestionReviewEventItem {
+  id: number;
+  question_id: string;
+  actor_id: string | null;
+  action: string;
+  from_review_status: string | null;
+  to_review_status: string | null;
+  from_content_status: string | null;
+  to_content_status: string | null;
+  from_verification_status: string | null;
+  to_verification_status: string | null;
+  reason: string | null;
+  checklist?: Record<string, boolean>;
+  curriculum_mapping_flagged?: boolean | null;
+  assigned_to?: string | null;
+  changes?: Record<string, unknown>;
+  created_at: string;
+}
+
+export interface BulkReviewResult {
+  action: string;
+  requested: number;
+  succeeded_count: number;
+  failed_count: number;
+  succeeded_ids: string[];
+  failed: Array<{ id: string; error: string }>;
 }
 
 export const adminService = new AdminService();

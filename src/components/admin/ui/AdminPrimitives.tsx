@@ -45,16 +45,16 @@ export const StatusBadge: React.FC<{
 
 export function toneForStatus(status: string): BadgeTone {
   const s = String(status || '').toUpperCase();
-  if (['PUBLISHED', 'APPROVED', 'ACTIVE', 'SUCCESS', 'HEALTHY', 'RESOLVED', 'SENT', 'PASSED', 'SUPER_ADMIN'].includes(s)) {
+  if (['PUBLISHED', 'APPROVED', 'VERIFIED', 'ACTIVE', 'SUCCESS', 'HEALTHY', 'RESOLVED', 'SENT', 'PASSED', 'SUPER_ADMIN'].includes(s)) {
     return 'green';
   }
-  if (['REVIEW', 'PENDING', 'PENDING_REVIEW', 'PENDING_ADMIN_REVIEW', 'IN_REVIEW', 'TRIAL', 'TRIALING', 'SCHEDULED', 'DEGRADED', 'CONTENT_ADMIN', 'CONTENT_EDITOR'].includes(s)) {
+  if (['REVIEW', 'UNDER_REVIEW', 'UNVERIFIED', 'NEEDS_REVIEW', 'CORRECTION_REQUIRED', 'PENDING', 'PENDING_REVIEW', 'PENDING_ADMIN_REVIEW', 'IN_REVIEW', 'TRIAL', 'TRIALING', 'SCHEDULED', 'DEGRADED', 'CONTENT_ADMIN', 'CONTENT_EDITOR'].includes(s)) {
     return 'gold';
   }
   if (['REJECTED', 'FAILED', 'EXPIRED', 'DOWN', 'OPEN', 'CANCELLED', 'HIGH'].includes(s)) {
     return 'red';
   }
-  if (['DRAFT', 'ADMIN', 'SUPPORT', 'FINANCE', 'ANALYST'].includes(s)) {
+  if (['DRAFT', 'GENERATED', 'IMPORTED', 'ADMIN', 'SUPPORT', 'FINANCE', 'ANALYST'].includes(s)) {
     return 'blue';
   }
   return 'neutral';
@@ -526,8 +526,9 @@ export const AdminDrawer: React.FC<{
   onClose: () => void;
   title: string;
   subtitle?: string;
+  widthClass?: string;
   children: React.ReactNode;
-}> = ({ open, onClose, title, subtitle, children }) => {
+}> = ({ open, onClose, title, subtitle, widthClass = 'max-w-lg', children }) => {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -547,7 +548,7 @@ export const AdminDrawer: React.FC<{
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg h-full bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col"
+        className={`w-full ${widthClass} h-full bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col`}
         onClick={e => e.stopPropagation()}
       >
         <header className="flex items-start justify-between gap-3 px-5 py-4 border-b border-slate-200 dark:border-slate-800">

@@ -78,7 +78,7 @@ export function normalizeContentQuestion(raw: any, defaultSubStrandId = 'substra
 
   const swahiliPrompt = typeof raw.prompt === 'object' && raw.prompt !== null
     ? raw.prompt.sw
-    : undefined;
+    : (raw.swahiliPrompt || raw.swahili_prompt);
 
   const storyScenario = typeof raw.storyScenario === 'object' && raw.storyScenario !== null
     ? (raw.storyScenario.en || raw.storyScenario.sw)
@@ -129,6 +129,8 @@ export function normalizeContentQuestion(raw: any, defaultSubStrandId = 'substra
   if (type === 'TRUE_FALSE') {
     if (typeof raw.correctBoolean === 'boolean') {
       correctBoolean = raw.correctBoolean;
+    } else if (typeof raw.correct_boolean === 'boolean') {
+      correctBoolean = raw.correct_boolean;
     } else if (typeof raw.answer === 'boolean') {
       correctBoolean = raw.answer;
     } else if (typeof raw.correctAnswer === 'boolean') {
@@ -150,7 +152,7 @@ export function normalizeContentQuestion(raw: any, defaultSubStrandId = 'substra
 
   // --- MULTIPLE_CHOICE, LISTEN_CHOOSE, SCENARIO, IMAGE_LABEL ---
   if (type === 'MULTIPLE_CHOICE' || type === 'LISTEN_CHOOSE' || type === 'SCENARIO' || type === 'IMAGE_LABEL') {
-    const rawAnswer = raw.correctOptionId ?? raw.answer ?? raw.correctAnswer ?? raw.answerKey;
+    const rawAnswer = raw.correctOptionId ?? raw.correct_option_id ?? raw.answer ?? raw.correctAnswer ?? raw.answerKey;
     if (rawAnswer !== undefined && rawAnswer !== null) {
       correctOptionId = String(rawAnswer).trim();
     }
@@ -234,6 +236,7 @@ export function normalizeContentQuestion(raw: any, defaultSubStrandId = 'substra
   if (type === 'FILL_BLANK') {
     const rawAnswers = [
       ...(Array.isArray(raw.fillBlankAnswers) ? raw.fillBlankAnswers : []),
+      ...(Array.isArray(raw.fill_blank_answers) ? raw.fill_blank_answers : []),
       ...(Array.isArray(raw.accepted) ? raw.accepted : []),
       raw.answer,
       raw.correctAnswer
@@ -274,6 +277,8 @@ export function normalizeContentQuestion(raw: any, defaultSubStrandId = 'substra
 
     if (Array.isArray(raw.correctOrderIds)) {
       correctOrderIds = raw.correctOrderIds;
+    } else if (Array.isArray(raw.correct_order_ids)) {
+      correctOrderIds = raw.correct_order_ids;
     } else if (Array.isArray(raw.answer)) {
       correctOrderIds = raw.answer.map(String);
     } else if (Array.isArray(raw.correctOrder)) {
@@ -300,7 +305,7 @@ export function normalizeContentQuestion(raw: any, defaultSubStrandId = 'substra
 
   const normalized: Question = {
     id: String(raw.id || `q-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`),
-    subStrandId: String(raw.subStrandId || defaultSubStrandId),
+    subStrandId: String(raw.subStrandId || raw.sub_strand_id || defaultSubStrandId),
     type,
     prompt,
     swahiliPrompt,
@@ -313,11 +318,11 @@ export function normalizeContentQuestion(raw: any, defaultSubStrandId = 'substra
     matchingPairs,
     correctOrderIds,
     fillBlankAnswers,
-    blankTemplate: typeof raw.blankTemplate === 'object' ? raw.blankTemplate.en : raw.blankTemplate,
+    blankTemplate: typeof raw.blankTemplate === 'object' && raw.blankTemplate !== null ? raw.blankTemplate.en : (raw.blankTemplate || raw.blank_template || undefined),
     numericAnswer,
     imageLabelData: raw.imageLabelData,
     audioSpeechPrompt,
-    readingPassage: typeof raw.readingPassage === 'object' ? raw.readingPassage.en : raw.readingPassage,
+    readingPassage: typeof raw.readingPassage === 'object' && raw.readingPassage !== null ? raw.readingPassage.en : (raw.readingPassage || raw.reading_passage || undefined),
     swahiliReadingPassage: typeof raw.readingPassage === 'object' ? raw.readingPassage.sw : raw.swahiliReadingPassage,
     wordBuilderTokens: raw.wordBuilderTokens,
     explanation,
