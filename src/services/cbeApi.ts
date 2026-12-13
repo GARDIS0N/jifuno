@@ -754,19 +754,84 @@ class CbeApiService {
     return this.request('/api/admin/analytics-summary');
   }
 
+  /**
+   * Secure learner question delivery (Phase 15).
+   * Calls `public.learner_get_published_questions` which returns ONLY PUBLISHED
+   * questions with ZERO answer keys, ZERO pre-submission explanations, and ZERO
+   * internal review/QA metadata.
+   */
+  public async getPublishedQuestions(params: {
+    subStrandId?: string;
+    gradeId?: string;
+    questionIds?: string[];
+    limit?: number;
+  } = {}): Promise<{ items: Question[]; count: number }> {
+    if (isSupabaseConfigured()) {
+      try {
+        const { data, error } = await supabase.rpc('learner_get_published_questions', {
+          p_sub_strand_id: params.subStrandId || null,
+          p_grade_id: params.gradeId || null,
+          p_question_ids: params.questionIds && params.questionIds.length > 0 ? params.questionIds : null,
+          p_limit: params.limit ?? 20
+        });
+        if (!error && data && Array.isArray((data as any).items)) {
+          return {
+            items: (data as any).items as Question[],
+            count: Number((data as any).count ?? (data as any).items.length)
+          };
+        }
+      } catch (err) {
+        console.warn('[Learner Published Questions RPC Notice]:', err);
+      }
+    }
+    return { items: [], count: 0 };
+  }
+
   // --- Answer Logging & Problem Reporting (Supabase / Edge Functions) ---
   public async checkAnswer(payload: {
     questionId: string;
     selectedAnswer: any;
     learnerId?: string;
+    sessionId?: string;
+    attemptNonce?: string;
     timeMs?: number;
     questionData?: Question;
-  }): Promise<{ isCorrect: boolean; explanation?: string; socraticHint?: string }> {
-    // 1. Invoke Edge Function 'check-answer' if Supabase is configured
+  }): Promise<{ isCorrect: boolean; pointsAwarded?: number; isReplay?: boolean; explanation?: string; socraticHint?: string }> {
+    const safePayload = {
+      questionId: payload.questionId,
+      selectedAnswer: payload.selectedAnswer,
+      sessionId: payload.sessionId,
+      attemptNonce: payload.attemptNonce,
+      timeMs: payload.timeMs || 0
+    };
+
+    // 1. Primary: trusted server-side grading RPC (verifies auth.uid(), PUBLISHED only, replay guard)
     if (isSupabaseConfigured()) {
       try {
+        const { data, error } = await supabase.rpc('learner_submit_answer', {
+          p_question_id: safePayload.questionId,
+          p_response: safePayload.selectedAnswer,
+          p_session_id: safePayload.sessionId || null,
+          p_attempt_nonce: safePayload.attemptNonce || null,
+          p_time_ms: safePayload.timeMs
+        });
+        if (!error && data && typeof (data as any).is_correct === 'boolean') {
+          return {
+            isCorrect: Boolean((data as any).is_correct),
+            pointsAwarded: Number((data as any).points_awarded ?? 0),
+            isReplay: Boolean((data as any).is_replay),
+            explanation: (data as any).explanation ?? undefined,
+            socraticHint: (data as any).hint ?? undefined
+          };
+        }
+      } catch (err) {
+        console.warn('[Learner Submit Answer RPC Notice]:', err);
+      }
+
+      // 2. Secondary: hardened Edge Function 'check-answer' (never sends questionData or learnerId)
+      try {
         const { data, error } = await supabase.functions.invoke('check-answer', {
-          body: payload
+          body: safePayload
         });
         if (!error && data && typeof data.isCorrect === 'boolean') {
           return data;
@@ -776,24 +841,16 @@ class CbeApiService {
       }
     }
 
-    // 2. Fallback to API router endpoint
+    // 3. Fallback to API router endpoint (never sends client-supplied answer keys)
     try {
       return await this.request('/api/check-answer', {
         method: 'POST',
-        body: JSON.stringify(payload)
+        body: JSON.stringify(safePayload)
       });
     } catch {
-      // 3. Fallback to local evaluation and offline attempt queue
+      // 4. Offline-only fallback for legacy static questions
       const q = payload.questionData || fallbackQuestions.find(fq => fq.id === payload.questionId);
       const isCorrect = q ? evaluateAnswer(q, payload.selectedAnswer) : false;
-      if (payload.learnerId) {
-        this.logAttempt({
-          learnerId: payload.learnerId,
-          questionId: payload.questionId,
-          isCorrect,
-          timeMs: payload.timeMs || 0
-        }).catch(() => {});
-      }
       return {
         isCorrect,
         explanation: q?.explanation,

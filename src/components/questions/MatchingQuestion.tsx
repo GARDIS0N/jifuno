@@ -28,8 +28,29 @@ export const MatchingQuestion: React.FC<Props> = ({
     question.id?.includes('-kisw-')
   );
 
-  // Robust pair resolution supporting camelCase matchingPairs, snake_case matching_pairs, or pairs
+  // True when question was delivered via server-graded matching_left / matching_right
+  // without exposing true leftId->rightId pairings to the browser.
+  const isServerGradedMatching = Boolean(
+    Array.isArray((question as any).matching_left) &&
+    Array.isArray((question as any).matching_right) &&
+    !question.matchingPairs &&
+    !(question as any).matching_pairs
+  );
+
+  // Robust pair resolution supporting camelCase matchingPairs, snake_case matching_pairs,
+  // legacy pairs, or server-graded decoupled matching_left + matching_right arrays.
   const rawPairs: QuestionMatchingPair[] = useMemo(() => {
+    if (isServerGradedMatching) {
+      const lefts: any[] = (question as any).matching_left || [];
+      const rights: any[] = (question as any).matching_right || [];
+      const len = Math.min(lefts.length, rights.length);
+      return Array.from({ length: len }, (_, idx) => ({
+        leftId: lefts[idx]?.leftId || `pair-${idx + 1}-l`,
+        leftText: lefts[idx]?.leftText || `Item ${idx + 1}`,
+        rightId: rights[idx]?.rightId || `pair-${idx + 1}-r`,
+        rightText: rights[idx]?.rightText || `Description ${idx + 1}`
+      }));
+    }
     const list = question.matchingPairs || (question as any).matching_pairs || (question as any).pairs || [];
     if (!Array.isArray(list)) return [];
     return list.map((p: any, idx: number) => ({
@@ -38,7 +59,7 @@ export const MatchingQuestion: React.FC<Props> = ({
       rightId: p.rightId || p.right || `pair-${idx + 1}-r`,
       rightText: p.rightText || p.right || `Description ${idx + 1}`
     }));
-  }, [question]);
+  }, [question, isServerGradedMatching]);
 
   const [localAttemptId] = useState(() => `att_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`);
   const effectiveAttemptId = attemptId || localAttemptId;
@@ -91,10 +112,11 @@ export const MatchingQuestion: React.FC<Props> = ({
     const currentLeft = selectedLeft;
     setSelectedRight(rightId);
 
-    // Verify whether (currentLeft, rightId) is a correct pair
-    const isCorrectPair = rawPairs.some(
-      p => p.leftId === currentLeft && p.rightId === rightId
-    );
+    // In server-graded mode, the browser does NOT hold the answer key: record the
+    // learner's chosen pair and let the server evaluate all pairs on submission.
+    const isCorrectPair = isServerGradedMatching
+      ? true
+      : rawPairs.some(p => p.leftId === currentLeft && p.rightId === rightId);
 
     if (isCorrectPair) {
       sound.playCorrect();

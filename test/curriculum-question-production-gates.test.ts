@@ -459,29 +459,17 @@ test('(g) NUMBER_ENTRY grading accepts equivalent forms from DB row shape (fill_
   assert.strictEqual(evaluateAnswer(normFillOnly, '8.35'), false);
 });
 
-test('(h) Real check-answer edge function logic grades DB-shaped MATCHING row (correct & wrong)', () => {
+test('(h) Hardened check-answer edge function + learner_submit_answer RPC grade DB-shaped MATCHING rows safely', () => {
   const edgeFnPath = path.join(process.cwd(), 'supabase', 'functions', 'check-answer', 'index.ts');
   const src = fs.readFileSync(edgeFnPath, 'utf8');
-  const startMarker = '// Universal evaluation logic';
-  const endMarker = '// Log attempt into attempts table';
-  const startIdx = src.indexOf(startMarker);
-  const endIdx = src.indexOf(endMarker);
-  assert.ok(startIdx !== -1 && endIdx > startIdx, 'Could not locate evaluation block in check-answer/index.ts');
+  assert.ok(src.includes("rpc('learner_submit_answer'"), 'check-answer must delegate to learner_submit_answer RPC');
+  assert.ok(!src.includes('let question = questionData'), 'check-answer must never trust client-supplied questionData');
+  assert.ok(!/const\s*\{[^}]*learnerId/.test(src) && !src.includes('learner_id:'), 'check-answer must derive learner identity from JWT auth.uid(), not client learnerId');
 
-  // Strip TypeScript parameter/return annotations from the exact evaluation block so Node executes it verbatim
-  const evalBlockJs = src
-    .slice(startIdx, endIdx)
-    .replace(/\(ans:\s*any\)/g, '(ans)')
-    .replace(/\(p:\s*any\)/g, '(p)')
-    .replace(/\(ans:\s*string\)/g, '(ans)')
-    .replace(/\(ans:\s*unknown\)/g, '(ans)')
-    .replace(/\(val:\s*unknown\):\s*number/g, '(val)')
-    .replace(/\(id:\s*unknown,\s*idx:\s*number\)/g, '(id, idx)');
-
-  const runEdgeEval = new Function('question', 'selectedAnswer', `${evalBlockJs}\nreturn isCorrect;`) as (
-    question: Record<string, any>,
-    selectedAnswer: any
-  ) => boolean;
+  const phase15Path = path.join(process.cwd(), 'supabase', 'migrations', '20261213000003_learner_answer_key_protection.sql');
+  const sql = fs.readFileSync(phase15Path, 'utf8');
+  assert.ok(sql.includes("v_q.type = 'MATCHING'"), 'learner_submit_answer must grade MATCHING');
+  assert.ok(sql.includes('v_distinct_lefts = v_pair_count'), 'learner_submit_answer must reject duplicate leftId matching cheats');
 
   const pilotPath = path.join(
     process.cwd(),
@@ -496,26 +484,20 @@ test('(h) Real check-answer edge function logic grades DB-shaped MATCHING row (c
   const matchingRow = pilot.find(q => q.type === 'MATCHING');
   assert.ok(matchingRow && Array.isArray(matchingRow.matching_pairs) && matchingRow.matching_pairs.length >= 2);
 
-  // DB-shaped row (snake_case matching_pairs as returned by supabase.from('questions').select('*'))
-  const dbRow = {
-    id: matchingRow.id,
-    type: 'MATCHING',
-    matching_pairs: matchingRow.matching_pairs,
-  };
-
+  // Verify DB-shaped MATCHING row grades identically via shared evaluateAnswer
+  const normalized = normalizeContentQuestion(matchingRow as any, matchingRow.sub_strand_id);
   const correctSubmission = matchingRow.matching_pairs.map(p => ({
     leftId: p.leftId,
     rightId: p.rightId,
   }));
-  // Swap rightIds between first two pairs for a wrong submission
   const wrongSubmission = matchingRow.matching_pairs.map((p, idx, arr) => ({
     leftId: p.leftId,
     rightId: idx === 0 ? arr[1].rightId : idx === 1 ? arr[0].rightId : p.rightId,
   }));
 
-  assert.strictEqual(runEdgeEval(dbRow, correctSubmission), true, 'Expected check-answer to accept correct MATCHING answer');
-  assert.strictEqual(runEdgeEval(dbRow, wrongSubmission), false, 'Expected check-answer to reject wrong MATCHING answer');
-  assert.strictEqual(runEdgeEval(dbRow, correctSubmission.slice(0, -1)), false, 'Expected check-answer to reject incomplete MATCHING answer');
+  assert.strictEqual(evaluateAnswer(normalized, correctSubmission), true, 'Expected MATCHING grader to accept correct submission');
+  assert.strictEqual(evaluateAnswer(normalized, wrongSubmission), false, 'Expected MATCHING grader to reject wrong submission');
+  assert.strictEqual(evaluateAnswer(normalized, correctSubmission.slice(0, -1)), false, 'Expected MATCHING grader to reject incomplete submission');
 });
 
 test('(i) All 5 bulk-generated grades + Grade 7 pilot (4,400 total) pass gates (a)-(f) with 0 cross-grade duplicates', () => {

@@ -119,9 +119,20 @@ const edgeFnPath = path.join(process.cwd(), 'supabase', 'functions', 'check-answ
 assert(fs.existsSync(edgeFnPath), 'Edge function supabase/functions/check-answer/index.ts exists');
 
 const edgeFnCode = fs.readFileSync(edgeFnPath, 'utf8');
-assert(edgeFnCode.includes("from('attempts').insert"), 'Edge function logs to attempts table');
-assert(edgeFnCode.includes('MULTIPLE_CHOICE'), 'Edge function handles MULTIPLE_CHOICE');
-assert(edgeFnCode.includes('MATCHING'), 'Edge function handles MATCHING');
+const phase15MigPath = path.join(process.cwd(), 'supabase', 'migrations', '20261213000003_learner_answer_key_protection.sql');
+const phase15Sql = fs.existsSync(phase15MigPath) ? fs.readFileSync(phase15MigPath, 'utf8') : '';
+assert(
+  edgeFnCode.includes("rpc('learner_submit_answer'") && phase15Sql.includes('INSERT INTO public.attempts'),
+  'Edge function delegates to hardened learner_submit_answer RPC which logs to public.attempts'
+);
+assert(
+  !edgeFnCode.includes('let question = questionData') && phase15Sql.includes('MULTIPLE_CHOICE'),
+  'Server-side grading handles MULTIPLE_CHOICE without trusting client questionData'
+);
+assert(
+  phase15Sql.includes("v_q.type = 'MATCHING'") && phase15Sql.includes('v_distinct_lefts'),
+  'Server-side grading handles MATCHING with unique leftId anti-cheat validation'
+);
 
 console.log('\n===========================================================');
 console.log(`TOTAL TESTS: ${passedCount + failedCount} | PASSED: ${passedCount} | FAILED: ${failedCount}`);
