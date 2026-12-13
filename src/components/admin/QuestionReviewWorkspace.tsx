@@ -187,7 +187,8 @@ export const QuestionReviewWorkspace: React.FC<Props> = ({
       reason,
       checklist,
       assignedTo: extra?.assignedTo,
-      curriculumFlag: extra?.curriculumFlag
+      curriculumFlag: extra?.curriculumFlag,
+      expectedUpdatedAt: question.updated_at || null
     });
     setBusy(false);
     setConfirmAction(null);
@@ -253,7 +254,12 @@ export const QuestionReviewWorkspace: React.FC<Props> = ({
     }
 
     setBusy(true);
-    const res = await adminService.updateReviewQuestionContent(question.id, patch, editReason || 'Edited during admin review');
+    const res = await adminService.updateReviewQuestionContent(
+      question.id,
+      patch,
+      editReason || 'Edited during admin review',
+      question.updated_at || null
+    );
     setBusy(false);
     if (!res.success || res.error) {
       onToast(res.error?.message || 'Failed to save content edit.', 'error');

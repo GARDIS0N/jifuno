@@ -731,11 +731,11 @@ export class AdminService {
           p_question_id: questionId,
           p_status: status
         });
-        if (error && error.code === '42501') {
+        if (error) {
           rpcDenied = handleSupabaseError(error);
         }
       } catch (err: any) {
-        if (err?.code === '42501') rpcDenied = handleSupabaseError(err);
+        rpcDenied = handleSupabaseError(err);
       }
     }
 
@@ -819,7 +819,7 @@ export class AdminService {
             explanation: savedQuestion.explanation || '',
             socratic_hint: savedQuestion.socraticHint || '',
             difficulty: savedQuestion.difficulty || 'EASY',
-            content_status: savedQuestion.contentStatus || 'PUBLISHED'
+            content_status: savedQuestion.contentStatus || 'REVIEW'
           }, { onConflict: 'id' });
         } catch (_) {}
       }
@@ -2382,6 +2382,7 @@ export class AdminService {
       checklist?: Record<string, boolean>;
       assignedTo?: string | null;
       curriculumFlag?: boolean;
+      expectedUpdatedAt?: string | null;
     }
   ): Promise<{ success: boolean; data?: any; error?: AdminServiceError }> {
     if (await this.shouldQuerySupabase()) {
@@ -2392,7 +2393,8 @@ export class AdminService {
           p_reason: opts?.reason?.trim() || null,
           p_checklist: opts?.checklist ?? null,
           p_assigned_to: opts?.assignedTo ?? null,
-          p_curriculum_flag: opts?.curriculumFlag ?? null
+          p_curriculum_flag: opts?.curriculumFlag ?? null,
+          p_expected_updated_at: opts?.expectedUpdatedAt ?? null
         });
         if (error) {
           return { success: false, error: handleSupabaseError(error) };
@@ -2415,14 +2417,16 @@ export class AdminService {
   public async updateReviewQuestionContent(
     questionId: string,
     patch: Record<string, unknown>,
-    reason?: string
+    reason?: string,
+    expectedUpdatedAt?: string | null
   ): Promise<{ success: boolean; detectedErrors?: string[]; error?: AdminServiceError }> {
     if (await this.shouldQuerySupabase()) {
       try {
         const { data, error } = await supabase.rpc('admin_update_question_content', {
           p_question_id: questionId,
           p_patch: patch,
-          p_reason: reason?.trim() || null
+          p_reason: reason?.trim() || null,
+          p_expected_updated_at: expectedUpdatedAt ?? null
         });
         if (error) {
           return { success: false, error: handleSupabaseError(error) };

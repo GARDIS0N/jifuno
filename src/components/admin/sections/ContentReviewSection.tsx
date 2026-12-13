@@ -670,50 +670,50 @@ const ContentReviewSection: React.FC<Props> = ({ onToast }) => {
           >
             <div className="space-y-3">
               {/* Row 1: Search + Sort + Detected Errors toggle */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5">
-                <div className="relative md:col-span-5">
-                  <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <div className="flex flex-col lg:flex-row lg:items-center gap-2.5">
+                <div className="relative flex-1 min-w-0">
+                  <Search className="w-4 h-4 text-slate-500 pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="search"
                     aria-label="Search by question text or ID"
                     value={searchInput}
                     onChange={e => setSearchInput(e.target.value)}
                     placeholder="Search by question text or question ID..."
-                    className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                    className="w-full h-9 pl-9 pr-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-600"
                   />
                 </div>
 
-                <div className="md:col-span-3 flex items-center gap-1.5">
-                  <select
-                    aria-label="Sort questions by"
-                    value={sortBy}
-                    onChange={e => {
-                      setSortBy(e.target.value as QuestionReviewListFilters['sortBy']);
-                      setPage(1);
-                    }}
-                    className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-xs text-slate-900 dark:text-slate-100"
-                  >
-                    <option value="created_at">Sort: Date Imported</option>
-                    <option value="id">Sort: Question ID</option>
-                    <option value="grade_id">Sort: Grade</option>
-                    <option value="type">Sort: Question Type</option>
-                    <option value="difficulty">Sort: Difficulty</option>
-                    <option value="review_status">Sort: Review Status</option>
-                  </select>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSortDir(d => (d === 'asc' ? 'desc' : 'asc'));
-                      setPage(1);
-                    }}
-                    className="px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
-                  >
-                    {sortDir === 'asc' ? 'Asc' : 'Desc'}
-                  </button>
-                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <div className="flex items-center gap-1.5">
+                    <select
+                      aria-label="Sort questions by"
+                      value={sortBy}
+                      onChange={e => {
+                        setSortBy(e.target.value as QuestionReviewListFilters['sortBy']);
+                        setPage(1);
+                      }}
+                      className="h-9 min-w-[165px] rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 text-xs text-slate-900 dark:text-slate-100"
+                    >
+                      <option value="created_at">Sort: Date Imported</option>
+                      <option value="id">Sort: Question ID</option>
+                      <option value="grade_id">Sort: Grade</option>
+                      <option value="type">Sort: Question Type</option>
+                      <option value="difficulty">Sort: Difficulty</option>
+                      <option value="review_status">Sort: Review Status</option>
+                    </select>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSortDir(d => (d === 'asc' ? 'desc' : 'asc'));
+                        setPage(1);
+                      }}
+                      className="h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+                    >
+                      {sortDir === 'asc' ? 'Asc' : 'Desc'}
+                    </button>
+                  </div>
 
-                <div className="md:col-span-4 flex items-center justify-end gap-2">
-                  <label className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 cursor-pointer select-none">
+                  <label className="inline-flex items-center gap-2 h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 cursor-pointer select-none whitespace-nowrap">
                     <input
                       type="checkbox"
                       checked={onlyErrors}
@@ -723,7 +723,7 @@ const ContentReviewSection: React.FC<Props> = ({ onToast }) => {
                       }}
                       className="h-3.5 w-3.5 rounded border-slate-400 text-rose-700 focus:ring-rose-600"
                     />
-                    <Filter className="w-3.5 h-3.5 text-rose-600" />
+                    <Filter className="w-3.5 h-3.5 text-rose-600 shrink-0" />
                     Only Detected Errors
                   </label>
                 </div>
