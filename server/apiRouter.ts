@@ -1846,6 +1846,18 @@ apiRouter.get('/admin/analytics-summary', async (req: Request, res: Response) =>
  * In development / test: permits valid CRON_SECRET, admin session, or demo mode fallback.
  */
 function verifyCronJobAuth(req: Request, res: Response): boolean {
+  // Phase 21: Disable all scheduled cron jobs by default in staging environments
+  const isStagingEnv =
+    (process.env.VITE_APP_ENV || process.env.APP_ENV || '').toLowerCase() === 'staging' ||
+    (process.env.APP_URL || process.env.VITE_APP_URL || '').toLowerCase().includes('staging.');
+  if (isStagingEnv && process.env.ENABLE_STAGING_CRONS !== 'true') {
+    res.status(403).json({
+      error: 'Scheduled cron jobs are disabled by default in staging.',
+      code: 'STAGING_CRONS_DISABLED'
+    });
+    return false;
+  }
+
   const cronSecret = process.env.CRON_SECRET;
   const authHeader = req.headers.authorization;
   const hasBearerCronSecret = Boolean(cronSecret && authHeader === `Bearer ${cronSecret}`);

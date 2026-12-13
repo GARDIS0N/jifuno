@@ -96,6 +96,10 @@ export function verifyEnvironmentIsolation(opts) {
       errors.push('ISOLATION VIOLATION: Staging must never use MPESA_ENV=production.');
     }
 
+    if (String(env.ENABLE_STAGING_CRONS || '').toLowerCase() === 'true' && String(env.STAGING_CRONS_AUTHORIZED || '').toLowerCase() !== 'true') {
+      errors.push('ISOLATION VIOLATION: Staging scheduled cron jobs (ENABLE_STAGING_CRONS=true) are enabled without explicit authorization.');
+    }
+
     if (env.PROD_VERCEL_PROJECT_ID && env.VERCEL_PROJECT_ID && env.PROD_VERCEL_PROJECT_ID === env.VERCEL_PROJECT_ID) {
       errors.push('ISOLATION VIOLATION: Staging VERCEL_PROJECT_ID matches PROD_VERCEL_PROJECT_ID.');
     }
@@ -186,7 +190,22 @@ if (process.argv.includes('--self-test')) {
       expectOk: false,
     },
     {
-      name: '6. Passes valid isolated staging configuration',
+      name: '6. Blocks staging when ENABLE_STAGING_CRONS=true without authorization',
+      res: verifyEnvironmentIsolation({
+        target: 'staging',
+        env: {
+          VITE_SUPABASE_URL: `https://${STAGING_PROJECT_REF}.supabase.co`,
+          SUPABASE_URL: `https://${STAGING_PROJECT_REF}.supabase.co`,
+          VITE_SUPABASE_ANON_KEY: makeTestJwt(STAGING_PROJECT_REF),
+          VITE_APP_URL: DEFAULT_STAGING_ORIGIN,
+          ENABLE_STAGING_CRONS: 'true',
+        },
+        edgeFnSource: edgeWithStaging,
+      }),
+      expectOk: false,
+    },
+    {
+      name: '7. Passes valid isolated staging configuration',
       res: verifyEnvironmentIsolation({
         target: 'staging',
         env: {
