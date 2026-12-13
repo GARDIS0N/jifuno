@@ -518,6 +518,67 @@ test('(h) Real check-answer edge function logic grades DB-shaped MATCHING row (c
   assert.strictEqual(runEdgeEval(dbRow, correctSubmission.slice(0, -1)), false, 'Expected check-answer to reject incomplete MATCHING answer');
 });
 
+test('(i) All 5 bulk-generated grades + Grade 7 pilot (4,400 total) pass gates (a)-(f) with 0 cross-grade duplicates', () => {
+  const root = process.cwd();
+  const sources: Array<{ label: string; expectedCount: number; relPath: string }> = [
+    { label: 'grade-7-pilot', expectedCount: 120, relPath: 'docs/content/generated/grade-7/mathematics/pilot-120-questions.json' },
+    { label: 'grade-1', expectedCount: 600, relPath: 'docs/content/generated/grade-1/bulk-questions.json' },
+    { label: 'grade-2', expectedCount: 600, relPath: 'docs/content/generated/grade-2/bulk-questions.json' },
+    { label: 'grade-7', expectedCount: 1000, relPath: 'docs/content/generated/grade-7/bulk-questions.json' },
+    { label: 'grade-8', expectedCount: 1040, relPath: 'docs/content/generated/grade-8/bulk-questions.json' },
+    { label: 'grade-9', expectedCount: 1040, relPath: 'docs/content/generated/grade-9/bulk-questions.json' },
+  ];
+
+  const existingPrompts = new Set<string>();
+  const cbePath = path.join(root, 'data', 'cbe_database.json');
+  if (fs.existsSync(cbePath)) {
+    const raw = JSON.parse(fs.readFileSync(cbePath, 'utf8'));
+    const list = Array.isArray(raw) ? raw : Array.isArray(raw?.questions) ? raw.questions : [];
+    for (const item of list) {
+      const text = String(item?.prompt || item?.question || '').trim();
+      if (text) existingPrompts.add(normalizePrompt(text));
+    }
+  }
+
+  const allQuestions: GeneratedQuestionRecord[] = [];
+  const seenIds = new Set<string>();
+  const subStrands = new Set<string>();
+  const hintsByGrade = new Map<string, Set<string>>();
+
+  for (const src of sources) {
+    const fullPath = path.join(root, src.relPath);
+    assert.ok(fs.existsSync(fullPath), `Missing ${fullPath}`);
+    const raw = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+    const list: GeneratedQuestionRecord[] = Array.isArray(raw) ? raw : raw.questions;
+    assert.strictEqual(list.length, src.expectedCount, `Expected ${src.expectedCount} items in ${src.label}, got ${list.length}`);
+
+    for (const q of list) {
+      assert.ok(!seenIds.has(q.id), `Duplicate question id across grades: ${q.id}`);
+      seenIds.add(q.id);
+      subStrands.add(String(q.sub_strand_id || ''));
+      const g = String(q.grade_id || src.label);
+      if (!hintsByGrade.has(g)) hintsByGrade.set(g, new Set());
+      hintsByGrade.get(g)!.add(String(q.hint || '').trim());
+      assert.strictEqual(q.content_status, 'REVIEW');
+      assert.strictEqual(q.verification_status, 'UNVERIFIED');
+      assert.ok(String(q.source_reference || '').startsWith('OER_SCOPE_ONLY'));
+      allQuestions.push(q);
+    }
+  }
+
+  assert.strictEqual(allQuestions.length, 4400, `Expected 4400 total questions, got ${allQuestions.length}`);
+  assert.strictEqual(subStrands.size, 218, `Expected 218 unique sub-strands, got ${subStrands.size}`);
+
+  const errs = validateGeneratedQuestions(allQuestions, existingPrompts);
+  assert.strictEqual(errs.length, 0, `Cross-grade gate failures (${errs.length}):\n${errs.slice(0, 15).join('\n')}`);
+
+  assert.strictEqual(hintsByGrade.get('grade-1')?.size, 600);
+  assert.strictEqual(hintsByGrade.get('grade-2')?.size, 600);
+  assert.strictEqual(hintsByGrade.get('grade-7')?.size, 1120);
+  assert.strictEqual(hintsByGrade.get('grade-8')?.size, 1040);
+  assert.strictEqual(hintsByGrade.get('grade-9')?.size, 1040);
+});
+
 console.log('\n===================================================================');
 console.log(`RESULTS: ${passed} passed, ${failed} failed, ${passed + failed} total`);
 console.log('===================================================================');
