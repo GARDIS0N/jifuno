@@ -2,6 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {stripLearnerAnswerKeysPlugin} from './scripts/viteStripAnswerKeysPlugin.ts';
 
 export default defineConfig(({ mode, isSsrBuild }) => {
   const isDemoEnabled =
@@ -15,13 +16,14 @@ export default defineConfig(({ mode, isSsrBuild }) => {
       __JIFUNO_DEMO_MODE__: JSON.stringify(isDemoEnabled),
       'import.meta.env.VITE_DEMO_MODE': JSON.stringify(isDemoEnabled ? 'true' : 'false'),
     },
-    plugins: [react(), tailwindcss()],
+    plugins: [stripLearnerAnswerKeysPlugin(Boolean(isSsrBuild)), react(), tailwindcss()],
     resolve: {
       alias: {
         '@': path.resolve('.'),
       },
     },
     build: {
+      sourcemap: false,
       rolldownOptions: isSsrBuild
         ? undefined
         : {
