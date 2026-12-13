@@ -1,15 +1,8 @@
 /**
- * Phase 22 — Cron Fail-Closed Hardening & All 4 Scheduled Routes Verification Suite
+ * Phase 22 & 23 — Cron Fail-Closed Hardening & 15-Case Adversarial Environment Matrix
  *
- * Verifies:
- * 1. verifyCronJobAuth & evaluateCronExecutionPolicy read ZERO browser-exposed VITE_* vars.
- * 2. All 4 scheduled routes (GET & POST) return 403 STAGING_CRONS_DISABLED in staging
- *    even with a valid Bearer CRON_SECRET — zero DB writes, zero emails, zero Telegram, zero AI calls.
- * 3. Missing/ambiguous config in NODE_ENV=production fails closed (403 CRON_CONFIG_MISSING).
- * 4. ENABLE_STAGING_CRONS=true alone is insufficient (still 403 without STAGING_CRONS_AUTHORIZED=true).
- * 5. Even with both flags, production Supabase/domain/M-Pesa settings are blocked (403).
- * 6. Production config (NODE_ENV=production + APP_ENV=production + APP_URL=https://jifuno.com)
- *    remains allowed (production cron behavior unchanged).
+ * Covers all 15 adversarial environment combinations + all 4 live scheduled
+ * Express routes (GET & POST) + zero VITE_* dependency check.
  */
 
 import fs from 'node:fs';
@@ -34,83 +27,143 @@ async function runTest(name: string, fn: () => void | Promise<void>) {
   }
 }
 
-console.log('\nRunning Phase 22 Cron Fail-Closed & Route Isolation Tests...\n');
+console.log('\nRunning Phase 22/23 Cron Fail-Closed & 15-Case Adversarial Matrix Tests...\n');
 
 const apiRouterSrc = fs.readFileSync(path.join(process.cwd(), 'server/apiRouter.ts'), 'utf8');
 
-await runTest('1. evaluateCronExecutionPolicy and verifyCronJobAuth reference ZERO VITE_* variables', () => {
+await runTest('0. Policy & verifyCronJobAuth read ZERO browser-exposed VITE_* env vars', () => {
   const start = apiRouterSrc.indexOf('export function evaluateCronExecutionPolicy');
   const end = apiRouterSrc.indexOf('const handleNightlyMaintenance');
   assert.ok(start !== -1 && end > start);
   const block = apiRouterSrc.slice(start, end);
-  assert.ok(!block.includes('VITE_'), 'Cron policy must not read browser-exposed VITE_* env vars');
+  assert.ok(!block.includes('VITE_'), 'Cron policy must never read VITE_* vars');
 });
 
-await runTest('2. Missing/ambiguous config in NODE_ENV=production fails closed (403 CRON_CONFIG_MISSING)', () => {
-  const res = evaluateCronExecutionPolicy({ NODE_ENV: 'production' });
-  assert.equal(res.allowed, false);
-  assert.equal(res.status, 403);
-  assert.equal(res.code, 'CRON_CONFIG_MISSING');
-});
+const STG_URL = 'https://staging.jifuno.com';
+const PROD_URL = 'https://jifuno.com';
+const STG_SB = 'https://hmbpethyexejjvvizqpo.supabase.co';
+const PROD_SB = 'https://gvddvgscydjzpqffwxrn.supabase.co';
 
-await runTest('3. Staging detected via APP_ENV, APP_URL, or staging SUPABASE_URL fails closed by default', () => {
-  for (const env of [
-    { NODE_ENV: 'production', APP_ENV: 'staging' },
-    { NODE_ENV: 'production', APP_URL: 'https://staging.jifuno.com' },
-    { NODE_ENV: 'production', SUPABASE_URL: 'https://hmbpethyexejjvvizqpo.supabase.co' }
-  ]) {
-    const res = evaluateCronExecutionPolicy(env);
-    assert.equal(res.allowed, false);
-    assert.equal(res.status, 403);
-    assert.equal(res.code, 'STAGING_CRONS_DISABLED');
-  }
-});
+const MATRIX: Array<{
+  name: string;
+  env: NodeJS.ProcessEnv;
+  expectAllowed: boolean;
+  expectStatus?: number;
+  expectCode?: string;
+}> = [
+  {
+    name: 'M1. Valid staging config, no authorization flags -> 403 STAGING_CRONS_DISABLED',
+    env: { NODE_ENV: 'production', APP_ENV: 'staging', APP_URL: STG_URL, SUPABASE_URL: STG_SB, MPESA_ENV: 'sandbox' },
+    expectAllowed: false,
+    expectStatus: 403,
+    expectCode: 'STAGING_CRONS_DISABLED',
+  },
+  {
+    name: 'M2. Valid staging config, only ENABLE_STAGING_CRONS=true -> 403 STAGING_CRONS_DISABLED',
+    env: { NODE_ENV: 'production', APP_ENV: 'staging', APP_URL: STG_URL, SUPABASE_URL: STG_SB, ENABLE_STAGING_CRONS: 'true' },
+    expectAllowed: false,
+    expectStatus: 403,
+    expectCode: 'STAGING_CRONS_DISABLED',
+  },
+  {
+    name: 'M3. Valid staging config, both flags enabled (sandbox) -> allowed',
+    env: { NODE_ENV: 'production', APP_ENV: 'staging', APP_URL: STG_URL, SUPABASE_URL: STG_SB, MPESA_ENV: 'sandbox', ENABLE_STAGING_CRONS: 'true', STAGING_CRONS_AUTHORIZED: 'true' },
+    expectAllowed: true,
+  },
+  {
+    name: 'M4. Staging APP_ENV with production SUPABASE_URL -> 403',
+    env: { NODE_ENV: 'production', APP_ENV: 'staging', APP_URL: STG_URL, SUPABASE_URL: PROD_SB, ENABLE_STAGING_CRONS: 'true', STAGING_CRONS_AUTHORIZED: 'true' },
+    expectAllowed: false,
+    expectStatus: 403,
+    expectCode: 'STAGING_PROD_INTEGRATION_BLOCKED',
+  },
+  {
+    name: 'M5. Production APP_URL with staging SUPABASE_URL -> 403',
+    env: { NODE_ENV: 'production', APP_URL: PROD_URL, SUPABASE_URL: STG_SB },
+    expectAllowed: false,
+    expectStatus: 403,
+    expectCode: 'STAGING_CRONS_DISABLED',
+  },
+  {
+    name: 'M6. Staging APP_URL with production MPESA_ENV -> 403',
+    env: { NODE_ENV: 'production', APP_URL: STG_URL, SUPABASE_URL: STG_SB, MPESA_ENV: 'production', ENABLE_STAGING_CRONS: 'true', STAGING_CRONS_AUTHORIZED: 'true' },
+    expectAllowed: false,
+    expectStatus: 403,
+    expectCode: 'STAGING_PROD_INTEGRATION_BLOCKED',
+  },
+  {
+    name: 'M7. Production APP_ENV with staging SUPABASE_URL -> 403',
+    env: { NODE_ENV: 'production', APP_ENV: 'production', APP_URL: PROD_URL, SUPABASE_URL: STG_SB },
+    expectAllowed: false,
+    expectStatus: 403,
+    expectCode: 'STAGING_CRONS_DISABLED',
+  },
+  {
+    name: 'M8. Missing APP_URL in NODE_ENV=production -> 403 CRON_CONFIG_MISSING',
+    env: { NODE_ENV: 'production', APP_ENV: 'production', SUPABASE_URL: PROD_SB },
+    expectAllowed: false,
+    expectStatus: 403,
+    expectCode: 'CRON_CONFIG_MISSING',
+  },
+  {
+    name: 'M9. Missing APP_ENV and missing APP_URL in NODE_ENV=production -> 403 CRON_CONFIG_MISSING',
+    env: { NODE_ENV: 'production', SUPABASE_URL: PROD_SB },
+    expectAllowed: false,
+    expectStatus: 403,
+    expectCode: 'CRON_CONFIG_MISSING',
+  },
+  {
+    name: 'M10. Missing SUPABASE_URL in NODE_ENV=production -> 403 CRON_CONFIG_MISSING',
+    env: { NODE_ENV: 'production', APP_ENV: 'production', APP_URL: PROD_URL },
+    expectAllowed: false,
+    expectStatus: 403,
+    expectCode: 'CRON_CONFIG_MISSING',
+  },
+  {
+    name: 'M11. Unknown or malformed APP_URL -> 403 CRON_CONFIG_MISSING',
+    env: { NODE_ENV: 'production', APP_ENV: 'production', APP_URL: 'not-a-valid-url', SUPABASE_URL: PROD_SB },
+    expectAllowed: false,
+    expectStatus: 403,
+    expectCode: 'CRON_CONFIG_MISSING',
+  },
+  {
+    name: 'M12. Production APP_ENV with canonical production APP_URL & SUPABASE_URL -> allowed',
+    env: { NODE_ENV: 'production', APP_ENV: 'production', APP_URL: PROD_URL, SUPABASE_URL: PROD_SB },
+    expectAllowed: true,
+  },
+  {
+    name: 'M13. Production APP_ENV with non-production APP_URL (*.vercel.app) -> 403 CRON_CONFIG_MISSING',
+    env: { NODE_ENV: 'production', APP_ENV: 'production', APP_URL: 'https://jifuno-preview-123.vercel.app', SUPABASE_URL: PROD_SB },
+    expectAllowed: false,
+    expectStatus: 403,
+    expectCode: 'CRON_CONFIG_MISSING',
+  },
+  {
+    name: 'M14. Production APP_URL & SUPABASE_URL with missing APP_ENV (legacy Vercel prod compat) -> allowed',
+    env: { NODE_ENV: 'production', APP_URL: PROD_URL, SUPABASE_URL: PROD_SB },
+    expectAllowed: true,
+  },
+  {
+    name: 'M15. Staging authorization flags enabled alongside production identifiers -> 403 STAGING_PROD_INTEGRATION_BLOCKED',
+    env: { NODE_ENV: 'production', APP_ENV: 'staging', APP_URL: PROD_URL, SUPABASE_URL: PROD_SB, MPESA_ENV: 'production', ENABLE_STAGING_CRONS: 'true', STAGING_CRONS_AUTHORIZED: 'true' },
+    expectAllowed: false,
+    expectStatus: 403,
+    expectCode: 'STAGING_PROD_INTEGRATION_BLOCKED',
+  },
+];
 
-await runTest('4. ENABLE_STAGING_CRONS=true alone is NOT sufficient (still fails closed with 403)', () => {
-  const res = evaluateCronExecutionPolicy({
-    NODE_ENV: 'production',
-    APP_ENV: 'staging',
-    APP_URL: 'https://staging.jifuno.com',
-    SUPABASE_URL: 'https://hmbpethyexejjvvizqpo.supabase.co',
-    ENABLE_STAGING_CRONS: 'true'
+for (const tc of MATRIX) {
+  await runTest(tc.name, () => {
+    const res = evaluateCronExecutionPolicy(tc.env);
+    assert.equal(res.allowed, tc.expectAllowed, `Expected allowed=${tc.expectAllowed}, got ${JSON.stringify(res)}`);
+    if (!tc.expectAllowed) {
+      assert.equal(res.status, tc.expectStatus);
+      assert.equal(res.code, tc.expectCode);
+    }
   });
-  assert.equal(res.allowed, false);
-  assert.equal(res.status, 403);
-  assert.equal(res.code, 'STAGING_CRONS_DISABLED');
-});
+}
 
-await runTest('5. Even with both flags, staging blocks if production Supabase, domain, or M-Pesa is set', () => {
-  const base = {
-    NODE_ENV: 'production',
-    APP_ENV: 'staging',
-    APP_URL: 'https://staging.jifuno.com',
-    SUPABASE_URL: 'https://hmbpethyexejjvvizqpo.supabase.co',
-    ENABLE_STAGING_CRONS: 'true',
-    STAGING_CRONS_AUTHORIZED: 'true'
-  };
-  for (const poison of [
-    { ...base, SUPABASE_URL: 'https://gvddvgscydjzpqffwxrn.supabase.co' },
-    { ...base, APP_URL: 'https://jifuno.com' },
-    { ...base, MPESA_ENV: 'production' }
-  ]) {
-    const res = evaluateCronExecutionPolicy(poison);
-    assert.equal(res.allowed, false);
-    assert.equal(res.status, 403);
-    assert.equal(res.code, 'STAGING_PROD_INTEGRATION_BLOCKED');
-  }
-});
-
-await runTest('6. Production config remains unchanged and allowed through policy', () => {
-  const res = evaluateCronExecutionPolicy({
-    NODE_ENV: 'production',
-    APP_ENV: 'production',
-    APP_URL: 'https://jifuno.com',
-    SUPABASE_URL: 'https://gvddvgscydjzpqffwxrn.supabase.co'
-  });
-  assert.equal(res.allowed, true);
-});
-
-// Live Express route tests for all 4 cron endpoints (GET & POST) under staging env
+// Live Express route tests for all 4 scheduled routes (GET & POST) under staging env
 const app = express();
 app.use(express.json());
 app.use('/api', apiRouter);
@@ -126,15 +179,17 @@ const savedEnv = {
   APP_URL: process.env.APP_URL,
   SUPABASE_URL: process.env.SUPABASE_URL,
   CRON_SECRET: process.env.CRON_SECRET,
-  ENABLE_STAGING_CRONS: process.env.ENABLE_STAGING_CRONS
+  ENABLE_STAGING_CRONS: process.env.ENABLE_STAGING_CRONS,
+  STAGING_CRONS_AUTHORIZED: process.env.STAGING_CRONS_AUTHORIZED
 };
 
 process.env.NODE_ENV = 'production';
 process.env.APP_ENV = 'staging';
-process.env.APP_URL = 'https://staging.jifuno.com';
-process.env.SUPABASE_URL = 'https://hmbpethyexejjvvizqpo.supabase.co';
-process.env.CRON_SECRET = 'test-staging-cron-secret-32-chars-min';
+process.env.APP_URL = STG_URL;
+process.env.SUPABASE_URL = STG_SB;
+process.env.CRON_SECRET = 'ephemeral-test-token-do-not-log';
 delete process.env.ENABLE_STAGING_CRONS;
+delete process.env.STAGING_CRONS_AUTHORIZED;
 
 const CRON_ROUTES = [
   '/api/jobs/nightly-maintenance',
@@ -146,7 +201,7 @@ const CRON_ROUTES = [
 try {
   for (const route of CRON_ROUTES) {
     for (const method of ['GET', 'POST'] as const) {
-      await runTest(`7. ${method} ${route} returns 403 STAGING_CRONS_DISABLED even with valid Bearer CRON_SECRET`, async () => {
+      await runTest(`Route ${method} ${route} returns 403 STAGING_CRONS_DISABLED`, async () => {
         const resp = await fetch(`${baseUrl}${route}`, {
           method,
           headers: {
@@ -155,7 +210,7 @@ try {
           },
           body: method === 'POST' ? '{}' : undefined
         });
-        assert.equal(resp.status, 403, `Expected 403 on ${method} ${route}, got ${resp.status}`);
+        assert.equal(resp.status, 403);
         const body = await resp.json();
         assert.equal(body.code, 'STAGING_CRONS_DISABLED');
       });

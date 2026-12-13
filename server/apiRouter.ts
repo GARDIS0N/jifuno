@@ -1875,34 +1875,44 @@ export function evaluateCronExecutionPolicy(env: NodeJS.ProcessEnv = process.env
     appUrl.includes('staging.') ||
     supabaseUrl.includes(STAGING_SUPABASE_REF);
 
-  const isProductionIdentity =
-    appEnv === 'production' ||
-    PROD_APP_ORIGINS.has(appUrl);
+  const hasCanonicalProdUrl = PROD_APP_ORIGINS.has(appUrl);
+  const hasProdSupabase = supabaseUrl.includes(PROD_SUPABASE_REF);
 
-  // Fail closed in NODE_ENV=production if environment identity is missing/ambiguous
-  const isAmbiguousProd = nodeEnv === 'production' && !isExplicitStaging && !isProductionIdentity;
+  // In NODE_ENV=production, require canonical production URL + non-empty SUPABASE_URL
+  // (existing production sets APP_URL=https://jifuno.com + SUPABASE_URL; APP_ENV is optional in prod)
+  const isValidProduction =
+    hasCanonicalProdUrl &&
+    Boolean(supabaseUrl) &&
+    !isExplicitStaging &&
+    (appEnv === '' || appEnv === 'production');
 
-  if (isExplicitStaging || isAmbiguousProd) {
+  // Detect inconsistent production config (e.g. APP_ENV=production with non-production/malformed APP_URL or missing SUPABASE_URL)
+  const isAmbiguousOrInvalidProd = nodeEnv === 'production' && !isExplicitStaging && !isValidProduction;
+
+  if (isExplicitStaging || isAmbiguousOrInvalidProd) {
     const enableFlag = (env.ENABLE_STAGING_CRONS || '').toLowerCase() === 'true';
     const explicitAuth = (env.STAGING_CRONS_AUTHORIZED || '').toLowerCase() === 'true';
+
+    if (isAmbiguousOrInvalidProd) {
+      return {
+        allowed: false,
+        status: 403,
+        code: 'CRON_CONFIG_MISSING',
+        error: 'Scheduled cron jobs blocked (fail-closed): server APP_URL / SUPABASE_URL / APP_ENV configuration is missing or inconsistent.'
+      };
+    }
 
     if (!enableFlag || !explicitAuth) {
       return {
         allowed: false,
         status: 403,
-        code: isAmbiguousProd ? 'CRON_CONFIG_MISSING' : 'STAGING_CRONS_DISABLED',
-        error: isAmbiguousProd
-          ? 'Scheduled cron jobs blocked (fail-closed): server APP_ENV / APP_URL configuration is missing.'
-          : 'Scheduled cron jobs are disabled by default in staging.'
+        code: 'STAGING_CRONS_DISABLED',
+        error: 'Scheduled cron jobs are disabled by default in staging.'
       };
     }
 
     // Even when explicitly authorized, refuse if production integrations are present
-    if (
-      supabaseUrl.includes(PROD_SUPABASE_REF) ||
-      PROD_APP_ORIGINS.has(appUrl) ||
-      mpesaEnv === 'production'
-    ) {
+    if (hasProdSupabase || hasCanonicalProdUrl || mpesaEnv === 'production' || !supabaseUrl) {
       return {
         allowed: false,
         status: 403,
