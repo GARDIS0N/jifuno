@@ -240,23 +240,23 @@ export const LegalPage: React.FC<LegalPageProps> = ({
           /* ========================================================= */
           <>
             {/* Title & Metadata Banner */}
-            <div className="space-y-3 border-b border-emerald-900/40 pb-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">
+            <div className="space-y-3 border-b border-app-line pb-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-app-surface border border-app-line text-app-primary text-xs font-semibold">
                 <span>🛡️</span>
                 <span>Kenyan CBC Learning Safeguards</span>
-                <span className="text-gray-500">•</span>
-                <span className="text-[11px] text-gray-400 font-mono">v{doc.version}</span>
+                <span className="text-app-text-muted">•</span>
+                <span className="text-[11px] text-app-text-muted font-mono">v{doc.version}</span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-app-text tracking-tight">
                 {doc.title}
               </h1>
-              <p className="text-sm sm:text-base text-gray-300 font-medium leading-relaxed">
+              <p className="text-sm sm:text-base text-app-text-muted font-medium leading-relaxed">
                 {doc.subtitle}
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 text-xs text-gray-400 pt-1">
-                <span>Last updated: <strong className="text-gray-200">{doc.lastUpdated}</strong></span>
+              <div className="flex flex-wrap items-center gap-4 text-xs text-app-text-muted pt-1">
+                <span>Last updated: <strong className="text-app-text">{doc.lastUpdated}</strong></span>
                 <span>•</span>
                 <span>Governing jurisdiction: <strong className="text-emerald-400">Republic of Kenya</strong></span>
               </div>

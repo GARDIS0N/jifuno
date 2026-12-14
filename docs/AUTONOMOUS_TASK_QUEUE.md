@@ -4,8 +4,15 @@
 **Branch:** `feat/admin-content-review-audit`
 
 ## Next Wave (Autonomous Backlog)
-- **T-010 (P2):** Audit & modernize legacy non-CI tests (`test/onboardingE2E.test.ts`, `test/onboardingStorage.test.ts`) to align with the 9-step onboarding flow.
-- **T-011 (P7):** Investigate Vite bundle splitting for `App-*.js` (510 kB) and `curriculum-data-*.js` (1.3 MB) to improve load time on low-end Kenyan Android devices.
+- **T-012 (P7):** Further split `curriculum-data` shared chunk (1.09 MB) into dynamic per-grade async loaders so learner home only downloads the learner's active grade chunk.
+- **T-013 (P6):** Preserve `/privacy` and `/terms` URL cleanly without rewriting to `/login?returnTo=%2Fprivacy` when opened unauthenticated.
+
+## Completed (Milestone 2 — Performance, Reliability & E2E Functionality)
+- **T-010 (P1):** Hardened `server/darajaService.ts` (`resolveMpesaCallbackConfig`) fail-closed across staging, production, and local dev; verified with 10 adversarial scenarios.
+- **T-011 (P1):** Migrated `test/onboardingStorage.test.ts` (34/34) and `test/onboardingE2E.test.ts` (34/34) to the 9-step onboarding flow (84/84 repo test files green).
+- **T-012a (P6):** Route-level & modal-level `React.lazy` splitting in `App.tsx` & `StudentDashboard.tsx` + per-grade chunks in `vite.config.ts`: `App-*.js` cut 72.3% (510.46 kB → 141.35 kB, gzip 125.40 → 37.26 kB), 0 answer-key hits across 96 dist files.
+- **T-012b (P6):** Multi-viewport browser QA across `360px`, `390px`, `768px`, `1440px`: verified `TopGameHUD` 360px fix (`right=346px <= 360px`), fixed `ParentDashboard.tsx` 768px tab clipping (`flex-wrap`), and fixed `LegalPage.tsx` H1/date contrast bug.
+- **T-012c (P1):** Added `test/phase25-milestone2-journeys.test.ts` (6/6 PASS) covering lazy-loading, Grades 1–9 parity, authoritative grading, parent RPCs, admin RBAC, and M-Pesa lifecycle.
 
 ## Completed (Wave 1, Wave 2 & Wave 3 — Autonomous Product Completion)
 - **T-009 (P6):** Completed local browser E2E verification at 360px & 1440px (5/5 checks PASS, 0 uncaught JS errors) and fixed `TopGameHUD.tsx` 360px mobile header clipping.

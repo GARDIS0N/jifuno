@@ -54,27 +54,178 @@ export interface StkCallbackPayload {
   };
 }
 
+const PROD_MPESA_HOSTS = new Set(['jifuno.com', 'www.jifuno.com']);
+const STAGING_SUPABASE_REF = 'hmbpethyexejjvvizqpo';
+
+export interface MpesaCallbackResolution {
+  callbackUrl: string;
+  environment: 'sandbox' | 'production';
+  isStaging: boolean;
+  error: string | null;
+}
+
+/**
+ * Resolves the M-Pesa callback URL and environment strictly fail-closed:
+ * - Staging NEVER falls back to production (jifuno.com) and rejects production callback URLs or MPESA_ENV=production.
+ * - Production requires an explicit valid HTTPS non-staging/non-localhost callback URL (via MPESA_CALLBACK_URL or APP_URL).
+ * - Local dev/test uses MPESA_CALLBACK_URL or APP_URL, or safe http://localhost:3000/api/payments/mpesa/callback (never production).
+ */
+export function resolveMpesaCallbackConfig(
+  env: Record<string, string | undefined> = process.env
+): MpesaCallbackResolution {
+  const appEnv = (env.APP_ENV || '').trim().toLowerCase();
+  const nodeEnv = (env.NODE_ENV || '').trim().toLowerCase();
+  const mpesaEnv = (env.MPESA_ENV || '').trim().toLowerCase();
+  const supabaseUrl = (env.SUPABASE_URL || '').trim().toLowerCase();
+  const appUrlRaw = (env.APP_URL || '').trim();
+  const explicitCallback = (env.MPESA_CALLBACK_URL || '').trim();
+
+  const isStaging =
+    appEnv === 'staging' ||
+    supabaseUrl.includes(STAGING_SUPABASE_REF) ||
+    appUrlRaw.toLowerCase().includes('staging.jifuno.com');
+
+  const isProduction =
+    !isStaging && (mpesaEnv === 'production' || appEnv === 'production' || nodeEnv === 'production');
+
+  const candidate =
+    explicitCallback ||
+    (appUrlRaw ? `${appUrlRaw.replace(/\/+$/, '')}/api/payments/mpesa/callback` : '');
+
+  if (isStaging) {
+    if (mpesaEnv === 'production') {
+      return {
+        callbackUrl: '',
+        environment: 'sandbox',
+        isStaging: true,
+        error: 'Staging environment cannot use MPESA_ENV=production.'
+      };
+    }
+    if (!candidate) {
+      return {
+        callbackUrl: '',
+        environment: 'sandbox',
+        isStaging: true,
+        error: 'Staging M-Pesa callback URL is not configured (set MPESA_CALLBACK_URL or staging APP_URL).'
+      };
+    }
+    try {
+      const parsed = new URL(candidate);
+      if (parsed.protocol !== 'https:') {
+        return {
+          callbackUrl: '',
+          environment: 'sandbox',
+          isStaging: true,
+          error: 'Staging M-Pesa callback URL must use HTTPS.'
+        };
+      }
+      if (PROD_MPESA_HOSTS.has(parsed.hostname.toLowerCase())) {
+        return {
+          callbackUrl: '',
+          environment: 'sandbox',
+          isStaging: true,
+          error: 'Staging environment cannot use a production M-Pesa callback URL.'
+        };
+      }
+      return {
+        callbackUrl: parsed.toString(),
+        environment: 'sandbox',
+        isStaging: true,
+        error: null
+      };
+    } catch {
+      return {
+        callbackUrl: '',
+        environment: 'sandbox',
+        isStaging: true,
+        error: 'Staging M-Pesa callback URL is malformed.'
+      };
+    }
+  }
+
+  if (isProduction) {
+    if (!candidate) {
+      return {
+        callbackUrl: '',
+        environment: 'production',
+        isStaging: false,
+        error: 'Production M-Pesa callback URL is not configured (set MPESA_CALLBACK_URL or APP_URL).'
+      };
+    }
+    try {
+      const parsed = new URL(candidate);
+      const host = parsed.hostname.toLowerCase();
+      if (
+        parsed.protocol !== 'https:' ||
+        host === 'localhost' ||
+        host === '127.0.0.1' ||
+        host.startsWith('staging.')
+      ) {
+        return {
+          callbackUrl: '',
+          environment: 'production',
+          isStaging: false,
+          error: 'Production M-Pesa callback URL must be a valid non-staging HTTPS URL.'
+        };
+      }
+      return {
+        callbackUrl: parsed.toString(),
+        environment: 'production',
+        isStaging: false,
+        error: null
+      };
+    } catch {
+      return {
+        callbackUrl: '',
+        environment: 'production',
+        isStaging: false,
+        error: 'Production M-Pesa callback URL is malformed.'
+      };
+    }
+  }
+
+  // Local development / unit test environment: never silently default to production jifuno.com
+  const localCallback = candidate || 'http://localhost:3000/api/payments/mpesa/callback';
+  try {
+    const parsed = new URL(localCallback);
+    return {
+      callbackUrl: parsed.toString(),
+      environment: 'sandbox',
+      isStaging: false,
+      error: null
+    };
+  } catch {
+    return {
+      callbackUrl: '',
+      environment: 'sandbox',
+      isStaging: false,
+      error: 'M-Pesa callback URL is malformed.'
+    };
+  }
+}
+
 export class DarajaService {
   private config: DarajaConfig;
+  private callbackConfigError: string | null = null;
+  private isStagingEnv = false;
   private processedCallbacks = new Set<string>();
 
-  constructor() {
-    const isProd =
-      (process.env.MPESA_ENV || process.env.NODE_ENV) === 'production';
+  constructor(env: Record<string, string | undefined> = process.env) {
+    const resolved = resolveMpesaCallbackConfig(env);
+    this.callbackConfigError = resolved.error;
+    this.isStagingEnv = resolved.isStaging;
 
     this.config = {
-      consumerKey: process.env.MPESA_CONSUMER_KEY || '',
-      consumerSecret: process.env.MPESA_CONSUMER_SECRET || '',
+      consumerKey: env.MPESA_CONSUMER_KEY || '',
+      consumerSecret: env.MPESA_CONSUMER_SECRET || '',
       passkey:
-        process.env.MPESA_PASSKEY ||
+        env.MPESA_PASSKEY ||
         'bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919',
-      shortcode: process.env.MPESA_SHORTCODE || '174379',
-      callbackUrl:
-        process.env.MPESA_CALLBACK_URL ||
-        `${(process.env.APP_URL || 'https://jifuno.com').replace(/\/+$/, '')}/api/payments/mpesa/callback`,
-      callbackSecret: process.env.MPESA_CALLBACK_SECRET || '',
-      environment: isProd ? 'production' : 'sandbox',
-      allowSimulation: process.env.ALLOW_MPESA_SIMULATION === 'true'
+      shortcode: env.MPESA_SHORTCODE || '174379',
+      callbackUrl: resolved.callbackUrl,
+      callbackSecret: env.MPESA_CALLBACK_SECRET || '',
+      environment: resolved.environment,
+      allowSimulation: env.ALLOW_MPESA_SIMULATION === 'true'
     };
   }
 
@@ -129,8 +280,12 @@ export class DarajaService {
 
   /**
    * Builds the callback URL sent to Safaricom, appending ?token=<secret> if configured.
+   * Fails closed (throws) if callback configuration is missing or cross-environment invalid.
    */
   public buildCallbackUrl(): string {
+    if (this.callbackConfigError || !this.config.callbackUrl) {
+      throw new Error(this.callbackConfigError || 'M-Pesa callback URL is not safely configured.');
+    }
     const base = this.config.callbackUrl;
     const secret = this.config.callbackSecret;
     if (!secret) return base;
@@ -166,15 +321,28 @@ export class DarajaService {
    * In production (or MPESA_ENV=production), fails closed if credentials missing or call fails.
    */
   public async initiateStkPush(params: StkPushRequestParams): Promise<StkPushResponse> {
+    if (this.callbackConfigError || !this.config.callbackUrl) {
+      console.error('[Daraja Callback Configuration Error]:', this.callbackConfigError);
+      return {
+        success: false,
+        checkoutRequestId: '',
+        merchantRequestId: '',
+        responseCode: '1',
+        responseDescription: this.callbackConfigError || 'Invalid M-Pesa callback configuration',
+        customerMessage: 'M-Pesa payments are currently unavailable. Please try again later.'
+      };
+    }
+
     const normalizedPhone = this.normalizePhoneNumber(params.phoneNumber);
     const timestamp = this.getTimestamp();
     const password = this.generatePassword(timestamp);
     const callbackUrl = this.buildCallbackUrl();
 
     const isProduction =
-      process.env.NODE_ENV === 'production' ||
-      process.env.MPESA_ENV === 'production' ||
-      this.config.environment === 'production';
+      !this.isStagingEnv &&
+      (process.env.NODE_ENV === 'production' ||
+        process.env.MPESA_ENV === 'production' ||
+        this.config.environment === 'production');
 
     const hasRealCredentials =
       !!this.config.consumerKey &&

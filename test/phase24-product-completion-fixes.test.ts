@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { DarajaService } from '../server/darajaService.js';
+import { DarajaService, resolveMpesaCallbackConfig } from '../server/darajaService.js';
 
 const ROOT = process.cwd();
 
@@ -18,39 +18,93 @@ async function run() {
     console.log('  PASS 1: CORS default allowlist includes jifuno.com, www.jifuno.com, and staging.jifuno.com');
   }
 
-  // 2. DarajaService default callback URL uses APP_URL / jifuno.com, never stale jifuno.ke
+  // 2. DarajaService fail-closed callback URL resolution across staging, prod, and local dev
   {
-    const prevCallback = process.env.MPESA_CALLBACK_URL;
-    const prevAppUrl = process.env.APP_URL;
-    const prevSecret = process.env.MPESA_CALLBACK_SECRET;
-    try {
-      delete process.env.MPESA_CALLBACK_URL;
-      delete process.env.APP_URL;
-      delete process.env.MPESA_CALLBACK_SECRET;
-      const svcDefault = new DarajaService();
-      assert.equal(
-        svcDefault.buildCallbackUrl(),
-        'https://jifuno.com/api/payments/mpesa/callback',
-        'Default Daraja callback URL must use https://jifuno.com'
-      );
+    // 2a. Valid staging uses staging callback URL only (sandbox)
+    const stgOk = resolveMpesaCallbackConfig({
+      APP_ENV: 'staging',
+      APP_URL: 'https://staging.jifuno.com/',
+      SUPABASE_URL: 'https://hmbpethyexejjvvizqpo.supabase.co'
+    });
+    assert.equal(stgOk.error, null);
+    assert.equal(stgOk.environment, 'sandbox');
+    assert.equal(stgOk.callbackUrl, 'https://staging.jifuno.com/api/payments/mpesa/callback');
 
-      process.env.APP_URL = 'https://staging.jifuno.com/';
-      const svcStaging = new DarajaService();
-      assert.equal(
-        svcStaging.buildCallbackUrl(),
-        'https://staging.jifuno.com/api/payments/mpesa/callback',
-        'Daraja callback URL must respect APP_URL without double slashes'
-      );
-    } finally {
-      if (prevCallback !== undefined) process.env.MPESA_CALLBACK_URL = prevCallback;
-      else delete process.env.MPESA_CALLBACK_URL;
-      if (prevAppUrl !== undefined) process.env.APP_URL = prevAppUrl;
-      else delete process.env.APP_URL;
-      if (prevSecret !== undefined) process.env.MPESA_CALLBACK_SECRET = prevSecret;
-      else delete process.env.MPESA_CALLBACK_SECRET;
-    }
+    // 2b. Staging missing APP_URL and MPESA_CALLBACK_URL fails closed (never falls back to jifuno.com)
+    const stgMissing = resolveMpesaCallbackConfig({
+      APP_ENV: 'staging',
+      SUPABASE_URL: 'https://hmbpethyexejjvvizqpo.supabase.co'
+    });
+    assert.ok(stgMissing.error, 'Staging without callback URL must fail closed');
+    assert.equal(stgMissing.callbackUrl, '');
+
+    // 2c. Staging with production callback URL fails closed
+    const stgProdCb = resolveMpesaCallbackConfig({
+      APP_ENV: 'staging',
+      MPESA_CALLBACK_URL: 'https://jifuno.com/api/payments/mpesa/callback'
+    });
+    assert.ok(stgProdCb.error?.includes('production'), 'Staging must reject production callback URL');
+    assert.equal(stgProdCb.callbackUrl, '');
+
+    // 2d. Staging with MPESA_ENV=production fails closed
+    const stgProdEnv = resolveMpesaCallbackConfig({
+      APP_ENV: 'staging',
+      APP_URL: 'https://staging.jifuno.com',
+      MPESA_ENV: 'production'
+    });
+    assert.ok(stgProdEnv.error?.includes('MPESA_ENV=production'), 'Staging must reject MPESA_ENV=production');
+
+    // 2e. Valid production configuration succeeds
+    const prodOk = resolveMpesaCallbackConfig({
+      NODE_ENV: 'production',
+      APP_ENV: 'production',
+      APP_URL: 'https://jifuno.com'
+    });
+    assert.equal(prodOk.error, null);
+    assert.equal(prodOk.environment, 'production');
+    assert.equal(prodOk.callbackUrl, 'https://jifuno.com/api/payments/mpesa/callback');
+
+    // 2f. Production missing callback URL fails closed
+    const prodMissing = resolveMpesaCallbackConfig({ NODE_ENV: 'production', APP_ENV: 'production' });
+    assert.ok(prodMissing.error, 'Production without callback URL must fail closed');
+    assert.equal(prodMissing.callbackUrl, '');
+
+    // 2g. Production with staging callback URL fails closed
+    const prodStgCb = resolveMpesaCallbackConfig({
+      NODE_ENV: 'production',
+      APP_ENV: 'production',
+      MPESA_CALLBACK_URL: 'https://staging.jifuno.com/api/payments/mpesa/callback'
+    });
+    assert.ok(prodStgCb.error, 'Production must reject staging callback URL');
+
+    // 2h. Local dev without APP_URL defaults to localhost, never production jifuno.com
+    const localDefault = new DarajaService({ NODE_ENV: 'test' });
+    assert.equal(localDefault.buildCallbackUrl(), 'http://localhost:3000/api/payments/mpesa/callback');
+
+    // 2i. Misconfigured staging DarajaService throws on buildCallbackUrl and fails closed on initiateStkPush
+    const badStagingSvc = new DarajaService({ APP_ENV: 'staging' });
+    assert.throws(() => badStagingSvc.buildCallbackUrl(), /not configured/i);
+    const badRes = await badStagingSvc.initiateStkPush({
+      phoneNumber: '0712345678',
+      amount: 149,
+      planId: 'MONTHLY',
+      userId: 'test-staging-user'
+    });
+    assert.equal(badRes.success, false, 'Misconfigured staging STK push must fail closed');
+
+    // 2j. Valid staging DarajaService builds sandbox callback with secret token without live payment
+    const goodStagingSvc = new DarajaService({
+      APP_ENV: 'staging',
+      APP_URL: 'https://staging.jifuno.com',
+      MPESA_CALLBACK_SECRET: 'stg_secret_test'
+    });
+    assert.equal(
+      goodStagingSvc.buildCallbackUrl(),
+      'https://staging.jifuno.com/api/payments/mpesa/callback?token=stg_secret_test'
+    );
+
     passed++;
-    console.log('  PASS 2: DarajaService callbackUrl defaults to https://jifuno.com and respects APP_URL');
+    console.log('  PASS 2: DarajaService callback URL resolution is fail-closed across staging, prod & local dev');
   }
 
   // 3. OfflineSync attaches Bearer token on browser sync

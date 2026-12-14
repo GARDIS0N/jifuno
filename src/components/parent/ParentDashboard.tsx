@@ -398,8 +398,8 @@ export const ParentDashboard: React.FC = () => {
           )}
         </div>
 
-        {/* Navigation Tabs (Mobile-first light pill bar) */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 pt-1 border-t border-app-line">
+        {/* Navigation Tabs (Responsive pill bar — wraps cleanly on tablet/desktop without clipping) */}
+        <div className="flex flex-wrap items-center gap-1.5 pb-1 pt-2 border-t border-app-line">
           {[
             { id: 'HOME' as const, label: 'Home', icon: '🏠' },
             { id: 'SUBJECTS' as const, label: 'Subjects', icon: '📊' },

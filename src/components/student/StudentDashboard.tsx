@@ -9,8 +9,12 @@ import { TopGameHUD } from '../navigation/TopGameHUD.js';
 import { AppNavigation, AppTab } from '../navigation/AppNavigation.js';
 import { LearningPathView } from '../path/LearningPathView.js';
 import { DraftGradeBanner } from './DraftGradeBanner.js';
-import { MeProfileView } from './MeProfileView.js';
-import { AITutorModal } from '../tutor/AITutorModal.js';
+const MeProfileView = React.lazy(() =>
+  import('./MeProfileView.js').then(m => ({ default: m.MeProfileView }))
+);
+const AITutorModal = React.lazy(() =>
+  import('../tutor/AITutorModal.js').then(m => ({ default: m.AITutorModal }))
+);
 import { parentService, ParentControlsRecord } from '../../services/parentService.js';
 import { getCurriculumGrade } from '../../data/curriculum/index.js';
 
@@ -328,21 +332,25 @@ export const StudentDashboard: React.FC<Props> = ({
                 animate={pageTransitionVariants.animate(reducedMotion)}
                 exit={pageTransitionVariants.exit(reducedMotion)}
               >
-                <MeProfileView
-                  student={student}
-                  currentUser={currentUser}
-                  grades={grades}
-                  onGradeChange={onGradeChange || (() => {})}
-                  onStudentUpdated={onStudentUpdated}
-                  onOpenTutor={handleOpenTutor}
-                  language={language}
-                  onToggleLanguage={onToggleLanguage || (() => {})}
-                  isMuted={isMuted}
-                  onToggleMute={onToggleMute || (() => {})}
-                  onLogout={onLogout || (() => {})}
-                  onOpenAuthModal={onOpenAuthModal || (() => {})}
-                  onNavigateLegal={onNavigateLegal}
-                />
+                <React.Suspense
+                  fallback={<div className="p-6 text-center text-sm font-bold text-muted-foreground">Loading Profile...</div>}
+                >
+                  <MeProfileView
+                    student={student}
+                    currentUser={currentUser}
+                    grades={grades}
+                    onGradeChange={onGradeChange || (() => {})}
+                    onStudentUpdated={onStudentUpdated}
+                    onOpenTutor={handleOpenTutor}
+                    language={language}
+                    onToggleLanguage={onToggleLanguage || (() => {})}
+                    isMuted={isMuted}
+                    onToggleMute={onToggleMute || (() => {})}
+                    onLogout={onLogout || (() => {})}
+                    onOpenAuthModal={onOpenAuthModal || (() => {})}
+                    onNavigateLegal={onNavigateLegal}
+                  />
+                </React.Suspense>
               </motion.div>
             )}
           </AnimatePresence>
@@ -350,12 +358,16 @@ export const StudentDashboard: React.FC<Props> = ({
       </div>
 
       {/* Socratic AI Tutor Modal */}
-      <AITutorModal
-        isOpen={isTutorOpen}
-        onClose={() => setIsTutorOpen(false)}
-        studentName={student.fullName}
-        gradeName={currentGrade?.name}
-      />
+      {isTutorOpen && (
+        <React.Suspense fallback={null}>
+          <AITutorModal
+            isOpen={isTutorOpen}
+            onClose={() => setIsTutorOpen(false)}
+            studentName={student.fullName}
+            gradeName={currentGrade?.name}
+          />
+        </React.Suspense>
+      )}
     </div>
   );
 };

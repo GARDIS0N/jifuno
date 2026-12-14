@@ -13,13 +13,27 @@ import {
   clearPasswordRecoveryFlow
 } from './services/supabaseClient.js';
 import { sound } from './utils/soundEffects.js';
-import { StudentDashboard } from './components/student/StudentDashboard.js';
-import { AuthModal } from './components/auth/AuthModal.js';
-import { AITutorModal } from './components/tutor/AITutorModal.js';
-import { LoginPage } from './components/auth/LoginPage.js';
-import { AdminLoginPage } from './components/auth/AdminLoginPage.js';
-import { OnboardingFlow } from './components/onboarding/OnboardingFlow.js';
-import { LegalPage } from './components/legal/LegalPage.js';
+const StudentDashboard = React.lazy(() =>
+  import('./components/student/StudentDashboard.js').then(m => ({ default: m.StudentDashboard }))
+);
+const AuthModal = React.lazy(() =>
+  import('./components/auth/AuthModal.js').then(m => ({ default: m.AuthModal }))
+);
+const AITutorModal = React.lazy(() =>
+  import('./components/tutor/AITutorModal.js').then(m => ({ default: m.AITutorModal }))
+);
+const LoginPage = React.lazy(() =>
+  import('./components/auth/LoginPage.js').then(m => ({ default: m.LoginPage }))
+);
+const AdminLoginPage = React.lazy(() =>
+  import('./components/auth/AdminLoginPage.js').then(m => ({ default: m.AdminLoginPage }))
+);
+const OnboardingFlow = React.lazy(() =>
+  import('./components/onboarding/OnboardingFlow.js').then(m => ({ default: m.OnboardingFlow }))
+);
+const LegalPage = React.lazy(() =>
+  import('./components/legal/LegalPage.js').then(m => ({ default: m.LegalPage }))
+);
 import { applyGradeTheme, resetGradeTheme } from './utils/themeManager.js';
 import { getActiveGrades } from './config/gradesConfig.js';
 import { OfflineBanner } from './components/common/OfflineBanner.js';
@@ -1021,10 +1035,12 @@ export function App() {
 
   if (legalDoc) {
     return (
-      <LegalPage
-        documentType={legalDoc}
-        onNavigate={navigateToLegal}
-      />
+      <React.Suspense fallback={<HomeSkeleton />}>
+        <LegalPage
+          documentType={legalDoc}
+          onNavigate={navigateToLegal}
+        />
+      </React.Suspense>
     );
   }
 
@@ -1032,6 +1048,7 @@ export function App() {
   if (currentView === 'ADMIN_LOGIN') {
     return (
       <motion.div initial={pageTransitionVariants.initial(reducedMotion)} animate={pageTransitionVariants.animate(reducedMotion)} exit={pageTransitionVariants.exit(reducedMotion)} className="w-full flex-1 flex flex-col">
+      <React.Suspense fallback={<AdminDashboardSkeleton />}>
       <AdminLoginPage
         onLoginSuccess={(adminUser) => {
           setIsGuestMode(false);
@@ -1058,6 +1075,7 @@ export function App() {
           setCurrentView('LOGIN');
         }}
       />
+      </React.Suspense>
       </motion.div>
     );
   }
@@ -1185,12 +1203,14 @@ export function App() {
         </div>
 
         <div className="flex-1">
-          <OnboardingFlow
-            onCompleteOnboarding={handleCompleteOnboarding}
-            onOpenLogin={() => setCurrentView('LOGIN')}
-            language={uiLanguage}
-            onNavigateLegal={(doc) => navigateToLegal(doc)}
-          />
+          <React.Suspense fallback={<HomeSkeleton />}>
+            <OnboardingFlow
+              onCompleteOnboarding={handleCompleteOnboarding}
+              onOpenLogin={() => setCurrentView('LOGIN')}
+              language={uiLanguage}
+              onNavigateLegal={(doc) => navigateToLegal(doc)}
+            />
+          </React.Suspense>
         </div>
       </motion.div>
     );
@@ -1266,6 +1286,7 @@ export function App() {
         </div>
 
         <div className="flex-1">
+          <React.Suspense fallback={<HomeSkeleton />}>
           <LoginPage
             currentUser={currentUser}
             grades={grades}
@@ -1312,6 +1333,7 @@ export function App() {
             }}
             onNavigateLegal={(doc) => navigateToLegal(doc)}
           />
+          </React.Suspense>
         </div>
       </motion.div>
     );
@@ -1323,32 +1345,34 @@ export function App() {
   if (currentUser?.role === 'STUDENT' && studentProfile) {
     return (
       <div className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-primary selection:text-white">
-        <StudentDashboard
-          student={studentProfile}
-          currentUser={currentUser}
-          grades={grades}
-          onStartMission={(mId) => {
-            setActiveMissionId(mId);
-          }}
-          onStudentUpdated={(st) => {
-            setStudentProfile(st);
-            if (currentUser) {
-              savePersistedUserProfile(currentUser, st);
-            }
-          }}
-          isMuted={isMuted}
-          onToggleMute={handleToggleMute}
-          onGradeChange={handleGradeChange}
-          onLogout={handleLogout}
-          onOpenAuthModal={() => setIsAuthModalOpen(true)}
-          onOpenTutor={() => setIsGlobalTutorOpen(true)}
-          language={uiLanguage}
-          onToggleLanguage={handleToggleLanguage}
-          onNavigateLegal={(doc) => navigateToLegal(doc)}
-          isGuestMode={isGuestMode}
-          onOpenLogin={() => setCurrentView('LOGIN')}
-          refreshControlsKey={refreshControlsKey}
-        />
+        <React.Suspense fallback={<HomeSkeleton />}>
+          <StudentDashboard
+            student={studentProfile}
+            currentUser={currentUser}
+            grades={grades}
+            onStartMission={(mId) => {
+              setActiveMissionId(mId);
+            }}
+            onStudentUpdated={(st) => {
+              setStudentProfile(st);
+              if (currentUser) {
+                savePersistedUserProfile(currentUser, st);
+              }
+            }}
+            isMuted={isMuted}
+            onToggleMute={handleToggleMute}
+            onGradeChange={handleGradeChange}
+            onLogout={handleLogout}
+            onOpenAuthModal={() => setIsAuthModalOpen(true)}
+            onOpenTutor={() => setIsGlobalTutorOpen(true)}
+            language={uiLanguage}
+            onToggleLanguage={handleToggleLanguage}
+            onNavigateLegal={(doc) => navigateToLegal(doc)}
+            isGuestMode={isGuestMode}
+            onOpenLogin={() => setCurrentView('LOGIN')}
+            refreshControlsKey={refreshControlsKey}
+          />
+        </React.Suspense>
 
         {/* Duolingo Gamified CBE Lesson Modal */}
         <React.Suspense fallback={<QuizSkeleton />}>
@@ -1370,34 +1394,42 @@ export function App() {
         </React.Suspense>
 
         {/* Auth / Role Switcher Modal */}
-        <AuthModal
-          isOpen={isAuthModalOpen}
-          onClose={() => setIsAuthModalOpen(false)}
-          currentUser={currentUser}
-          grades={grades}
-          onAuthSuccess={(user) => {
-            setCurrentUser(user);
-            markOnboardingCompleted();
-            initApp();
-          }}
-          onOpenLoginPage={() => {
-            setIsAuthModalOpen(false);
-            setCurrentView('LOGIN');
-          }}
-          onLogout={handleLogout}
-          onNavigateLegal={(doc) => {
-            setIsAuthModalOpen(false);
-            navigateToLegal(doc);
-          }}
-        />
+        {isAuthModalOpen && (
+          <React.Suspense fallback={null}>
+            <AuthModal
+              isOpen={isAuthModalOpen}
+              onClose={() => setIsAuthModalOpen(false)}
+              currentUser={currentUser}
+              grades={grades}
+              onAuthSuccess={(user) => {
+                setCurrentUser(user);
+                markOnboardingCompleted();
+                initApp();
+              }}
+              onOpenLoginPage={() => {
+                setIsAuthModalOpen(false);
+                setCurrentView('LOGIN');
+              }}
+              onLogout={handleLogout}
+              onNavigateLegal={(doc) => {
+                setIsAuthModalOpen(false);
+                navigateToLegal(doc);
+              }}
+            />
+          </React.Suspense>
+        )}
 
         {/* Global Socratic AI Tutor Modal */}
-        <AITutorModal
-          isOpen={isGlobalTutorOpen}
-          onClose={() => setIsGlobalTutorOpen(false)}
-          studentName={studentProfile?.fullName || 'Learner'}
-          gradeName={currentGrade?.name}
-        />
+        {isGlobalTutorOpen && (
+          <React.Suspense fallback={null}>
+            <AITutorModal
+              isOpen={isGlobalTutorOpen}
+              onClose={() => setIsGlobalTutorOpen(false)}
+              studentName={studentProfile?.fullName || 'Learner'}
+              gradeName={currentGrade?.name}
+            />
+          </React.Suspense>
+        )}
 
         {/* Dev-Only Character Gallery Modal (?dev=characters) */}
         {isCharacterGalleryOpen && (
@@ -1679,34 +1711,42 @@ export function App() {
       </React.Suspense>
 
       {/* Auth / Role Switcher Modal */}
-      <AuthModal
-        isOpen={isAuthModalOpen}
-        onClose={() => setIsAuthModalOpen(false)}
-        currentUser={currentUser}
-        grades={grades}
-        onAuthSuccess={(user) => {
-          setCurrentUser(user);
-          markOnboardingCompleted();
-          initApp();
-        }}
-        onOpenLoginPage={() => {
-          setIsAuthModalOpen(false);
-          setCurrentView('LOGIN');
-        }}
-        onLogout={handleLogout}
-        onNavigateLegal={(doc) => {
-          setIsAuthModalOpen(false);
-          navigateToLegal(doc);
-        }}
-      />
+      {isAuthModalOpen && (
+        <React.Suspense fallback={null}>
+          <AuthModal
+            isOpen={isAuthModalOpen}
+            onClose={() => setIsAuthModalOpen(false)}
+            currentUser={currentUser}
+            grades={grades}
+            onAuthSuccess={(user) => {
+              setCurrentUser(user);
+              markOnboardingCompleted();
+              initApp();
+            }}
+            onOpenLoginPage={() => {
+              setIsAuthModalOpen(false);
+              setCurrentView('LOGIN');
+            }}
+            onLogout={handleLogout}
+            onNavigateLegal={(doc) => {
+              setIsAuthModalOpen(false);
+              navigateToLegal(doc);
+            }}
+          />
+        </React.Suspense>
+      )}
 
       {/* Global Socratic AI Tutor Modal */}
-      <AITutorModal
-        isOpen={isGlobalTutorOpen}
-        onClose={() => setIsGlobalTutorOpen(false)}
-        studentName={studentProfile?.fullName || 'Learner'}
-        gradeName={currentGrade?.name}
-      />
+      {isGlobalTutorOpen && (
+        <React.Suspense fallback={null}>
+          <AITutorModal
+            isOpen={isGlobalTutorOpen}
+            onClose={() => setIsGlobalTutorOpen(false)}
+            studentName={studentProfile?.fullName || 'Learner'}
+            gradeName={currentGrade?.name}
+          />
+        </React.Suspense>
+      )}
 
       {/* Dev-Only Character Gallery Modal (?dev=characters) */}
       {isCharacterGalleryOpen && (
