@@ -516,7 +516,13 @@ async function runTestSuite() {
 
   const savedNodeEnv = process.env.NODE_ENV;
   const savedCronSecret = process.env.CRON_SECRET;
+  const savedAppEnv = process.env.APP_ENV;
+  const savedAppUrl = process.env.APP_URL;
+  const savedSupabaseUrl = process.env.SUPABASE_URL;
   process.env.CRON_SECRET = 'secret-cron-token-xyz';
+  process.env.APP_ENV = 'production';
+  process.env.APP_URL = 'https://jifuno.com';
+  process.env.SUPABASE_URL = 'https://gvddvgscydjzpqffwxrn.supabase.co';
 
   // Helper to execute mock express request on apiRouter
   async function invokeRouter(pathStr: string, method: 'GET' | 'POST', headers: Record<string, string> = {}) {
@@ -610,6 +616,12 @@ async function runTestSuite() {
   // Restore env
   process.env.NODE_ENV = savedNodeEnv;
   process.env.CRON_SECRET = savedCronSecret;
+  if (savedAppEnv !== undefined) process.env.APP_ENV = savedAppEnv;
+  else delete process.env.APP_ENV;
+  if (savedAppUrl !== undefined) process.env.APP_URL = savedAppUrl;
+  else delete process.env.APP_URL;
+  if (savedSupabaseUrl !== undefined) process.env.SUPABASE_URL = savedSupabaseUrl;
+  else delete process.env.SUPABASE_URL;
 
   console.log('\n===========================================================');
   console.log(`TOTAL TESTS: ${passedCount + failedCount} | PASSED: ${passedCount} | FAILED: ${failedCount}`);

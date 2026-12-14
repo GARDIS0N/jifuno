@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { getActiveGrades } from '../../../config/gradesConfig.js';
 import {
   AlertTriangle,
   Check,
@@ -744,11 +745,14 @@ const ContentReviewSection: React.FC<Props> = ({ onToast }) => {
                   className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-xs text-slate-900 dark:text-slate-100"
                 >
                   <option value="">All Grades</option>
-                  {(summary?.by_grade || []).map(g => (
-                    <option key={g.grade_id} value={g.grade_id}>
-                      {g.grade_id.replace('grade-', 'Grade ')} ({g.total})
-                    </option>
-                  ))}
+                  {getActiveGrades().map(cfg => {
+                    const stats = (summary?.by_grade || []).find(g => g.grade_id === cfg.id);
+                    return (
+                      <option key={cfg.id} value={cfg.id}>
+                        {cfg.label}{stats ? ` (${stats.total})` : ''}
+                      </option>
+                    );
+                  })}
                 </select>
 
                 <select

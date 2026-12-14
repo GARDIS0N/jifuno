@@ -3,6 +3,9 @@ import cors, { CorsOptions } from 'cors';
 const DEFAULT_ALLOWED_ORIGINS = [
   'http://localhost:5173',
   'http://localhost:3000',
+  'https://jifuno.com',
+  'https://www.jifuno.com',
+  'https://staging.jifuno.com',
   'https://jifuno.ke',
   'https://www.jifuno.ke',
   'https://jifuno.vercel.app'

@@ -55,8 +55,8 @@ export const TopGameHUD: React.FC<Props> = ({
   return (
     <>
       {/* Top Strip HUD (Logo + Flat StatChips for Streak, XP, Coins, Hearts + Parent Area) */}
-      <header className="sticky top-0 z-30 bg-card border-b-2 border-border px-3 sm:px-6 py-2.5 transition-colors">
-        <div className="max-w-4xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
+      <header className="sticky top-0 z-30 bg-card border-b-2 border-border px-2 sm:px-6 py-2.5 transition-colors">
+        <div className="max-w-4xl mx-auto flex items-center justify-between gap-1.5 sm:gap-3">
           {/* Jifuno Logo (Left) */}
           <div className="flex items-center gap-1.5 select-none shrink-0">
             <JifunoLogo size="sm" />
@@ -69,7 +69,7 @@ export const TopGameHUD: React.FC<Props> = ({
           </div>
 
           {/* Flat StatChips (Right) */}
-          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto scrollbar-none">
+          <div className="flex items-center gap-1 sm:gap-2 min-w-0 overflow-x-auto scrollbar-none">
             <button
               type="button"
               onClick={() => handleMetricClick('STREAK')}
@@ -96,7 +96,7 @@ export const TopGameHUD: React.FC<Props> = ({
               <StatChip type="hearts" value={`${student.hearts}/${student.maxHearts}`} grade={gradeUI.grade} />
             </button>
 
-            {/* Child's Buddy Profile Button */}
+            {/* Child's Buddy Profile Button (desktop/tablet; mobile uses bottom Me tab) */}
             {onOpenProfile && (
               <button
                 type="button"
@@ -104,7 +104,7 @@ export const TopGameHUD: React.FC<Props> = ({
                   sound.playClick();
                   onOpenProfile();
                 }}
-                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-surface border-2 border-border hover:border-primary flex items-center justify-center overflow-hidden cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="hidden sm:flex w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-surface border-2 border-border hover:border-primary items-center justify-center overflow-hidden cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 aria-label={`${buddyMeta.name} profile`}
                 title={student.fullName}
               >
@@ -126,8 +126,9 @@ export const TopGameHUD: React.FC<Props> = ({
                   sound.playClick();
                   onOpenParentArea();
                 }}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-surface border-2 border-border hover:border-primary text-foreground font-extrabold text-xs cursor-pointer shrink-0 min-h-[36px]"
-                title="Parent & Teacher Area"
+                className="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-full bg-surface border-2 border-border hover:border-primary text-foreground font-extrabold text-xs cursor-pointer shrink-0 min-h-[36px]"
+                title="Parent Area"
+                aria-label="Parent Area"
               >
                 <ParentFamilyIcon size={15} className="inline" />
                 <span className="hidden sm:inline">Parent</span>

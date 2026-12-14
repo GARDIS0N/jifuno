@@ -442,9 +442,19 @@ class OfflineSyncService {
         return options.transport(endpoint, payload);
       }
       if (typeof window !== 'undefined' && typeof fetch === 'function') {
+        const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+        try {
+          const { getSession } = await import('./supabaseClient.js');
+          const session = await getSession();
+          if (session?.access_token) {
+            headers['Authorization'] = `Bearer ${session.access_token}`;
+          }
+        } catch {
+          // Proceed without auth header if Supabase session lookup fails
+        }
         const resp = await fetch(endpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers,
           body: JSON.stringify(payload)
         });
         return resp.ok;

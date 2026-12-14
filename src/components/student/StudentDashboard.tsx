@@ -12,6 +12,7 @@ import { DraftGradeBanner } from './DraftGradeBanner.js';
 import { MeProfileView } from './MeProfileView.js';
 import { AITutorModal } from '../tutor/AITutorModal.js';
 import { parentService, ParentControlsRecord } from '../../services/parentService.js';
+import { getCurriculumGrade } from '../../data/curriculum/index.js';
 
 const QuestsHubView = React.lazy(() =>
   import('../quests/QuestsHubView.js').then(m => ({ default: m.QuestsHubView }))
@@ -282,7 +283,17 @@ export const StudentDashboard: React.FC<Props> = ({
                 >
                   <QuestsHubView
                     student={student}
-                    onStartPractice={questId => onStartMission(questId || 'quest-g4-math-place-value')}
+                    onStartPractice={questId => {
+                      if (questId) {
+                        onStartMission(questId);
+                        return;
+                      }
+                      const grade = getCurriculumGrade(student.gradeId);
+                      const fallbackQuestId =
+                        grade?.subjects?.[0]?.strands?.[0]?.subStrands?.[0]?.quests?.[0]?.id ||
+                        'quest-g4-math-place-value';
+                      onStartMission(fallbackQuestId);
+                    }}
                     onStudentUpdated={onStudentUpdated}
                     parentLeagueOptIn={Boolean((parentControls as any)?.class_league_enabled)}
                     language={language}

@@ -77,6 +77,7 @@ export const MeProfileView: React.FC<Props> = ({
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteSuccess, setDeleteSuccess] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   const handleRedeemParentCode = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -116,14 +117,21 @@ export const MeProfileView: React.FC<Props> = ({
   const handleDeleteData = async () => {
     try {
       setIsDeleting(true);
+      setDeleteError(null);
       sound.playClick();
       await cbeApi.deleteLearnerData(student.userId || student.id);
       setDeleteSuccess(true);
       setTimeout(() => {
         onLogout();
       }, 1500);
-    } catch (err) {
+    } catch (err: any) {
       console.error('Failed to delete learner data:', err);
+      setDeleteError(
+        err?.message ||
+          (language === 'sw'
+            ? 'Imeshindwa kufuta data. Tafadhali jaribu tena.'
+            : 'Could not delete learner data. Please check your connection and try again.')
+      );
       setIsDeleting(false);
     }
   };
@@ -1213,6 +1221,11 @@ export const MeProfileView: React.FC<Props> = ({
                         ? 'Una uhakika unataka kufuta kabisa masomo yote, alama, na historia yako? Hatua hii haiwezi kutenguliwa.'
                         : 'Are you sure you want to permanently delete all your quiz attempts, review schedule, and learning progress? This action cannot be undone.'}
                     </p>
+                    {deleteError && (
+                      <p role="alert" className="text-[11px] font-semibold text-rose-400">
+                        {deleteError}
+                      </p>
+                    )}
                     <div className="flex gap-2">
                       <button
                         type="button"

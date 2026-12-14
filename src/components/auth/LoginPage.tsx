@@ -5,7 +5,7 @@ import { cbeApi } from '../../services/cbeApi.js';
 import { sound } from '../../utils/soundEffects.js';
 import { AVATARS } from '../../utils/avatars.js';
 import { useReducedMotionPreference, springTransition } from '../../utils/motion.js';
-import { signInWithEmail, signUpWithEmail, isSupabaseConfigured } from '../../services/supabaseClient.js';
+import { signInWithEmail, signUpWithEmail, isSupabaseConfigured, isPasswordRecoveryFlow, clearPasswordRecoveryFlow } from '../../services/supabaseClient.js';
 import { PasswordResetFlow } from './PasswordResetFlow.js';
 import { LEGAL_VERSION } from '../../content/legal/constants.js';
 import { DEMO_MODE_ENABLED } from '../../utils/demoMode.js';
@@ -40,7 +40,9 @@ export const LoginPage: React.FC<Props> = ({
   const [agreedToTerms, setAgreedToTerms] = useState(false);
 
   // Credentials State
-  const [loginMode, setLoginMode] = useState<'phone' | 'email'>('phone');
+  const [loginMode, setLoginMode] = useState<'phone' | 'email'>(() =>
+    isPasswordRecoveryFlow() ? 'email' : 'phone'
+  );
   const [loginPhone, setLoginPhone] = useState('');
   const [loginPin, setLoginPin] = useState('');
   const [showPin, setShowPin] = useState(false);
@@ -48,7 +50,7 @@ export const LoginPage: React.FC<Props> = ({
   const [loginPassword, setLoginPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
-  const [isResetting, setIsResetting] = useState(false);
+  const [isResetting, setIsResetting] = useState(() => isPasswordRecoveryFlow());
 
   // Sign Up State
   const [signUpRole, setSignUpRole] = useState<UserRole>('STUDENT');
@@ -187,6 +189,12 @@ export const LoginPage: React.FC<Props> = ({
       sound.playClick();
       setLoading(true);
       setErrorMsg(null);
+
+      if (isSupabaseConfigured() && !DEMO_MODE_ENABLED && loginPassword.trim().length < 6) {
+        sound.playIncorrect();
+        setErrorMsg('Please enter your password (at least 6 characters).');
+        return;
+      }
 
       // Attempt Supabase sign in if configured and password is provided
       if (isSupabaseConfigured() && loginPassword.trim().length >= 6) {
@@ -660,8 +668,13 @@ export const LoginPage: React.FC<Props> = ({
                   <PasswordResetFlow
                     variant="dark"
                     initialEmail={loginEmail}
-                    onCancel={() => setIsResetting(false)}
+                    initialStep={isPasswordRecoveryFlow() ? 'NEW_PASSWORD' : 'EMAIL'}
+                    onCancel={() => {
+                      clearPasswordRecoveryFlow();
+                      setIsResetting(false);
+                    }}
                     onDone={(message) => {
+                      clearPasswordRecoveryFlow();
                       setIsResetting(false);
                       setLoginPassword('');
                       setSuccessMsg(message);

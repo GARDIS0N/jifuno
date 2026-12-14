@@ -326,16 +326,18 @@ console.log('\n--- 5. Offline Sync & Supabase RLS Hardening Tests ---');
 localStorage.clear();
 offlineSyncService.queueAttempt({
   id: 'dedup-att-01',
-  learnerId: 'student-amina-01',
   questionId: 'q-101',
-  isCorrect: true,
+  selectedAnswer: 'opt-a',
+  sessionId: 'sess-offline-test-01',
+  attemptNonce: 'nonce-offline-test-01',
   timeMs: 3200
 });
 offlineSyncService.queueAttempt({
   id: 'dedup-att-01',
-  learnerId: 'student-amina-01',
   questionId: 'q-101',
-  isCorrect: true,
+  selectedAnswer: 'opt-a',
+  sessionId: 'sess-offline-test-01',
+  attemptNonce: 'nonce-offline-test-01',
   timeMs: 3200
 });
 assert.strictEqual(

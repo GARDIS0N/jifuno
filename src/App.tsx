@@ -332,8 +332,8 @@ export function App() {
         return 'ADMIN_LOGIN';
       }
       if (typeof window !== 'undefined' && isPasswordRecoveryFlow()) {
-        // If a password recovery link landed on root (/), check if admin login route was intended
-        return 'ADMIN_LOGIN';
+        // Non-admin password recovery links land on LOGIN (PasswordResetFlow); admin routes handled above.
+        return 'LOGIN';
       }
       const override = DEMO_MODE_ENABLED ? getInitialRoleOverride() : null;
       if (override) return 'DASHBOARD';
@@ -573,7 +573,8 @@ export function App() {
             return;
           }
         }
-        setCurrentView('ADMIN_LOGIN');
+        // Non-admin parent/learner password recovery stays on the family LOGIN flow
+        setCurrentView('LOGIN');
         return;
       }
 
@@ -584,10 +585,14 @@ export function App() {
         // CRITICAL: Never hijack a password recovery session into the dashboard before the user updates their password
         if (isPasswordRecoveryFlow() || isVisitingAdminPasswordRecoveryRoute()) {
           setAdminAccessDenied(false);
-          if (typeof window !== 'undefined' && !isVisitingAdminLoginRoute()) {
-            window.history.replaceState({}, '', '/admin/login?mode=reset-password');
+          if (isVisitingAdminRoute()) {
+            if (typeof window !== 'undefined' && !isVisitingAdminLoginRoute()) {
+              window.history.replaceState({}, '', '/admin/login?mode=reset-password');
+            }
+            setCurrentView('ADMIN_LOGIN');
+          } else {
+            setCurrentView('LOGIN');
           }
-          setCurrentView('ADMIN_LOGIN');
           return;
         }
 
@@ -680,10 +685,24 @@ export function App() {
       // Password Recovery Session Guard (must run BEFORE role overrides or normal session redirect)
       if (isPasswordRecoveryFlow() || isVisitingAdminPasswordRecoveryRoute()) {
         setAdminAccessDenied(false);
-        if (typeof window !== 'undefined' && !isVisitingAdminLoginRoute()) {
-          window.history.replaceState({}, '', '/admin/login?mode=reset-password');
+        if (isVisitingAdminRoute()) {
+          if (typeof window !== 'undefined' && !isVisitingAdminLoginRoute()) {
+            window.history.replaceState({}, '', '/admin/login?mode=reset-password');
+          }
+          setCurrentView('ADMIN_LOGIN');
+        } else if (session?.user) {
+          const { roleInfo } = await adminService.getAdminRoles(session.user.id);
+          if (roleInfo && roleInfo.role !== null && roleInfo.userId === session.user.id) {
+            if (typeof window !== 'undefined') {
+              window.history.replaceState({}, '', '/admin/login?mode=reset-password');
+            }
+            setCurrentView('ADMIN_LOGIN');
+          } else {
+            setCurrentView('LOGIN');
+          }
+        } else {
+          setCurrentView('LOGIN');
         }
-        setCurrentView('ADMIN_LOGIN');
         return;
       }
 

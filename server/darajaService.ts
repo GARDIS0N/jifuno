@@ -71,7 +71,7 @@ export class DarajaService {
       shortcode: process.env.MPESA_SHORTCODE || '174379',
       callbackUrl:
         process.env.MPESA_CALLBACK_URL ||
-        'https://jifuno.ke/api/payments/mpesa/callback',
+        `${(process.env.APP_URL || 'https://jifuno.com').replace(/\/+$/, '')}/api/payments/mpesa/callback`,
       callbackSecret: process.env.MPESA_CALLBACK_SECRET || '',
       environment: isProd ? 'production' : 'sandbox',
       allowSimulation: process.env.ALLOW_MPESA_SIMULATION === 'true'

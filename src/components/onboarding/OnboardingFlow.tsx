@@ -308,7 +308,8 @@ export const OnboardingFlow: React.FC<Props> = ({
       setIsAnswerChecked(false);
       setIsOptionCorrect(null);
     } else {
-      finishLevelCheck(placementScore + (isOptionCorrect ? 1 : 0), false);
+      // placementScore was already incremented in handleCheckLevelAnswer when isCorrect was true
+      finishLevelCheck(placementScore, false);
     }
   };
 

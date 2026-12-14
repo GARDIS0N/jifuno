@@ -24,6 +24,7 @@ import {
 import { getSavedLanguage, saveLanguage } from '../../utils/i18n.js';
 import { computeLearnerAchievements } from '../../utils/learningWorlds.js';
 import { getActiveStages, getGradeById } from '../../config/gradesConfig.js';
+import { getSubjectsForGrade } from '../../data/curriculum/index.js';
 import {
   getNextConfiguredGradeId,
   generateJuniorSchoolCompletionReport,
@@ -130,6 +131,24 @@ export const ParentDashboard: React.FC = () => {
   }, []);
 
   const activeChild = children[selectedChildIdx];
+
+  const activeGradeSubjects = React.useMemo(() => {
+    const gradeId = activeChild?.student?.gradeId;
+    if (gradeId) {
+      const gradeSubjects = getSubjectsForGrade(gradeId, {
+        religiousStream: (activeChild?.student as any)?.religiousStream || 'CRE'
+      });
+      if (gradeSubjects.length > 0) {
+        return gradeSubjects.map(s => ({
+          id: s.id,
+          name: typeof s.title === 'string' ? s.title : s.title?.en || s.id,
+          icon: '📘',
+          color: 'from-emerald-400 to-emerald-600'
+        }));
+      }
+    }
+    return SUBJECT_CATALOG;
+  }, [activeChild?.student?.gradeId, (activeChild?.student as any)?.religiousStream]);
 
   useEffect(() => {
     if (activeChild?.student?.id) {
@@ -345,7 +364,7 @@ export const ParentDashboard: React.FC = () => {
               <div className="flex items-center gap-2">
                 <h1 className="text-xl font-black text-app-text">Jifuno Parent Portal</h1>
                 <span className="text-[10px] bg-app-surface text-app-primary font-extrabold px-2 py-0.5 rounded-full border border-app-line">
-                  CBC GRADES 3-6
+                  CBC GRADES 1-9
                 </span>
               </div>
               <p className="text-xs text-app-text-muted font-medium">
@@ -1096,7 +1115,7 @@ export const ParentDashboard: React.FC = () => {
                 <div className="space-y-3">
                   <h3 className="text-xs font-bold text-app-text">Learning Areas Visible to Child</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {SUBJECT_CATALOG.map(subj => {
+                    {activeGradeSubjects.map(subj => {
                       const isHidden = controls.hidden_subject_ids?.includes(subj.id);
                       return (
                         <label

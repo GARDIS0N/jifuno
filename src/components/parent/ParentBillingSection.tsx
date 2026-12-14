@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { cbeApi } from '../../services/cbeApi.js';
 import { parentService } from '../../services/parentService.js';
 import { SUBSCRIPTION_PLANS, SubscriptionPlanId } from '../../types/subscription.js';
@@ -31,27 +31,54 @@ export const ParentBillingSection: React.FC<Props> = ({
   const [stkStatusMessage, setStkStatusMessage] = useState<string | null>(null);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [isLoadingBilling, setIsLoadingBilling] = useState(true);
+  const [billingLoadError, setBillingLoadError] = useState<string | null>(null);
+  const pollIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const isMountedRef = useRef(true);
 
   // Free trial activation state (start_trial RPC)
   const [isStartingTrial, setIsStartingTrial] = useState(false);
   const [trialFeedback, setTrialFeedback] = useState<{ success: boolean; message: string } | null>(null);
 
   useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      if (pollIntervalRef.current) {
+        clearInterval(pollIntervalRef.current);
+        pollIntervalRef.current = null;
+      }
+    };
+  }, []);
+
+  useEffect(() => {
     loadBillingData();
   }, [parentUserId, studentId]);
 
   const loadBillingData = async () => {
+    setIsLoadingBilling(true);
+    setBillingLoadError(null);
     try {
       const subRes = await cbeApi.getCurrentSubscription(parentUserId || studentId);
+      if (!isMountedRef.current) return;
       setSubscription(subRes.subscription);
 
       const txRes = await cbeApi.getPaymentHistory();
+      if (!isMountedRef.current) return;
       setTransactions(txRes.transactions || []);
 
       const refRes = await cbeApi.getMyReferralCode();
+      if (!isMountedRef.current) return;
       setReferral(refRes);
     } catch (err: any) {
       console.warn('Failed to load billing details:', err);
+      if (isMountedRef.current) {
+        setBillingLoadError(err?.message || 'Could not load subscription and billing details.');
+      }
+    } finally {
+      if (isMountedRef.current) {
+        setIsLoadingBilling(false);
+      }
     }
   };
 
@@ -90,16 +117,36 @@ export const ParentBillingSection: React.FC<Props> = ({
   };
 
   const pollPaymentStatus = (checkoutId: string) => {
+    if (pollIntervalRef.current) {
+      clearInterval(pollIntervalRef.current);
+      pollIntervalRef.current = null;
+    }
+
     let attempts = 0;
     const maxAttempts = 15; // 30 seconds max polling
 
-    const interval = setInterval(async () => {
+    const stopPolling = () => {
+      if (pollIntervalRef.current) {
+        clearInterval(pollIntervalRef.current);
+        pollIntervalRef.current = null;
+      }
+    };
+
+    pollIntervalRef.current = setInterval(async () => {
+      if (!isMountedRef.current) {
+        stopPolling();
+        return;
+      }
       attempts++;
       try {
         const statusRes = await cbeApi.checkPaymentStatus(checkoutId);
+        if (!isMountedRef.current) {
+          stopPolling();
+          return;
+        }
 
         if (statusRes.status === 'SUCCESS') {
-          clearInterval(interval);
+          stopPolling();
           setIsSubmittingStk(false);
           setActiveCheckoutId(null);
           setPaymentSuccess(true);
@@ -110,18 +157,18 @@ export const ParentBillingSection: React.FC<Props> = ({
           loadBillingData();
           onSubscriptionUpdated?.();
         } else if (statusRes.status === 'FAILED') {
-          clearInterval(interval);
+          stopPolling();
           setIsSubmittingStk(false);
           setActiveCheckoutId(null);
           setErrorMsg(statusRes.failureReason || 'M-Pesa transaction was cancelled or declined.');
         } else if (attempts >= maxAttempts) {
-          clearInterval(interval);
+          stopPolling();
           setIsSubmittingStk(false);
           setStkStatusMessage('Still waiting for Safaricom confirmation. If you entered your PIN, access will unlock automatically in a few seconds.');
           loadBillingData();
         }
       } catch (pollErr) {
-        if (attempts >= maxAttempts) clearInterval(interval);
+        if (attempts >= maxAttempts) stopPolling();
       }
     }, 2000);
   };
@@ -214,6 +261,26 @@ export const ParentBillingSection: React.FC<Props> = ({
           )}
         </div>
       </div>
+
+      {/* Billing Loading / Error Banner */}
+      {isLoadingBilling && (
+        <div className="p-3 rounded-xl bg-app-surface border border-app-line text-xs text-app-text-muted flex items-center gap-2">
+          <span className="w-3.5 h-3.5 border-2 border-app-primary border-t-transparent rounded-full animate-spin" />
+          <span>Loading subscription and payment history...</span>
+        </div>
+      )}
+      {billingLoadError && !isLoadingBilling && (
+        <div role="alert" className="p-3 rounded-xl bg-error-soft border border-error-soft-border text-xs text-error-soft-text flex items-center justify-between gap-3">
+          <span>⚠️ {billingLoadError}</span>
+          <button
+            type="button"
+            onClick={loadBillingData}
+            className="px-3 py-1 rounded-lg bg-app-card border border-app-line text-app-text font-bold hover:border-app-primary cursor-pointer shrink-0"
+          >
+            Retry
+          </button>
+        </div>
+      )}
 
       {/* Free Trial Banner (start_trial RPC) for new or free tier parents */}
       {subscription?.status !== 'ACTIVE' && subscription?.status !== 'GRACE_PERIOD' && (

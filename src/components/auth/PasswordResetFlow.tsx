@@ -11,6 +11,7 @@ type Step = 'EMAIL' | 'CODE' | 'NEW_PASSWORD';
 
 interface Props {
   initialEmail?: string;
+  initialStep?: Step;
   /** 'dark' for the learner/parent screens, 'light' for the admin card. */
   variant?: 'dark' | 'light';
   /** Called after the new password is saved. */
@@ -47,12 +48,13 @@ const THEME = {
 
 export const PasswordResetFlow: React.FC<Props> = ({
   initialEmail = '',
+  initialStep = 'EMAIL',
   variant = 'dark',
   onDone,
   onCancel
 }) => {
   const t = THEME[variant];
-  const [step, setStep] = useState<Step>('EMAIL');
+  const [step, setStep] = useState<Step>(initialStep);
   const [email, setEmail] = useState(initialEmail);
   const [code, setCode] = useState('');
   const [newPassword, setNewPassword] = useState('');
