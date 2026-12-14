@@ -594,14 +594,22 @@ apiRouter.post('/check-answer', answerCheckLimiter, async (req: Request, res: Re
     // NEVER accept client-supplied questionData, learnerId, isCorrect, or points
     const { questionId, selectedAnswer, sessionId, attemptNonce, timeMs } = req.body ?? {};
     if (!questionId || selectedAnswer === undefined) {
-      return res.status(400).json({ error: 'Missing questionId or selectedAnswer' });
+      return res.status(400).json({ error: 'Missing questionId or selectedAnswer', code: 'INVALID_REQUEST' });
     }
-    if (!sessionId || String(sessionId).trim().length < 8 || !attemptNonce || String(attemptNonce).trim().length < 8) {
-      return res.status(400).json({ error: 'Valid sessionId and attemptNonce (min 8 chars) are required.' });
+    const cleanSession = typeof sessionId === 'string' ? sessionId.trim() : '';
+    const cleanNonce = typeof attemptNonce === 'string' ? attemptNonce.trim() : '';
+    if (cleanSession.length < 8 || cleanSession.length > 128 || cleanNonce.length < 8 || cleanNonce.length > 128) {
+      return res.status(400).json({
+        error: 'Valid sessionId and attemptNonce (8-128 chars) are required.',
+        code: 'INVALID_SESSION_OR_NONCE'
+      });
+    }
+    if (Buffer.byteLength(JSON.stringify(selectedAnswer), 'utf8') > 4096) {
+      return res.status(400).json({ error: 'Answer payload exceeds maximum allowed size.', code: 'PAYLOAD_TOO_LARGE' });
     }
 
     if (!isSupabaseConfigured()) {
-      return res.status(503).json({ error: 'Authoritative grading service unavailable.' });
+      return res.status(503).json({ error: 'Authoritative grading service unavailable.', code: 'SERVICE_UNAVAILABLE' });
     }
 
     // Caller-scoped Supabase client using anon key + caller JWT (never service role!)
@@ -616,14 +624,25 @@ apiRouter.post('/check-answer', answerCheckLimiter, async (req: Request, res: Re
     const { data, error } = await callerClient.rpc('learner_submit_answer', {
       p_question_id: String(questionId),
       p_response: selectedAnswer,
-      p_session_id: String(sessionId).trim(),
-      p_attempt_nonce: String(attemptNonce).trim(),
+      p_session_id: cleanSession,
+      p_attempt_nonce: cleanNonce,
       p_time_ms: typeof timeMs === 'number' && Number.isFinite(timeMs) ? Math.max(0, Math.round(timeMs)) : 0
     });
 
     if (error) {
-      const status = error.code === '42501' ? 403 : error.code === 'P0002' ? 404 : 400;
-      return res.status(status).json({ error: error.message || 'Grading rejected.' });
+      if (error.code === 'P0002' || error.code === 'PT404') {
+        return res.status(404).json({ error: 'Question is not available.', code: 'QUESTION_NOT_AVAILABLE' });
+      }
+      if (error.code === 'P0001') {
+        return res.status(429).json({ error: 'Too many submissions. Please wait a moment and try again.', code: 'RATE_LIMIT_EXCEEDED' });
+      }
+      if (error.code === '42501') {
+        return res.status(403).json({ error: 'Authentication required for server-verified grading.', code: 'FORBIDDEN' });
+      }
+      if (error.code === '22023') {
+        return res.status(400).json({ error: 'Invalid answer submission.', code: 'INVALID_SUBMISSION' });
+      }
+      return res.status(500).json({ error: 'Unable to grade answer right now. Please try again.', code: 'GRADING_UNAVAILABLE' });
     }
 
     return res.json({

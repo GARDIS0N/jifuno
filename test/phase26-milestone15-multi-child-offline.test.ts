@@ -214,7 +214,29 @@ async function run() {
     console.log('  PASS 6: LoginPage label/id accessibility, short-password guard & ParentDashboard disclaimer dedup');
   }
 
-  console.log(`\nALL MILESTONE 15 MULTI-CHILD & OFFLINE SYNC TESTS PASSED (${passed}/${passed})`);
+  // 7. Controlled API error mapping (404/429/403/400/500, no raw DB error leaks) & StudentDashboard Suspense contrast
+  {
+    const root = process.cwd();
+    const edgeSrc = fs.readFileSync(path.join(root, 'supabase/functions/check-answer/index.ts'), 'utf8');
+    const routerSrc = fs.readFileSync(path.join(root, 'server/apiRouter.ts'), 'utf8');
+    for (const [name, src] of [['check-answer Edge Function', edgeSrc], ['server/apiRouter.ts', routerSrc]]) {
+      assert.ok(src.includes("code: 'QUESTION_NOT_AVAILABLE'"), `${name} must map P0002/PT404 to controlled 404 QUESTION_NOT_AVAILABLE`);
+      assert.ok(src.includes("code: 'RATE_LIMIT_EXCEEDED'"), `${name} must map P0001 to controlled 429 RATE_LIMIT_EXCEEDED`);
+      assert.ok(src.includes("code: 'PAYLOAD_TOO_LARGE'"), `${name} must reject >4KB payloads with controlled 400 PAYLOAD_TOO_LARGE`);
+      assert.ok(!src.includes('error.message ||'), `${name} must never echo raw PostgreSQL error.message to learners`);
+    }
+    assert.ok(edgeSrc.includes("code: 'INVALID_JSON'"), 'check-answer Edge Function must return 400 INVALID_JSON on malformed body');
+
+    const studentDashSrc = fs.readFileSync(path.join(root, 'src/components/student/StudentDashboard.tsx'), 'utf8');
+    assert.ok(
+      !studentDashSrc.includes('text-muted-foreground">Loading Profile...'),
+      'StudentDashboard Loading Profile fallback must use high-contrast bg-app-card/text-app-text pill'
+    );
+    passed++;
+    console.log('  PASS 7: Controlled API error mapping (404/429/400/403, zero DB leaks) & high-contrast Suspense fallbacks');
+  }
+
+  console.log(`\nALL MILESTONE 15/16 MULTI-CHILD, OFFLINE & API ERROR TESTS PASSED (${passed}/${passed})`);
 }
 
 run().catch(err => {

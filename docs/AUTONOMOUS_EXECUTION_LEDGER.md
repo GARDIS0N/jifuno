@@ -63,6 +63,12 @@
     - Staging Auth signup finding: built-in Supabase SMTP hit `HTTP 429 over_email_send_rate_limit` (custom SMTP needed before high-volume staging signups).
   - Created `test/phase26-milestone15-multi-child-offline.test.ts` (**6/6 PASS**): multi-child Shop & Daily Quests isolation, offline cache answer-key stripping, reload persistence, 503 backoff + `forceRetry` sync, and LoginPage/ParentDashboard regressions.
   - Real-browser QA (`390×844` mobile `/login`, `1280×800` desktop Parent Dashboard, `1024×768` laptop `DuolingoLessonModal`): `0` uncaught console errors, `0px` horizontal overflow, `DuolingoLessonModal` options C/D confirmed `306px` clearance above sticky footer; caught & fixed 3 real UX/a11y bugs (`LoginPage.tsx` `<label htmlFor>`/`id` + `role="alert"` + short-password guard blocking silent demo fallback; `ParentDashboard.tsx` duplicated `"Disclaimer: Disclaimer:"`).
+- **2026-12-15 (Milestone 16 — Controlled API Error Mapping, Staging Edge Function v4 & Multi-Child DB Isolation):**
+  - Hardened error mapping in both `supabase/functions/check-answer/index.ts` and `server/apiRouter.ts` (`/api/check-answer`): maps `P0002`/`PT404` → `404 QUESTION_NOT_AVAILABLE`, `P0001` → `429 RATE_LIMIT_EXCEEDED`, `42501` → `403 FORBIDDEN`, `22023`/malformed JSON/`>4KB` → `400`, generic `500` on unexpected errors, with **zero raw PostgreSQL/Deno error messages or stack traces** echoed to learners.
+  - Deployed `check-answer` **v4** (`ACTIVE`, `verify_jwt: true`) to `jifuno-staging` (`hmbpethyexejjvvizqpo` ONLY; production untouched) and verified **6/6** live controlled error responses (`401` unauth, `400` bad-json / short-nonce / oversized, `404` unpublished REVIEW question & missing question).
+  - Verified rolled-back **multi-child Parent-to-Learner DB isolation** on `jifuno-staging` (`MULTI_CHILD_PARENT_LEARNER_ISOLATION_PASSED`): Parent A sees own profile + both Child 1 (`grade-4`) & Child 2 (`grade-7`) profiles & attempts; unrelated Parent B sees `0`; sibling Child 1 sees `0` of Child 2's profile or attempts.
+  - Fixed low-contrast dark-on-dark `Suspense` loading fallbacks (`Loading Quests...`, `Loading Shop...`, `Loading Profile...`) in `src/components/student/StudentDashboard.tsx` with high-contrast `bg-app-card text-app-text border-app-line` pills.
+  - Added Test 7 to `test/phase26-milestone15-multi-child-offline.test.ts` (**7/7 PASS**); confirmed staging `public.questions` untouched (**4,400 `REVIEW`/`UNVERIFIED`**, `0` published).
 
 ---
 

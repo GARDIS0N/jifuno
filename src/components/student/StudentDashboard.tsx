@@ -283,7 +283,13 @@ export const StudentDashboard: React.FC<Props> = ({
                 exit={pageTransitionVariants.exit(reducedMotion)}
               >
                 <React.Suspense
-                  fallback={<div className="p-6 text-center text-sm font-bold text-muted-foreground">Loading Quests...</div>}
+                  fallback={
+                    <div className="p-6 text-center">
+                      <span className="inline-block px-4 py-2 rounded-2xl bg-app-card text-app-text border border-app-line text-sm font-bold shadow-sm">
+                        Loading Quests...
+                      </span>
+                    </div>
+                  }
                 >
                   <QuestsHubView
                     student={student}
@@ -314,7 +320,13 @@ export const StudentDashboard: React.FC<Props> = ({
                 exit={pageTransitionVariants.exit(reducedMotion)}
               >
                 <React.Suspense
-                  fallback={<div className="p-6 text-center text-sm font-bold text-muted-foreground">Loading Shop...</div>}
+                  fallback={
+                    <div className="p-6 text-center">
+                      <span className="inline-block px-4 py-2 rounded-2xl bg-app-card text-app-text border border-app-line text-sm font-bold shadow-sm">
+                        Loading Shop...
+                      </span>
+                    </div>
+                  }
                 >
                   <DukaniShopView
                     student={student}
@@ -333,7 +345,13 @@ export const StudentDashboard: React.FC<Props> = ({
                 exit={pageTransitionVariants.exit(reducedMotion)}
               >
                 <React.Suspense
-                  fallback={<div className="p-6 text-center text-sm font-bold text-muted-foreground">Loading Profile...</div>}
+                  fallback={
+                    <div className="p-6 text-center">
+                      <span className="inline-block px-4 py-2 rounded-2xl bg-app-card text-app-text border border-app-line text-sm font-bold shadow-sm">
+                        Loading Profile...
+                      </span>
+                    </div>
+                  }
                 >
                   <MeProfileView
                     student={student}

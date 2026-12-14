@@ -74,11 +74,19 @@ serve(async (req: Request) => {
       );
     }
 
-    const body = await req.json();
+    let body: Record<string, unknown>;
+    try {
+      body = await req.json();
+    } catch {
+      return new Response(JSON.stringify({ error: 'Invalid JSON request body.', code: 'INVALID_JSON' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
     const { questionId, selectedAnswer, sessionId, attemptNonce, timeMs } = body ?? {};
 
     if (!questionId || selectedAnswer === undefined) {
-      return new Response(JSON.stringify({ error: 'Missing questionId or selectedAnswer' }), {
+      return new Response(JSON.stringify({ error: 'Missing questionId or selectedAnswer', code: 'INVALID_REQUEST' }), {
         status: 400,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
@@ -88,7 +96,14 @@ serve(async (req: Request) => {
     const cleanNonce = typeof attemptNonce === 'string' ? attemptNonce.trim() : '';
     if (cleanSession.length < 8 || cleanSession.length > 128 || cleanNonce.length < 8 || cleanNonce.length > 128) {
       return new Response(
-        JSON.stringify({ error: 'Valid sessionId and attemptNonce (8-128 chars) are required.' }),
+        JSON.stringify({ error: 'Valid sessionId and attemptNonce (8-128 chars) are required.', code: 'INVALID_SESSION_OR_NONCE' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    if (new TextEncoder().encode(JSON.stringify(selectedAnswer)).length > 4096) {
+      return new Response(
+        JSON.stringify({ error: 'Answer payload exceeds maximum allowed size.', code: 'PAYLOAD_TOO_LARGE' }),
         { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
@@ -109,9 +124,32 @@ serve(async (req: Request) => {
     });
 
     if (error) {
-      const status = error.code === 'P0002' ? 404 : error.code === '42501' ? 403 : 400;
-      return new Response(JSON.stringify({ error: error.message || 'Validation failed' }), {
-        status,
+      if (error.code === 'P0002' || error.code === 'PT404') {
+        return new Response(JSON.stringify({ error: 'Question is not available.', code: 'QUESTION_NOT_AVAILABLE' }), {
+          status: 404,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+      if (error.code === 'P0001') {
+        return new Response(JSON.stringify({ error: 'Too many submissions. Please wait a moment and try again.', code: 'RATE_LIMIT_EXCEEDED' }), {
+          status: 429,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+      if (error.code === '42501') {
+        return new Response(JSON.stringify({ error: 'Authentication required for server-verified grading.', code: 'FORBIDDEN' }), {
+          status: 403,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+      if (error.code === '22023') {
+        return new Response(JSON.stringify({ error: 'Invalid answer submission.', code: 'INVALID_SUBMISSION' }), {
+          status: 400,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+      return new Response(JSON.stringify({ error: 'Unable to grade answer right now. Please try again.', code: 'GRADING_UNAVAILABLE' }), {
+        status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
@@ -129,8 +167,8 @@ serve(async (req: Request) => {
       }),
       { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 200 }
     );
-  } catch (err: any) {
-    return new Response(JSON.stringify({ error: err?.message || 'Server error' }), {
+  } catch {
+    return new Response(JSON.stringify({ error: 'Unable to grade answer right now. Please try again.', code: 'SERVER_ERROR' }), {
       status: 500,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
