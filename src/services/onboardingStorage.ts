@@ -306,7 +306,7 @@ export function recordFirstLessonCompletion(
 }
 
 /**
- * Stores parent phone and 4-digit PIN for guardian handoff.
+ * Stores parent phone and a boolean flag indicating a PIN was set (never stores plaintext PIN in localStorage).
  */
 export function setParentContactInfo(
   parentPhone: string,
@@ -314,13 +314,14 @@ export function setParentContactInfo(
   learnerName?: string
 ): OnboardingState {
   const current = getOnboardingState();
+  const { parentPin: _droppedLegacyPin, ...safeGuestProgress } = current.guestProgress as any;
   return saveOnboardingState({
     guestProgress: {
-      ...current.guestProgress,
+      ...safeGuestProgress,
       parentPhone,
-      parentPin,
+      hasParentPin: Boolean(parentPin && parentPin.length === 4),
       learnerName: learnerName || current.guestProgress.learnerName
-    }
+    } as any
   });
 }
 

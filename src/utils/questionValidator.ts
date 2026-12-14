@@ -38,8 +38,8 @@ export function validateQuestion(q: any): string | null {
     return `Invalid question type: "${q.type}"`;
   }
 
-  // 1. Multiple Choice / Scenario / Image Label / Listen Choose
-  if (['MULTIPLE_CHOICE', 'SCENARIO', 'IMAGE_LABEL', 'LISTEN_CHOOSE'].includes(q.type)) {
+  // 1. Multiple Choice / Scenario / Image Label / Listen Choose / Reading Comprehension (accepts 2, 3, or 4+ options)
+  if (['MULTIPLE_CHOICE', 'SCENARIO', 'IMAGE_LABEL', 'LISTEN_CHOOSE', 'READING_COMPREHENSION'].includes(q.type)) {
     if (!Array.isArray(q.options) || q.options.length < 2) {
       return `${q.type} must have >= 2 options (found ${q.options ? q.options.length : 0})`;
     }

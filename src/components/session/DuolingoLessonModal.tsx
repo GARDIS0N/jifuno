@@ -50,7 +50,7 @@ interface Props {
   fixedRewards?: { xp: number; coins: number };
   onHeartsChange?: (hearts: number) => void;
   onClose: () => void;
-  onMissionCompleted: (result: LearningSessionResult) => void;
+  onMissionCompleted: (result: LearningSessionResult, serverStudent?: any) => void;
   onOpenPractice?: () => void;
   language?: 'en' | 'sw';
 }
@@ -114,6 +114,14 @@ export const DuolingoLessonModal: React.FC<Props> = ({
   const [attemptId, setAttemptId] = useState<string>(() => `att_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`);
   const questionStartTime = React.useRef<number>(Date.now());
   const lessonStartTime = React.useRef<number>(Date.now());
+  const submittedAnswersRef = React.useRef<{
+    questionId: string;
+    selectedAnswer: any;
+    timeSpentSeconds: number;
+    usedHint: boolean;
+  }[]>([]);
+  const sessionNonceRef = React.useRef<string>(`sess_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`);
+  const sessionSubmittedRef = React.useRef<boolean>(false);
 
   // Hearts tracking (persisted and strictly consistent)
   const [hearts, setHearts] = useState<number>(getInitialHearts);
@@ -156,6 +164,9 @@ export const DuolingoLessonModal: React.FC<Props> = ({
     setIsComplete(false);
     setSolvedCount(0);
     setMistakesCount(0);
+    submittedAnswersRef.current = [];
+    sessionNonceRef.current = `sess_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    sessionSubmittedRef.current = false;
     const initH = getInitialHearts();
     setHearts(initH);
     if (onHeartsChange) onHeartsChange(initH);
@@ -213,14 +224,9 @@ export const DuolingoLessonModal: React.FC<Props> = ({
   };
 
   const handleQuickRefill = () => {
-    sound.playLevelUp();
-    setHearts(5);
-    try {
-      localStorage.setItem('jifuno_hearts', '5');
-    } catch (e) {}
-    if (onHeartsChange) {
-      onHeartsChange(5);
-    }
+    // Switch into no-heart-loss Practice Mode rather than granting an un-earned 5-heart refill
+    sound.playClick();
+    setIsPracticeMode(true);
     setIsOutOfHearts(false);
   };
 
@@ -243,13 +249,27 @@ export const DuolingoLessonModal: React.FC<Props> = ({
       navigator.vibrate(15);
     }
 
-    // Step 2: Invoke authoritative check-answer (Supabase Edge Function) & log attempt
+    // Record answer for authoritative session submission at lesson end
+    const timeSpentSeconds = Math.max(1, Math.round(timeMs / 1000));
+    const existingIdx = submittedAnswersRef.current.findIndex(a => a.questionId === currentQ.id);
+    const answerEntry = {
+      questionId: currentQ.id,
+      selectedAnswer: currentAnswer,
+      timeSpentSeconds,
+      usedHint: Boolean(activeHint)
+    };
+    if (existingIdx >= 0) {
+      submittedAnswersRef.current[existingIdx] = answerEntry;
+    } else {
+      submittedAnswersRef.current.push(answerEntry);
+    }
+
+    // Step 2: Invoke authoritative check-answer (server resolves canonical question) & log attempt
     cbeApi.checkAnswer({
       learnerId: studentId,
       questionId: currentQ.id,
       selectedAnswer: currentAnswer,
-      timeMs,
-      questionData: currentQ
+      timeMs
     }).catch(err => {
       console.warn('[Check Answer Service Notice]:', err);
       cbeApi.logAttempt({
@@ -270,21 +290,23 @@ export const DuolingoLessonModal: React.FC<Props> = ({
       sound.playIncorrect();
       setMistakesCount(prev => prev + 1);
 
-      // Lose one heart only on a wrong answer (5 max, persistent in Supabase)
-      const nextHearts = Math.max(0, hearts - 1);
-      setHearts(nextHearts);
-      try {
-        localStorage.setItem('jifuno_hearts', String(nextHearts));
-      } catch (e) {}
-      if (onHeartsChange) {
-        onHeartsChange(nextHearts);
-      }
-      if (studentId) {
-        cbeApi.updateStudentHearts(studentId, nextHearts).catch(() => {});
-      }
+      // Lose one heart only on a wrong answer in normal mode (practice mode never deducts hearts)
+      if (!isPracticeMode) {
+        const nextHearts = Math.max(0, hearts - 1);
+        setHearts(nextHearts);
+        try {
+          localStorage.setItem('jifuno_hearts', String(nextHearts));
+        } catch (e) {}
+        if (onHeartsChange) {
+          onHeartsChange(nextHearts);
+        }
+        if (studentId) {
+          cbeApi.updateStudentHearts(studentId, nextHearts).catch(() => {});
+        }
 
-      if (nextHearts === 0) {
-        setIsOutOfHearts(true);
+        if (nextHearts === 0) {
+          setIsOutOfHearts(true);
+        }
       }
     }
   };
@@ -396,7 +418,10 @@ export const DuolingoLessonModal: React.FC<Props> = ({
     setActiveHint(hintText);
   };
 
-  const finishSession = () => {
+  const finishSession = async () => {
+    if (sessionSubmittedRef.current) return;
+    sessionSubmittedRef.current = true;
+
     sound.playLevelUp();
     const stars = mistakesCount === 0 ? 3 : mistakesCount <= 2 ? 2 : 1;
     const computedXp =
@@ -406,8 +431,8 @@ export const DuolingoLessonModal: React.FC<Props> = ({
     setEarnedStars(stars);
     setIsComplete(true);
 
-    const result: LearningSessionResult = {
-      sessionId: `session-${Date.now()}`,
+    const localFallbackResult: LearningSessionResult = {
+      sessionId: sessionNonceRef.current || `session-${Date.now()}`,
       studentId,
       missionId: missionId!,
       scorePercentage: Math.max(0, Math.min(100, Math.round((totalInitialCount / Math.max(1, totalInitialCount + mistakesCount)) * 100))),
@@ -422,7 +447,27 @@ export const DuolingoLessonModal: React.FC<Props> = ({
       completedAt: new Date().toISOString()
     };
 
-    onMissionCompleted(result);
+    if (studentId && missionId) {
+      try {
+        const res = await cbeApi.submitSession({
+          studentId,
+          missionId,
+          answers: submittedAnswersRef.current,
+          heartsRemaining: hearts,
+          sessionNonce: sessionNonceRef.current
+        });
+        if (res?.success && !res.fromFallback && res.result) {
+          setXpReward(res.result.xpEarned);
+          setCoinReward(res.result.coinsEarned);
+          onMissionCompleted(res.result, res.student);
+          return;
+        }
+      } catch (err) {
+        console.warn('[Session Submission] Falling back to local session summary:', err);
+      }
+    }
+
+    onMissionCompleted(localFallbackResult);
   };
 
   // Content Integrity: Handle invalid question skipping safely
@@ -1131,9 +1176,19 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   isCorrect={Boolean(isCurrentCorrect)}
                   correctAnswerText={getCorrectAnswerLabel(currentQ)}
                   explanation={
-                    language === 'sw' && currentQ?.swahiliExplanation
-                      ? currentQ.swahiliExplanation
-                      : currentQ?.explanation
+                    (() => {
+                      const baseExp =
+                        language === 'sw' && currentQ?.swahiliExplanation
+                          ? currentQ.swahiliExplanation
+                          : currentQ?.explanation;
+                      if (!isCurrentCorrect && Array.isArray(currentQ?.options)) {
+                        const picked = currentQ.options.find(o => o.id === currentAnswer);
+                        if (picked?.explanation && picked.explanation.trim()) {
+                          return baseExp ? `${picked.explanation.trim()} ${baseExp}` : picked.explanation.trim();
+                        }
+                      }
+                      return baseExp;
+                    })()
                   }
                   language={language}
                   gradeNum={gradeUI.grade}

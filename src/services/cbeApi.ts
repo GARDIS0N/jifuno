@@ -185,12 +185,30 @@ class CbeApiService {
     consentVersion?: string;
     parentPhone?: string;
     parentPin?: string;
-  }, options: { strict?: boolean } = {}): Promise<{ success: boolean; user: User }> {
+  }, options: { strict?: boolean } = {}): Promise<{
+    success: boolean;
+    user: User;
+    studentProfile?: StudentProfile;
+    token?: string;
+    expiresAt?: string;
+  }> {
     try {
-      return await this.request('/api/auth/register', {
+      const res = await this.request<{
+        success: boolean;
+        user: User;
+        studentProfile?: StudentProfile;
+        token?: string;
+        expiresAt?: string;
+      }>('/api/auth/register', {
         method: 'POST',
         body: JSON.stringify(payload)
       });
+      if (res.token && res.expiresAt) {
+        try {
+          localStorage.setItem(PARENT_SESSION_KEY, JSON.stringify({ token: res.token, expiresAt: res.expiresAt }));
+        } catch (_) {}
+      }
+      return res;
     } catch (err) {
       // Strict callers (e.g. onboarding save) must see failures instead of a fake local user
       if (options.strict) throw err;
@@ -446,7 +464,20 @@ class CbeApiService {
           contentStatus: 'PUBLISHED'
         }));
 
-        return { mission, lesson, questions };
+        // If a boss/review quest in comprehensiveCurriculumData has an empty questions array
+        // (e.g. mission-05-math-boss), hydrate from matching sub-strand / fallback questions so
+        // the modal never renders a blank 0-question screen.
+        let resolvedQuestions = questions;
+        if (resolvedQuestions.length === 0) {
+          const matchingFallback = fallbackQuestions.filter(
+            fq => fq.subStrandId === curQuest.subStrandId
+          );
+          resolvedQuestions = matchingFallback.length > 0 ? matchingFallback : fallbackQuestions;
+          mission.questionIds = resolvedQuestions.map(q => q.id);
+          lesson.activitiesCount = resolvedQuestions.length;
+        }
+
+        return { mission, lesson, questions: resolvedQuestions };
       }
 
       const mission = fallbackMissions.find(m => m.id === missionId) || fallbackMissions[0];
@@ -469,8 +500,12 @@ class CbeApiService {
       timeSpentSeconds: number;
       usedHint: boolean;
     }[];
+    heartsRemaining?: number;
+    sessionNonce?: string;
   }): Promise<{
     success: boolean;
+    deduplicated?: boolean;
+    fromFallback?: boolean;
     result: LearningSessionResult;
     student: StudentProfile;
     questionReviews: {
@@ -495,6 +530,7 @@ class CbeApiService {
       };
       return {
         success: true,
+        fromFallback: true,
         result: {
           sessionId: `sess-${Date.now()}`,
           studentId: payload.studentId,

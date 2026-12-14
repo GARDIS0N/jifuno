@@ -16,6 +16,17 @@ export function checkRequiredServerEnv(): { missingRequired: string[]; missingOp
     missingRequired.push('SUPABASE_ANON_KEY (or VITE_SUPABASE_ANON_KEY)');
   }
 
+  const isProd = process.env.NODE_ENV === 'production';
+  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    (isProd ? missingRequired : missingOptional).push('SUPABASE_SERVICE_ROLE_KEY');
+  }
+  if (!process.env.PARENT_SESSION_SECRET || process.env.PARENT_SESSION_SECRET.length < 32) {
+    (isProd ? missingRequired : missingOptional).push('PARENT_SESSION_SECRET (>= 32 chars)');
+  }
+  if (!process.env.CRON_SECRET) {
+    (isProd ? missingRequired : missingOptional).push('CRON_SECRET');
+  }
+
   if (process.env.ENABLE_AI_TUTOR_LLM === 'true') {
     if (!process.env.GEMINI_API_KEY) {
       missingRequired.push('GEMINI_API_KEY');

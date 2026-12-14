@@ -939,13 +939,29 @@ export function App() {
     setCurrentView('DASHBOARD');
   };
 
-  const handleMissionCompleted = (result?: any) => {
+  const handleMissionCompleted = (result?: any, serverStudent?: StudentProfile) => {
     if (studentProfile) {
       const missionId = result?.missionId || activeMissionId;
       const completedIds = studentProfile.completedMissionIds || [];
       const updatedMissions = missionId && !completedIds.includes(missionId)
         ? [...completedIds, missionId]
         : completedIds;
+
+      if (serverStudent && serverStudent.id === studentProfile.id) {
+        const hearts = getPersistedHearts(serverStudent.hearts ?? studentProfile.hearts ?? 5);
+        const syncedMissions = Array.from(new Set([...(serverStudent.completedMissionIds || []), ...updatedMissions]));
+        const authoritativeStudent: StudentProfile = {
+          ...serverStudent,
+          completedMissionIds: syncedMissions,
+          hearts
+        };
+        setStudentProfile(authoritativeStudent);
+        setRefreshControlsKey(prev => prev + 1);
+        if (currentUser) {
+          savePersistedUserProfile(currentUser, authoritativeStudent);
+        }
+        return;
+      }
 
       const updatedStudent: StudentProfile = {
         ...studentProfile,
@@ -960,12 +976,18 @@ export function App() {
         savePersistedUserProfile(currentUser, updatedStudent);
       }
 
-      // Sync with API if possible
+      // Sync with API if possible (never overwrite newly earned progress with stale backend values)
       cbeApi.getStudentStats(studentProfile.id).then(res => {
         if (res.student) {
           const hearts = getPersistedHearts(res.student.hearts ?? updatedStudent.hearts ?? 5);
           const syncedMissions = Array.from(new Set([...(res.student.completedMissionIds || []), ...updatedMissions]));
-          const synced = { ...res.student, completedMissionIds: syncedMissions, hearts };
+          const synced = {
+            ...res.student,
+            xp: Math.max(res.student.xp || 0, updatedStudent.xp || 0),
+            coins: Math.max(res.student.coins || 0, updatedStudent.coins || 0),
+            completedMissionIds: syncedMissions,
+            hearts
+          };
           setStudentProfile(synced);
           if (currentUser) {
             savePersistedUserProfile(currentUser, synced);

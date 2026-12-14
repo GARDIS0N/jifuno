@@ -345,7 +345,7 @@ export const ParentDashboard: React.FC = () => {
               <div className="flex items-center gap-2">
                 <h1 className="text-xl font-black text-app-text">Jifuno Parent Portal</h1>
                 <span className="text-[10px] bg-app-surface text-app-primary font-extrabold px-2 py-0.5 rounded-full border border-app-line">
-                  CBC GRADES 3-6
+                  CBC GRADES 1-9
                 </span>
               </div>
               <p className="text-xs text-app-text-muted font-medium">

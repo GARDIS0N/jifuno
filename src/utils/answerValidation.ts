@@ -187,12 +187,13 @@ export function evaluateAnswer(rawQ: Question, selectedAnswer: any): boolean {
     return false;
   }
 
-  // 1. Multiple Choice, Scenario, Image Label, Listen Choose
+  // 1. Multiple Choice, Scenario, Image Label, Listen Choose, Reading Comprehension
   if (
     q.type === 'MULTIPLE_CHOICE' ||
     q.type === 'SCENARIO' ||
     q.type === 'IMAGE_LABEL' ||
-    q.type === 'LISTEN_CHOOSE'
+    q.type === 'LISTEN_CHOOSE' ||
+    q.type === 'READING_COMPREHENSION'
   ) {
     if (!q.correctOptionId) return false;
     const ansStr = String(selectedAnswer).trim().toLowerCase();
@@ -307,7 +308,7 @@ export function evaluateAnswer(rawQ: Question, selectedAnswer: any): boolean {
     if ((q as any).correctAnswer) {
       return String((q as any).correctAnswer).trim().toLowerCase() === actual;
     }
-    return actual.length > 0;
+    return false;
   }
 
   // 5. Ordering
@@ -318,7 +319,7 @@ export function evaluateAnswer(rawQ: Question, selectedAnswer: any): boolean {
     if ((q as any).correctOrder && Array.isArray(selectedAnswer)) {
       return JSON.stringify(selectedAnswer) === JSON.stringify((q as any).correctOrder);
     }
-    return Array.isArray(selectedAnswer) && selectedAnswer.length > 0;
+    return false;
   }
 
   // 6. Matching
@@ -339,7 +340,74 @@ export function evaluateAnswer(rawQ: Question, selectedAnswer: any): boolean {
     return false;
   }
 
-  return true;
+  // 7. Word Builder (constructed sentence / token order)
+  if (q.type === 'WORD_BUILDER') {
+    const normalizeSentence = (val: any): string => {
+      const raw = Array.isArray(val) ? val.join(' ') : String(val ?? '');
+      return raw.trim().replace(/\s+/g, ' ').toLowerCase();
+    };
+    const actual = normalizeSentence(selectedAnswer);
+    if (!actual) return false;
+
+    if (q.wordBuilderTokens?.correctSentence) {
+      return actual === normalizeSentence(q.wordBuilderTokens.correctSentence);
+    }
+    if (Array.isArray(q.fillBlankAnswers) && q.fillBlankAnswers.length > 0) {
+      return q.fillBlankAnswers.some(ans => normalizeSentence(ans) === actual);
+    }
+    if ((q as any).correctAnswer) {
+      return normalizeSentence((q as any).correctAnswer) === actual;
+    }
+    return false;
+  }
+
+  // 8. Short Answer, Problem Solving, Application Reasoning
+  const upperType = String(q.type || '').toUpperCase();
+  if (
+    upperType === 'SHORT_ANSWER' ||
+    upperType === 'PROBLEM_SOLVING' ||
+    upperType === 'APPLICATION_REASONING'
+  ) {
+    const normalizeText = (val: any): string =>
+      String(val ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
+    const actual = normalizeText(selectedAnswer);
+    if (!actual) return false;
+
+    if (q.correctOptionId) {
+      const correctId = String(q.correctOptionId).trim().toLowerCase();
+      if (actual === correctId) return true;
+      if (Array.isArray(q.options)) {
+        const correctOpt = q.options.find((o: any) => String(o.id).trim().toLowerCase() === correctId);
+        if (correctOpt?.text && actual === normalizeText(correctOpt.text)) {
+          return true;
+        }
+      }
+    }
+
+    if (typeof q.numericAnswer?.value === 'number') {
+      const tol = q.numericAnswer.tolerance || 0;
+      const num = parseFloat(String(selectedAnswer).replace(/[^\d.-]/g, ''));
+      if (!isNaN(num) && Math.abs(num - q.numericAnswer.value) <= tol) {
+        return true;
+      }
+    }
+
+    const acceptedTexts = [
+      ...(Array.isArray(q.fillBlankAnswers) ? q.fillBlankAnswers : []),
+      ...(Array.isArray((q as any).acceptedAnswers) ? (q as any).acceptedAnswers : []),
+      ...((q as any).correctAnswer !== undefined && (q as any).correctAnswer !== null ? [(q as any).correctAnswer] : [])
+    ].map(normalizeText).filter(Boolean);
+
+    if (acceptedTexts.length > 0) {
+      return acceptedTexts.includes(actual);
+    }
+
+    return false;
+  }
+
+  // Fail closed: unknown or unsupported question types must never auto-pass
+  console.error(`[Grading Error] Unsupported question type '${q.type}' for question ${q.id}. Failing closed.`);
+  return false;
 }
 
 /**
@@ -366,7 +434,8 @@ export function resolveCorrectAnswerText(rawQ: Question): string {
     q.type === 'MULTIPLE_CHOICE' ||
     q.type === 'SCENARIO' ||
     q.type === 'IMAGE_LABEL' ||
-    q.type === 'LISTEN_CHOOSE'
+    q.type === 'LISTEN_CHOOSE' ||
+    q.type === 'READING_COMPREHENSION'
   ) {
     if (Array.isArray(q.options)) {
       const correctOpt = q.options.find((o: any) => o.id === q.correctOptionId);
@@ -442,6 +511,23 @@ export function resolveCorrectAnswerText(rawQ: Question): string {
     }
     if ((q as any).correctAnswer) {
       return String((q as any).correctAnswer);
+    }
+  }
+
+  if (q.type === 'WORD_BUILDER') {
+    if (q.wordBuilderTokens?.correctSentence) {
+      return q.wordBuilderTokens.correctSentence;
+    }
+  }
+
+  if (q.fillBlankAnswers && q.fillBlankAnswers.length > 0) {
+    return q.fillBlankAnswers.join(' or ');
+  }
+
+  if (q.correctOptionId && Array.isArray(q.options)) {
+    const correctOpt = q.options.find((o: any) => o.id === q.correctOptionId);
+    if (correctOpt?.text) {
+      return correctOpt.text;
     }
   }
 

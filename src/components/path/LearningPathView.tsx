@@ -5,12 +5,13 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Clock, X } from 'lucide-react';
 import { StudentProfile } from '../../types/cbe.js';
 import {
-  getCurriculumGrade,
+  getExactCurriculumGrade,
   CurriculumSubject,
   CurriculumStrand,
   CurriculumSubStrand,
   CurriculumQuest
 } from '../../data/curriculum/index.js';
+import { getActiveGrades, getGradeById } from '../../config/gradesConfig.js';
 import { sound } from '../../utils/soundEffects.js';
 import { CurriculumIcon } from '../common/CurriculumIcon.js';
 import { useReducedMotionPreference, springTransition } from '../../utils/motion.js';
@@ -60,14 +61,16 @@ export const LearningPathView: React.FC<Props> = ({
   isLoading = false
 }) => {
   const reducedMotion = useReducedMotionPreference();
+  const configuredGrade = useMemo(() => getGradeById(gradeId), [gradeId]);
   const grade = useMemo(() => {
-    return getCurriculumGrade(gradeId) || getCurriculumGrade('grade-4')!;
+    return getExactCurriculumGrade(gradeId);
   }, [gradeId]);
 
   const religiousStream = student.religiousStream || 'CRE';
 
   // 1. Filter subjects strictly for learner's grade, family's stream, and parent controls
   const filteredSubjects = useMemo(() => {
+    if (!grade) return [];
     return grade.subjects
       .filter(subj => {
         // Exclude parent-hidden subjects
@@ -131,7 +134,7 @@ export const LearningPathView: React.FC<Props> = ({
         }
         return subj;
       });
-  }, [grade.subjects, religiousStream]);
+  }, [grade?.subjects, religiousStream, hiddenSubjectIds]);
 
   // Subject selection: default to learner's top interest from onboarding or first subject
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>(() => {
@@ -152,12 +155,12 @@ export const LearningPathView: React.FC<Props> = ({
         if (matched) return matched.id;
       }
     } catch (_) {}
-    return filteredSubjects[0]?.id || grade.subjects[0]?.id || 'la-math-g4';
+    return filteredSubjects[0]?.id || grade?.subjects?.[0]?.id || '';
   });
 
   const activeSubject = useMemo(() => {
-    return filteredSubjects.find(s => s.id === selectedSubjectId) || filteredSubjects[0] || grade.subjects[0];
-  }, [filteredSubjects, selectedSubjectId, grade.subjects]);
+    return filteredSubjects.find(s => s.id === selectedSubjectId) || filteredSubjects[0] || grade?.subjects?.[0];
+  }, [filteredSubjects, selectedSubjectId, grade?.subjects]);
 
   // Flatten all quests in the active subject to calculate next uncompleted quest
   const subjectQuests = useMemo(() => {
@@ -296,8 +299,57 @@ export const LearningPathView: React.FC<Props> = ({
       .slice(0, 2);
   }, [learningWorlds, activeSubject]);
 
-  if (isLoading || !grade || filteredSubjects.length === 0) {
+  if (isLoading) {
     return <PathMapSkeleton grade={gradeUI.grade} />;
+  }
+
+  // Honest missing-content / pending KICD review state (never silently fake another grade's lessons)
+  if (!grade || filteredSubjects.length === 0) {
+    const gradeLabel = language === 'sw'
+      ? (configuredGrade?.labelSw || gradeId.replace('grade-', 'Gredi ya '))
+      : (configuredGrade?.label || gradeId.replace('grade-', 'Grade '));
+    const allConfigured = getActiveGrades();
+    const publishedGradeLabels = allConfigured
+      .filter(g => Boolean(getExactCurriculumGrade(g.id)?.subjects?.length))
+      .map(g => (language === 'sw' ? g.labelSw : g.label));
+    const pendingGradeLabels = allConfigured
+      .filter(g => !getExactCurriculumGrade(g.id)?.subjects?.length)
+      .map(g => (language === 'sw' ? g.labelSw : g.label));
+
+    return (
+      <div className="w-full max-w-xl mx-auto px-3 sm:px-4 py-8 text-center">
+        <div className="bg-card border-2 border-line rounded-3xl p-6 sm:p-8 shadow-card space-y-4">
+          <div className="text-4xl" aria-hidden="true">📚</div>
+          <span className="inline-block text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-primary-soft text-primary-soft-text border border-primary-soft-border">
+            {gradeLabel} • {language === 'sw' ? 'Mtaala Unakaguliwa' : 'Curriculum In Review'}
+          </span>
+          <h2 className="text-xl sm:text-2xl font-black text-foreground leading-snug">
+            {language === 'sw'
+              ? `Masomo ya ${gradeLabel} yanatayarishwa`
+              : `${gradeLabel} lessons are currently under KICD review`}
+          </h2>
+          <p className="text-sm text-foreground/85 font-medium leading-relaxed">
+            {language === 'sw'
+              ? 'Hatuchanganyi masomo ya gredi nyingine. Masomo rasmi yaliyothibitishwa ya KICD yatachapishwa baada ya ukaguzi wa msimamizi.'
+              : 'We never substitute another grade’s lessons. Verified KICD-aligned lessons for this grade are pending admin review before publishing.'}
+          </p>
+          <div className="bg-surface border border-line rounded-2xl p-4 text-left space-y-2 text-xs">
+            <div>
+              <span className="font-black text-foreground">
+                {language === 'sw' ? 'Gredi zenye masomo tayari: ' : 'Published practice available: '}
+              </span>
+              <span className="text-foreground/85 font-bold">{publishedGradeLabels.join(', ') || 'None'}</span>
+            </div>
+            <div>
+              <span className="font-black text-foreground">
+                {language === 'sw' ? 'Zinasubiri ukaguzi wa KICD: ' : 'Pending KICD verification & review: '}
+              </span>
+              <span className="text-foreground/85 font-bold">{pendingGradeLabels.join(', ') || 'None'}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   // Per-Grade UI Skins (Phase 2)

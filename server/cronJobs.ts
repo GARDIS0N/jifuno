@@ -11,6 +11,7 @@ import { cbeDb } from './cbeDb.js';
 import { supabase, isSupabaseConfigured } from '../src/services/supabaseClient.js';
 import { sendSystemAlert } from './alertWebhook.js';
 import { darajaService } from './darajaService.js';
+import { isPostgresPersistenceActive, supabaseServer } from './postgresStore.js';
 
 export interface PendingRecheckResult {
   checked: number;
@@ -52,6 +53,38 @@ export async function recheckPendingMpesaTransactions(): Promise<PendingRecheckR
   const threeMinutesMs = 3 * 60 * 1000;
   const fifteenMinutesMs = 15 * 60 * 1000;
 
+  // Hydrate any PENDING transactions from Postgres so cold Vercel cron lambdas reconcile them
+  if (isPostgresPersistenceActive()) {
+    try {
+      const { data: pgPending } = await supabaseServer
+        .from('payment_transactions')
+        .select('*')
+        .eq('status', 'PENDING')
+        .limit(100);
+      if (Array.isArray(pgPending)) {
+        for (const row of pgPending) {
+          cbeDb.hydratePaymentTransaction({
+            id: row.id,
+            checkoutRequestId: row.checkout_request_id,
+            merchantRequestId: row.merchant_request_id || undefined,
+            userId: row.user_id,
+            studentId: row.student_id || undefined,
+            planId: row.plan_id,
+            amountKes: Number(row.amount_kes || 0),
+            phoneNumber: row.phone_number || '',
+            status: row.status,
+            paymentMethod: row.payment_method || 'MPESA',
+            mpesaReceiptNumber: row.mpesa_receipt_number || undefined,
+            failureReason: row.failure_reason || undefined,
+            createdAt: row.created_at
+          });
+        }
+      }
+    } catch (err) {
+      console.warn('[Cron] Failed to hydrate pending M-Pesa transactions from Postgres:', err);
+    }
+  }
+
   const allTxs = cbeDb.getPaymentTransactions();
   const pendingTxs = allTxs.filter(t => t.status === 'PENDING');
   let checked = 0;
@@ -68,17 +101,17 @@ export async function recheckPendingMpesaTransactions(): Promise<PendingRecheckR
 
     if (queryRes.status === 'SUCCESS') {
       settled++;
-      cbeDb.updatePaymentTransaction(tx.id, {
-        status: 'SUCCESS',
-        mpesaReceiptNumber: queryRes.mpesaReceiptNumber,
-        completedAt: new Date().toISOString()
-      });
-
-      cbeDb.activateSubscription({
+      await cbeDb.activateSubscriptionDurable({
         userId: tx.userId,
         planId: tx.planId,
         studentIds: tx.studentId ? [tx.studentId] : [],
         paymentId: tx.id
+      });
+
+      await cbeDb.updatePaymentTransactionDurable(tx.id, {
+        status: 'SUCCESS',
+        mpesaReceiptNumber: queryRes.mpesaReceiptNumber,
+        completedAt: new Date().toISOString()
       });
 
       sendSystemAlert({

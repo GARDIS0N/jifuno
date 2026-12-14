@@ -64,6 +64,14 @@ export function normalizeContentQuestion(raw: any, defaultSubStrandId = 'substra
       type = 'IMAGE_LABEL';
       break;
 
+    case 'reading_comprehension':
+      type = 'READING_COMPREHENSION';
+      break;
+
+    case 'word_builder':
+      type = 'WORD_BUILDER';
+      break;
+
     default:
       if (raw.type && typeof raw.type === 'string') {
         type = raw.type as QuestionType;
@@ -148,8 +156,17 @@ export function normalizeContentQuestion(raw: any, defaultSubStrandId = 'substra
     ];
   }
 
-  // --- MULTIPLE_CHOICE, LISTEN_CHOOSE, SCENARIO, IMAGE_LABEL ---
-  if (type === 'MULTIPLE_CHOICE' || type === 'LISTEN_CHOOSE' || type === 'SCENARIO' || type === 'IMAGE_LABEL') {
+  // --- MULTIPLE_CHOICE, LISTEN_CHOOSE, SCENARIO, IMAGE_LABEL, READING_COMPREHENSION, PROBLEM_SOLVING, APPLICATION_REASONING ---
+  const rawTypeUpper = String(type || '').toUpperCase();
+  if (
+    type === 'MULTIPLE_CHOICE' ||
+    type === 'LISTEN_CHOOSE' ||
+    type === 'SCENARIO' ||
+    type === 'IMAGE_LABEL' ||
+    type === 'READING_COMPREHENSION' ||
+    rawTypeUpper === 'PROBLEM_SOLVING' ||
+    rawTypeUpper === 'APPLICATION_REASONING'
+  ) {
     const rawAnswer = raw.correctOptionId ?? raw.answer ?? raw.correctAnswer ?? raw.answerKey;
     if (rawAnswer !== undefined && rawAnswer !== null) {
       correctOptionId = String(rawAnswer).trim();
@@ -182,8 +199,14 @@ export function normalizeContentQuestion(raw: any, defaultSubStrandId = 'substra
     }
   }
 
-  // --- NUMBER_ENTRY, KENYAN_MONEY ---
-  if (type === 'NUMBER_ENTRY' || type === 'KENYAN_MONEY') {
+  // --- NUMBER_ENTRY, KENYAN_MONEY (and numeric variants of PROBLEM_SOLVING / SHORT_ANSWER / APPLICATION_REASONING) ---
+  if (
+    type === 'NUMBER_ENTRY' ||
+    type === 'KENYAN_MONEY' ||
+    ((rawTypeUpper === 'PROBLEM_SOLVING' || rawTypeUpper === 'SHORT_ANSWER' || rawTypeUpper === 'APPLICATION_REASONING') &&
+      raw.numericAnswer &&
+      typeof raw.numericAnswer.value === 'number')
+  ) {
     if (raw.numericAnswer && typeof raw.numericAnswer.value === 'number') {
       numericAnswer = raw.numericAnswer;
     } else {
@@ -202,10 +225,16 @@ export function normalizeContentQuestion(raw: any, defaultSubStrandId = 'substra
     fillBlankAnswers = acceptedList.map(String).filter(Boolean);
   }
 
-  // --- FILL_BLANK ---
-  if (type === 'FILL_BLANK') {
+  // --- FILL_BLANK, SHORT_ANSWER, PROBLEM_SOLVING, APPLICATION_REASONING (text answers) ---
+  if (
+    type === 'FILL_BLANK' ||
+    rawTypeUpper === 'SHORT_ANSWER' ||
+    rawTypeUpper === 'PROBLEM_SOLVING' ||
+    rawTypeUpper === 'APPLICATION_REASONING'
+  ) {
     const rawAnswers = [
       ...(Array.isArray(raw.fillBlankAnswers) ? raw.fillBlankAnswers : []),
+      ...(Array.isArray(raw.acceptedAnswers) ? raw.acceptedAnswers : []),
       ...(Array.isArray(raw.accepted) ? raw.accepted : []),
       raw.answer,
       raw.correctAnswer
@@ -321,10 +350,18 @@ export function hasUsableAnswerKey(q: Question): boolean {
     case 'SCENARIO':
     case 'IMAGE_LABEL':
     case 'LISTEN_CHOOSE':
+    case 'READING_COMPREHENSION':
       return Boolean(
         q.correctOptionId &&
         String(q.correctOptionId).trim().length > 0 &&
         (!Array.isArray(q.options) || q.options.some(opt => opt.id === q.correctOptionId))
+      );
+
+    case 'WORD_BUILDER':
+      return Boolean(
+        (q.wordBuilderTokens?.correctSentence && q.wordBuilderTokens.correctSentence.trim().length > 0) ||
+        (Array.isArray(q.fillBlankAnswers) && q.fillBlankAnswers.some(ans => String(ans).trim().length > 0)) ||
+        ((q as any).correctAnswer && String((q as any).correctAnswer).trim().length > 0)
       );
 
     case 'NUMBER_ENTRY':
@@ -354,7 +391,23 @@ export function hasUsableAnswerKey(q: Question): boolean {
         q.matchingPairs.every(p => Boolean(p.leftText && p.rightText))
       );
 
-    default:
+    default: {
+      const upperType = String(q.type || '').toUpperCase();
+      if (upperType === 'SHORT_ANSWER' || upperType === 'PROBLEM_SOLVING' || upperType === 'APPLICATION_REASONING') {
+        const hasOption = Boolean(
+          q.correctOptionId &&
+          String(q.correctOptionId).trim().length > 0 &&
+          (!Array.isArray(q.options) || q.options.some(opt => opt.id === q.correctOptionId))
+        );
+        const hasText = Boolean(
+          (Array.isArray(q.fillBlankAnswers) && q.fillBlankAnswers.some(ans => String(ans).trim().length > 0)) ||
+          (Array.isArray((q as any).acceptedAnswers) && (q as any).acceptedAnswers.some((ans: any) => String(ans).trim().length > 0)) ||
+          ((q as any).correctAnswer && String((q as any).correctAnswer).trim().length > 0)
+        );
+        const hasNumeric = q.numericAnswer?.value !== undefined && !isNaN(Number(q.numericAnswer.value));
+        return hasOption || hasText || hasNumeric;
+      }
       return Boolean(q.correctOptionId || typeof q.correctBoolean === 'boolean');
+    }
   }
 }

@@ -81,15 +81,37 @@ export function getAllGrades(): CurriculumGrade[] {
   return getAllComprehensiveGrades();
 }
 
-export function getGrade(gradeId: string): CurriculumGrade | undefined {
-  const comp = getComprehensiveGrade(gradeId);
-  if (comp) return comp;
+export function getExactCurriculumGrade(gradeId: string): CurriculumGrade | undefined {
   const normalized = gradeId.replace('_', '-');
   const withHyphen = normalized.includes('grade-') ? normalized : normalized.replace('grade', 'grade-');
-  return gradesMap.get(gradeId) || gradesMap.get(normalized) || gradesMap.get(withHyphen) || gradesMap.get('grade-4') || ALL_CURRICULUM_GRADES[1];
+  const comp = getComprehensiveGrade(gradeId);
+  if (comp && (comp.id === gradeId || comp.id === normalized || comp.id === withHyphen)) {
+    return comp;
+  }
+  return gradesMap.get(gradeId) || gradesMap.get(normalized) || gradesMap.get(withHyphen);
+}
+
+export function getGrade(gradeId: string): CurriculumGrade | undefined {
+  return getExactCurriculumGrade(gradeId) || gradesMap.get('grade-4') || ALL_CURRICULUM_GRADES[1];
 }
 
 export const getCurriculumGrade = getGrade;
+
+export function getPublishedQuestsForGrade(gradeId: string): CurriculumQuest[] {
+  const exact = getExactCurriculumGrade(gradeId);
+  if (!exact) return [];
+  const quests: CurriculumQuest[] = [];
+  for (const subj of exact.subjects || []) {
+    for (const strand of subj.strands || []) {
+      for (const subStrand of strand.subStrands || []) {
+        for (const quest of subStrand.quests || []) {
+          quests.push(quest);
+        }
+      }
+    }
+  }
+  return quests;
+}
 
 export function getSubjectsForGrade(
   gradeId: string,

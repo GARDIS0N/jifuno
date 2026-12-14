@@ -4,6 +4,7 @@ import { StudentProfile } from '../../types/cbe.js';
 import { sound } from '../../utils/soundEffects.js';
 import { cbeApi } from '../../services/cbeApi.js';
 import { useGradeUI } from '../../utils/themeManager.js';
+import { getPublishedQuestsForGrade } from '../../data/curriculum/index.js';
 
 interface Props {
   student: StudentProfile;
@@ -18,6 +19,10 @@ export const PracticeHubView: React.FC<Props> = ({
 }) => {
   const [dueItems, setDueItems] = useState<any[]>([]);
   const gradeUI = useGradeUI();
+  const gradeQuests = getPublishedQuestsForGrade(student?.gradeId || 'grade-4');
+  const primaryPracticeQuestId = gradeQuests[0]?.id;
+  const reviewPracticeQuestId = gradeQuests[1]?.id || gradeQuests[0]?.id;
+  const challengePracticeQuestId = gradeQuests[2]?.id || gradeQuests[0]?.id;
 
   useEffect(() => {
     if (student?.id) {
@@ -93,11 +98,13 @@ export const PracticeHubView: React.FC<Props> = ({
 
           <button
             type="button"
+            disabled={!primaryPracticeQuestId}
             onClick={() => {
+              if (!primaryPracticeQuestId) return;
               sound.playClick();
-              onStartPractice('quest-g4-math-place-value');
+              onStartPractice(primaryPracticeQuestId);
             }}
-            className={`px-5 py-2.5 bg-error hover:opacity-90 text-white font-black text-xs transition-all cursor-pointer shadow-md shrink-0 active:scale-95 text-center min-h-[44px] ${
+            className={`px-5 py-2.5 bg-error hover:opacity-90 disabled:opacity-50 text-white font-black text-xs transition-all cursor-pointer disabled:cursor-not-allowed shadow-md shrink-0 active:scale-95 text-center min-h-[44px] ${
               gradeUI.isGrade5
                 ? 'rounded-[10px] border-[2px] border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D]'
                 : gradeUI.isGrade6
@@ -105,7 +112,9 @@ export const PracticeHubView: React.FC<Props> = ({
                 : 'rounded-2xl'
             }`}
           >
-            {language === 'sw' ? 'Anza Mazoezi' : 'Practise Now'} ➔
+            {primaryPracticeQuestId
+              ? `${language === 'sw' ? 'Anza Mazoezi' : 'Practise Now'} ➔`
+              : (language === 'sw' ? 'Inasubiri Ukaguzi wa KICD' : 'Pending KICD Review')}
           </button>
         </div>
 
@@ -142,11 +151,13 @@ export const PracticeHubView: React.FC<Props> = ({
 
           <button
             type="button"
+            disabled={!reviewPracticeQuestId}
             onClick={() => {
+              if (!reviewPracticeQuestId) return;
               sound.playClick();
-              onStartPractice('quest-g4-math-market-money');
+              onStartPractice(reviewPracticeQuestId);
             }}
-            className={`px-5 py-2.5 bg-reward hover:opacity-90 text-foreground border-2 border-line font-black text-xs transition-all cursor-pointer shadow-md shrink-0 active:scale-95 text-center min-h-[44px] ${
+            className={`px-5 py-2.5 bg-reward hover:opacity-90 disabled:opacity-50 text-foreground border-2 border-line font-black text-xs transition-all cursor-pointer disabled:cursor-not-allowed shadow-md shrink-0 active:scale-95 text-center min-h-[44px] ${
               gradeUI.isGrade5
                 ? 'rounded-[10px] border-[2px] border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D]'
                 : gradeUI.isGrade6
@@ -154,9 +165,11 @@ export const PracticeHubView: React.FC<Props> = ({
                 : 'rounded-2xl'
             }`}
           >
-            {language === 'sw'
-              ? (dueItems.length > 0 ? `Pitia Makosa (${dueItems.length}) ➔` : 'Mazoezi ya Kawaida ➔')
-              : (dueItems.length > 0 ? `Review Mistakes (${dueItems.length}) ➔` : 'Practice Mode ➔')}
+            {!reviewPracticeQuestId
+              ? (language === 'sw' ? 'Inasubiri Ukaguzi wa KICD' : 'Pending KICD Review')
+              : language === 'sw'
+                ? (dueItems.length > 0 ? `Pitia Makosa (${dueItems.length}) ➔` : 'Mazoezi ya Kawaida ➔')
+                : (dueItems.length > 0 ? `Review Mistakes (${dueItems.length}) ➔` : 'Practice Mode ➔')}
           </button>
         </div>
 
@@ -187,11 +200,13 @@ export const PracticeHubView: React.FC<Props> = ({
 
           <button
             type="button"
+            disabled={!challengePracticeQuestId}
             onClick={() => {
+              if (!challengePracticeQuestId) return;
               sound.playClick();
-              onStartPractice('quest-g4-sci-matter');
+              onStartPractice(challengePracticeQuestId);
             }}
-            className={`px-5 py-2.5 bg-cta hover:opacity-90 text-on-cta font-black text-xs transition-all cursor-pointer shadow-md shrink-0 active:scale-95 text-center min-h-[44px] ${
+            className={`px-5 py-2.5 bg-cta hover:opacity-90 disabled:opacity-50 text-on-cta font-black text-xs transition-all cursor-pointer disabled:cursor-not-allowed shadow-md shrink-0 active:scale-95 text-center min-h-[44px] ${
               gradeUI.isGrade5
                 ? 'rounded-[10px] border-[2px] border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D]'
                 : gradeUI.isGrade6
@@ -199,7 +214,9 @@ export const PracticeHubView: React.FC<Props> = ({
                 : 'rounded-2xl'
             }`}
           >
-            {language === 'sw' ? 'Jaribu Sasa' : 'Start Challenge'} ➔
+            {challengePracticeQuestId
+              ? `${language === 'sw' ? 'Jaribu Sasa' : 'Start Challenge'} ➔`
+              : (language === 'sw' ? 'Inasubiri Ukaguzi wa KICD' : 'Pending KICD Review')}
           </button>
         </div>
       </div>

@@ -105,6 +105,12 @@ export const AuthModal: React.FC<Props> = ({
           return;
         }
 
+        if (!sbData?.session) {
+          sound.playCorrect();
+          setErrorMsg('Account created! Please check your email and click the confirmation link before signing in.');
+          return;
+        }
+
         const res = await cbeApi.register({
           name: name.trim(),
           email: email.trim(),
