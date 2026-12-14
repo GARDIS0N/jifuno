@@ -60,6 +60,15 @@ export const AITutorModal: React.FC<Props> = ({
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const sendMessage = async (textToSend: string) => {
@@ -120,7 +129,12 @@ export const AITutorModal: React.FC<Props> = ({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mwalimu Rafiki Socratic Guide"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in"
+    >
       <div className="bg-slate-900 border-2 border-emerald-500/50 rounded-3xl w-full max-w-lg h-[90vh] max-h-[640px] flex flex-col shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="bg-gradient-to-r from-emerald-800 via-teal-800 to-emerald-950 p-4 border-b border-emerald-700/60 flex items-center justify-between">
@@ -146,7 +160,8 @@ export const AITutorModal: React.FC<Props> = ({
               sound.playClick();
               onClose();
             }}
-            className="w-9 h-9 rounded-full bg-emerald-950/60 hover:bg-emerald-900 text-emerald-200 flex items-center justify-center font-bold text-lg"
+            aria-label="Close"
+            className="w-9 h-9 rounded-full bg-emerald-950/60 hover:bg-emerald-900 text-emerald-200 flex items-center justify-center font-bold text-lg cursor-pointer"
           >
             ✕
           </button>

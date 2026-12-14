@@ -46,8 +46,14 @@ export const FreemiumUpgradeModal: React.FC<FreemiumUpgradeModalProps> = ({
   useEffect(() => {
     if (!isOpen) {
       stopPolling();
+      return;
     }
-  }, [isOpen]);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -124,7 +130,12 @@ export const FreemiumUpgradeModal: React.FC<FreemiumUpgradeModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in overflow-y-auto">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Upgrade to Jifuno Premium"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in overflow-y-auto"
+    >
       <div className="bg-app-card border-2 border-app-line rounded-3xl p-6 w-full max-w-lg shadow-2xl space-y-4 my-6 text-center text-app-text">
         <ParentGate
           onCancel={onClose}

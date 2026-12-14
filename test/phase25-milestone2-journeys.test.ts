@@ -197,6 +197,28 @@ async function run() {
     console.log('  PASS 9: FreemiumUpgradeModal cleans up polling timer on close/unmount and validates phone input');
   }
 
+  // 10. All 4 core modals expose ARIA dialog semantics + Escape dismissal; ReportProblemModal queues offline reports
+  {
+    for (const relPath of [
+      'src/components/auth/AuthModal.tsx',
+      'src/components/tutor/AITutorModal.tsx',
+      'src/components/common/ReportProblemModal.tsx',
+      'src/components/modals/FreemiumUpgradeModal.tsx'
+    ]) {
+      const src = fs.readFileSync(path.join(ROOT, relPath), 'utf8');
+      assert.ok(src.includes('role="dialog"'), `${relPath} must set role="dialog"`);
+      assert.ok(src.includes('aria-modal="true"'), `${relPath} must set aria-modal="true"`);
+      assert.ok(src.includes("e.key === 'Escape'"), `${relPath} must close cleanly on Escape key`);
+    }
+    const reportSrc = fs.readFileSync(path.join(ROOT, 'src/components/common/ReportProblemModal.tsx'), 'utf8');
+    assert.ok(
+      reportSrc.includes('offlineSyncService.queueReport('),
+      'ReportProblemModal must queue failed reports for offline sync instead of dropping them'
+    );
+    passed++;
+    console.log('  PASS 10: Core modals have ARIA dialog semantics + Escape close & offline report queueing');
+  }
+
   console.log(`\nALL MILESTONE 2 JOURNEY, GRADES 1-9 & PAYMENT TESTS PASSED (${passed}/${passed})`);
 }
 

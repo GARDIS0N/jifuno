@@ -6,6 +6,10 @@
 ## Next Wave (Autonomous Backlog)
 - **T-012 (P7 — Optional):** Consider converting `comprehensiveCurriculumData.ts` (170 kB gzip, already cached in its own chunk and excluded from `/login`, `/admin`, `/privacy`) to async per-grade loaders if mobile telemetry shows slow first-lesson paint on 2G/3G.
 
+## Completed (Milestone 6 — Modal Accessibility & Offline Report Durability)
+- **T-017 (P6):** Added `role="dialog"`, `aria-modal="true"`, accessible close labels, and `Escape`-key keyboard dismissal to `AuthModal.tsx`, `AITutorModal.tsx`, `ReportProblemModal.tsx`, and `FreemiumUpgradeModal.tsx`.
+- **T-018 (P2):** Fixed silent problem-report loss in `ReportProblemModal.tsx` by queueing failed submissions into `offlineSyncService.queueReport(...)` for automatic sync on reconnect.
+
 ## Completed (Milestone 5 — Component-Wide Hook & Timer Leak Sweep)
 - **T-016 (P2):** Audited all TSX components in `src/components/` for Rules-of-Hooks violations and uncleaned `setInterval` timers; fixed M-Pesa polling interval leak on close/unmount + empty phone validation in `src/components/modals/FreemiumUpgradeModal.tsx`.
 

@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { sound } from '../../utils/soundEffects.js';
 import { cbeApi } from '../../services/cbeApi.js';
+import { offlineSyncService } from '../../services/offlineSync.js';
 
 interface Props {
   isOpen: boolean;
@@ -23,6 +24,15 @@ export const ReportProblemModal: React.FC<Props> = ({
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -73,8 +83,13 @@ export const ReportProblemModal: React.FC<Props> = ({
         onClose();
       }, 2000);
     } catch (err: any) {
-      console.error('Failed to submit report:', err);
-      // Even if network fails, simulate friendly confirmation locally
+      console.error('Failed to submit report, queueing for offline sync:', err);
+      // Queue report durably for sync on reconnect instead of silently losing it
+      offlineSyncService.queueReport({
+        questionId,
+        learnerId,
+        note: finalNote
+      });
       setIsSubmitted(true);
       setTimeout(() => {
         setIsSubmitted(false);
@@ -88,7 +103,12 @@ export const ReportProblemModal: React.FC<Props> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={isSw ? 'Ripoti Tatizo na Swali' : 'Report a Problem'}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in"
+    >
       <div className="w-full max-w-md bg-slate-900 border-2 border-emerald-500/40 rounded-3xl p-6 shadow-2xl space-y-5 text-white">
         {/* Header */}
         <div className="flex items-start justify-between gap-3">
