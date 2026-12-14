@@ -3,8 +3,8 @@
 **Last Updated:** 2026-12-14  
 **Branch:** `feat/admin-content-review-audit`
 
-## Next Wave (Autonomous Backlog)
-- **T-012 (P7 — Optional):** Consider converting `comprehensiveCurriculumData.ts` (170 kB gzip, already cached in its own chunk and excluded from `/login`, `/admin`, `/privacy`) to async per-grade loaders if mobile telemetry shows slow first-lesson paint on 2G/3G.
+## Completed (Milestone 8 — Zero >500 kB Chunks / Per-Grade Curriculum Split)
+- **T-012 (P7):** Split `src/data/curriculum/comprehensiveCurriculumData.ts` into 4 per-grade modules (`src/data/curriculum/comprehensive/grade3.ts`–`grade6.ts`), registered them in `viteStripAnswerKeysPlugin.ts` and `vite.config.ts`: `curriculum-data-*.js` dropped from **1,090.63 kB → 21.56 kB (`7.36 kB` gzip)**, every chunk in the entire production build is now `< 400 kB` (largest chunk `386.23 kB` / `66.77 kB` gzip), Vite's `> 500 kB` warning is completely eliminated, and `scan_dist_for_answer_keys.mjs --strict` reports `0` hits across `96` files.
 
 ## Completed (Milestone 6 — Modal Accessibility & Offline Report Durability)
 - **T-017 (P6):** Added `role="dialog"`, `aria-modal="true"`, accessible close labels, and `Escape`-key keyboard dismissal to `AuthModal.tsx`, `AITutorModal.tsx`, `ReportProblemModal.tsx`, and `FreemiumUpgradeModal.tsx`.

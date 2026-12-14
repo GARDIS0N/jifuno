@@ -19,6 +19,7 @@ import type { Plugin } from 'vite';
 
 const TARGET_DATA_PATTERNS = [
   /src[\\/]data[\\/]curriculum[\\/]grades[\\/]/,
+  /src[\\/]data[\\/]curriculum[\\/]comprehensive[\\/]/,
   /src[\\/]data[\\/]curriculum[\\/]comprehensiveCurriculum\.ts$/,
   /src[\\/]data[\\/]cbeFallback\.ts$/,
   /src[\\/]services[\\/]placementQuestions\.ts$/,
