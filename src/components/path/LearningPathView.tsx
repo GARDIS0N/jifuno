@@ -296,8 +296,26 @@ export const LearningPathView: React.FC<Props> = ({
       .slice(0, 2);
   }, [learningWorlds, activeSubject]);
 
-  if (isLoading || !grade || filteredSubjects.length === 0) {
+  if (isLoading || !grade) {
     return <PathMapSkeleton grade={gradeUI.grade} />;
+  }
+
+  if (filteredSubjects.length === 0) {
+    return (
+      <div
+        role="status"
+        className="w-full max-w-lg mx-auto my-8 p-6 rounded-3xl bg-card border-2 border-border text-center space-y-3"
+      >
+        <p className="text-lg font-black text-foreground">
+          {language === 'sw' ? 'Hakuna masomo yanayoonekana kwa sasa' : 'No subjects are currently visible'}
+        </p>
+        <p className="text-sm text-muted-foreground leading-relaxed">
+          {language === 'sw'
+            ? 'Mzazi au mlezi wako amezima masomo yote kwenye Vidhibiti vya Mzazi. Muombe mzazi wako awashe angalau somo moja ili uendelee kujifunza.'
+            : 'Your parent or guardian has hidden all subjects in Parent Controls. Ask them to enable at least one subject to continue learning.'}
+        </p>
+      </div>
+    );
   }
 
   // Per-Grade UI Skins (Phase 2)

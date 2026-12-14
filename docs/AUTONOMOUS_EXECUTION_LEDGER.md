@@ -34,10 +34,14 @@
   - `anon_security_definer_function_executable` (WARN): **23 → 2** (only `is_admin()` + `learner_get_published_questions()`).
   - `authenticated_security_definer_function_executable` (WARN): **32 → 27** (revoked cron-only & trigger-only functions from `authenticated`).
   - Verified live SQL: `review_unverified_count = 4400`, `published_count = 0`, `curriculum_tables_with_rls = 8/8`, `anon_can_admin_overview = false`, `auth_can_nightly_maint = false`, `anon_can_read_published_qs = true`.
-- **Milestone 12 (Final Engineering Audit — Completed & Verified Live on Staging):**
-  - Audited all **38/38** `public` tables (`100%` RLS enabled, `1–4` policies each), all **32/32** `SECURITY DEFINER` functions (`100%` pinned to `search_path=public, pg_temp`; least-privilege `EXECUTE` grants), and `storage.buckets` (`0` exposed public buckets).
-  - Executed **14/14** live multi-role cross-account isolation checks on staging (`ALL_14_MULTI_ROLE_SECURITY_CHECKS_PASSED`): `anon` blocked from all 7 private tables & `grades` writes while reading `grades` (`>= 9`); ordinary learner/parent blocked from direct `questions` reads, direct `attempts` forgery, `admin_roles` escalation, `admin_audit_log` reads, `admin_get_overview()`, and cross-account learner `attempts`/`profiles`.
-  - Created `docs/CURRICULUM_COVERAGE_MATRIX.md` (Grades 1–9 live staging + audited Grades 3–6 bank) and refreshed `docs/BACKUP_AND_RESTORE.md` & `docs/INCIDENT_CHECKLIST.md` (canonical `jifuno.com` / `staging.jifuno.com` health URLs, `8,746` audited Qs, non-negotiable security rollback boundary).
+- **Milestone 12 (`f1e8e2a`, confirmed pushed on remote):** Audited 38/38 RLS tables, 32/32 pinned `SECURITY DEFINER` RPCs, 14/14 unseeded multi-role DB checks, created `docs/CURRICULUM_COVERAGE_MATRIX.md`, updated `docs/BACKUP_AND_RESTORE.md` & `docs/INCIDENT_CHECKLIST.md`.
+- **Milestone 13 (Evidence-Based Validation, Reconciliation & Recovery Drill — Completed):**
+  - Confirmed `f1e8e2a59cbafbae24c1855adcfeadd0a1b67099` on remote `origin/feat/admin-content-review-audit`.
+  - Audited all **82 RLS policies across all 38 staging tables**: **`0` permissive non-SELECT policies** (`qual='true'` / `with_check='true'`), only `1` scoped `anon` INSERT policy (`reports_insert_learner`).
+  - Executed **10/10 seeded rolled-back cross-account isolation tests** on `jifuno-staging` (`ALL_10_SEEDED_CROSS_ACCOUNT_ISOLATION_CHECKS_PASSED`) with synthetic `auth.users`, `attempts`, `payment_transactions`, and `subscriptions` (Learner A vs B, Parent A vs B, direct mutation blocks on points/subscriptions/payments).
+  - Empirically reconciled all 5 curriculum counts in `docs/CURRICULUM_COVERAGE_MATRIX.md`: Prod `8,726` (G3 `1,488`, G4 `2,342`, G5 `2,448`, G6 `2,448`), Public Packs `8,738` (+12 local G4 demo items), `cbe_database.json` `8,746` (+8 test/gen IDs `q-test-admin-*`/`q-gen-*`), Historical `8,524` (pre-`+222` expansion), Staging `4,400` (`REVIEW`/`UNVERIFIED`, `0` published).
+  - Executed live rolled-back migration rollback + re-apply drill on staging (`MIGRATION_ROLLBACK_AND_REAPPLY_DRILL_PASSED`); documented honestly that full `pg_dump`/`psql` restore drill is blocked locally because `pg_dump`, `psql`, and `supabase` CLI are not installed in this Windows workspace.
+  - Fixed real UX bug in `src/components/path/LearningPathView.tsx`: replaced infinite `PathMapSkeleton` when all subjects are hidden by Parent Controls (`filteredSubjects.length === 0`) with a friendly bilingual EN/SW empty state (`test/phase25-milestone2-journeys.test.ts` Test 11).
 
 ---
 

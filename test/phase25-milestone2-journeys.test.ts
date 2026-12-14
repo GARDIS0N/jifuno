@@ -219,6 +219,21 @@ async function run() {
     console.log('  PASS 10: Core modals have ARIA dialog semantics + Escape close & offline report queueing');
   }
 
+  // 11. LearningPathView renders a clear empty state (not an infinite skeleton) when all subjects are hidden
+  {
+    const pathSrc = fs.readFileSync(path.join(ROOT, 'src/components/path/LearningPathView.tsx'), 'utf8');
+    assert.ok(
+      !pathSrc.includes('if (isLoading || !grade || filteredSubjects.length === 0)'),
+      'LearningPathView must not show an infinite PathMapSkeleton when filteredSubjects is empty'
+    );
+    assert.ok(
+      pathSrc.includes('No subjects are currently visible'),
+      'LearningPathView must render a friendly empty state when all subjects are hidden by Parent Controls'
+    );
+    passed++;
+    console.log('  PASS 11: LearningPathView shows bilingual empty state instead of infinite skeleton when all subjects are hidden');
+  }
+
   console.log(`\nALL MILESTONE 2 JOURNEY, GRADES 1-9 & PAYMENT TESTS PASSED (${passed}/${passed})`);
 }
 
