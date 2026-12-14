@@ -6,6 +6,9 @@
 ## Next Wave (Autonomous Backlog)
 - **T-012 (P7 — Optional):** Consider converting `comprehensiveCurriculumData.ts` (170 kB gzip, already cached in its own chunk and excluded from `/login`, `/admin`, `/privacy`) to async per-grade loaders if mobile telemetry shows slow first-lesson paint on 2G/3G.
 
+## Completed (Milestone 5 — Component-Wide Hook & Timer Leak Sweep)
+- **T-016 (P2):** Audited all TSX components in `src/components/` for Rules-of-Hooks violations and uncleaned `setInterval` timers; fixed M-Pesa polling interval leak on close/unmount + empty phone validation in `src/components/modals/FreemiumUpgradeModal.tsx`.
+
 ## Completed (Milestone 4 — Lesson Modal Reliability & Dev CSP Hygiene)
 - **T-014 (P1):** Fixed React Rules-of-Hooks violation in `src/components/session/DuolingoLessonModal.tsx` (6 hooks previously called after conditional `if (!isOpen || !missionId) return null;`), added retryable `loadError` UI for failed lesson fetches, and cleared `serverExplanation` between questions.
 - **T-015 (P2):** Scoped `ws://localhost:*` CSP allowance in `server/securityHeaders.ts` strictly to non-production dev environments so production CSP remains unchanged while eliminating local HMR console errors.

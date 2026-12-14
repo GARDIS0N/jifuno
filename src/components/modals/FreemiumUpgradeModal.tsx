@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { cbeApi } from '../../services/cbeApi.js';
 import { SUBSCRIPTION_PLANS, SubscriptionPlanId } from '../../types/subscription.js';
 import { sound } from '../../utils/soundEffects.js';
@@ -25,6 +25,29 @@ export const FreemiumUpgradeModal: React.FC<FreemiumUpgradeModalProps> = ({
   const [isLoading, setIsLoading] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const pollIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const isMountedRef = useRef(true);
+
+  const stopPolling = () => {
+    if (pollIntervalRef.current) {
+      clearInterval(pollIntervalRef.current);
+      pollIntervalRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      stopPolling();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) {
+      stopPolling();
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -33,10 +56,15 @@ export const FreemiumUpgradeModal: React.FC<FreemiumUpgradeModalProps> = ({
     setErrorMsg(null);
     setStatusMsg(null);
 
+    if (!phoneNumber.trim()) {
+      setErrorMsg('Please enter a valid Safaricom phone number.');
+      return;
+    }
+
     try {
       sound.playClick();
       setIsLoading(true);
-      const res = await cbeApi.initiateMpesaStkPush(phoneNumber, selectedPlanId, studentId);
+      const res = await cbeApi.initiateMpesaStkPush(phoneNumber.trim(), selectedPlanId, studentId);
 
       if (res.success && res.checkoutRequestId) {
         setStatusMsg('STK Push prompt sent! Check your phone to enter M-Pesa PIN 📲');
@@ -52,34 +80,44 @@ export const FreemiumUpgradeModal: React.FC<FreemiumUpgradeModalProps> = ({
   };
 
   const pollStatus = (checkoutId: string) => {
+    stopPolling();
     let attempts = 0;
-    const interval = setInterval(async () => {
+    pollIntervalRef.current = setInterval(async () => {
+      if (!isMountedRef.current) {
+        stopPolling();
+        return;
+      }
       attempts++;
       try {
         const res = await cbeApi.checkPaymentStatus(checkoutId);
+        if (!isMountedRef.current) {
+          stopPolling();
+          return;
+        }
         if (res.status === 'SUCCESS') {
-          clearInterval(interval);
+          stopPolling();
           setIsLoading(false);
           sound.playLevelUp();
           setStatusMsg('Payment confirmed! Unlimited access activated 🎉');
           setTimeout(() => {
+            if (!isMountedRef.current) return;
             if (onUpgraded) onUpgraded();
             onClose();
           }, 1500);
         } else if (res.status === 'FAILED') {
-          clearInterval(interval);
+          stopPolling();
           setIsLoading(false);
           setErrorMsg(res.failureReason || 'M-Pesa transaction was cancelled or timed out.');
           sound.playIncorrect();
         } else if (attempts > 30) {
-          clearInterval(interval);
+          stopPolling();
           setIsLoading(false);
           setErrorMsg('Verification timed out. If payment went through, access activates automatically.');
         }
       } catch (err) {
         if (attempts > 30) {
-          clearInterval(interval);
-          setIsLoading(false);
+          stopPolling();
+          if (isMountedRef.current) setIsLoading(false);
         }
       }
     }, 2000);

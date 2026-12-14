@@ -186,6 +186,17 @@ async function run() {
     console.log('  PASS 8: DuolingoLessonModal Rules-of-Hooks & retry UI fixed; production CSP stays strict');
   }
 
+  // 9. FreemiumUpgradeModal cleans up M-Pesa polling interval on close/unmount and validates phone input
+  {
+    const upgradeSrc = fs.readFileSync(path.join(ROOT, 'src/components/modals/FreemiumUpgradeModal.tsx'), 'utf8');
+    assert.ok(upgradeSrc.includes('pollIntervalRef.current'), 'FreemiumUpgradeModal must track polling interval ref');
+    assert.ok(upgradeSrc.includes('isMountedRef.current = false'), 'FreemiumUpgradeModal must guard unmount state updates');
+    assert.ok(upgradeSrc.includes('if (!isOpen) {\n      stopPolling();') || /if \(!isOpen\) \{\r?\n\s+stopPolling\(\);/.test(upgradeSrc), 'FreemiumUpgradeModal must stop polling when closed');
+    assert.ok(upgradeSrc.includes('Please enter a valid Safaricom phone number.'), 'FreemiumUpgradeModal must validate non-empty phone input');
+    passed++;
+    console.log('  PASS 9: FreemiumUpgradeModal cleans up polling timer on close/unmount and validates phone input');
+  }
+
   console.log(`\nALL MILESTONE 2 JOURNEY, GRADES 1-9 & PAYMENT TESTS PASSED (${passed}/${passed})`);
 }
 
