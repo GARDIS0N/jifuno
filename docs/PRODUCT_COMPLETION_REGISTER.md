@@ -34,7 +34,7 @@ Classification scale: `Complete and tested` | `Implemented but incompletely test
 
 | # | Product Area | Classification | Evidence / Verification Notes |
 |---|---|---|---|
-| 1 | Registration and authentication | Complete and tested | Email/Password + Phone+PIN + Password Reset (`LoginPage.tsx`, `AuthModal.tsx`, `PasswordResetFlow.tsx`); staging auth redirects require `B-003` for live domain |
+| 1 | Registration and authentication | Complete and tested (staging SMTP rate-limited) | Email/Password + Phone+PIN + Password Reset (`LoginPage.tsx` label/id a11y, `role="alert"` & `<6`-char guard fixed in M15); live staging JWT login/re-login persistence verified; staging `/auth/v1/signup` hits built-in SMTP 429 without custom SMTP (`B-003`) |
 | 2 | Parent onboarding | Complete and tested | 9-step `OnboardingFlow.tsx` verified (`onboardingStorage.test.ts` 34/34, `onboardingE2E.test.ts` 34/34, placement double-count fixed) |
 | 3 | Learner creation and management | Complete and tested | Multi-child creation, grade assignment, profile deletion (`MeProfileView.tsx`), multi-child Shop/Quests re-sync fixed in M14 |
 | 4 | Parent dashboard | Complete and tested | Dynamic Grades 1–9 subjects, child switcher, analytics, controls, billing; verified at 360px/768px/1440px |

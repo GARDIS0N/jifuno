@@ -53,6 +53,16 @@
     - Verified live server-authoritative grading enforcement: unauthenticated `?role=student` submission to `POST /api/check-answer` returned **HTTP 401** (`Authentication required for server-verified grading.`).
     - Caught & fixed `DuolingoLessonModal.tsx` sticky-footer overlap on options C/D at `1024×768` by increasing scroll container bottom padding (`pb-8` → `pb-24 sm:pb-28`).
   - Added regression test 12 in `test/phase25-milestone2-journeys.test.ts` (`12/12` PASS).
+- **2026-12-15 (Milestone 15 — Authenticated End-to-End Learning Validation):**
+  - Executed **15/15 live authenticated HTTPS E2E & adversarial checks** against `jifuno-staging` (`hmbpethyexejjvvizqpo`) using real Supabase Auth JWTs (`11111111-1515-4151-8151-111111111501` synthetic Parent A, `22222222-1515-4151-8151-222222221502` synthetic Learner B) and 12 temporary synthetic published questions (`q-m15-e2e-01`..`12`), then cleaned up all synthetic rows (staging verified restored to exact **4,400 `REVIEW` / `UNVERIFIED` / `0` published**):
+    - Parent Auth + Profile creation + logout/re-login persistence (`PASS`).
+    - `learner_get_published_questions`: 12/12 CBE types returned with **0 answer-key fields**; `REVIEW` question returns `0` rows (`PASS`).
+    - `learner_submit_answer`: **all 12 CBE question types** (`MULTIPLE_CHOICE`, `TRUE_FALSE`, `MATCHING`, `ORDERING`, `FILL_BLANK`, `SCENARIO`, `NUMBER_ENTRY`, `IMAGE_LABEL`, `LISTEN_CHOOSE`, `READING_COMPREHENSION`, `WORD_BUILDER`, `KENYAN_MONEY`) graded `is_correct=true` (`totalPoints=135`, explanations released post-submit only), plus incorrect answer graded `is_correct=false, points_awarded=0` (`PASS`).
+    - Live Staging Edge Function `check-answer` v3: unauthenticated rejected (`HTTP 401`); authenticated returned `HTTP 200` with `ACAO: https://staging.jifuno.com`, ignoring fabricated `learnerId` (`PASS`).
+    - All 10 adversarial checks rejected: unauth (`401`), fabricated `learnerId` (ignored, `0` attempts on Learner B), cross-account isolation (`0` rows), replay (`is_replay=true, points_awarded=0`), concurrent duplicate nonce race (`pts1=10, pts2=0`), forged PostgREST attempt insert (`HTTP 403`), unpublished `REVIEW` submit (`HTTP 500`), direct `questions` answer-key read (0 rows), malformed/short nonce (`HTTP 400`), oversized `>4KB` payload (`HTTP 400`).
+    - Staging Auth signup finding: built-in Supabase SMTP hit `HTTP 429 over_email_send_rate_limit` (custom SMTP needed before high-volume staging signups).
+  - Created `test/phase26-milestone15-multi-child-offline.test.ts` (**6/6 PASS**): multi-child Shop & Daily Quests isolation, offline cache answer-key stripping, reload persistence, 503 backoff + `forceRetry` sync, and LoginPage/ParentDashboard regressions.
+  - Real-browser QA (`390×844` mobile `/login`, `1280×800` desktop Parent Dashboard, `1024×768` laptop `DuolingoLessonModal`): `0` uncaught console errors, `0px` horizontal overflow, `DuolingoLessonModal` options C/D confirmed `306px` clearance above sticky footer; caught & fixed 3 real UX/a11y bugs (`LoginPage.tsx` `<label htmlFor>`/`id` + `role="alert"` + short-password guard blocking silent demo fallback; `ParentDashboard.tsx` duplicated `"Disclaimer: Disclaimer:"`).
 
 ---
 

@@ -190,7 +190,11 @@ export const LoginPage: React.FC<Props> = ({
       setLoading(true);
       setErrorMsg(null);
 
-      if (isSupabaseConfigured() && !DEMO_MODE_ENABLED && loginPassword.trim().length < 6) {
+      const isPredefinedDemo =
+        DEMO_MODE_ENABLED &&
+        demoAccounts.some(d => d.email.toLowerCase() === email.toLowerCase());
+
+      if (!isPredefinedDemo && loginPassword.trim().length < 6) {
         sound.playIncorrect();
         setErrorMsg('Please enter your password (at least 6 characters).');
         return;
@@ -487,7 +491,7 @@ export const LoginPage: React.FC<Props> = ({
 
             {/* Notifications */}
             {errorMsg && (
-              <div className="p-3 bg-error-soft border border-app-line rounded-2xl text-xs text-error-soft-text flex items-center gap-2">
+              <div role="alert" className="p-3 bg-error-soft border border-app-line rounded-2xl text-xs text-error-soft-text flex items-center gap-2">
                 <TriangleAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{errorMsg}</span>
               </div>
@@ -584,10 +588,11 @@ export const LoginPage: React.FC<Props> = ({
                 {loginMode === 'phone' ? (
                   <form onSubmit={handlePhoneLogin} className="space-y-4">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-app-text">
+                      <label htmlFor="login-phone" className="text-xs font-bold text-app-text">
                         Parent / Guardian Phone Number
                       </label>
                       <input
+                        id="login-phone"
                         type="tel"
                         required
                         value={loginPhone}
@@ -602,7 +607,7 @@ export const LoginPage: React.FC<Props> = ({
 
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <label className="text-xs font-bold text-app-text">4-Digit Parent PIN</label>
+                        <label htmlFor="login-pin" className="text-xs font-bold text-app-text">4-Digit Parent PIN</label>
                         <button
                           type="button"
                           onClick={() => setShowPin(!showPin)}
@@ -612,6 +617,7 @@ export const LoginPage: React.FC<Props> = ({
                         </button>
                       </div>
                       <input
+                        id="login-pin"
                         type={showPin ? 'text' : 'password'}
                         required
                         inputMode="numeric"
@@ -683,10 +689,11 @@ export const LoginPage: React.FC<Props> = ({
                 ) : (
                   <form onSubmit={handleCredentialsLogin} className="space-y-4">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-app-text">
+                      <label htmlFor="login-email" className="text-xs font-bold text-app-text">
                         Email Address or Learner ID
                       </label>
                       <input
+                        id="login-email"
                         type="email"
                         required
                         value={loginEmail}
@@ -718,7 +725,7 @@ export const LoginPage: React.FC<Props> = ({
 
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <label className="text-xs font-bold text-app-text">Password / PIN</label>
+                        <label htmlFor="login-password" className="text-xs font-bold text-app-text">Password / PIN</label>
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
@@ -728,6 +735,7 @@ export const LoginPage: React.FC<Props> = ({
                         </button>
                       </div>
                       <input
+                        id="login-password"
                         type={showPassword ? 'text' : 'password'}
                         value={loginPassword}
                         onChange={e => setLoginPassword(e.target.value)}

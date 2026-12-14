@@ -780,7 +780,7 @@ export const ParentDashboard: React.FC = () => {
                       </button>
                     </div>
                     <p className="text-[11px] text-app-text-muted leading-relaxed">
-                      <strong>Disclaimer:</strong> {completionReport.disclaimer}
+                      <strong>Disclaimer:</strong> {completionReport.disclaimer.replace(/^Disclaimer:\s*/i, '')}
                     </p>
                     <p className="text-[11px] text-app-text-muted leading-relaxed">
                       <strong>Senior School Pathway Guidance:</strong>{' '}
