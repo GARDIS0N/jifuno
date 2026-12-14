@@ -85,8 +85,8 @@ psql "$DB_URL" < jifuno_data_backup.sql
 ## 4. Curriculum Content Integrity Preservation
 
 All official CBC/KICD curriculum questions and structure are version-controlled in code and file assets:
-- **Curriculum Database**: [`data/cbe_database.json`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/data/cbe_database.json) (8,715 audited questions).
-- **Schema Migrations**: [`supabase/migrations/`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/supabase/migrations/)
+- **Curriculum Database**: `data/cbe_database.json` (8,746 audited questions passing `npm run audit:questions` with 0 mismatches).
+- **Schema Migrations & Rollbacks**: `supabase/migrations/` (including Phase 14–19 answer-key protection & Milestone 11 security advisor hardening migrations with paired `*_rollback.sql` scripts).
   - `20261011_01_questions_schema_and_constraints.sql` (Content constraints & triggers)
   - `20261011_02_attempts_and_reports.sql` (Attempt logging & problem reports)
   - `20261011_03_learning_engine.sql` (Mastery, progress, and review queue)

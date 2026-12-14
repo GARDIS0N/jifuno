@@ -17,7 +17,7 @@ This runbook guides on-call engineers when handling production incidents, downti
 ## 2. Emergency Response Steps
 
 ### Step 1: Confirm & Triage Incident
-- Check system health endpoint: `https://jifuno.vercel.app/api/health`
+- Check system health endpoints: `https://jifuno.com/api/health` (production) and `https://staging.jifuno.com/api/health` (staging).
 - Check Sentry error tracking dashboard for spikes in uncaught exceptions.
 - Verify Vercel Function logs and error rates under Vercel Project Analytics.
 - Check Supabase Database CPU, connection count, and replication health.
@@ -29,6 +29,7 @@ If an error spike follows a recent deployment:
   2. Locate the previous healthy deployment.
   3. Click the three dots menu `...` -> **Promote to Production**.
   4. Instant rollback takes effect in < 15 seconds without rebuilding.
+- **Security Rollback Boundary (Non-Negotiable):** Never roll back to insecure client-trusted grading or the v1 `check-answer` Edge Function. Keep `check-answer` v3 (`verify_jwt: true`) and server-authoritative `learner_submit_answer` active; if grading fails, fail closed rather than weakening security controls.
 
 ### Step 3: M-Pesa Payment Failures
 If parents report STK Push not appearing on phones:

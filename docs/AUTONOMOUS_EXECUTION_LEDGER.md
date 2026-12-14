@@ -34,6 +34,10 @@
   - `anon_security_definer_function_executable` (WARN): **23 → 2** (only `is_admin()` + `learner_get_published_questions()`).
   - `authenticated_security_definer_function_executable` (WARN): **32 → 27** (revoked cron-only & trigger-only functions from `authenticated`).
   - Verified live SQL: `review_unverified_count = 4400`, `published_count = 0`, `curriculum_tables_with_rls = 8/8`, `anon_can_admin_overview = false`, `auth_can_nightly_maint = false`, `anon_can_read_published_qs = true`.
+- **Milestone 12 (Final Engineering Audit — Completed & Verified Live on Staging):**
+  - Audited all **38/38** `public` tables (`100%` RLS enabled, `1–4` policies each), all **32/32** `SECURITY DEFINER` functions (`100%` pinned to `search_path=public, pg_temp`; least-privilege `EXECUTE` grants), and `storage.buckets` (`0` exposed public buckets).
+  - Executed **14/14** live multi-role cross-account isolation checks on staging (`ALL_14_MULTI_ROLE_SECURITY_CHECKS_PASSED`): `anon` blocked from all 7 private tables & `grades` writes while reading `grades` (`>= 9`); ordinary learner/parent blocked from direct `questions` reads, direct `attempts` forgery, `admin_roles` escalation, `admin_audit_log` reads, `admin_get_overview()`, and cross-account learner `attempts`/`profiles`.
+  - Created `docs/CURRICULUM_COVERAGE_MATRIX.md` (Grades 1–9 live staging + audited Grades 3–6 bank) and refreshed `docs/BACKUP_AND_RESTORE.md` & `docs/INCIDENT_CHECKLIST.md` (canonical `jifuno.com` / `staging.jifuno.com` health URLs, `8,746` audited Qs, non-negotiable security rollback boundary).
 
 ---
 
