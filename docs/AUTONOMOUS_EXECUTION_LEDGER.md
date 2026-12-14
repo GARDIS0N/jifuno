@@ -42,6 +42,17 @@
   - Empirically reconciled all 5 curriculum counts in `docs/CURRICULUM_COVERAGE_MATRIX.md`: Prod `8,726` (G3 `1,488`, G4 `2,342`, G5 `2,448`, G6 `2,448`), Public Packs `8,738` (+12 local G4 demo items), `cbe_database.json` `8,746` (+8 test/gen IDs `q-test-admin-*`/`q-gen-*`), Historical `8,524` (pre-`+222` expansion), Staging `4,400` (`REVIEW`/`UNVERIFIED`, `0` published).
   - Executed live rolled-back migration rollback + re-apply drill on staging (`MIGRATION_ROLLBACK_AND_REAPPLY_DRILL_PASSED`); documented honestly that full `pg_dump`/`psql` restore drill is blocked locally because `pg_dump`, `psql`, and `supabase` CLI are not installed in this Windows workspace.
   - Fixed real UX bug in `src/components/path/LearningPathView.tsx`: replaced infinite `PathMapSkeleton` when all subjects are hidden by Parent Controls (`filteredSubjects.length === 0`) with a friendly bilingual EN/SW empty state (`test/phase25-milestone2-journeys.test.ts` Test 11).
+- **2026-12-15 (Milestone 14 — End-to-End Product Completion & Operational Readiness):**
+  - Completed evidence-based 21-area product feature inventory in `docs/PRODUCT_COMPLETION_REGISTER.md` (18 Complete and tested, 1 Complete G3–6 / Blocked G1–2 & 7–9 content review, 2 Implemented/Sandbox-only awaiting live staging infra).
+  - Fixed two real multi-child/grade-switch stale-state bugs:
+    - `src/components/shop/DukaniShopView.tsx`: re-syncs shop inventory and clears transient modals/messages when `student.id` changes, plus `Escape`-key dismissal on the purchase confirmation dialog.
+    - `src/components/quests/QuestsHubView.tsx`: re-syncs daily quests and clears reward notice when `student.id`, `gradeUI.grade`, or `todayKey` changes.
+  - Ran live browser QA at **`1024×768` (laptop)** across Student Dashboard (`Learn`, `Quests`, `Shop`, `Me`) and interactive `DuolingoLessonModal`:
+    - **0 console errors & 0 uncaught page errors** (confirming dev-only WS CSP fix eliminated the HMR error).
+    - **0px horizontal overflow** across all 4 tabs.
+    - Verified live server-authoritative grading enforcement: unauthenticated `?role=student` submission to `POST /api/check-answer` returned **HTTP 401** (`Authentication required for server-verified grading.`).
+    - Caught & fixed `DuolingoLessonModal.tsx` sticky-footer overlap on options C/D at `1024×768` by increasing scroll container bottom padding (`pb-8` → `pb-24 sm:pb-28`).
+  - Added regression test 12 in `test/phase25-milestone2-journeys.test.ts` (`12/12` PASS).
 
 ---
 

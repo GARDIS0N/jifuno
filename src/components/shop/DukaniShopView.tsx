@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Check, Lock, Sparkles, Award, Users } from 'lucide-react';
 import { StudentProfile } from '../../types/cbe.js';
@@ -69,6 +69,23 @@ export const DukaniShopView: React.FC<Props> = ({
   const [confirmItem, setConfirmItem] = useState<ShopCatalogItem | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [equipPulse, setEquipPulse] = useState(false);
+
+  // Re-sync shop inventory whenever the active learner changes (multi-child switching)
+  useEffect(() => {
+    setInventory(getShopInventory(student.id));
+    setConfirmItem(null);
+    setStatusMessage(null);
+  }, [student.id]);
+
+  // Allow Escape key to dismiss purchase confirmation modal
+  useEffect(() => {
+    if (!confirmItem) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setConfirmItem(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [confirmItem]);
 
   const currentBuddyId = getBuddyForGrade(gradeUI.grade);
   const crewList = useMemo(() => getCrewStatus(gradeUI.grade), [gradeUI.grade]);

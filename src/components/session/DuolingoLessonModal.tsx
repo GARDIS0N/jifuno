@@ -553,7 +553,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
 
       {/* 2. Main Question Body (One question per screen, big tap targets, centered max-w-[720px] column) */}
       <div
-        className="flex-1 overflow-y-auto px-4 md:px-6 pt-3 pb-8 flex flex-col items-center justify-start"
+        className="flex-1 overflow-y-auto px-4 md:px-6 pt-3 pb-24 sm:pb-28 flex flex-col items-center justify-start"
         style={{ scrollbarGutter: 'stable' }}
       >
         <div className="w-full max-w-[720px] mx-auto space-y-4">

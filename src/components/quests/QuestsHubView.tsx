@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Gift, Check, Lock, Trophy, Flame } from 'lucide-react';
 import { StudentProfile } from '../../types/cbe.js';
@@ -44,6 +44,12 @@ export const QuestsHubView: React.FC<QuestsHubViewProps> = ({
     getDailyQuestsState(student.id, gradeUI.grade, todayKey)
   );
   const [openedRewardNotice, setOpenedRewardNotice] = useState<DailyChestReward | null>(null);
+
+  // Re-sync daily quests whenever the active learner, grade, or Nairobi day changes
+  useEffect(() => {
+    setQuestsState(getDailyQuestsState(student.id, gradeUI.grade, todayKey));
+    setOpenedRewardNotice(null);
+  }, [student.id, gradeUI.grade, todayKey]);
 
   const completedCount = questsState.quests.filter(q => q.completed).length;
   const allQuestsComplete = completedCount === 3;

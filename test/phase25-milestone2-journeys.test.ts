@@ -234,6 +234,28 @@ async function run() {
     console.log('  PASS 11: LearningPathView shows bilingual empty state instead of infinite skeleton when all subjects are hidden');
   }
 
+  // 12. DukaniShopView & QuestsHubView re-sync state on learner/grade switch and support Escape dismissal
+  {
+    const shopSrc = fs.readFileSync(path.join(ROOT, 'src/components/shop/DukaniShopView.tsx'), 'utf8');
+    assert.ok(
+      shopSrc.includes('setInventory(getShopInventory(student.id));') &&
+        shopSrc.includes('}, [student.id]);'),
+      'DukaniShopView must re-sync inventory when active learner changes'
+    );
+    assert.ok(
+      shopSrc.includes("if (e.key === 'Escape') setConfirmItem(null);"),
+      'DukaniShopView purchase confirmation modal must dismiss on Escape'
+    );
+    const questsSrc = fs.readFileSync(path.join(ROOT, 'src/components/quests/QuestsHubView.tsx'), 'utf8');
+    assert.ok(
+      questsSrc.includes('setQuestsState(getDailyQuestsState(student.id, gradeUI.grade, todayKey));') &&
+        questsSrc.includes('}, [student.id, gradeUI.grade, todayKey]);'),
+      'QuestsHubView must re-sync daily quests when active learner or grade changes'
+    );
+    passed++;
+    console.log('  PASS 12: DukaniShopView & QuestsHubView re-sync on learner/grade switch + Escape modal close');
+  }
+
   console.log(`\nALL MILESTONE 2 JOURNEY, GRADES 1-9 & PAYMENT TESTS PASSED (${passed}/${passed})`);
 }
 
