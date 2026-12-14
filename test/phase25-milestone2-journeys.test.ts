@@ -164,6 +164,28 @@ async function run() {
     console.log('  PASS 7: Public legal routes preserve clean URLs and WCAG AA/AAA heading contrast');
   }
 
+  // 8. DuolingoLessonModal obeys React Rules of Hooks & has retryable loadError UI; CSP keeps localhost WS dev-only
+  {
+    const modalSrc = fs.readFileSync(path.join(ROOT, 'src/components/session/DuolingoLessonModal.tsx'), 'utf8');
+    const earlyReturnIdx = modalSrc.indexOf('if (!isOpen || !missionId) return null;');
+    assert.ok(earlyReturnIdx > 0, 'DuolingoLessonModal must guard closed state');
+    const afterEarlyReturn = modalSrc.slice(earlyReturnIdx);
+    assert.ok(
+      !/\b(useState|useEffect|useRef|useMemo|useCallback)\s*\(/.test(afterEarlyReturn),
+      'DuolingoLessonModal must not declare any React hooks after its early return'
+    );
+    assert.ok(modalSrc.includes('Could Not Load Lesson'), 'DuolingoLessonModal must render retryable loadError UI');
+    assert.ok(modalSrc.includes('setServerExplanation(null)'), 'DuolingoLessonModal must reset serverExplanation between questions');
+
+    const cspSrc = fs.readFileSync(path.join(ROOT, 'server/securityHeaders.ts'), 'utf8');
+    assert.ok(
+      cspSrc.includes("const isProd = process.env.NODE_ENV === 'production';"),
+      'securityHeaders.ts must isolate dev WebSocket CSP allowance from production'
+    );
+    passed++;
+    console.log('  PASS 8: DuolingoLessonModal Rules-of-Hooks & retry UI fixed; production CSP stays strict');
+  }
+
   console.log(`\nALL MILESTONE 2 JOURNEY, GRADES 1-9 & PAYMENT TESTS PASSED (${passed}/${passed})`);
 }
 

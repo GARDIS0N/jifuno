@@ -6,6 +6,10 @@
 ## Next Wave (Autonomous Backlog)
 - **T-012 (P7 — Optional):** Consider converting `comprehensiveCurriculumData.ts` (170 kB gzip, already cached in its own chunk and excluded from `/login`, `/admin`, `/privacy`) to async per-grade loaders if mobile telemetry shows slow first-lesson paint on 2G/3G.
 
+## Completed (Milestone 4 — Lesson Modal Reliability & Dev CSP Hygiene)
+- **T-014 (P1):** Fixed React Rules-of-Hooks violation in `src/components/session/DuolingoLessonModal.tsx` (6 hooks previously called after conditional `if (!isOpen || !missionId) return null;`), added retryable `loadError` UI for failed lesson fetches, and cleared `serverExplanation` between questions.
+- **T-015 (P2):** Scoped `ws://localhost:*` CSP allowance in `server/securityHeaders.ts` strictly to non-production dev environments so production CSP remains unchanged while eliminating local HMR console errors.
+
 ## Completed (Milestone 3 — Browser QA Verification & Legal Route Polish)
 - **T-013 (P6):** Fixed `src/App.tsx` so `/privacy`, `/terms`, and `/delete-account` preserve their clean URLs without rewriting to `/login?returnTo=...` when unauthenticated; re-verified in real browser at `768x1024` (all 7 Parent Portal tabs wrap cleanly, max right edge `583px <= 768px`) and `1440x900` (`/privacy` URL preserved, `#0F172A` on `#F8F9FC` contrast, 0 uncaught JS errors).
 

@@ -77,6 +77,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
   };
 
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [questTitle, setQuestTitle] = useState('Learning Mission');
   const [questSwahiliTitle, setQuestSwahiliTitle] = useState('');
   const [xpReward, setXpReward] = useState(25);
@@ -150,9 +151,11 @@ export const DuolingoLessonModal: React.FC<Props> = ({
 
   const loadQuestData = async (mId: string) => {
     setLoading(true);
+    setLoadError(null);
     setAnswerSubmitted(false);
     setIsCurrentCorrect(null);
     setActiveHint(null);
+    setServerExplanation(null);
     setIsComplete(false);
     setSolvedCount(0);
     setMistakesCount(0);
@@ -184,14 +187,17 @@ export const DuolingoLessonModal: React.FC<Props> = ({
         setTeachCards([]);
         setIsTeaching(false);
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error('Failed to load quest questions:', err);
+      setLoadError(
+        language === 'sw'
+          ? 'Hatukuweza kupakia somo hili sasa. Angalia mtandao wako na ujaribu tena.'
+          : "We couldn't load this lesson right now. Check your connection and try again."
+      );
     } finally {
       setLoading(false);
     }
   };
-
-  if (!isOpen || !missionId) return null;
 
   const currentQ = queue[0];
   const isKisw = language === 'sw' || Boolean(missionId?.includes('kisw') || currentQ?.subStrandId?.includes('kisw'));
@@ -311,6 +317,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
     sound.playClick();
     setAnswerSubmitted(false);
     setActiveHint(null);
+    setServerExplanation(null);
     setCurrentAnswer(null);
 
     if (isCurrentCorrect) {
@@ -487,6 +494,8 @@ export const DuolingoLessonModal: React.FC<Props> = ({
 
   const modalTokens = getGradeUiTokens(gradeUI.grade);
 
+  if (!isOpen || !missionId) return null;
+
   return (
     <div
       style={{ backgroundColor: modalTokens.pageBg, color: modalTokens.headingText }}
@@ -550,6 +559,34 @@ export const DuolingoLessonModal: React.FC<Props> = ({
         <div className="w-full max-w-[720px] mx-auto space-y-4">
           {loading ? (
             <div className="w-full py-4"><QuizSkeleton /></div>
+          ) : loadError ? (
+            <div
+              role="alert"
+              className="w-full max-w-md mx-auto my-8 p-6 rounded-3xl border-2 text-center space-y-4"
+              style={{
+                backgroundColor: modalTokens.surfaceBg,
+                borderColor: modalTokens.neutralBorder,
+                color: modalTokens.headingText
+              }}
+            >
+              <p className="text-base font-black">
+                {language === 'sw' ? 'Hitilafu ya Mtandao' : 'Could Not Load Lesson'}
+              </p>
+              <p className="text-sm font-medium" style={{ color: modalTokens.mutedText }}>
+                {loadError}
+              </p>
+              <div className="flex items-center justify-center gap-3 pt-1">
+                <ChunkyButton
+                  variant="primary"
+                  onClick={() => missionId && loadQuestData(missionId)}
+                >
+                  {language === 'sw' ? 'Jaribu Tena' : 'Try Again'}
+                </ChunkyButton>
+                <ChunkyButton variant="secondary" onClick={onClose}>
+                  {language === 'sw' ? 'Rudi Nyuma' : 'Go Back'}
+                </ChunkyButton>
+              </div>
+            </div>
           ) : isComplete ? (
             /* 3. End of Lesson Celebration Screen (<2s animation, 3 stat tiles: XP, Accuracy, Shilingi) */
             <div className="text-center space-y-5 py-5 max-w-md mx-auto">
