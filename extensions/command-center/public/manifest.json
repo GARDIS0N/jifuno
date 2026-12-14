@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Jifuno Command Center",
+  "short_name": "Jifuno Ops",
+  "version": "1.0.0",
+  "description": "Authorized operations, monitoring, and human-controlled approval console for the Jifuno learning platform.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Open Jifuno Command Center",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "permissions": [
+    "sidePanel",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://jifuno.com/*",
+    "https://www.jifuno.com/*",
+    "https://jifuno.ke/*",
+    "https://*.jifuno.ke/*",
+    "https://jifuno.vercel.app/*",
+    "https://gvddvgscydjzpqffwxrn.supabase.co/*",
+    "https://hmbpethyexejjvvizqpo.supabase.co/*",
+    "http://localhost:3000/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; frame-ancestors 'none';"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuEkJFLeopjJdlRXYxGcdcRMrfQQlLcxqKnVjjw8u58BWbqX4qVhz8MGXpJDGDSX45qXjc3qcEUGCnBQhdQcY8lX/bFb0ODn6xe5phnhgAMJZjLzoiWfSOaBpSeU8IoAGSsYogn2CE3G34UI3bmacoIx4CreVZYPTr1TWbzMOF6WgrvP4gFczzE5s8NNWfmfaOmH3FI3prrHb4MC7tsSCaBIcc1N6NhRiQRX7CzwkM0buoQayi6MTaDSQfCIofixZ1KFInVafRkB00TRxjsQNgplagvWTOJMmxYAuIPQvjh0PhIHa7UM5zNw8glxDpllDYURzG3lQ55+tkPcKFZfC2QIDAQAB"
+}

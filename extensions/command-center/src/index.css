@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --jcc-bg: #0b1120;
+    --jcc-surface: #111a2e;
+    --jcc-surface-elevated: #17233c;
+    --jcc-border: #1e2d4a;
+    --jcc-green: #16a34a;
+    --jcc-green-deep: #15803d;
+    --jcc-yellow: #facc15;
+    --jcc-yellow-muted: #eab308;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--jcc-bg);
+    color: #f1f5f9;
+  }
+}
+
+/* Custom subtle scrollbars for side-panel density */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b1120;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #243554;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334a73;
+}

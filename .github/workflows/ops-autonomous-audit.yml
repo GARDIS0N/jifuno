@@ -1,0 +1,44 @@
+name: Scheduled Autonomous Ops Audit
+
+# Honest 24/7 scheduled monitoring runs in GitHub Actions (not dependent on local machine uptime).
+# Runs daily non-destructive engineering & security verification across backend and Chrome extension.
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # Daily 06:00 UTC (09:00 EAT)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  daily-ops-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install backend dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: TypeScript & Command Centre Security Audit
+        run: |
+          npm run lint
+          npm run test:command-center
+          npm run test:security-auth
+
+      - name: Verify Chrome Extension Build & Bundle Secret Gate
+        working-directory: extensions/command-center
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+          npm run package

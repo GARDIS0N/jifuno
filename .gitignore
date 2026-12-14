@@ -28,6 +28,7 @@ cursor-wander/
 ai-video-generator/
 data/previews/
 # Personal assistant data files
+data/ops_task_queue.json
 data/projects.json
 data/tasks.json
 data/memories.json

@@ -59,6 +59,7 @@ import { detectContentGaps } from './ai/contentGapDetector.js';
 import { handleTelegramWebhook } from '../bot/webhookHandler.js';
 import { fetchPaymentTransactionByCheckoutId, fetchSubscriptionFromPostgres, isPostgresPersistenceActive, supabaseServer } from './postgresStore.js';
 import { sendDailyQuizPolls } from '../bot/dailyQuiz.js';
+import { opsRouter } from './ops/opsRouter.js';
 import { createContentReviewRouter } from './contentReviewRouter.js';
 import { createGenerationOrchestratorRouter } from './generationOrchestratorRouter.js';
 import { learnerPublishedContentService } from './learnerPublishedContentService.js';
@@ -87,6 +88,8 @@ export const apiRouter = express.Router();
 apiRouter.use(generalApiLimiter);
 apiRouter.use(authMiddleware);
 
+// Jifuno Command Center Operations API (dedicated server-side team RBAC)
+apiRouter.use('/ops', opsRouter);
 // Admin-Led Content Review & Approval governance routes (strict server-side RBAC)
 apiRouter.use('/admin/content-review', createContentReviewRouter());
 // Phase C: Production-Grade Curriculum Generation Orchestrator routes (admin-only)

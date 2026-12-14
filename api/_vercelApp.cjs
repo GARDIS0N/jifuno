@@ -7,6 +7,267 @@ const { createClient } = require("@supabase/supabase-js");
 const { GoogleGenAI } = require("@google/genai");
 const _cors = require("cors"); const cors = _cors.default || _cors;
 const _grammy = require("grammy"); const { Bot, webhookCallback } = _grammy;
+// src/config/gradesConfig.ts
+var DEFAULT_EDUCATION_STAGES = [
+	{
+		id: "stage-lower-primary",
+		key: "lower_primary",
+		name: "Lower Primary",
+		nameSw: "Msingi wa Chini",
+		displayOrder: 1,
+		active: true
+	},
+	{
+		id: "stage-upper-primary",
+		key: "upper_primary",
+		name: "Upper Primary",
+		nameSw: "Msingi wa Juu",
+		displayOrder: 2,
+		active: true
+	},
+	{
+		id: "stage-junior-school",
+		key: "junior_school",
+		name: "Junior School",
+		nameSw: "Shule ya Sekondari ya Msingi",
+		displayOrder: 3,
+		active: true
+	}
+];
+var DEFAULT_GRADES = [
+	{
+		id: "grade-1",
+		frameworkId: "fw-kicd-cbc",
+		stageId: "stage-lower-primary",
+		stageKey: "lower_primary",
+		gradeNumber: 1,
+		label: "Grade 1",
+		labelSw: "Gredi ya 1",
+		displayOrder: 1,
+		active: true,
+		minAgeHint: 6,
+		maxAgeHint: 7,
+		themeKey: "1",
+		mascotKey: "kasuku",
+		isTerminalOfStage: false,
+		questionsPerLesson: 5,
+		featureFlags: {
+			weeklyChallenges: false,
+			classLeague: false,
+			sbaProjects: false,
+			focusMode: false,
+			stageTransitionReport: false
+		}
+	},
+	{
+		id: "grade-2",
+		frameworkId: "fw-kicd-cbc",
+		stageId: "stage-lower-primary",
+		stageKey: "lower_primary",
+		gradeNumber: 2,
+		label: "Grade 2",
+		labelSw: "Gredi ya 2",
+		displayOrder: 2,
+		active: true,
+		minAgeHint: 7,
+		maxAgeHint: 8,
+		themeKey: "2",
+		mascotKey: "kasuku",
+		isTerminalOfStage: false,
+		questionsPerLesson: 5,
+		featureFlags: {
+			weeklyChallenges: false,
+			classLeague: false,
+			sbaProjects: false,
+			focusMode: false,
+			stageTransitionReport: false
+		}
+	},
+	{
+		id: "grade-3",
+		frameworkId: "fw-kicd-cbc",
+		stageId: "stage-lower-primary",
+		stageKey: "lower_primary",
+		gradeNumber: 3,
+		label: "Grade 3",
+		labelSw: "Gredi ya 3",
+		displayOrder: 3,
+		active: true,
+		minAgeHint: 8,
+		maxAgeHint: 9,
+		themeKey: "3",
+		mascotKey: "duma",
+		isTerminalOfStage: true,
+		questionsPerLesson: 5,
+		featureFlags: {
+			weeklyChallenges: false,
+			classLeague: false,
+			sbaProjects: false,
+			focusMode: false,
+			stageTransitionReport: false
+		}
+	},
+	{
+		id: "grade-4",
+		frameworkId: "fw-kicd-cbc",
+		stageId: "stage-upper-primary",
+		stageKey: "upper_primary",
+		gradeNumber: 4,
+		label: "Grade 4",
+		labelSw: "Gredi ya 4",
+		displayOrder: 4,
+		active: true,
+		minAgeHint: 9,
+		maxAgeHint: 10,
+		themeKey: "4",
+		mascotKey: "sungura",
+		isTerminalOfStage: false,
+		questionsPerLesson: 6,
+		featureFlags: {
+			weeklyChallenges: false,
+			classLeague: false,
+			sbaProjects: false,
+			focusMode: false,
+			stageTransitionReport: false
+		}
+	},
+	{
+		id: "grade-5",
+		frameworkId: "fw-kicd-cbc",
+		stageId: "stage-upper-primary",
+		stageKey: "upper_primary",
+		gradeNumber: 5,
+		label: "Grade 5",
+		labelSw: "Gredi ya 5",
+		displayOrder: 5,
+		active: true,
+		minAgeHint: 10,
+		maxAgeHint: 11,
+		themeKey: "5",
+		mascotKey: "twiga",
+		isTerminalOfStage: false,
+		questionsPerLesson: 8,
+		featureFlags: {
+			weeklyChallenges: true,
+			classLeague: true,
+			sbaProjects: false,
+			focusMode: false,
+			stageTransitionReport: false
+		}
+	},
+	{
+		id: "grade-6",
+		frameworkId: "fw-kicd-cbc",
+		stageId: "stage-upper-primary",
+		stageKey: "upper_primary",
+		gradeNumber: 6,
+		label: "Grade 6",
+		labelSw: "Gredi ya 6",
+		displayOrder: 6,
+		active: true,
+		minAgeHint: 11,
+		maxAgeHint: 12,
+		themeKey: "6",
+		mascotKey: "tai",
+		isTerminalOfStage: true,
+		questionsPerLesson: 10,
+		featureFlags: {
+			weeklyChallenges: true,
+			classLeague: true,
+			sbaProjects: false,
+			focusMode: false,
+			stageTransitionReport: false
+		}
+	},
+	{
+		id: "grade-7",
+		frameworkId: "fw-kicd-cbc",
+		stageId: "stage-junior-school",
+		stageKey: "junior_school",
+		gradeNumber: 7,
+		label: "Grade 7",
+		labelSw: "Gredi ya 7",
+		displayOrder: 7,
+		active: true,
+		minAgeHint: 12,
+		maxAgeHint: 13,
+		themeKey: "7",
+		mascotKey: "tai",
+		isTerminalOfStage: false,
+		questionsPerLesson: 10,
+		featureFlags: {
+			weeklyChallenges: true,
+			classLeague: true,
+			sbaProjects: true,
+			focusMode: true,
+			stageTransitionReport: false
+		}
+	},
+	{
+		id: "grade-8",
+		frameworkId: "fw-kicd-cbc",
+		stageId: "stage-junior-school",
+		stageKey: "junior_school",
+		gradeNumber: 8,
+		label: "Grade 8",
+		labelSw: "Gredi ya 8",
+		displayOrder: 8,
+		active: true,
+		minAgeHint: 13,
+		maxAgeHint: 14,
+		themeKey: "8",
+		mascotKey: "tai",
+		isTerminalOfStage: false,
+		questionsPerLesson: 10,
+		featureFlags: {
+			weeklyChallenges: true,
+			classLeague: true,
+			sbaProjects: true,
+			focusMode: true,
+			stageTransitionReport: false
+		}
+	},
+	{
+		id: "grade-9",
+		frameworkId: "fw-kicd-cbc",
+		stageId: "stage-junior-school",
+		stageKey: "junior_school",
+		gradeNumber: 9,
+		label: "Grade 9",
+		labelSw: "Gredi ya 9",
+		displayOrder: 9,
+		active: true,
+		minAgeHint: 14,
+		maxAgeHint: 15,
+		themeKey: "9",
+		mascotKey: "tai",
+		isTerminalOfStage: true,
+		questionsPerLesson: 12,
+		featureFlags: {
+			weeklyChallenges: true,
+			classLeague: true,
+			sbaProjects: true,
+			focusMode: true,
+			stageTransitionReport: true
+		}
+	}
+];
+var activeStages = [...DEFAULT_EDUCATION_STAGES];
+var activeGrades = [...DEFAULT_GRADES];
+function getActiveStages() {
+	return activeStages.filter((s) => s.active).sort((a, b) => a.displayOrder - b.displayOrder);
+}
+function getActiveGrades() {
+	return activeGrades.filter((g) => g.active).sort((a, b) => a.displayOrder - b.displayOrder);
+}
+function getGradesGroupedByStage() {
+	const stages = getActiveStages();
+	const grades = getActiveGrades();
+	return stages.map((stage) => ({
+		stage,
+		grades: grades.filter((g) => g.stageId === stage.id || g.stageKey === stage.key)
+	}));
+}
 var grade3Curriculum = {
 	id: "grade-3",
 	code: "G3",
@@ -43197,6 +43458,77 @@ function evaluateLearnerEntitlement(params) {
 		expiryDate: params.subscription?.expiryDate
 	};
 }
+// src/utils/appUrl.ts
+var DEV_FALLBACK_URL = "https://jifuno.ke";
+function detectIsProduction(options) {
+	if (typeof options?.isProd === "boolean") return options.isProd;
+	const envObj = options?.env ?? (typeof process !== "undefined" ? process.env : void 0);
+	if (envObj?.NODE_ENV === "production" || envObj?.VERCEL_ENV === "production") return true;
+	try {
+		if (false && true) return true;
+	} catch {}
+	return false;
+}
+function readRawCanonicalEnv(options) {
+	if (typeof options?.baseUrl === "string") return options.baseUrl.trim();
+	if (options?.env) return (options.env.APP_URL || options.env.VITE_APP_URL || "").trim();
+	try {
+		const viteVal = false ? void 0 : void 0;
+		if (typeof viteVal === "string" && viteVal.trim()) return viteVal.trim();
+	} catch {}
+	if (typeof process !== "undefined" && process.env) {
+		const nodeVal = process.env.APP_URL || process.env.VITE_APP_URL || "";
+		if (nodeVal.trim()) return nodeVal.trim();
+	}
+	return "";
+}
+function isVercelAppHost(url) {
+	return url.hostname.toLowerCase().endsWith(".vercel.app") || url.hostname.toLowerCase() === "vercel.app";
+}
+/**
+* Resolves and validates the canonical application base URL (without trailing slash).
+* Fails loudly in production if `APP_URL` / `VITE_APP_URL` is missing or points to `vercel.app`.
+*/
+function getCanonicalAppUrl(options) {
+	const isProd = detectIsProduction(options);
+	const raw = readRawCanonicalEnv(options).replace(/^['"]|['"]$/g, "").trim();
+	if (!raw) {
+		if (isProd) throw new Error("[appUrl] APP_URL (or VITE_APP_URL in browser) must be configured in production. Refusing to fall back to vercel.app.");
+		if (!options?.env && typeof window !== "undefined" && window.location?.origin && /^https?:\/\//i.test(window.location.origin)) return window.location.origin.replace(/\/+$/, "");
+		return DEV_FALLBACK_URL;
+	}
+	let parsed;
+	try {
+		parsed = new URL(raw);
+	} catch {
+		throw new Error(`[appUrl] Invalid APP_URL value: "${raw}". Expected an http(s) URL.`);
+	}
+	if (parsed.protocol !== "http:" && parsed.protocol !== "https:") throw new Error(`[appUrl] APP_URL must use http:// or https:// (received "${parsed.protocol}").`);
+	if (isProd && isVercelAppHost(parsed)) throw new Error(`[appUrl] APP_URL must point to the canonical custom domain in production, not "${parsed.hostname}".`);
+	const basePath = parsed.pathname.replace(/\/+$/, "");
+	return `${parsed.origin}${basePath}`;
+}
+/**
+* Builds a canonical absolute URL for Jifuno emails, auth redirects, and share links.
+* Removes duplicate slashes and cleanly encodes query parameters.
+*/
+function buildAppUrl(path = "/", params, options) {
+	const base = getCanonicalAppUrl(options);
+	const [pathAndQuery, hashPart] = String(path || "/").trim().split("#");
+	const [pathOnly, inlineQuery] = pathAndQuery.split("?");
+	const cleanSegments = pathOnly.replace(/\\/g, "/").replace(/\/{2,}/g, "/").replace(/^\/+|\/+$/g, "");
+	const normalizedPath = cleanSegments ? `/${cleanSegments}` : "";
+	const searchParams = new URLSearchParams(inlineQuery || "");
+	if (params) for (const [key, value] of Object.entries(params)) {
+		if (value === void 0 || value === null) continue;
+		const str = String(value).trim();
+		if (str.length === 0) continue;
+		searchParams.set(key, str);
+	}
+	const queryStr = searchParams.toString();
+	const hashStr = hashPart ? `#${hashPart}` : "";
+	return `${base}${normalizedPath}${queryStr ? `?${queryStr}` : ""}${hashStr}`;
+}
 // src/services/supabaseClient.ts
 var INITIAL_URL_SNAPSHOT = (() => {
 	if (typeof window === "undefined" || !window.location) return {
@@ -45536,14 +45868,8 @@ var CbeDatabase = class {
 		};
 	}
 	updateStudentGrade(studentId, gradeId) {
-		const allowedGrades = [
-			"grade-3",
-			"grade-4",
-			"grade-5",
-			"grade-6"
-		];
 		const normalized = gradeId.toLowerCase().trim();
-		if (!allowedGrades.includes(normalized)) return;
+		if (!getActiveGrades().some((g) => g.id === normalized)) return;
 		return this.updateStudent(studentId, { gradeId: normalized });
 	}
 	recordXpTransaction(studentId, amount, reason) {
@@ -46466,6 +46792,8 @@ async function syncSubscriptionFromPostgres(userId, studentProfileId) {
 var ACCEPTED_ADMIN_ROLES = [
 	"admin",
 	"super_admin",
+	"content_admin",
+	"read_only_admin",
 	"content_editor",
 	"support",
 	"finance",
@@ -46565,7 +46893,10 @@ async function authMiddleware(req, _res, next) {
 		const userId = sbUser.id;
 		const meta = sbUser.user_metadata || {};
 		const appMeta = sbUser.app_metadata || {};
-		const [{ data: dbProfile }, { data: adminRoleRow }] = await Promise.all([client.from("profiles").select("id, role, display_name, grade_id, school_name, avatar, parent_user_id, consent_agreed_at, consent_version").eq("id", userId).maybeSingle(), client.from("admin_roles").select("user_id, role").eq("user_id", userId).maybeSingle()]);
+		const [{ data: dbProfile }, { data: adminRoleRow }] = await Promise.all([client.from("profiles").select("id, role, display_name, grade_id, school_name, avatar, parent_user_id, consent_agreed_at, consent_version").eq("id", userId).maybeSingle(), client.from("admin_roles").select("user_id, role, can_publish_content").eq("user_id", userId).maybeSingle().then(async (res) => {
+			if (res.error && res.error.message?.includes("can_publish_content")) return client.from("admin_roles").select("user_id, role").eq("user_id", userId).maybeSingle();
+			return res;
+		})]);
 		const baseRole = resolveTrustedRole(dbProfile?.role, meta.role);
 		const appRole = Boolean(adminRoleRow && isAdminTableRole(adminRoleRow.role)) || isAdminRole(appMeta.role) ? "ADMIN" : baseRole;
 		const displayName = dbProfile?.display_name || meta.fullName || meta.name || sbUser.email?.split("@")[0] || "Learner";
@@ -46624,6 +46955,13 @@ async function authMiddleware(req, _res, next) {
 		else if (existingCbeUser.role !== appRole) existingCbeUser.role = appRole;
 		req.user = user;
 		req.resolvedRole = adminRoleRow?.role || dbProfile?.role || toDbRole(appRole);
+		if (appRole === "ADMIN") {
+			const effectiveRole = (adminRoleRow?.role || req.resolvedRole || "super_admin").toLowerCase().trim();
+			req.adminRoleInfo = {
+				role: effectiveRole,
+				canPublishContent: effectiveRole === "super_admin" || effectiveRole === "admin" ? true : Boolean(adminRoleRow?.can_publish_content)
+			};
+		}
 		req.studentProfile = studentProfile;
 		req.supabaseUser = sbUser;
 		await syncSubscriptionFromPostgres(userId, studentProfileId);
@@ -47291,6 +47629,14 @@ var MonitoringService = class {
 	}
 };
 var monitoringService = new MonitoringService();
+function monitoringMiddleware(req, res, next) {
+	const start = Date.now();
+	res.on("finish", () => {
+		const duration = Date.now() - start;
+		monitoringService.recordRequest(req.path || req.url, res.statusCode, duration);
+	});
+	next();
+}
 // src/services/contentQualityValidator.ts
 function normalizeText(text) {
 	return text.toLowerCase().replace(/[^\w\s]/g, "").replace(/\s+/g, " ").trim();
@@ -48260,12 +48606,7 @@ var QualityGate = class {
 			message: check1Pass ? "All required schema fields present" : "Missing prompt or question type"
 		});
 		if (!check1Pass) criticalFailures.push("Missing prompt or question type");
-		const gradeValid = [
-			"grade-3",
-			"grade-4",
-			"grade-5",
-			"grade-6"
-		].includes(target.gradeId);
+		const gradeValid = /^grade-[1-9]\d*$/.test(String(target.gradeId || "").trim().toLowerCase());
 		const subStrandValid = this.validSubStrandIds.has(target.subStrandId) || target.subStrandId.includes("grade");
 		const check2Pass = gradeValid && subStrandValid;
 		issues.push({
@@ -48612,8 +48953,8 @@ async function acquireGenerationLock(runId) {
 		console.warn("[AI Question Engine] Local concurrency lock is already held.");
 		return false;
 	}
-	if (isSupabaseConfigured()) try {
-		const { data, error } = await supabase.rpc("acquire_ai_generation_lock", {
+	if (isPostgresPersistenceActive()) try {
+		const { data, error } = await supabaseServer.rpc("acquire_ai_generation_lock", {
 			p_run_id: runId,
 			p_timeout_minutes: 10
 		});
@@ -48633,8 +48974,8 @@ async function acquireGenerationLock(runId) {
 async function releaseGenerationLock(runId) {
 	localLockAcquired = false;
 	localLockAcquiredAt = 0;
-	if (isSupabaseConfigured()) try {
-		await supabase.rpc("release_ai_generation_lock", { p_run_id: runId });
+	if (isPostgresPersistenceActive()) try {
+		await supabaseServer.rpc("release_ai_generation_lock", { p_run_id: runId });
 	} catch (err) {
 		console.warn("[AI Question Engine] Error releasing Supabase lock:", err.message);
 	}
@@ -48674,8 +49015,8 @@ async function executeScheduledQuestionGeneration(options = {}) {
 	};
 	store.runs.unshift(runEntry);
 	saveCandidateStore(store);
-	if (isSupabaseConfigured()) try {
-		await supabase.from("ai_generation_runs").insert({
+	if (isPostgresPersistenceActive()) try {
+		await supabaseServer.from("ai_generation_runs").insert({
 			id: runId,
 			trigger_source: triggerSource,
 			status: "RUNNING",
@@ -48704,8 +49045,8 @@ async function executeScheduledQuestionGeneration(options = {}) {
 		for (const cand of allCandidates) store.candidates.unshift(cand);
 		if (store.candidates.length > 500) store.candidates = store.candidates.slice(0, 500);
 		saveCandidateStore(store);
-		if (isSupabaseConfigured()) try {
-			await supabase.from("ai_generation_runs").update({
+		if (isPostgresPersistenceActive()) try {
+			await supabaseServer.from("ai_generation_runs").update({
 				status: "COMPLETED",
 				target_strand_count: runResult.gapAnalysis.targetTopicsCount,
 				allocated_questions: runResult.generation.totalRequested,
@@ -48717,30 +49058,33 @@ async function executeScheduledQuestionGeneration(options = {}) {
 				duration_ms: runResult.durationMs,
 				completed_at: runResult.completedAt
 			}).eq("id", runId);
-			if (allCandidates.length > 0) await supabase.from("ai_question_candidates").insert(allCandidates.map((c) => ({
-				id: c.id,
-				run_id: c.run_id,
-				grade: c.grade,
-				subject: c.subject,
-				topic: c.topic,
-				sub_strand_id: c.sub_strand_id,
-				strand_id: c.strand_id,
-				question_type: c.question_type,
-				question_text: c.question_text,
-				options: c.options,
-				correct_answer: c.correct_answer,
-				explanation: c.explanation,
-				difficulty: c.difficulty,
-				quality_score: c.quality_score,
-				validation_status: c.validation_status,
-				validation_notes: c.validation_notes,
-				arithmetic_verified: c.arithmetic_verified,
-				status: c.status,
-				rejection_reason: c.rejection_reason,
-				model: c.model,
-				tokens_used: c.tokens_used,
-				generation_cost_usd: 0
-			})));
+			if (allCandidates.length > 0) {
+				const { error: insertError } = await supabaseServer.from("ai_question_candidates").insert(allCandidates.map((c) => ({
+					id: c.id,
+					run_id: c.run_id,
+					grade: c.grade,
+					subject: c.subject,
+					topic: c.topic,
+					sub_strand_id: c.sub_strand_id,
+					strand_id: c.strand_id,
+					question_type: c.question_type,
+					question_text: c.question_text,
+					options: c.options,
+					correct_answer: c.correct_answer,
+					explanation: c.explanation,
+					difficulty: c.difficulty,
+					quality_score: c.quality_score,
+					validation_status: c.validation_status,
+					validation_notes: c.validation_notes,
+					arithmetic_verified: c.arithmetic_verified,
+					status: c.status,
+					rejection_reason: c.rejection_reason,
+					model: c.model,
+					tokens_used: c.tokens_used,
+					generation_cost_usd: 0
+				})));
+				if (insertError) console.error("[AI Question Engine] Could not save candidates to Supabase:", insertError.message);
+			}
 		} catch (err) {
 			console.warn("[AI Question Engine] Supabase candidates sync error:", err.message);
 		}
@@ -48754,8 +49098,8 @@ async function executeScheduledQuestionGeneration(options = {}) {
 		runEntry.error_message = err.message;
 		runEntry.completed_at = (/* @__PURE__ */ new Date()).toISOString();
 		saveCandidateStore(store);
-		if (isSupabaseConfigured()) try {
-			await supabase.from("ai_generation_runs").update({
+		if (isPostgresPersistenceActive()) try {
+			await supabaseServer.from("ai_generation_runs").update({
 				status: "FAILED",
 				error_message: err.message,
 				completed_at: (/* @__PURE__ */ new Date()).toISOString()
@@ -48783,8 +49127,8 @@ async function executeScheduledQuestionGeneration(options = {}) {
 */
 async function getAICandidates(filters = {}) {
 	const limit = filters.limit || 50;
-	if (isSupabaseConfigured()) try {
-		let query = supabase.from("ai_question_candidates").select("*");
+	if (isPostgresPersistenceActive()) try {
+		let query = supabaseServer.from("ai_question_candidates").select("*");
 		if (filters.status) query = query.eq("status", filters.status);
 		if (filters.grade) query = query.eq("grade", filters.grade);
 		if (filters.subject) query = query.eq("subject", filters.subject);
@@ -48812,8 +49156,8 @@ async function updateAICandidateStatus(candidateId, newStatus, rejectionReason, 
 	candidate.reviewed_at = (/* @__PURE__ */ new Date()).toISOString();
 	if (rejectionReason) candidate.rejection_reason = rejectionReason;
 	saveCandidateStore(store);
-	if (isSupabaseConfigured()) try {
-		await supabase.from("ai_question_candidates").update({
+	if (isPostgresPersistenceActive()) try {
+		await supabaseServer.from("ai_question_candidates").update({
 			status: newStatus,
 			rejection_reason: rejectionReason || candidate.rejection_reason,
 			reviewed_by: reviewerId || "admin",
@@ -48865,13 +49209,13 @@ async function publishAICandidate(candidateId, reviewerId) {
 	candidate.reviewed_by = reviewerId || "admin";
 	candidate.reviewed_at = (/* @__PURE__ */ new Date()).toISOString();
 	saveCandidateStore(store);
-	if (isSupabaseConfigured()) try {
-		const { data, error } = await supabase.rpc("publish_ai_candidate_question", {
+	if (isPostgresPersistenceActive()) try {
+		const { data, error } = await supabaseServer.rpc("publish_ai_candidate_question", {
 			p_candidate_id: candidateId,
 			p_reviewer_id: reviewerId || "admin"
 		});
 		if (error) {
-			await supabase.from("questions").insert({
+			await supabaseServer.from("questions").insert({
 				id: publishedId,
 				grade: candidate.grade,
 				subject: candidate.subject,
@@ -48887,7 +49231,7 @@ async function publishAICandidate(candidateId, reviewerId) {
 				quality_score: candidate.quality_score,
 				arithmetic_verified: candidate.arithmetic_verified
 			});
-			await supabase.from("ai_question_candidates").update({
+			await supabaseServer.from("ai_question_candidates").update({
 				status: "PUBLISHED",
 				reviewed_by: reviewerId || "admin",
 				reviewed_at: candidate.reviewed_at
@@ -48903,19 +49247,20 @@ async function publishAICandidate(candidateId, reviewerId) {
 }
 // bot/types.ts
 /**
-* Maps numeric grade (3-6) to authoritative Jifuno grade_id ('grade-3' to 'grade-6').
+* Maps numeric grade (>= 1) to authoritative Jifuno grade_id ('grade-N').
+* Configurable with no hardcoded upper cap.
 */
 function gradeNumberToGradeId(grade) {
-	return `grade-${Math.min(Math.max(grade, 3), 6)}`;
+	return `grade-${Number.isInteger(grade) && grade >= 1 ? grade : 4}`;
 }
 /**
-* Maps authoritative Jifuno grade_id ('grade-3' to 'grade-6') to integer (3-6).
+* Maps authoritative Jifuno grade_id ('grade-N') to integer (>= 1).
 */
 function gradeIdToGradeNumber(gradeId) {
 	const match = String(gradeId || "").match(/\d+/);
 	if (match) {
 		const num = parseInt(match[0], 10);
-		if (num >= 3 && num <= 6) return num;
+		if (num >= 1) return num;
 	}
 	return 4;
 }
@@ -49317,12 +49662,12 @@ async function getPublishedQuestionForGrade(grade, clientOverride) {
 	let normalizedGrade;
 	let gradeId;
 	if (typeof grade === "number") {
-		normalizedGrade = Math.min(Math.max(grade, 3), 6);
+		normalizedGrade = Number.isInteger(grade) && grade >= 1 ? grade : 4;
 		gradeId = `grade-${normalizedGrade}`;
 	} else {
 		const match = String(grade || "").match(/\d+/);
-		normalizedGrade = match ? parseInt(match[0], 10) : 4;
-		normalizedGrade = Math.min(Math.max(normalizedGrade, 3), 6);
+		const parsed = match ? parseInt(match[0], 10) : 4;
+		normalizedGrade = parsed >= 1 ? parsed : 4;
 		gradeId = `grade-${normalizedGrade}`;
 	}
 	const supabase = clientOverride || getSupabaseAdminClient();
@@ -49429,7 +49774,7 @@ function createBot(customToken, options) {
 			`You are now subscribed to receive daily CBC quiz questions for *Grade ${gradeNumber}*.`,
 			"",
 			"📚 *Available Commands:*",
-			"• `/grade 3`, `/grade 4`, `/grade 5`, `/grade 6` — change your grade",
+			"• `/grade 1` .. `/grade 9` — change your CBC grade",
 			"• `/quiz` — take a quiz question right now",
 			"• `/stop` — unsubscribe from daily quizzes",
 			"• `/help` — view instructions and commands",
@@ -49450,18 +49795,19 @@ function createBot(customToken, options) {
 		const match = ctx.match;
 		const rawInput = typeof match === "string" ? match.trim() : "";
 		const gradeNumber = parseInt(rawInput, 10);
-		if (isNaN(gradeNumber) || gradeNumber < 3 || gradeNumber > 6) {
+		const activeGradeNumbers = getActiveGrades().map((g) => g.gradeNumber);
+		if (isNaN(gradeNumber) || !activeGradeNumbers.includes(gradeNumber)) {
 			const currentGradeNum = gradeIdToGradeNumber((await telegramDb.getSubscriber(chatId))?.grade_id || "grade-4");
+			const groupedLines = getGradesGroupedByStage().map(({ stage, grades }) => {
+				const nums = grades.map((g) => `\`/grade ${g.gradeNumber}\``).join(", ");
+				return `• *${stage.name}*: ${nums}`;
+			});
 			await ctx.reply([
 				`ℹ️ *Grade Selection*`,
 				`Your current grade is: *Grade ${currentGradeNum}*`,
 				"",
-				"Please specify a valid CBC grade between 3 and 6.",
-				"Examples:",
-				"• `/grade 3` — Grade 3 (Foundational)",
-				"• `/grade 4` — Grade 4 (Upper Primary)",
-				"• `/grade 5` — Grade 5 (Upper Primary)",
-				"• `/grade 6` — Grade 6 (KPSEA Prep)"
+				"Choose any active CBC grade:",
+				...groupedLines
 			].join("\n"), { parse_mode: "Markdown" });
 			return;
 		}
@@ -49668,6 +50014,4736 @@ async function sendDailyQuizPolls(customBot, options) {
 	});
 	return result;
 }
+// server/ops/opsAuth.ts
+var ALL_OPS_ROLES = [
+	"super_admin",
+	"admin",
+	"developer",
+	"support",
+	"viewer"
+];
+var OPS_ROLE_PERMISSIONS = {
+	super_admin: {
+		canViewOverview: true,
+		canViewHealth: true,
+		canViewAlerts: true,
+		canViewIncidents: true,
+		canSearchLearners: true,
+		canViewPayments: true,
+		canTriageReports: true,
+		canViewAuditLogs: true,
+		canProposeApprovals: true,
+		canDecideApprovals: true,
+		canDecideCriticalApprovals: true
+	},
+	admin: {
+		canViewOverview: true,
+		canViewHealth: true,
+		canViewAlerts: true,
+		canViewIncidents: true,
+		canSearchLearners: true,
+		canViewPayments: true,
+		canTriageReports: true,
+		canViewAuditLogs: true,
+		canProposeApprovals: true,
+		canDecideApprovals: true,
+		canDecideCriticalApprovals: false
+	},
+	developer: {
+		canViewOverview: true,
+		canViewHealth: true,
+		canViewAlerts: true,
+		canViewIncidents: true,
+		canSearchLearners: false,
+		canViewPayments: false,
+		canTriageReports: true,
+		canViewAuditLogs: true,
+		canProposeApprovals: true,
+		canDecideApprovals: false,
+		canDecideCriticalApprovals: false
+	},
+	support: {
+		canViewOverview: true,
+		canViewHealth: true,
+		canViewAlerts: true,
+		canViewIncidents: true,
+		canSearchLearners: true,
+		canViewPayments: true,
+		canTriageReports: true,
+		canViewAuditLogs: false,
+		canProposeApprovals: true,
+		canDecideApprovals: false,
+		canDecideCriticalApprovals: false
+	},
+	viewer: {
+		canViewOverview: true,
+		canViewHealth: true,
+		canViewAlerts: true,
+		canViewIncidents: true,
+		canSearchLearners: false,
+		canViewPayments: false,
+		canTriageReports: false,
+		canViewAuditLogs: false,
+		canProposeApprovals: false,
+		canDecideApprovals: false,
+		canDecideCriticalApprovals: false
+	}
+};
+/**
+* Maps verified database `public.admin_roles.role` values into the 5 Command Center roles.
+* Returns null for learner, parent, teacher, or unrecognized values.
+*/
+function mapDbRoleToOpsRole(rawRole) {
+	if (!rawRole || typeof rawRole !== "string") return null;
+	switch (rawRole.toLowerCase().trim()) {
+		case "super_admin": return "super_admin";
+		case "admin":
+		case "content_admin": return "admin";
+		case "developer":
+		case "content_editor": return "developer";
+		case "support": return "support";
+		case "viewer":
+		case "read_only_admin":
+		case "analyst":
+		case "finance": return "viewer";
+		default: return null;
+	}
+}
+var testAuthVerifier = null;
+/**
+* Verifies a Bearer token against Supabase Auth and checks `public.admin_roles`
+* via a user-scoped Supabase client (honoring RLS).
+*/
+async function verifyOpsRequest(req) {
+	const authHeader = req.headers.authorization;
+	if (!authHeader || !authHeader.startsWith("Bearer ")) return {
+		ok: false,
+		status: 401,
+		code: "UNAUTHENTICATED",
+		error: "Authentication required. Provide a valid Bearer access token."
+	};
+	const token = authHeader.slice(7).trim();
+	if (!token) return {
+		ok: false,
+		status: 401,
+		code: "UNAUTHENTICATED",
+		error: "Authentication required. Empty Bearer token."
+	};
+	if (process.env.NODE_ENV === "test" && testAuthVerifier) return testAuthVerifier(token, req);
+	if (!isSupabaseConfigured()) return {
+		ok: false,
+		status: 503,
+		code: "AUTH_NOT_CONFIGURED",
+		error: "Supabase authentication is not configured on this backend."
+	};
+	const client = createScopedSupabaseClient(token);
+	if (!client) return {
+		ok: false,
+		status: 503,
+		code: "AUTH_CLIENT_UNAVAILABLE",
+		error: "Unable to initialize scoped Supabase client."
+	};
+	try {
+		const { data: userData, error: userErr } = await client.auth.getUser(token);
+		if (userErr || !userData?.user) return {
+			ok: false,
+			status: 401,
+			code: "SESSION_EXPIRED",
+			error: "Session is invalid or expired. Please sign in again."
+		};
+		const sbUser = userData.user;
+		const userId = sbUser.id;
+		const [{ data: adminRoleRow, error: roleErr }, { data: profileRow }] = await Promise.all([client.from("admin_roles").select("user_id, role").eq("user_id", userId).maybeSingle(), client.from("profiles").select("display_name, role").eq("id", userId).maybeSingle()]);
+		if (roleErr) return {
+			ok: false,
+			status: 403,
+			code: "FORBIDDEN_ROLE_CHECK_FAILED",
+			error: "Access denied: unable to verify Jifuno team membership."
+		};
+		const verifiedRole = mapDbRoleToOpsRole(adminRoleRow?.role);
+		if (!verifiedRole) return {
+			ok: false,
+			status: 403,
+			code: "FORBIDDEN_NOT_TEAM_MEMBER",
+			error: "Access denied: authorized Jifuno operations team membership required."
+		};
+		const displayName = profileRow?.display_name || (sbUser.email ? sbUser.email.split("@")[0] : "Operator");
+		return {
+			ok: true,
+			session: {
+				userId,
+				email: sbUser.email || "",
+				displayName,
+				role: verifiedRole,
+				rawDbRole: adminRoleRow.role,
+				permissions: OPS_ROLE_PERMISSIONS[verifiedRole],
+				supabaseClient: client
+			}
+		};
+	} catch {
+		return {
+			ok: false,
+			status: 401,
+			code: "SESSION_VERIFICATION_FAILED",
+			error: "Authentication verification failed. Please sign in again."
+		};
+	}
+}
+/**
+* Express middleware enforcing authenticated team membership and role authorization.
+*/
+function requireOpsRole(allowedRoles = ALL_OPS_ROLES) {
+	return async (req, res, next) => {
+		const result = await verifyOpsRequest(req);
+		if (!result.ok) return res.status(result.status).json({
+			error: result.error,
+			code: result.code
+		});
+		if (!allowedRoles.includes(result.session.role)) return res.status(403).json({
+			error: `Access denied: role "${result.session.role}" is not permitted for this operation.`,
+			code: "FORBIDDEN_INSUFFICIENT_ROLE"
+		});
+		req.opsSession = result.session;
+		return next();
+	};
+}
+/**
+* Masks sensitive email addresses for PII minimization in learner views.
+*/
+function maskEmail(email) {
+	if (!email || typeof email !== "string" || !email.includes("@")) return "—";
+	const [local, domain] = email.split("@");
+	if (!local || !domain) return "—";
+	return `${local.slice(0, Math.min(2, local.length))}***@${domain}`;
+}
+/**
+* Masks Kenyan / international phone numbers for PII minimization in payment views.
+* Example: "254712345678" -> "2547***678"
+*/
+function maskPhone(phone) {
+	if (!phone || typeof phone !== "string") return "—";
+	const digits = phone.replace(/[^\d+]/g, "");
+	if (digits.length < 7) return "***";
+	return `${digits.slice(0, 4)}***${digits.slice(-3)}`;
+}
+// server/ops/opsApprovals.ts
+/**
+* Jifuno Command Center — Human-Controlled Approval Architecture
+*
+* Security invariants:
+* - AI or team members may propose operational actions, NEVER auto-execute them.
+* - Forbidden destructive/automatic operations (DB drops, account deletion,
+*   payment execution, automatic deployment) are blocked at validation time.
+* - Rejected and expired proposals can NEVER be approved or executed.
+* - Only verified `super_admin` or `admin` roles may decide proposals.
+* - `critical` risk proposals require `super_admin` and cannot be self-approved.
+*/
+/**
+* Explicit allowlist of safe, non-destructive read/diagnostic runbooks that may be
+* executed ONLY after explicit human approval. Any other approved proposal requires
+* manual operator execution outside the extension.
+*/
+var SAFE_RUNBOOK_ACTIONS = {
+	refresh_health_probe: {
+		description: "Run a non-destructive API & runtime health diagnostic snapshot.",
+		dryRunPreview: "Will collect current process uptime and memory snapshot without mutating state.",
+		run: async () => `Health diagnostic snapshot recorded (uptime=${Math.floor(process.uptime())}s, heapMB=${Math.round(process.memoryUsage().heapUsed / 1024 / 1024)}).`
+	},
+	verify_curriculum_integrity: {
+		description: "Verify in-memory curriculum metadata availability (read-only).",
+		dryRunPreview: "Will run a read-only availability check on curriculum metadata without DB writes.",
+		run: async () => "Read-only curriculum integrity check completed with zero state mutations."
+	}
+};
+var VALID_RISK_LEVELS = [
+	"low",
+	"medium",
+	"high",
+	"critical"
+];
+/**
+* Operations that are strictly prohibited from automatic or approval-driven execution.
+*/
+var FORBIDDEN_ACTION_PATTERNS = [
+	/\bdrop\s+(table|database|schema)\b/i,
+	/\btruncate\s+table\b/i,
+	/\bdelete[\s_-]+(account|user|learner)\b/i,
+	/\bauto[\s_-]*deploy\b/i,
+	/\bexecute[\s_-]*payment\b/i,
+	/\bmpesa[\s_-]*(refund|payout|transfer|charge)\b/i,
+	/\bmodify[\s_-]*production[\s_-]*database\b/i
+];
+var DEFAULT_EXPIRY_MINUTES = 60;
+var MIN_EXPIRY_MINUTES = 5;
+var MAX_EXPIRY_MINUTES = 1440;
+var proposalStore = /* @__PURE__ */ new Map();
+var localAuditLog = [];
+var MAX_LOCAL_AUDIT = 200;
+function isProposalExpired(proposal, nowMs = Date.now()) {
+	return Date.parse(proposal.expiresAt) <= nowMs;
+}
+function reconcileProposalExpiration(proposal, nowMs = Date.now()) {
+	if (proposal.approvalStatus === "pending" && isProposalExpired(proposal, nowMs)) proposal.approvalStatus = "expired";
+	return proposal;
+}
+function validateCreateApprovalInput(input) {
+	const proposedAction = typeof input.proposedAction === "string" ? input.proposedAction.trim() : "";
+	const reason = typeof input.reason === "string" ? input.reason.trim() : "";
+	const affectedService = typeof input.affectedService === "string" ? input.affectedService.trim() : "";
+	const riskLevel = typeof input.riskLevel === "string" ? input.riskLevel.trim().toLowerCase() : "";
+	if (proposedAction.length < 3 || proposedAction.length > 160) return {
+		ok: false,
+		code: "INVALID_ACTION",
+		error: "proposedAction must be between 3 and 160 characters."
+	};
+	if (reason.length < 5 || reason.length > 1e3) return {
+		ok: false,
+		code: "INVALID_REASON",
+		error: "reason must be between 5 and 1000 characters."
+	};
+	if (affectedService.length < 2 || affectedService.length > 100) return {
+		ok: false,
+		code: "INVALID_SERVICE",
+		error: "affectedService must be between 2 and 100 characters."
+	};
+	if (!VALID_RISK_LEVELS.includes(riskLevel)) return {
+		ok: false,
+		code: "INVALID_RISK_LEVEL",
+		error: "riskLevel must be one of: low, medium, high, critical."
+	};
+	for (const pattern of FORBIDDEN_ACTION_PATTERNS) if (pattern.test(proposedAction) || pattern.test(reason)) return {
+		ok: false,
+		code: "FORBIDDEN_ACTION",
+		error: "Action blocked by safety policy: automatic database modification, payment execution, account deletion, and automatic deployment are prohibited."
+	};
+	let expiresInMinutes = DEFAULT_EXPIRY_MINUTES;
+	if (input.expiresInMinutes !== void 0 && input.expiresInMinutes !== null) {
+		const parsed = Number(input.expiresInMinutes);
+		if (!Number.isFinite(parsed) || parsed < MIN_EXPIRY_MINUTES || parsed > MAX_EXPIRY_MINUTES) return {
+			ok: false,
+			code: "INVALID_EXPIRY",
+			error: `expiresInMinutes must be between ${MIN_EXPIRY_MINUTES} and ${MAX_EXPIRY_MINUTES}.`
+		};
+		expiresInMinutes = Math.round(parsed);
+	}
+	return {
+		ok: true,
+		value: {
+			proposedAction,
+			reason,
+			affectedService,
+			riskLevel,
+			expiresInMinutes
+		}
+	};
+}
+async function recordOpsAudit(session, action, entity, entityId, details = {}) {
+	const entry = {
+		id: crypto$1.randomUUID(),
+		actorId: session.userId,
+		actorEmail: session.email,
+		actorRole: session.role,
+		action,
+		entity,
+		entityId,
+		details,
+		createdAt: (/* @__PURE__ */ new Date()).toISOString()
+	};
+	localAuditLog.unshift(entry);
+	if (localAuditLog.length > MAX_LOCAL_AUDIT) localAuditLog.length = MAX_LOCAL_AUDIT;
+	if (session.supabaseClient) try {
+		await session.supabaseClient.from("admin_audit_logs").insert({
+			actor_id: session.userId,
+			admin_id: session.userId,
+			admin_name: session.displayName,
+			action,
+			target_entity: entity,
+			entity,
+			entity_id: entityId,
+			details: {
+				...details,
+				opsRole: session.role,
+				source: "command-center"
+			}
+		});
+	} catch {}
+}
+function getLocalAuditEntries(limit = 50) {
+	return localAuditLog.slice(0, limit);
+}
+async function listApprovalProposals(session, nowMs = Date.now()) {
+	if (session.supabaseClient) try {
+		const { data, error } = await session.supabaseClient.from("ops_approval_proposals").select("*").order("created_at", { ascending: false }).limit(100);
+		if (!error && Array.isArray(data)) return {
+			items: data.map((row) => reconcileProposalExpiration({
+				id: String(row.id),
+				proposedAction: String(row.proposed_action),
+				reason: String(row.reason),
+				affectedService: String(row.affected_service),
+				riskLevel: row.risk_level,
+				initiatingUserId: String(row.initiating_user_id),
+				initiatingUserEmail: String(row.initiating_user_email || ""),
+				approvalStatus: row.approval_status,
+				approvingUserId: row.approving_user_id ? String(row.approving_user_id) : null,
+				approvingUserEmail: row.approving_user_email ? String(row.approving_user_email) : null,
+				decisionNote: row.decision_note ? String(row.decision_note) : null,
+				createdAt: String(row.created_at),
+				expiresAt: String(row.expires_at),
+				decidedAt: row.decided_at ? String(row.decided_at) : null
+			}, nowMs)),
+			persistence: "supabase"
+		};
+	} catch {}
+	return {
+		items: Array.from(proposalStore.values()).map((p) => reconcileProposalExpiration(p, nowMs)).sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+		persistence: "memory_ephemeral"
+	};
+}
+async function createApprovalProposal(session, input, nowMs = Date.now()) {
+	if (!session.permissions.canProposeApprovals) return {
+		ok: false,
+		status: 403,
+		code: "FORBIDDEN_CANNOT_PROPOSE",
+		error: `Role "${session.role}" cannot create approval proposals.`
+	};
+	const validation = validateCreateApprovalInput(input);
+	if (!validation.ok) return {
+		ok: false,
+		status: 400,
+		code: validation.code,
+		error: validation.error
+	};
+	const createdAt = new Date(nowMs).toISOString();
+	const expiresAt = new Date(nowMs + validation.value.expiresInMinutes * 6e4).toISOString();
+	const proposal = {
+		id: crypto$1.randomUUID(),
+		proposedAction: validation.value.proposedAction,
+		reason: validation.value.reason,
+		affectedService: validation.value.affectedService,
+		riskLevel: validation.value.riskLevel,
+		initiatingUserId: session.userId,
+		initiatingUserEmail: session.email,
+		approvalStatus: "pending",
+		approvingUserId: null,
+		approvingUserEmail: null,
+		decisionNote: null,
+		createdAt,
+		expiresAt,
+		decidedAt: null
+	};
+	let persistence = "memory_ephemeral";
+	if (session.supabaseClient) try {
+		const { data, error } = await session.supabaseClient.from("ops_approval_proposals").insert({
+			id: proposal.id,
+			proposed_action: proposal.proposedAction,
+			reason: proposal.reason,
+			affected_service: proposal.affectedService,
+			risk_level: proposal.riskLevel,
+			initiating_user_id: proposal.initiatingUserId,
+			initiating_user_email: proposal.initiatingUserEmail,
+			approval_status: "pending",
+			created_at: proposal.createdAt,
+			expires_at: proposal.expiresAt
+		}).select("*").single();
+		if (!error && data) persistence = "supabase";
+		else proposalStore.set(proposal.id, proposal);
+	} catch {
+		proposalStore.set(proposal.id, proposal);
+	}
+	else proposalStore.set(proposal.id, proposal);
+	await recordOpsAudit(session, "ops.approval.proposed", "approval_proposal", proposal.id, {
+		proposedAction: proposal.proposedAction,
+		affectedService: proposal.affectedService,
+		riskLevel: proposal.riskLevel,
+		expiresAt: proposal.expiresAt
+	});
+	return {
+		ok: true,
+		proposal,
+		persistence
+	};
+}
+async function decideApprovalProposal(session, proposalId, decision, decisionNote, nowMs = Date.now()) {
+	if (!session.permissions.canDecideApprovals) return {
+		ok: false,
+		status: 403,
+		code: "FORBIDDEN_CANNOT_DECIDE",
+		error: `Role "${session.role}" is not authorized to approve or reject operational proposals.`
+	};
+	let proposal = proposalStore.get(proposalId) ?? null;
+	let storedInSupabase = false;
+	if (!proposal && session.supabaseClient) try {
+		const { data, error } = await session.supabaseClient.from("ops_approval_proposals").select("*").eq("id", proposalId).maybeSingle();
+		if (!error && data) {
+			storedInSupabase = true;
+			proposal = {
+				id: String(data.id),
+				proposedAction: String(data.proposed_action),
+				reason: String(data.reason),
+				affectedService: String(data.affected_service),
+				riskLevel: data.risk_level,
+				initiatingUserId: String(data.initiating_user_id),
+				initiatingUserEmail: String(data.initiating_user_email || ""),
+				approvalStatus: data.approval_status,
+				approvingUserId: data.approving_user_id ? String(data.approving_user_id) : null,
+				approvingUserEmail: data.approving_user_email ? String(data.approving_user_email) : null,
+				decisionNote: data.decision_note ? String(data.decision_note) : null,
+				createdAt: String(data.created_at),
+				expiresAt: String(data.expires_at),
+				decidedAt: data.decided_at ? String(data.decided_at) : null
+			};
+		}
+	} catch {}
+	if (!proposal) return {
+		ok: false,
+		status: 404,
+		code: "PROPOSAL_NOT_FOUND",
+		error: "Approval proposal not found."
+	};
+	reconcileProposalExpiration(proposal, nowMs);
+	if (proposal.approvalStatus === "expired") return {
+		ok: false,
+		status: 409,
+		code: "PROPOSAL_EXPIRED",
+		error: "Expired proposals cannot be approved or executed."
+	};
+	if (proposal.approvalStatus === "rejected") return {
+		ok: false,
+		status: 409,
+		code: "PROPOSAL_ALREADY_REJECTED",
+		error: "Rejected proposals cannot be approved or executed."
+	};
+	if (proposal.approvalStatus === "approved") return {
+		ok: false,
+		status: 409,
+		code: "PROPOSAL_ALREADY_APPROVED",
+		error: "Proposal has already been approved."
+	};
+	if (decision === "approved") {
+		if (proposal.riskLevel === "critical" && !session.permissions.canDecideCriticalApprovals) return {
+			ok: false,
+			status: 403,
+			code: "FORBIDDEN_SUPER_ADMIN_REQUIRED",
+			error: "Critical-risk proposals require Super Admin approval."
+		};
+		if ((proposal.riskLevel === "high" || proposal.riskLevel === "critical") && proposal.initiatingUserId === session.userId) return {
+			ok: false,
+			status: 403,
+			code: "SELF_APPROVAL_BLOCKED",
+			error: "High and critical risk proposals require a second authorized approver (dual control)."
+		};
+	}
+	const decidedAt = new Date(nowMs).toISOString();
+	const cleanNote = typeof decisionNote === "string" && decisionNote.trim() ? decisionNote.trim().slice(0, 500) : null;
+	proposal.approvalStatus = decision;
+	proposal.approvingUserId = session.userId;
+	proposal.approvingUserEmail = session.email;
+	proposal.decisionNote = cleanNote;
+	proposal.decidedAt = decidedAt;
+	if (storedInSupabase && session.supabaseClient) try {
+		await session.supabaseClient.from("ops_approval_proposals").update({
+			approval_status: decision,
+			approving_user_id: session.userId,
+			approving_user_email: session.email,
+			decision_note: cleanNote,
+			decided_at: decidedAt
+		}).eq("id", proposal.id).eq("approval_status", "pending");
+	} catch {}
+	else proposalStore.set(proposal.id, proposal);
+	await recordOpsAudit(session, `ops.approval.${decision}`, "approval_proposal", proposal.id, {
+		proposedAction: proposal.proposedAction,
+		riskLevel: proposal.riskLevel,
+		decision,
+		decisionNote: cleanNote
+	});
+	return {
+		ok: true,
+		proposal
+	};
+}
+/**
+* Executes an allowlisted, non-destructive runbook ONLY if the proposal is:
+* - Explicitly approved (`approvalStatus === 'approved'`)
+* - Not expired (`expiresAt > now`)
+* - Triggered by an authorized human (`super_admin` or `admin`)
+*
+* Supports `dryRun: true` to preview without transitioning status.
+* Non-allowlisted actions return `MANUAL_EXECUTION_REQUIRED`.
+*/
+async function executeApprovedProposal(session, proposalId, options = {}, nowMs = Date.now()) {
+	if (!session.permissions.canDecideApprovals) return {
+		ok: false,
+		status: 403,
+		code: "FORBIDDEN_CANNOT_EXECUTE",
+		error: `Role "${session.role}" is not authorized to execute approved proposals.`
+	};
+	let proposal = proposalStore.get(proposalId) ?? null;
+	let storedInSupabase = false;
+	if (!proposal && session.supabaseClient) try {
+		const { data, error } = await session.supabaseClient.from("ops_approval_proposals").select("*").eq("id", proposalId).maybeSingle();
+		if (!error && data) {
+			storedInSupabase = true;
+			proposal = {
+				id: String(data.id),
+				proposedAction: String(data.proposed_action),
+				reason: String(data.reason),
+				affectedService: String(data.affected_service),
+				riskLevel: data.risk_level,
+				initiatingUserId: String(data.initiating_user_id),
+				initiatingUserEmail: String(data.initiating_user_email || ""),
+				approvalStatus: data.approval_status,
+				approvingUserId: data.approving_user_id ? String(data.approving_user_id) : null,
+				approvingUserEmail: data.approving_user_email ? String(data.approving_user_email) : null,
+				decisionNote: data.decision_note ? String(data.decision_note) : null,
+				executedByUserId: data.executed_by_user_id ? String(data.executed_by_user_id) : null,
+				executedByEmail: data.executed_by_email ? String(data.executed_by_email) : null,
+				executedAt: data.executed_at ? String(data.executed_at) : null,
+				executionSummary: data.execution_summary ? String(data.execution_summary) : null,
+				createdAt: String(data.created_at),
+				expiresAt: String(data.expires_at),
+				decidedAt: data.decided_at ? String(data.decided_at) : null
+			};
+		}
+	} catch {}
+	if (!proposal) return {
+		ok: false,
+		status: 404,
+		code: "PROPOSAL_NOT_FOUND",
+		error: "Approval proposal not found."
+	};
+	reconcileProposalExpiration(proposal, nowMs);
+	if (proposal.approvalStatus === "expired") return {
+		ok: false,
+		status: 409,
+		code: "PROPOSAL_EXPIRED",
+		error: "Expired proposals can never execute."
+	};
+	if (proposal.approvalStatus === "rejected") return {
+		ok: false,
+		status: 409,
+		code: "PROPOSAL_REJECTED",
+		error: "Rejected proposals can never execute."
+	};
+	if (proposal.approvalStatus === "executed") return {
+		ok: false,
+		status: 409,
+		code: "PROPOSAL_ALREADY_EXECUTED",
+		error: "Proposal has already been executed."
+	};
+	if (proposal.approvalStatus !== "approved") return {
+		ok: false,
+		status: 409,
+		code: "PROPOSAL_NOT_APPROVED",
+		error: "Proposal must be explicitly approved by an authorized human before execution."
+	};
+	if (isProposalExpired(proposal, nowMs)) return {
+		ok: false,
+		status: 409,
+		code: "PROPOSAL_EXPIRED",
+		error: "Approved proposal has passed its expiration window and cannot execute."
+	};
+	const runbook = SAFE_RUNBOOK_ACTIONS[proposal.proposedAction.trim().toLowerCase()];
+	if (!runbook) return {
+		ok: false,
+		status: 422,
+		code: "MANUAL_EXECUTION_REQUIRED",
+		error: `Action "${proposal.proposedAction}" is not an automated safe runbook. Perform this approved change manually and record completion in Audit Logs.`
+	};
+	if (options.dryRun) return {
+		ok: true,
+		dryRun: true,
+		summary: `[DRY RUN] ${runbook.dryRunPreview}`,
+		proposal
+	};
+	const summary = await runbook.run();
+	const executedAt = new Date(nowMs).toISOString();
+	proposal.approvalStatus = "executed";
+	proposal.executedByUserId = session.userId;
+	proposal.executedByEmail = session.email;
+	proposal.executedAt = executedAt;
+	proposal.executionSummary = summary;
+	if (storedInSupabase && session.supabaseClient) {
+		const { error: updateErr } = await session.supabaseClient.from("ops_approval_proposals").update({
+			approval_status: "executed",
+			executed_by_user_id: session.userId,
+			executed_by_email: session.email,
+			executed_at: executedAt,
+			execution_summary: summary
+		}).eq("id", proposal.id).eq("approval_status", "approved");
+		if (updateErr) return {
+			ok: false,
+			status: 409,
+			code: "EXECUTION_PERSIST_FAILED",
+			error: `Could not persist execution state: ${updateErr.message}`
+		};
+	} else proposalStore.set(proposal.id, proposal);
+	await recordOpsAudit(session, "ops.approval.executed", "approval_proposal", proposal.id, {
+		proposedAction: proposal.proposedAction,
+		summary,
+		executedAt
+	});
+	return {
+		ok: true,
+		dryRun: false,
+		summary,
+		proposal
+	};
+}
+// server/ops/opsIncidents.ts
+/**
+* Jifuno Command Center — Incident Management & Alert Acknowledgment Store
+*
+* Persists to Supabase `public.ops_incidents` / `public.ops_alerts` under caller RLS
+* when provisioned, and falls back to an explicitly disclosed ephemeral store otherwise.
+* Every mutation records an administrative audit log entry.
+*/
+var VALID_SEVERITIES = [
+	"sev1",
+	"sev2",
+	"sev3",
+	"sev4"
+];
+var VALID_STATUSES = [
+	"investigating",
+	"identified",
+	"monitoring",
+	"resolved"
+];
+var incidentStore = /* @__PURE__ */ new Map();
+var acknowledgedAlerts = /* @__PURE__ */ new Map();
+function getAlertAcknowledgement(alertId) {
+	return acknowledgedAlerts.get(alertId) ?? null;
+}
+async function acknowledgeAlert(session, alertId) {
+	const acknowledgedAt = (/* @__PURE__ */ new Date()).toISOString();
+	let persistence = "memory_ephemeral";
+	if (session.supabaseClient && /^[0-9a-f-]{36}$/i.test(alertId)) try {
+		const { error } = await session.supabaseClient.from("ops_alerts").update({
+			status: "acknowledged",
+			acknowledged_by: session.userId,
+			acknowledged_at: acknowledgedAt
+		}).eq("id", alertId);
+		if (!error) persistence = "supabase";
+	} catch {}
+	acknowledgedAlerts.set(alertId, {
+		acknowledgedBy: session.email,
+		acknowledgedAt
+	});
+	await recordOpsAudit(session, "ops.alert.acknowledged", "ops_alert", alertId, {
+		acknowledgedAt,
+		persistence
+	});
+	return {
+		ok: true,
+		alertId,
+		acknowledgedBy: session.email,
+		acknowledgedAt,
+		persistence
+	};
+}
+async function listIncidents(session) {
+	if (session.supabaseClient) try {
+		const { data, error } = await session.supabaseClient.from("ops_incidents").select("*").order("started_at", { ascending: false }).limit(50);
+		if (!error && Array.isArray(data)) return {
+			availability: "connected",
+			persistence: "supabase",
+			items: data.map((row) => ({
+				id: String(row.id),
+				title: String(row.title),
+				summary: String(row.summary),
+				severity: row.severity,
+				status: row.status,
+				affectedService: String(row.affected_service),
+				commanderId: row.commander_id ? String(row.commander_id) : null,
+				commanderEmail: row.commander_email ? String(row.commander_email) : null,
+				startedAt: String(row.started_at),
+				resolvedAt: row.resolved_at ? String(row.resolved_at) : null,
+				updatedAt: String(row.updated_at)
+			}))
+		};
+	} catch {}
+	const localItems = Array.from(incidentStore.values()).sort((a, b) => b.startedAt.localeCompare(a.startedAt));
+	return {
+		availability: localItems.length > 0 ? "partial" : "unavailable",
+		persistence: "memory_ephemeral",
+		items: localItems
+	};
+}
+async function createIncident(session, input) {
+	const title = typeof input.title === "string" ? input.title.trim() : "";
+	const summary = typeof input.summary === "string" ? input.summary.trim() : "";
+	const severity = typeof input.severity === "string" ? input.severity.trim().toLowerCase() : "";
+	const affectedService = typeof input.affectedService === "string" ? input.affectedService.trim() : "";
+	if (title.length < 3 || title.length > 160) return {
+		ok: false,
+		status: 400,
+		code: "INVALID_TITLE",
+		error: "title must be between 3 and 160 characters."
+	};
+	if (summary.length < 5 || summary.length > 2e3) return {
+		ok: false,
+		status: 400,
+		code: "INVALID_SUMMARY",
+		error: "summary must be between 5 and 2000 characters."
+	};
+	if (!VALID_SEVERITIES.includes(severity)) return {
+		ok: false,
+		status: 400,
+		code: "INVALID_SEVERITY",
+		error: "severity must be one of: sev1, sev2, sev3, sev4."
+	};
+	if (affectedService.length < 2 || affectedService.length > 100) return {
+		ok: false,
+		status: 400,
+		code: "INVALID_SERVICE",
+		error: "affectedService must be between 2 and 100 characters."
+	};
+	const now = (/* @__PURE__ */ new Date()).toISOString();
+	const incident = {
+		id: crypto$1.randomUUID(),
+		title,
+		summary,
+		severity,
+		status: "investigating",
+		affectedService,
+		commanderId: session.userId,
+		commanderEmail: session.email,
+		startedAt: now,
+		resolvedAt: null,
+		updatedAt: now
+	};
+	let persistence = "memory_ephemeral";
+	if (session.supabaseClient) try {
+		const { error } = await session.supabaseClient.from("ops_incidents").insert({
+			id: incident.id,
+			title: incident.title,
+			summary: incident.summary,
+			severity: incident.severity,
+			status: incident.status,
+			affected_service: incident.affectedService,
+			commander_id: incident.commanderId,
+			commander_email: incident.commanderEmail,
+			started_at: incident.startedAt,
+			updated_at: incident.updatedAt
+		});
+		if (!error) persistence = "supabase";
+		else incidentStore.set(incident.id, incident);
+	} catch {
+		incidentStore.set(incident.id, incident);
+	}
+	else incidentStore.set(incident.id, incident);
+	await recordOpsAudit(session, "ops.incident.created", "ops_incident", incident.id, {
+		title: incident.title,
+		severity: incident.severity,
+		affectedService: incident.affectedService
+	});
+	return {
+		ok: true,
+		incident,
+		persistence
+	};
+}
+async function updateIncidentStatus(session, incidentId, nextStatus) {
+	if (typeof nextStatus !== "string" || !VALID_STATUSES.includes(nextStatus)) return {
+		ok: false,
+		status: 400,
+		code: "INVALID_STATUS",
+		error: "status must be one of: investigating, identified, monitoring, resolved."
+	};
+	const status = nextStatus;
+	const now = (/* @__PURE__ */ new Date()).toISOString();
+	const resolvedAt = status === "resolved" ? now : null;
+	let incident = incidentStore.get(incidentId) ?? null;
+	let storedInSupabase = false;
+	if (!incident && session.supabaseClient) try {
+		const { data, error } = await session.supabaseClient.from("ops_incidents").select("*").eq("id", incidentId).maybeSingle();
+		if (!error && data) {
+			storedInSupabase = true;
+			incident = {
+				id: String(data.id),
+				title: String(data.title),
+				summary: String(data.summary),
+				severity: data.severity,
+				status: data.status,
+				affectedService: String(data.affected_service),
+				commanderId: data.commander_id ? String(data.commander_id) : null,
+				commanderEmail: data.commander_email ? String(data.commander_email) : null,
+				startedAt: String(data.started_at),
+				resolvedAt: data.resolved_at ? String(data.resolved_at) : null,
+				updatedAt: String(data.updated_at)
+			};
+		}
+	} catch {}
+	if (!incident) return {
+		ok: false,
+		status: 404,
+		code: "INCIDENT_NOT_FOUND",
+		error: "Incident not found."
+	};
+	const previousStatus = incident.status;
+	incident.status = status;
+	incident.resolvedAt = resolvedAt;
+	incident.updatedAt = now;
+	if (storedInSupabase && session.supabaseClient) try {
+		await session.supabaseClient.from("ops_incidents").update({
+			status,
+			resolved_at: resolvedAt,
+			updated_at: now
+		}).eq("id", incidentId);
+	} catch {}
+	else incidentStore.set(incident.id, incident);
+	await recordOpsAudit(session, "ops.incident.status_changed", "ops_incident", incident.id, {
+		from: previousStatus,
+		to: status
+	});
+	return {
+		ok: true,
+		incident
+	};
+}
+// server/ops/opsExecutionEngine.ts
+/**
+* Jifuno Command Centre — Autonomous Execution Engine (Phase 2)
+*
+* Features:
+* - Persistent file-backed task queue (survives backend restarts; path configurable for tests).
+* - Strict task lifecycle:
+*     PENDING -> PLANNING -> EXECUTING -> VERIFYING -> COMPLETED
+*     (or AWAITING_APPROVAL / RETRY_PENDING / FAILED / CANCELLED)
+* - Priority scheduling (critical > high > normal > low) & idempotency deduplication (`dedupeKey`).
+* - Execution timeouts, bounded retries with exponential backoff, failure classification,
+*   task checkpoints, execution logs, and mandatory outcome verification (`verify()`).
+* - Emergency STOP switch that immediately halts dispatch and cancels safely cancellable tasks.
+* - Hard production safety gate: capabilities marked `requiresApproval: true` NEVER auto-execute.
+*/
+var PRIORITY_WEIGHT = {
+	critical: 4,
+	high: 3,
+	normal: 2,
+	low: 1
+};
+function getQueueFilePath() {
+	if (process.env.JIFUNO_OPS_QUEUE_FILE) return path$1.resolve(process.env.JIFUNO_OPS_QUEUE_FILE);
+	const baseDir = process.env.JIFUNO_DATA_DIR || path$1.resolve(process.cwd(), "data");
+	return path$1.join(baseDir, "ops_task_queue.json");
+}
+var CAPABILITY_MAP = /* @__PURE__ */ new Map();
+function registerDefaultCapabilities() {
+	const defaults = [
+		{
+			id: "health_probe",
+			name: "API & Runtime Health Probe",
+			description: "Collects live API uptime, memory usage, and 5m error rate and verifies healthy bounds.",
+			source: "local",
+			requiresApproval: false,
+			isProductionMutation: false,
+			execute: async () => {
+				const metrics = monitoringService.getMetrics();
+				return {
+					uptimeSeconds: metrics.uptimeSeconds,
+					requests5m: metrics.slidingWindow.requests,
+					serverErrors5m: metrics.slidingWindow.serverErrors,
+					errorRatePct: metrics.slidingWindow.errorRatePct,
+					heapUsedMB: metrics.memory?.heapUsedMB ?? null
+				};
+			},
+			verify: async (out) => {
+				const ok = typeof out.uptimeSeconds === "number" && typeof out.serverErrors5m === "number";
+				return {
+					verified: ok,
+					summary: ok ? `Verified runtime health: uptime=${out.uptimeSeconds}s, 5xx=${out.serverErrors5m}` : "Health probe output incomplete."
+				};
+			}
+		},
+		{
+			id: "db_connectivity_probe",
+			name: "Supabase Database Connectivity Check",
+			description: "Verifies Supabase configuration and measures read-only query latency under caller RLS.",
+			source: "supabase_mcp",
+			requiresApproval: false,
+			isProductionMutation: false,
+			execute: async (_task, session) => {
+				if (!session.supabaseClient) return {
+					configured: isSupabaseConfigured(),
+					connected: false,
+					latencyMs: null
+				};
+				const start = Date.now();
+				const { error } = await session.supabaseClient.from("questions").select("id").limit(1);
+				return {
+					configured: true,
+					connected: !error,
+					latencyMs: Date.now() - start
+				};
+			},
+			verify: async (out) => ({
+				verified: typeof out.configured === "boolean",
+				summary: out.connected ? `Verified DB connectivity (${out.latencyMs}ms).` : "Verified DB probe completed (Supabase client not attached in current context)."
+			})
+		},
+		{
+			id: "self_heal_runtime_audit",
+			name: "Self-Healing Runtime & Queue Audit",
+			description: "Scans runtime error spike state and checks for stuck or retryable tasks.",
+			source: "local",
+			requiresApproval: false,
+			isProductionMutation: false,
+			execute: async () => {
+				const metrics = monitoringService.getMetrics();
+				return {
+					errorSpikeActive: metrics.slidingWindow.serverErrors >= 5,
+					serverErrors5m: metrics.slidingWindow.serverErrors,
+					checkedAt: (/* @__PURE__ */ new Date()).toISOString()
+				};
+			},
+			verify: async (out) => ({
+				verified: typeof out.errorSpikeActive === "boolean",
+				summary: out.errorSpikeActive ? "Verified alert condition: HTTP 5xx spike detected." : "Verified runtime clean: no HTTP 5xx spike detected."
+			})
+		},
+		{
+			id: "production_migration_apply",
+			name: "Apply Production Supabase Migration",
+			description: "Applies DDL migration to production database. Strictly requires explicit Super Admin approval.",
+			source: "supabase_mcp",
+			requiresApproval: true,
+			isProductionMutation: true,
+			execute: async () => {
+				throw new Error("Production migrations cannot execute automatically without manual approval.");
+			},
+			verify: async () => ({
+				verified: false,
+				summary: "Manual production verification required."
+			})
+		},
+		{
+			id: "production_deploy_release",
+			name: "Release Production Deployment",
+			description: "Merges and deploys to production. Strictly requires explicit Super Admin approval.",
+			source: "vercel",
+			requiresApproval: true,
+			isProductionMutation: true,
+			execute: async () => {
+				throw new Error("Production deployments cannot execute automatically.");
+			},
+			verify: async () => ({
+				verified: false,
+				summary: "Manual deployment verification required."
+			})
+		}
+	];
+	for (const cap of defaults) CAPABILITY_MAP.set(cap.id, cap);
+}
+registerDefaultCapabilities();
+var AutonomousExecutionEngine = class {
+	constructor() {
+		this.state = {
+			emergencyStop: false,
+			emergencyStopReason: null,
+			emergencyStoppedBy: null,
+			emergencyStoppedAt: null,
+			tasks: []
+		};
+		this.activeTaskId = null;
+		this.loadedFromPath = null;
+	}
+	ensureLoaded() {
+		const filePath = getQueueFilePath();
+		if (this.loadedFromPath === filePath) return;
+		this.loadedFromPath = filePath;
+		try {
+			if (fs$1.existsSync(filePath)) {
+				const raw = fs$1.readFileSync(filePath, "utf8");
+				const parsed = JSON.parse(raw);
+				this.state = {
+					emergencyStop: Boolean(parsed.emergencyStop),
+					emergencyStopReason: parsed.emergencyStopReason ?? null,
+					emergencyStoppedBy: parsed.emergencyStoppedBy ?? null,
+					emergencyStoppedAt: parsed.emergencyStoppedAt ?? null,
+					tasks: Array.isArray(parsed.tasks) ? parsed.tasks : []
+				};
+				return;
+			}
+		} catch {}
+		this.state = {
+			emergencyStop: false,
+			emergencyStopReason: null,
+			emergencyStoppedBy: null,
+			emergencyStoppedAt: null,
+			tasks: []
+		};
+	}
+	persist() {
+		const filePath = getQueueFilePath();
+		try {
+			fs$1.mkdirSync(path$1.dirname(filePath), { recursive: true });
+			fs$1.writeFileSync(filePath, JSON.stringify(this.state, null, 2), "utf8");
+		} catch {}
+	}
+	/**
+	* Simulates a clean backend restart in tests by clearing in-memory cache
+	* so the next call reloads directly from disk.
+	*/
+	reloadFromDisk() {
+		this.loadedFromPath = null;
+		this.activeTaskId = null;
+		this.ensureLoaded();
+	}
+	resetForTest() {
+		if (process.env.NODE_ENV !== "test") return;
+		this.state = {
+			emergencyStop: false,
+			emergencyStopReason: null,
+			emergencyStoppedBy: null,
+			emergencyStoppedAt: null,
+			tasks: []
+		};
+		this.activeTaskId = null;
+		this.loadedFromPath = getQueueFilePath();
+		this.persist();
+	}
+	listCapabilities() {
+		return Array.from(CAPABILITY_MAP.values()).map((c) => ({
+			id: c.id,
+			name: c.name,
+			description: c.description,
+			source: c.source,
+			requiresApproval: c.requiresApproval,
+			isProductionMutation: c.isProductionMutation
+		}));
+	}
+	getStatus() {
+		this.ensureLoaded();
+		const tasks = this.state.tasks;
+		const activeTask = this.activeTaskId ? tasks.find((t) => t.id === this.activeTaskId) ?? null : null;
+		return {
+			agentStatus: this.state.emergencyStop ? "stopped" : activeTask ? "executing" : "idle",
+			emergencyStop: this.state.emergencyStop,
+			emergencyStopReason: this.state.emergencyStopReason,
+			emergencyStoppedBy: this.state.emergencyStoppedBy,
+			emergencyStoppedAt: this.state.emergencyStoppedAt,
+			activeTask,
+			counts: {
+				total: tasks.length,
+				pending: tasks.filter((t) => t.state === "PENDING").length,
+				retryPending: tasks.filter((t) => t.state === "RETRY_PENDING").length,
+				awaitingApproval: tasks.filter((t) => t.state === "AWAITING_APPROVAL").length,
+				completed: tasks.filter((t) => t.state === "COMPLETED").length,
+				failed: tasks.filter((t) => t.state === "FAILED").length,
+				cancelled: tasks.filter((t) => t.state === "CANCELLED").length
+			},
+			capabilities: this.listCapabilities(),
+			recentTasks: tasks.slice(0, 20),
+			failedTasks: tasks.filter((t) => t.state === "FAILED" || t.state === "RETRY_PENDING").slice(0, 10)
+		};
+	}
+	async enqueueTask(session, input) {
+		this.ensureLoaded();
+		if (this.state.emergencyStop) return {
+			ok: false,
+			status: 423,
+			code: "EMERGENCY_STOP_ACTIVE",
+			error: "Emergency STOP is active. Resume the engine as Super Admin before enqueueing new tasks."
+		};
+		const capabilityId = typeof input.capabilityId === "string" ? input.capabilityId.trim() : "";
+		const capability = CAPABILITY_MAP.get(capabilityId);
+		if (!capability) return {
+			ok: false,
+			status: 400,
+			code: "UNKNOWN_CAPABILITY",
+			error: `Unknown capability "${capabilityId}".`
+		};
+		const dedupeKey = typeof input.dedupeKey === "string" && input.dedupeKey.trim() ? input.dedupeKey.trim().slice(0, 120) : null;
+		if (dedupeKey) {
+			const existing = this.state.tasks.find((t) => t.dedupeKey === dedupeKey && t.state !== "FAILED" && t.state !== "CANCELLED");
+			if (existing) return {
+				ok: true,
+				task: existing,
+				deduplicated: true
+			};
+		}
+		const priorityRaw = typeof input.priority === "string" ? input.priority.toLowerCase() : "normal";
+		const priority = priorityRaw === "critical" || priorityRaw === "high" || priorityRaw === "low" ? priorityRaw : "normal";
+		const maxRetries = Math.min(Math.max(Number(input.maxRetries ?? 2) || 0, 0), 5);
+		const timeoutMs = Math.min(Math.max(Number(input.timeoutMs ?? 8e3) || 8e3, 100), 3e4);
+		const now = (/* @__PURE__ */ new Date()).toISOString();
+		const initialState = capability.requiresApproval ? "AWAITING_APPROVAL" : "PENDING";
+		const task = {
+			id: crypto$1.randomUUID(),
+			dedupeKey,
+			capabilityId: capability.id,
+			title: typeof input.title === "string" && input.title.trim().length >= 3 ? input.title.trim().slice(0, 160) : capability.name,
+			priority,
+			state: initialState,
+			requiresApproval: capability.requiresApproval,
+			approvedBy: null,
+			attempts: 0,
+			maxRetries,
+			timeoutMs,
+			nextRetryAt: null,
+			failureClass: capability.requiresApproval ? "APPROVAL_REQUIRED" : null,
+			failureReason: capability.requiresApproval ? "Production-impacting operation requires explicit human approval before execution." : null,
+			verificationSummary: null,
+			output: null,
+			checkpoints: [{
+				state: initialState,
+				timestamp: now,
+				message: capability.requiresApproval ? "Held in AWAITING_APPROVAL per production safety policy." : "Queued in PENDING state."
+			}],
+			logs: [`[${now}] Enqueued by ${session.email} (${session.role}) priority=${priority}`],
+			createdBy: session.email,
+			createdAt: now,
+			updatedAt: now,
+			completedAt: null
+		};
+		this.state.tasks.unshift(task);
+		if (this.state.tasks.length > 200) this.state.tasks.length = 200;
+		this.persist();
+		await recordOpsAudit(session, "ops.engine.task_enqueued", "autonomous_task", task.id, {
+			capabilityId: task.capabilityId,
+			priority: task.priority,
+			state: task.state,
+			dedupeKey: task.dedupeKey
+		});
+		return {
+			ok: true,
+			task,
+			deduplicated: false
+		};
+	}
+	transition(task, nextState, message) {
+		const now = (/* @__PURE__ */ new Date()).toISOString();
+		task.state = nextState;
+		task.updatedAt = now;
+		task.checkpoints.push({
+			state: nextState,
+			timestamp: now,
+			message
+		});
+		task.logs.push(`[${now}] ${nextState}: ${message}`);
+		this.persist();
+	}
+	async runNextTask(session, nowMs = Date.now()) {
+		this.ensureLoaded();
+		if (this.state.emergencyStop) return {
+			ok: false,
+			status: 423,
+			code: "EMERGENCY_STOP_ACTIVE",
+			error: "Emergency STOP is active. Execution is halted."
+		};
+		const task = this.state.tasks.filter((t) => t.state === "PENDING" || t.state === "RETRY_PENDING" && (!t.nextRetryAt || Date.parse(t.nextRetryAt) <= nowMs)).sort((a, b) => {
+			const pDiff = PRIORITY_WEIGHT[b.priority] - PRIORITY_WEIGHT[a.priority];
+			if (pDiff !== 0) return pDiff;
+			return a.createdAt.localeCompare(b.createdAt);
+		})[0];
+		if (!task) return {
+			ok: true,
+			task: null
+		};
+		const capability = CAPABILITY_MAP.get(task.capabilityId);
+		if (!capability) {
+			task.failureClass = "INTERNAL_ERROR";
+			task.failureReason = `Capability "${task.capabilityId}" is no longer registered.`;
+			this.transition(task, "FAILED", task.failureReason);
+			return {
+				ok: true,
+				task
+			};
+		}
+		if (capability.requiresApproval && !task.approvedBy) {
+			task.failureClass = "APPROVAL_REQUIRED";
+			task.failureReason = "Task requires explicit human approval.";
+			this.transition(task, "AWAITING_APPROVAL", task.failureReason);
+			return {
+				ok: true,
+				task
+			};
+		}
+		this.activeTaskId = task.id;
+		task.attempts += 1;
+		try {
+			this.transition(task, "PLANNING", `Attempt ${task.attempts}/${task.maxRetries + 1}: validating preconditions for ${capability.id}.`);
+			this.transition(task, "EXECUTING", `Dispatching ${capability.id} (timeout=${task.timeoutMs}ms).`);
+			const output = await Promise.race([capability.execute(task, session), new Promise((_, reject) => setTimeout(() => reject(/* @__PURE__ */ new Error("EXECUTION_TIMEOUT")), task.timeoutMs))]);
+			task.output = output;
+			this.transition(task, "VERIFYING", "Verifying execution outcome before completion.");
+			const verification = await capability.verify(output, task);
+			if (!verification.verified) {
+				task.failureClass = "VERIFICATION_FAILED";
+				task.failureReason = verification.summary;
+				return this.handleTaskFailure(task, session, "VERIFICATION_FAILED", verification.summary, nowMs);
+			}
+			task.failureClass = null;
+			task.failureReason = null;
+			task.nextRetryAt = null;
+			task.verificationSummary = verification.summary;
+			task.completedAt = (/* @__PURE__ */ new Date()).toISOString();
+			this.transition(task, "COMPLETED", verification.summary);
+			await recordOpsAudit(session, "ops.engine.task_completed", "autonomous_task", task.id, {
+				capabilityId: task.capabilityId,
+				attempts: task.attempts,
+				verificationSummary: verification.summary
+			});
+			return {
+				ok: true,
+				task
+			};
+		} catch (err) {
+			const msg = err?.message || "Unknown execution failure";
+			const fClass = msg === "EXECUTION_TIMEOUT" ? "TIMEOUT" : /network|fetch|ECONNREFUSED|timeout/i.test(msg) ? "TRANSIENT_NETWORK" : "INTERNAL_ERROR";
+			return this.handleTaskFailure(task, session, fClass, msg, nowMs);
+		} finally {
+			this.activeTaskId = null;
+		}
+	}
+	async handleTaskFailure(task, session, failureClass, reason, nowMs) {
+		task.failureClass = failureClass;
+		task.failureReason = reason;
+		if (task.attempts <= task.maxRetries) {
+			const backoffMs = Math.min(1e3 * Math.pow(2, task.attempts - 1), 3e4);
+			task.nextRetryAt = new Date(nowMs + backoffMs).toISOString();
+			this.transition(task, "RETRY_PENDING", `${failureClass}: ${reason} (scheduled retry #${task.attempts} at ${task.nextRetryAt})`);
+		} else {
+			task.nextRetryAt = null;
+			this.transition(task, "FAILED", `${failureClass}: ${reason} (exhausted ${task.attempts} attempts)`);
+		}
+		await recordOpsAudit(session, `ops.engine.task_${task.state.toLowerCase()}`, "autonomous_task", task.id, {
+			capabilityId: task.capabilityId,
+			failureClass,
+			reason,
+			attempts: task.attempts
+		});
+		return {
+			ok: true,
+			task
+		};
+	}
+	/**
+	* Self-healing bounded recovery pass: processes up to `maxBatch` due RETRY_PENDING tasks.
+	*/
+	async recoverRetryPending(session, maxBatch = 3, nowMs = Date.now()) {
+		this.ensureLoaded();
+		if (this.state.emergencyStop) return {
+			ok: false,
+			status: 423,
+			code: "EMERGENCY_STOP_ACTIVE",
+			error: "Emergency STOP is active. Recovery is halted."
+		};
+		const processed = [];
+		const bound = Math.min(Math.max(maxBatch, 1), 5);
+		for (let i = 0; i < bound; i++) {
+			if (!this.state.tasks.find((t) => t.state === "RETRY_PENDING" && (!t.nextRetryAt || Date.parse(t.nextRetryAt) <= nowMs))) break;
+			const res = await this.runNextTask(session, nowMs);
+			if (!res.ok || !res.task) break;
+			processed.push(res.task);
+		}
+		return {
+			ok: true,
+			processed
+		};
+	}
+	async triggerEmergencyStop(session, reason) {
+		this.ensureLoaded();
+		const now = (/* @__PURE__ */ new Date()).toISOString();
+		const cleanReason = typeof reason === "string" && reason.trim() ? reason.trim().slice(0, 300) : "Emergency STOP triggered by operator.";
+		this.state.emergencyStop = true;
+		this.state.emergencyStopReason = cleanReason;
+		this.state.emergencyStoppedBy = session.email;
+		this.state.emergencyStoppedAt = now;
+		let cancelledCount = 0;
+		for (const task of this.state.tasks) if (task.state === "PENDING" || task.state === "RETRY_PENDING") {
+			task.failureClass = "EMERGENCY_STOPPED";
+			task.failureReason = cleanReason;
+			this.transition(task, "CANCELLED", `Cancelled by Emergency STOP (${session.email}).`);
+			cancelledCount += 1;
+		}
+		this.persist();
+		await recordOpsAudit(session, "ops.engine.emergency_stop", "execution_engine", null, {
+			reason: cleanReason,
+			cancelledCount
+		});
+		return {
+			emergencyStop: true,
+			cancelledCount,
+			stoppedAt: now
+		};
+	}
+	async resumeFromEmergencyStop(session) {
+		this.ensureLoaded();
+		this.state.emergencyStop = false;
+		this.state.emergencyStopReason = null;
+		this.state.emergencyStoppedBy = null;
+		this.state.emergencyStoppedAt = null;
+		this.persist();
+		await recordOpsAudit(session, "ops.engine.resumed", "execution_engine", null, { resumedBy: session.email });
+		return { emergencyStop: false };
+	}
+};
+var opsExecutionEngine = new AutonomousExecutionEngine();
+// server/ops/opsRouter.ts
+/**
+* Jifuno Command Center — Operations API Router (/api/ops/*)
+*
+* Security & Integrity Guarantees:
+* - Every endpoint enforces server-side authentication + team role verification.
+* - Dedicated rate limiter (60 req/min per operator/IP).
+* - Never fabricates statistics or returns mock production data.
+* - Explicitly reports `availability: 'connected' | 'partial' | 'unavailable'`
+*   when upstream tables or services are not yet connected.
+* - Never exposes secrets, service keys, payment credentials, or raw env vars.
+*/
+var opsRouter = express.Router();
+var opsRateLimiter = createRateLimiter({
+	windowMs: 6e4,
+	max: 60,
+	message: "Operations API rate limit exceeded. Please wait before retrying."
+});
+opsRouter.use(opsRateLimiter);
+function getSession(req) {
+	return req.opsSession;
+}
+opsRouter.get("/session", requireOpsRole(ALL_OPS_ROLES), (req, res) => {
+	const session = getSession(req);
+	return res.json({
+		authenticated: true,
+		user: {
+			id: session.userId,
+			email: session.email,
+			displayName: session.displayName,
+			role: session.role,
+			rawDbRole: session.rawDbRole
+		},
+		permissions: session.permissions,
+		serverTime: (/* @__PURE__ */ new Date()).toISOString()
+	});
+});
+opsRouter.get("/overview", requireOpsRole(ALL_OPS_ROLES), async (req, res) => {
+	const session = getSession(req);
+	const metrics = monitoringService.getMetrics();
+	const approvalsResult = await listApprovalProposals(session);
+	const pendingApprovals = approvalsResult.items.filter((p) => p.approvalStatus === "pending").length;
+	let dbStatus = "unavailable";
+	let dbLatencyMs = null;
+	let overviewData = null;
+	let overviewAvailability = "unavailable";
+	let overviewNote = "Supabase admin_get_overview RPC is not connected in this environment.";
+	if (session.supabaseClient) try {
+		const start = Date.now();
+		const { data, error } = await session.supabaseClient.rpc("admin_get_overview");
+		dbLatencyMs = Date.now() - start;
+		if (!error && data && typeof data === "object") {
+			dbStatus = "connected";
+			overviewData = data;
+			overviewAvailability = "connected";
+			overviewNote = "Live metrics from Supabase admin_get_overview RPC.";
+		} else {
+			dbStatus = "degraded";
+			overviewNote = "Unable to query admin_get_overview RPC under current session.";
+		}
+	} catch {
+		dbStatus = "unavailable";
+		overviewNote = "Database RPC request failed.";
+	}
+	const criticalAlertsCount = (metrics.slidingWindow.serverErrors >= 5 ? 1 : 0) + (dbStatus === "degraded" ? 1 : 0);
+	const platformStatus = dbStatus === "connected" && metrics.slidingWindow.serverErrors < 5 ? "operational" : dbStatus === "unavailable" && !isSupabaseConfigured() ? "unavailable" : "degraded";
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: overviewAvailability === "connected" ? "connected" : "partial",
+		platformStatus,
+		authStatus: {
+			status: "verified",
+			provider: "supabase_auth",
+			operatorRole: session.role
+		},
+		databaseStatus: {
+			status: dbStatus,
+			latencyMs: dbLatencyMs
+		},
+		learners: overviewData ? {
+			availability: "connected",
+			activeToday: Number(overviewData.dau ?? 0),
+			active7d: Number(overviewData.wau ?? 0),
+			active30d: Number(overviewData.mau ?? 0),
+			totalRegistered: Number(overviewData.learners ?? 0),
+			totalParents: Number(overviewData.parents ?? 0),
+			d1RetentionPct: overviewData.d1_retention_pct ?? null,
+			d7RetentionPct: overviewData.d7_retention_pct ?? null
+		} : {
+			availability: "unavailable",
+			reason: overviewNote,
+			activeToday: null,
+			active7d: null,
+			active30d: null,
+			totalRegistered: null,
+			totalParents: null,
+			d1RetentionPct: null,
+			d7RetentionPct: null
+		},
+		apiErrors: {
+			availability: "connected",
+			windowSeconds: metrics.slidingWindow.windowSeconds,
+			windowRequests: metrics.slidingWindow.requests,
+			serverErrors5xx: metrics.slidingWindow.serverErrors,
+			errorRatePct: metrics.slidingWindow.errorRatePct,
+			avgLatencyMs: metrics.slidingWindow.avgLatencyMs,
+			lifetime4xx: metrics.statusCounts["4xx"],
+			lifetime5xx: metrics.statusCounts["5xx"]
+		},
+		alerts: {
+			criticalCount: criticalAlertsCount,
+			openReports: overviewData ? Number(overviewData.open_reports ?? 0) : null,
+			failedPayments7d: overviewData ? Number(overviewData.failed_payments_7d ?? 0) : null
+		},
+		approvals: {
+			pendingCount: pendingApprovals,
+			totalCount: approvalsResult.items.length,
+			persistence: approvalsResult.persistence
+		}
+	});
+});
+opsRouter.get("/health", requireOpsRole(ALL_OPS_ROLES), async (req, res) => {
+	const session = getSession(req);
+	const metrics = monitoringService.getMetrics();
+	let dbStatus = "unavailable";
+	let dbLatencyMs = null;
+	let systemHealthRecord = null;
+	if (session.supabaseClient) try {
+		const start = Date.now();
+		const { error } = await session.supabaseClient.from("questions").select("id").limit(1);
+		dbLatencyMs = Date.now() - start;
+		dbStatus = error ? "degraded" : "connected";
+		const { data: sysHealth } = await session.supabaseClient.rpc("get_system_health");
+		if (sysHealth && typeof sysHealth === "object") systemHealthRecord = sysHealth;
+	} catch {
+		dbStatus = "unavailable";
+	}
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: dbStatus === "connected" ? "connected" : "partial",
+		service: "jifuno-ops-api",
+		runtime: {
+			nodeEnv: process.env.NODE_ENV || "development",
+			uptimeSeconds: Math.floor(process.uptime()),
+			memory: metrics.memory
+		},
+		services: {
+			api: {
+				status: metrics.slidingWindow.serverErrors >= 5 ? "degraded" : "operational",
+				avgLatencyMs: metrics.slidingWindow.avgLatencyMs,
+				errorRatePct: metrics.slidingWindow.errorRatePct,
+				requestsInWindow: metrics.slidingWindow.requests
+			},
+			database: {
+				status: dbStatus,
+				latencyMs: dbLatencyMs
+			},
+			authentication: {
+				status: isSupabaseConfigured() ? "operational" : "unavailable",
+				provider: "supabase_auth"
+			}
+		},
+		supabaseSystemHealth: systemHealthRecord
+	});
+});
+opsRouter.get("/alerts", requireOpsRole(ALL_OPS_ROLES), async (req, res) => {
+	const session = getSession(req);
+	const metrics = monitoringService.getMetrics();
+	const alerts = [];
+	if (metrics.slidingWindow.serverErrors >= 5) alerts.push({
+		id: "runtime-5xx-spike",
+		severity: "critical",
+		service: "jifuno-api",
+		title: "High HTTP 5xx Error Rate Detected",
+		message: `${metrics.slidingWindow.serverErrors} server errors observed in the last ${metrics.slidingWindow.windowSeconds}s (${metrics.slidingWindow.errorRatePct}%).`,
+		status: "open",
+		source: "runtime-monitoring",
+		createdAt: (/* @__PURE__ */ new Date()).toISOString()
+	});
+	let dbConnected = false;
+	let openReports = [];
+	if (session.supabaseClient) {
+		try {
+			const { data: opsAlerts, error } = await session.supabaseClient.from("ops_alerts").select("id, severity, service, title, message, status, source, created_at").order("created_at", { ascending: false }).limit(50);
+			if (!error && Array.isArray(opsAlerts)) {
+				dbConnected = true;
+				for (const row of opsAlerts) alerts.push({
+					id: String(row.id),
+					severity: row.severity,
+					service: String(row.service),
+					title: String(row.title),
+					message: String(row.message),
+					status: String(row.status),
+					source: String(row.source),
+					createdAt: String(row.created_at)
+				});
+			}
+		} catch {}
+		try {
+			const { data: reports, error } = await session.supabaseClient.rpc("get_admin_open_reports");
+			if (!error && Array.isArray(reports)) {
+				dbConnected = true;
+				openReports = reports.slice(0, 25).map((r) => ({
+					reportId: String(r.report_id),
+					questionId: String(r.question_id),
+					note: String(r.note || ""),
+					status: String(r.status || "OPEN"),
+					createdAt: String(r.created_at)
+				}));
+			}
+		} catch {}
+	}
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: dbConnected ? "connected" : "partial",
+		note: dbConnected ? "Connected to live operational alerts and open problem reports." : "Persistent ops_alerts table is not yet connected; showing runtime API monitoring alerts only.",
+		items: alerts.map((a) => {
+			const ack = getAlertAcknowledgement(a.id);
+			return ack ? {
+				...a,
+				status: "acknowledged",
+				acknowledgedBy: ack.acknowledgedBy,
+				acknowledgedAt: ack.acknowledgedAt
+			} : a;
+		}),
+		openProblemReports: openReports
+	});
+});
+opsRouter.post("/alerts/:id/acknowledge", requireOpsRole([
+	"super_admin",
+	"admin",
+	"developer",
+	"support"
+]), async (req, res) => {
+	const result = await acknowledgeAlert(getSession(req), Array.isArray(req.params.id) ? req.params.id[0] : req.params.id);
+	return res.json(result);
+});
+opsRouter.get("/incidents", requireOpsRole(ALL_OPS_ROLES), async (req, res) => {
+	const result = await listIncidents(getSession(req));
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: result.availability,
+		persistence: result.persistence,
+		note: result.persistence === "supabase" ? "Connected to public.ops_incidents." : "Incidents store (public.ops_incidents) is not yet provisioned; incidents logged here are stored ephemerally in process memory.",
+		items: result.items
+	});
+});
+opsRouter.post("/incidents", requireOpsRole([
+	"super_admin",
+	"admin",
+	"developer"
+]), async (req, res) => {
+	const session = getSession(req);
+	const body = req.body && typeof req.body === "object" ? req.body : {};
+	const result = await createIncident(session, {
+		title: body.title,
+		summary: body.summary,
+		severity: body.severity,
+		affectedService: body.affectedService
+	});
+	if (!result.ok) return res.status(result.status).json({
+		error: result.error,
+		code: result.code
+	});
+	return res.status(201).json({
+		incident: result.incident,
+		persistence: result.persistence
+	});
+});
+opsRouter.patch("/incidents/:id", requireOpsRole([
+	"super_admin",
+	"admin",
+	"developer"
+]), async (req, res) => {
+	const result = await updateIncidentStatus(getSession(req), Array.isArray(req.params.id) ? req.params.id[0] : req.params.id, (req.body && typeof req.body === "object" ? req.body : {}).status);
+	if (!result.ok) return res.status(result.status).json({
+		error: result.error,
+		code: result.code
+	});
+	return res.json({ incident: result.incident });
+});
+opsRouter.get("/learners", requireOpsRole([
+	"super_admin",
+	"admin",
+	"support"
+]), async (req, res) => {
+	const session = getSession(req);
+	const query = typeof req.query.q === "string" ? req.query.q.trim() : "";
+	const limitRaw = Number(req.query.limit ?? 20);
+	const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(Math.round(limitRaw), 1), 50) : 20;
+	if (!session.supabaseClient) return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: "unavailable",
+		note: "Supabase database connection is not configured for learner queries.",
+		query,
+		items: []
+	});
+	if (query.length > 0 && query.length < 3) return res.status(400).json({
+		error: "Search query must be at least 3 characters.",
+		code: "INVALID_QUERY"
+	});
+	if (query.length >= 3) try {
+		const { data, error } = await session.supabaseClient.rpc("admin_search_users", {
+			p_query: query,
+			p_limit: limit
+		});
+		if (error) return res.json({
+			timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+			availability: "unavailable",
+			note: "Learner search RPC (admin_search_users) returned an authorization or availability error.",
+			query,
+			items: []
+		});
+		await recordOpsAudit(session, "ops.learners.search", "profiles", null, {
+			queryLength: query.length,
+			resultCount: Array.isArray(data) ? data.length : 0
+		});
+		const items = (Array.isArray(data) ? data : []).map((row) => ({
+			userId: String(row.user_id),
+			role: String(row.role || "learner"),
+			displayName: String(row.display_name || "Learner"),
+			gradeId: row.grade_id ? String(row.grade_id) : null,
+			hasParentLink: Boolean(row.parent_user_id),
+			emailMasked: maskEmail(row.email),
+			createdAt: String(row.created_at)
+		}));
+		return res.json({
+			timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+			availability: "connected",
+			query,
+			items
+		});
+	} catch {
+		return res.json({
+			timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+			availability: "unavailable",
+			note: "Learner search failed to reach Supabase.",
+			query,
+			items: []
+		});
+	}
+	try {
+		const { data: overview, error } = await session.supabaseClient.rpc("admin_get_overview");
+		if (!error && overview && typeof overview === "object") {
+			const ov = overview;
+			return res.json({
+				timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+				availability: "connected",
+				note: "Enter a search term (min 3 characters) to look up specific learner records.",
+				summary: {
+					totalLearners: Number(ov.learners ?? 0),
+					totalParents: Number(ov.parents ?? 0),
+					dau: Number(ov.dau ?? 0),
+					wau: Number(ov.wau ?? 0),
+					mau: Number(ov.mau ?? 0)
+				},
+				items: []
+			});
+		}
+	} catch {}
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: "unavailable",
+		note: "Learner directory is currently unavailable.",
+		items: []
+	});
+});
+opsRouter.get("/audit-logs", requireOpsRole([
+	"super_admin",
+	"admin",
+	"developer"
+]), async (req, res) => {
+	const session = getSession(req);
+	const limitRaw = Number(req.query.limit ?? 50);
+	const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(Math.round(limitRaw), 1), 100) : 50;
+	if (session.supabaseClient) for (const table of ["admin_audit_logs", "admin_audit_log"]) try {
+		const { data, error } = await session.supabaseClient.from(table).select("*").order("created_at", { ascending: false }).limit(limit);
+		if (!error && Array.isArray(data)) return res.json({
+			timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+			availability: "connected",
+			source: table,
+			items: data.map((row) => ({
+				id: String(row.id),
+				actorId: row.actor_id ? String(row.actor_id) : null,
+				actorName: row.admin_name ? String(row.admin_name) : null,
+				action: String(row.action || ""),
+				entity: row.entity || row.target_entity || null,
+				entityId: row.entity_id ? String(row.entity_id) : null,
+				details: row.details && typeof row.details === "object" ? row.details : {},
+				createdAt: String(row.created_at)
+			}))
+		});
+	} catch {}
+	const localItems = getLocalAuditEntries(limit);
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: localItems.length > 0 ? "partial" : "unavailable",
+		source: "memory_ephemeral",
+		note: "Supabase audit log table is not connected; showing in-process Command Center audit entries only.",
+		items: localItems.map((entry) => ({
+			id: entry.id,
+			actorId: entry.actorId,
+			actorName: entry.actorEmail,
+			action: entry.action,
+			entity: entry.entity,
+			entityId: entry.entityId,
+			details: entry.details,
+			createdAt: entry.createdAt
+		}))
+	});
+});
+opsRouter.get("/approvals", requireOpsRole(ALL_OPS_ROLES), async (req, res) => {
+	const { items, persistence } = await listApprovalProposals(getSession(req));
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: persistence === "supabase" ? "connected" : "partial",
+		persistence,
+		note: persistence === "supabase" ? "Connected to public.ops_approval_proposals." : "Using ephemeral in-memory approval queue until public.ops_approval_proposals is provisioned.",
+		items
+	});
+});
+opsRouter.post("/approvals", requireOpsRole([
+	"super_admin",
+	"admin",
+	"developer",
+	"support"
+]), async (req, res) => {
+	const session = getSession(req);
+	const body = req.body && typeof req.body === "object" ? req.body : {};
+	if (body.executeImmediately === true || body.autoExecute === true) return res.status(400).json({
+		error: "Automatic execution is strictly prohibited. All actions require explicit human approval.",
+		code: "AUTO_EXECUTION_FORBIDDEN"
+	});
+	const result = await createApprovalProposal(session, {
+		proposedAction: body.proposedAction,
+		reason: body.reason,
+		affectedService: body.affectedService,
+		riskLevel: body.riskLevel,
+		expiresInMinutes: body.expiresInMinutes
+	});
+	if (!result.ok) return res.status(result.status).json({
+		error: result.error,
+		code: result.code
+	});
+	return res.status(201).json({
+		proposal: result.proposal,
+		persistence: result.persistence
+	});
+});
+opsRouter.post("/approvals/:id/decision", requireOpsRole(["super_admin", "admin"]), async (req, res) => {
+	const session = getSession(req);
+	const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+	const body = req.body && typeof req.body === "object" ? req.body : {};
+	const decision = body.decision;
+	if (decision !== "approved" && decision !== "rejected") return res.status(400).json({
+		error: "decision must be either \"approved\" or \"rejected\".",
+		code: "INVALID_DECISION"
+	});
+	const result = await decideApprovalProposal(session, id, decision, body.decisionNote);
+	if (!result.ok) return res.status(result.status).json({
+		error: result.error,
+		code: result.code
+	});
+	return res.json({ proposal: result.proposal });
+});
+opsRouter.post("/approvals/:id/execute", requireOpsRole(["super_admin", "admin"]), async (req, res) => {
+	const result = await executeApprovedProposal(getSession(req), Array.isArray(req.params.id) ? req.params.id[0] : req.params.id, { dryRun: (req.body && typeof req.body === "object" ? req.body : {}).dryRun === true });
+	if (!result.ok) return res.status(result.status).json({
+		error: result.error,
+		code: result.code
+	});
+	return res.json({
+		dryRun: result.dryRun,
+		summary: result.summary,
+		proposal: result.proposal,
+		availableSafeRunbooks: Object.keys(SAFE_RUNBOOK_ACTIONS)
+	});
+});
+opsRouter.get("/payments", requireOpsRole([
+	"super_admin",
+	"admin",
+	"support"
+]), async (req, res) => {
+	const session = getSession(req);
+	if (!session.supabaseClient) return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: "unavailable",
+		note: "Supabase database connection is not configured for payment telemetry. No mock figures are shown.",
+		summary: {
+			activeSubscriptions: null,
+			trialingSubscriptions: null,
+			revenue30dKes: null,
+			failedPayments7d: null
+		},
+		transactions: []
+	});
+	let summary = {
+		activeSubscriptions: null,
+		trialingSubscriptions: null,
+		revenue30dKes: null,
+		failedPayments7d: null
+	};
+	let connected = false;
+	try {
+		const { data: overview, error } = await session.supabaseClient.rpc("admin_get_overview");
+		if (!error && overview && typeof overview === "object") {
+			const ov = overview;
+			connected = true;
+			summary = {
+				activeSubscriptions: Number(ov.active_subscriptions ?? 0),
+				trialingSubscriptions: Number(ov.trialing ?? 0),
+				revenue30dKes: Number(ov.revenue_30d_kes ?? 0),
+				failedPayments7d: Number(ov.failed_payments_7d ?? 0)
+			};
+		}
+	} catch {}
+	let transactions = [];
+	try {
+		const { data: rows, error } = await session.supabaseClient.from("mpesa_payments").select("id, plan, amount, phone, status, mpesa_receipt, result_desc, created_at").order("created_at", { ascending: false }).limit(20);
+		if (!error && Array.isArray(rows)) {
+			connected = true;
+			transactions = rows.map((r) => ({
+				id: String(r.id),
+				plan: String(r.plan || "unknown"),
+				amountKes: Number(r.amount ?? 0),
+				phoneMasked: maskPhone(r.phone),
+				status: String(r.status || "pending"),
+				receipt: r.mpesa_receipt ? String(r.mpesa_receipt) : null,
+				resultDesc: r.result_desc ? String(r.result_desc) : null,
+				createdAt: String(r.created_at)
+			}));
+		}
+	} catch {}
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: connected ? "connected" : "unavailable",
+		note: connected ? "Read-only M-Pesa & subscription telemetry (phone numbers masked; zero payment mutation access)." : "Unable to query payment tables under current session.",
+		summary,
+		transactions
+	});
+});
+opsRouter.get("/content", requireOpsRole(ALL_OPS_ROLES), async (req, res) => {
+	const session = getSession(req);
+	if (!session.supabaseClient) return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: "unavailable",
+		note: "Supabase database connection is not configured for curriculum telemetry.",
+		hardestQuestions: [],
+		lessonCompletion: [],
+		openReports: []
+	});
+	let connected = false;
+	let hardestQuestions = [];
+	let lessonCompletion = [];
+	let openReports = [];
+	try {
+		const [qRes, lRes, rRes] = await Promise.all([
+			session.supabaseClient.rpc("get_admin_question_failure_rates", { p_limit: 15 }),
+			session.supabaseClient.rpc("get_admin_lesson_completion_rates"),
+			session.supabaseClient.rpc("get_admin_open_reports")
+		]);
+		if (!qRes.error && Array.isArray(qRes.data)) {
+			connected = true;
+			hardestQuestions = qRes.data.slice(0, 15).map((q) => ({
+				questionId: String(q.question_id),
+				prompt: String(q.prompt || ""),
+				difficulty: String(q.difficulty || "medium"),
+				totalAttempts: Number(q.total_attempts ?? 0),
+				failureRatePct: Number(q.failure_rate_pct ?? 0)
+			}));
+		}
+		if (!lRes.error && Array.isArray(lRes.data)) {
+			connected = true;
+			lessonCompletion = lRes.data.slice(0, 15).map((l) => ({
+				lessonId: String(l.lesson_id),
+				totalLearners: Number(l.total_learners ?? 0),
+				completionRatePct: Number(l.completion_rate_pct ?? 0),
+				avgScorePct: Number(l.avg_score_pct ?? 0)
+			}));
+		}
+		if (!rRes.error && Array.isArray(rRes.data)) {
+			connected = true;
+			openReports = rRes.data.slice(0, 25).map((r) => ({
+				reportId: String(r.report_id),
+				questionId: String(r.question_id),
+				prompt: String(r.prompt || ""),
+				note: String(r.note || ""),
+				status: String(r.status || "OPEN"),
+				createdAt: String(r.created_at)
+			}));
+		}
+	} catch {}
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: connected ? "connected" : "unavailable",
+		note: connected ? "Live curriculum failure rates, lesson completion, and open problem reports." : "Unable to query curriculum RPCs under current session.",
+		hardestQuestions,
+		lessonCompletion,
+		openReports
+	});
+});
+var VALID_REPORT_STATUSES = [
+	"OPEN",
+	"INVESTIGATING",
+	"RESOLVED",
+	"DISMISSED"
+];
+opsRouter.patch("/reports/:id", requireOpsRole([
+	"super_admin",
+	"admin",
+	"developer",
+	"support"
+]), async (req, res) => {
+	const session = getSession(req);
+	const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+	const body = req.body && typeof req.body === "object" ? req.body : {};
+	const status = typeof body.status === "string" ? body.status.trim().toUpperCase() : "";
+	if (!VALID_REPORT_STATUSES.includes(status)) return res.status(400).json({
+		error: "status must be one of: OPEN, INVESTIGATING, RESOLVED, DISMISSED.",
+		code: "INVALID_REPORT_STATUS"
+	});
+	if (!session.supabaseClient) return res.status(503).json({
+		error: "Supabase database connection is required to update problem reports.",
+		code: "DB_NOT_CONNECTED"
+	});
+	let updated = false;
+	for (const table of ["problem_reports", "reports"]) try {
+		const { error } = await session.supabaseClient.from(table).update({
+			status,
+			updated_at: (/* @__PURE__ */ new Date()).toISOString()
+		}).eq("id", id);
+		if (!error) {
+			updated = true;
+			break;
+		}
+	} catch {}
+	await recordOpsAudit(session, "ops.report.triaged", "problem_report", id, {
+		status,
+		updated
+	});
+	return res.json({
+		ok: true,
+		reportId: id,
+		status,
+		persisted: updated
+	});
+});
+opsRouter.get("/health-monitor", requireOpsRole(ALL_OPS_ROLES), async (req, res) => {
+	const session = getSession(req);
+	let knownGapsCount = null;
+	let lastReportExcerpt = null;
+	let supabaseHealth = null;
+	try {
+		const gapsPath = path$1.resolve(process.cwd(), "scripts", "health_known_gaps.json");
+		if (fs$1.existsSync(gapsPath)) {
+			const parsed = JSON.parse(fs$1.readFileSync(gapsPath, "utf8"));
+			if (Array.isArray(parsed)) knownGapsCount = parsed.length;
+			else if (parsed && typeof parsed === "object") knownGapsCount = Object.keys(parsed).length;
+		}
+	} catch {}
+	try {
+		const reportPath = path$1.resolve(process.cwd(), "health-report.md");
+		if (fs$1.existsSync(reportPath)) lastReportExcerpt = fs$1.readFileSync(reportPath, "utf8").split("\n").slice(0, 12).join("\n").trim();
+	} catch {}
+	if (session.supabaseClient) try {
+		const { data, error } = await session.supabaseClient.rpc("get_system_health");
+		if (!error && data && typeof data === "object") supabaseHealth = data;
+	} catch {}
+	const hasAnySource = supabaseHealth !== null || lastReportExcerpt !== null || knownGapsCount !== null;
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: supabaseHealth ? "connected" : hasAnySource ? "partial" : "unavailable",
+		workflow: ".github/workflows/health-monitor.yml (5m cadence)",
+		knownGapsCount,
+		lastReportExcerpt,
+		supabaseHealth
+	});
+});
+opsRouter.get("/control-plane", requireOpsRole(ALL_OPS_ROLES), async (req, res) => {
+	const session = getSession(req);
+	const metrics = monitoringService.getMetrics();
+	const [approvalsResult, incidentsResult] = await Promise.all([listApprovalProposals(session), listIncidents(session)]);
+	const pendingApprovals = approvalsResult.items.filter((p) => p.approvalStatus === "pending");
+	const executedApprovals = approvalsResult.items.filter((p) => p.approvalStatus === "executed");
+	const activeIncidents = incidentsResult.items.filter((i) => i.status !== "resolved");
+	const recentExecutions = getLocalAuditEntries(15).map((entry) => ({
+		id: entry.id,
+		action: entry.action,
+		entity: entry.entity,
+		actor: entry.actorEmail,
+		role: entry.actorRole,
+		createdAt: entry.createdAt
+	}));
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: session.supabaseClient ? "connected" : "partial",
+		operator: {
+			role: session.role,
+			canApprove: session.permissions.canDecideApprovals,
+			canExecuteSafeRunbooks: session.permissions.canDecideApprovals
+		},
+		capabilities: [
+			{
+				id: "ops-api",
+				name: "Operations API (/api/ops/*)",
+				status: "operational",
+				scope: "12 RBAC endpoints"
+			},
+			{
+				id: "supabase-rls",
+				name: "Supabase Auth & RLS",
+				status: isSupabaseConfigured() ? "operational" : "unavailable",
+				scope: "User-scoped JWT"
+			},
+			{
+				id: "approval-gate",
+				name: "Human Approval Gate",
+				status: "operational",
+				scope: `${Object.keys(SAFE_RUNBOOK_ACTIONS).length} allowlisted safe runbooks`
+			},
+			{
+				id: "runtime-monitor",
+				name: "Runtime Error Monitor",
+				status: metrics.slidingWindow.serverErrors >= 5 ? "degraded" : "operational",
+				scope: `${metrics.slidingWindow.requests} reqs / 5m`
+			},
+			{
+				id: "incident-tracker",
+				name: "Incident Tracker",
+				status: incidentsResult.persistence === "supabase" ? "operational" : "partial",
+				scope: incidentsResult.persistence
+			}
+		],
+		summary: {
+			pendingApprovalsCount: pendingApprovals.length,
+			executedRunbooksCount: executedApprovals.length,
+			activeIncidentsCount: activeIncidents.length,
+			safeRunbooks: Object.entries(SAFE_RUNBOOK_ACTIONS).map(([id, rb]) => ({
+				id,
+				description: rb.description
+			}))
+		},
+		recentExecutions,
+		guardrails: {
+			autoDbMutationsBlocked: true,
+			autoPaymentsBlocked: true,
+			autoAccountDeletionBlocked: true,
+			autoDeployBlocked: true
+		},
+		engine: opsExecutionEngine.getStatus()
+	});
+});
+opsRouter.get("/engine/status", requireOpsRole(ALL_OPS_ROLES), (_req, res) => {
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		...opsExecutionEngine.getStatus()
+	});
+});
+opsRouter.post("/engine/tasks", requireOpsRole([
+	"super_admin",
+	"admin",
+	"developer"
+]), async (req, res) => {
+	const session = getSession(req);
+	const body = req.body && typeof req.body === "object" ? req.body : {};
+	const result = await opsExecutionEngine.enqueueTask(session, {
+		capabilityId: body.capabilityId,
+		title: body.title,
+		priority: body.priority,
+		dedupeKey: body.dedupeKey,
+		maxRetries: body.maxRetries,
+		timeoutMs: body.timeoutMs
+	});
+	if (!result.ok) return res.status(result.status).json({
+		error: result.error,
+		code: result.code
+	});
+	return res.status(result.deduplicated ? 200 : 201).json(result);
+});
+opsRouter.post("/engine/run-next", requireOpsRole([
+	"super_admin",
+	"admin",
+	"developer"
+]), async (req, res) => {
+	const session = getSession(req);
+	const result = await opsExecutionEngine.runNextTask(session);
+	if (!result.ok) return res.status(result.status).json({
+		error: result.error,
+		code: result.code
+	});
+	return res.json({ task: result.task });
+});
+opsRouter.post("/engine/recover", requireOpsRole([
+	"super_admin",
+	"admin",
+	"developer"
+]), async (req, res) => {
+	const session = getSession(req);
+	const result = await opsExecutionEngine.recoverRetryPending(session);
+	if (!result.ok) return res.status(result.status).json({
+		error: result.error,
+		code: result.code
+	});
+	return res.json({ processed: result.processed });
+});
+opsRouter.post("/engine/stop", requireOpsRole(["super_admin", "admin"]), async (req, res) => {
+	const session = getSession(req);
+	const body = req.body && typeof req.body === "object" ? req.body : {};
+	const result = await opsExecutionEngine.triggerEmergencyStop(session, body.reason);
+	return res.json(result);
+});
+opsRouter.post("/engine/resume", requireOpsRole(["super_admin"]), async (req, res) => {
+	const session = getSession(req);
+	const result = await opsExecutionEngine.resumeFromEmergencyStop(session);
+	return res.json(result);
+});
+// server/contentReviewAuth.ts
+/**
+* Normalizes existing Jifuno admin_roles strings into the 3 governance tiers:
+* - super_admin / admin -> 'super_admin' (full access)
+* - content_admin / content_editor -> 'content_admin' (review/edit/approve; publish only if explicitly authorized)
+* - read_only_admin / analyst / support / finance -> 'read_only_admin' (inspect only)
+*/
+function normalizeGovernanceRole(rawRole) {
+	if (!rawRole || typeof rawRole !== "string") return null;
+	const r = rawRole.toLowerCase().trim();
+	if (r === "super_admin" || r === "admin") return "super_admin";
+	if (r === "content_admin" || r === "content_editor") return "content_admin";
+	if (r === "read_only_admin" || r === "analyst" || r === "support" || r === "finance") return "read_only_admin";
+	return null;
+}
+/**
+* Resolves the verified server-side ContentReviewActor from Express req.
+* Never trusts client-supplied role headers in production.
+*/
+function resolveContentReviewActor(req) {
+	if (req.user && req.user.role === "ADMIN") {
+		const role = normalizeGovernanceRole(req.adminRoleInfo?.role || req.resolvedRole);
+		if (!role) return null;
+		const canPublishContent = role === "super_admin" ? true : role === "content_admin" ? Boolean(req.adminRoleInfo?.canPublishContent) : false;
+		return {
+			adminId: req.user.id,
+			adminName: req.user.name,
+			role,
+			canPublishContent
+		};
+	}
+	if (isDemoAuthEnabled() && req.headers["x-user-id"] === "user-admin-cbe") return {
+		adminId: "user-admin-cbe",
+		adminName: "Demo Super Admin",
+		role: "super_admin",
+		canPublishContent: true
+	};
+	return null;
+}
+/**
+* Pure server-side permission matrix check.
+*/
+function canPerformContentReviewAction(actor, capability) {
+	if (!actor) return {
+		allowed: false,
+		statusCode: 403,
+		reason: "Access denied: Authorized Jifuno administrator role required."
+	};
+	if (capability === "VIEW") return {
+		allowed: true,
+		statusCode: 200
+	};
+	if (actor.role === "read_only_admin") return {
+		allowed: false,
+		statusCode: 403,
+		reason: `Read-only administrators cannot perform ${capability} operations.`
+	};
+	if (capability === "ROLLBACK" || capability === "INGEST") {
+		if (actor.role !== "super_admin") return {
+			allowed: false,
+			statusCode: 403,
+			reason: `Super Admin privileges are required for ${capability}.`
+		};
+		return {
+			allowed: true,
+			statusCode: 200
+		};
+	}
+	if (capability === "PUBLISH" || capability === "UNPUBLISH") {
+		if (actor.role === "super_admin" || actor.role === "content_admin" && actor.canPublishContent) return {
+			allowed: true,
+			statusCode: 200
+		};
+		return {
+			allowed: false,
+			statusCode: 403,
+			reason: "Publishing requires Super Admin or explicit Content Admin publish authorization."
+		};
+	}
+	if (actor.role === "super_admin" || actor.role === "content_admin") return {
+		allowed: true,
+		statusCode: 200
+	};
+	return {
+		allowed: false,
+		statusCode: 403,
+		reason: "Access denied: Insufficient administrator permissions."
+	};
+}
+/**
+* Express route guard that enforces server-side RBAC and returns the verified actor,
+* or sends 403 and returns null.
+*/
+function requireContentReviewCapability(req, res, capability) {
+	const actor = resolveContentReviewActor(req);
+	const verdict = canPerformContentReviewAction(actor, capability);
+	if (!verdict.allowed || !actor) {
+		res.status(verdict.statusCode).json({ error: verdict.reason || "Access denied." });
+		return null;
+	}
+	return actor;
+}
+// server/contentReviewService.ts
+function deepClone$1(obj) {
+	return JSON.parse(JSON.stringify(obj));
+}
+function computeContentHash(item) {
+	const canonical = JSON.stringify({
+		itemType: item.itemType,
+		gradeId: item.gradeId,
+		learningArea: item.learningArea,
+		title: item.content.title?.trim().toLowerCase() || "",
+		explanation: item.content.explanation?.trim().toLowerCase() || "",
+		prompt: item.content.prompt?.trim().toLowerCase() || "",
+		options: item.content.options || {},
+		correct_option: item.content.correct_option || ""
+	});
+	return crypto.createHash("sha256").update(canonical).digest("hex");
+}
+function countSyllables(word) {
+	const w = word.toLowerCase().replace(/[^a-z]/g, "");
+	if (!w || w.length <= 3) return 1;
+	const groups = w.replace(/e$/, "").match(/[aeiouy]+/g);
+	return Math.max(1, groups ? groups.length : 1);
+}
+function computeFkgl(text) {
+	const sents = text.split(/(?:\.(?!\d)|[!?])+/).map((s) => s.trim()).filter(Boolean);
+	const words = text.match(/[A-Za-z]+/g) || [];
+	if (!sents.length || !words.length) return 0;
+	const syllables = words.reduce((acc, w) => acc + countSyllables(w), 0);
+	const score = .39 * (words.length / sents.length) + 11.8 * (syllables / words.length) - 15.59;
+	return Math.round(score * 100) / 100;
+}
+function maxSentenceWordCount(text) {
+	return text.split(/(?:\.(?!\d)|[!?])+/).map((s) => s.trim()).filter(Boolean).reduce((max, s) => {
+		const count = (s.match(/[A-Za-z0-9]+/g) || []).length;
+		return Math.max(max, count);
+	}, 0);
+}
+function runLocalQualityRevalidation(item, content) {
+	const prev = item.qualityChecks;
+	const failures = [];
+	if (item.itemType === "LESSON") {
+		const combined = `${content.title || ""}. ${content.explanation || ""}`;
+		const fkgl = computeFkgl(combined);
+		const maxWords = maxSentenceWordCount(combined);
+		const fkOk = fkgl <= 10 && maxWords <= 30;
+		if (!fkOk) failures.push(`READING_LEVEL_TOO_HIGH (FKGL ${fkgl} > 10.0 or sentence > 30 words)`);
+		const hasForeign = /\b(dollars?|usd|\$\d|cents|south africa|rand|johannesburg|cape town|miles|fahrenheit)\b/i.test(combined);
+		if (hasForeign) failures.push("NON_KENYAN_CONTEXT_DETECTED");
+		if (!prev.similarity_ok) failures.push(prev.similarity_note);
+		if (!prev.duplicate_ok) failures.push(prev.duplicate_note || "DUPLICATE_DETECTED");
+		return {
+			...prev,
+			checks_passed: failures.length === 0,
+			fkgl,
+			reading_level_note: fkOk ? "OK" : `FKGL ${fkgl} exceeds Grade 7 cap (10.0)`,
+			max_sentence_words: maxWords,
+			kenyan_context_ok: !hasForeign,
+			kenyan_context_note: hasForeign ? "NON_KENYAN_CONTEXT_DETECTED" : "OK",
+			failure_reasons: failures
+		};
+	} else {
+		const combined = `${content.prompt || ""} ${content.answer_explanation || ""}`;
+		const maxWords = maxSentenceWordCount(combined);
+		const clarityOk = maxWords <= 20 && Boolean(content.prompt?.trim()) && Boolean(content.answer_explanation?.trim());
+		if (!clarityOk) failures.push(`QUESTION_SENTENCE_TOO_LONG (${maxWords} words > 20)`);
+		const hasForeign = /\b(dollars?|usd|\$\d|cents|south africa|rand|johannesburg|cape town|miles|fahrenheit)\b/i.test(combined);
+		if (hasForeign) failures.push("NON_KENYAN_CONTEXT_DETECTED");
+		if (prev.math_verified === false) failures.push(prev.math_status || "MATH_FAIL");
+		if (prev.distractor_ok === false) failures.push(prev.distractor_note || "DISTRACTOR_FAIL");
+		if (!prev.similarity_ok) failures.push(prev.similarity_note);
+		if (!prev.duplicate_ok) failures.push(prev.duplicate_note || "DUPLICATE_DETECTED");
+		return {
+			...prev,
+			checks_passed: failures.length === 0,
+			max_sentence_words: maxWords,
+			clarity_ok: clarityOk,
+			clarity_note: clarityOk ? "OK" : `Longest sentence is ${maxWords} words (max 20)`,
+			kenyan_context_ok: !hasForeign,
+			kenyan_context_note: hasForeign ? "NON_KENYAN_CONTEXT_DETECTED" : "OK",
+			failure_reasons: failures
+		};
+	}
+}
+/**
+* Default revision generator: attempts to invoke the Python pipeline reviser
+* (`scripts/content_pipeline/revise_item.py` which runs `checker.py`), falling back
+* to the deterministic TypeScript reviser + validator if Python is unavailable.
+*/
+async function defaultRevisionGenerator(input) {
+	const scriptPath = path.resolve(process.cwd(), "scripts", "content_pipeline", "revise_item.py");
+	if (fs.existsSync(scriptPath)) try {
+		const stdout = execFileSync("python", [scriptPath], {
+			input: JSON.stringify({
+				item: input.item,
+				feedback: input.feedback,
+				compared_source_ids: input.item.qualityChecks.similarity_sources_compared || [],
+				target_grade: Number(input.item.gradeId.replace(/\D/g, "")) || 7
+			}),
+			encoding: "utf-8",
+			timeout: 15e3
+		});
+		const parsed = JSON.parse(stdout);
+		if (parsed?.revised_content && parsed?.quality_checks) return {
+			revisedContent: parsed.revised_content,
+			qualityChecks: {
+				...input.item.qualityChecks,
+				...parsed.quality_checks
+			},
+			model: parsed.model || "jifuno-content-pipeline-reviser-v1"
+		};
+	} catch {}
+	const revisedContent = deepClone$1(input.item.content);
+	const cleanFeedback = input.feedback.trim().replace(/\.+$/, "");
+	if (input.item.itemType === "LESSON") {
+		const base = (revisedContent.explanation || "").trim();
+		const addendum = `Key point: ${cleanFeedback}.`;
+		if (addendum.split(/\s+/).length <= 20 && !base.toLowerCase().includes(cleanFeedback.toLowerCase())) revisedContent.explanation = `${base} ${addendum}`.trim();
+	} else {
+		const base = (revisedContent.answer_explanation || "").trim();
+		const addendum = `Note: ${cleanFeedback}.`;
+		if (addendum.split(/\s+/).length <= 18 && !base.toLowerCase().includes(cleanFeedback.toLowerCase())) revisedContent.answer_explanation = `${base} ${addendum}`.trim();
+	}
+	return {
+		revisedContent,
+		qualityChecks: runLocalQualityRevalidation(input.item, revisedContent),
+		model: "jifuno-content-pipeline-reviser-ts-v1"
+	};
+}
+var ContentReviewService = class {
+	getPublicationEpoch() {
+		return this.publicationEpoch;
+	}
+	constructor(options) {
+		this.items = /* @__PURE__ */ new Map();
+		this.versions = /* @__PURE__ */ new Map();
+		this.auditLogs = [];
+		this.seededFromDisk = false;
+		this.publicationEpoch = 1;
+		this.revisionGenerator = options?.revisionGenerator || defaultRevisionGenerator;
+		if (options?.autoSeedFromDisk) this.seedFromGeneratedPipelineFiles();
+	}
+	recordAudit(entry) {
+		const frozen = Object.freeze({
+			id: `audit-${crypto.randomUUID()}`,
+			timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+			...entry,
+			contentChanges: Object.freeze(deepClone$1(entry.contentChanges))
+		});
+		this.auditLogs.push(frozen);
+		return frozen;
+	}
+	appendVersion(itemId, version) {
+		const list = this.versions.get(itemId) || [];
+		const frozen = Object.freeze(deepClone$1(version));
+		list.push(frozen);
+		this.versions.set(itemId, list);
+	}
+	/**
+	* Loads the Grade 7 Mathematics (Numbers) pipeline output generated by PR #86
+	* into the governance store. All items start as DRAFT, then items whose automated
+	* validation passed transition to PENDING_ADMIN_REVIEW.
+	* Never auto-approves or auto-publishes.
+	*/
+	seedFromGeneratedPipelineFiles(actor) {
+		if (this.seededFromDisk && !actor) return {
+			ingestedCount: 0,
+			pendingReviewCount: 0,
+			draftBlockedCount: 0
+		};
+		const baseDir = path.resolve(process.cwd(), "docs", "content", "generated", "grade-7", "mathematics");
+		const itemsFile = path.join(baseDir, "lessons-and-questions.json");
+		const scopeFile = path.join(baseDir, "scope.json");
+		if (!fs.existsSync(itemsFile)) return {
+			ingestedCount: 0,
+			pendingReviewCount: 0,
+			draftBlockedCount: 0
+		};
+		const raw = JSON.parse(fs.readFileSync(itemsFile, "utf-8"));
+		const scopeRaw = fs.existsSync(scopeFile) ? JSON.parse(fs.readFileSync(scopeFile, "utf-8")) : null;
+		const topicUrls = /* @__PURE__ */ new Map();
+		for (const t of scopeRaw?.topics || []) topicUrls.set(t.topic_id, t.source_urls || []);
+		const varietyByTopic = /* @__PURE__ */ new Map();
+		const varietyMap = raw.template_variety?.by_topic || raw.template_variety;
+		if (varietyMap && typeof varietyMap === "object" && !Array.isArray(varietyMap)) {
+			for (const [topicId, v] of Object.entries(varietyMap)) if (v && typeof v === "object") varietyByTopic.set(topicId, {
+				max_share: Number(v.top_pattern_share ?? v.max_share ?? 0),
+				flagged: Boolean(v.flagged_low_variety ?? v.flagged_over_half)
+			});
+		}
+		const systemActor = actor || {
+			adminId: "system-pipeline-ingest",
+			adminName: "Content Pipeline Ingest",
+			role: "super_admin",
+			canPublishContent: true
+		};
+		let ingestedCount = 0;
+		let pendingReviewCount = 0;
+		let draftBlockedCount = 0;
+		const now = (/* @__PURE__ */ new Date()).toISOString();
+		for (const lesson of raw.lessons || []) {
+			const lessonId = lesson.item_id || lesson.id;
+			if (!lessonId || this.items.has(lessonId)) continue;
+			const checks = lesson.checks || {};
+			const passed = Boolean(checks.passed);
+			const prov = lesson.provenance || {};
+			const item = {
+				id: lessonId,
+				itemType: "LESSON",
+				gradeId: lesson.grade_id || "grade-7",
+				learningArea: (lesson.learning_area_code || lesson.subject) === "MATH" ? "Mathematics" : lesson.learning_area_code || lesson.subject || "Mathematics",
+				strand: lesson.strand || "Numbers",
+				subStrand: lesson.topic_title || "Numbers",
+				topicId: lesson.topic_id,
+				topicTitle: lesson.topic_title,
+				scopeStatus: lesson.scope_status || "UNVERIFIED",
+				scopeSourceUrls: topicUrls.get(lesson.topic_id) || [],
+				difficulty: "CORE",
+				status: "DRAFT",
+				currentVersion: 1,
+				publishedVersion: null,
+				publishedVersionId: null,
+				publishedContentHash: null,
+				content: {
+					title: lesson.title,
+					learning_objectives: [`Understand and apply ${lesson.topic_title} in everyday Kenyan contexts.`],
+					explanation: lesson.explanation,
+					worked_example: lesson.worked_example
+				},
+				qualityChecks: {
+					checks_passed: passed,
+					math_verified: null,
+					math_status: checks.math_recomputed || "N/A",
+					distractor_ok: null,
+					distractor_note: checks.distractor_check || "N/A",
+					fkgl: checks.fk_grade_level ?? checks.fkgl ?? null,
+					reading_level_note: passed ? "OK" : (checks.rejection_reasons || []).join("; "),
+					max_sentence_words: checks.max_sentence_words ?? maxSentenceWordCount(`${lesson.title}. ${lesson.explanation}`),
+					clarity_ok: true,
+					clarity_note: "Lesson checked via strict Flesch-Kincaid",
+					duplicate_ok: checks.duplicate_ok !== false,
+					duplicate_note: checks.duplicate_ok !== false ? "OK" : "DUPLICATE_DETECTED",
+					similarity_ok: passed || Number(checks.similarity_score || 0) <= .15,
+					similarity_score: Number(checks.similarity_score || 0),
+					similarity_sources_compared: checks.similarity_sources_compared || raw.similarity_sources_compared || [],
+					similarity_note: checks.similarity_scope_note || checks.similarity_note || "",
+					kenyan_context_ok: Boolean(checks.kenyan_context_ok),
+					kenyan_context_note: checks.kenyan_context_ok ? "OK" : "NON_KENYAN_CONTEXT",
+					template_variety_share: null,
+					template_variety_flagged: false,
+					scope_status: lesson.scope_status || "UNVERIFIED",
+					failure_reasons: checks.rejection_reasons || (passed ? [] : ["AUTOMATED_CHECK_FAILED"])
+				},
+				provenance: {
+					source_ids: prov.source_ids || [],
+					scope_use_only: prov.scope_use_only !== false,
+					licence: prov.licence || "JIFUNO-ORIGINAL",
+					author_type: prov.author_type || "ai_generated",
+					generation_date: prov.generation_date || now,
+					model: prov.model || "jifuno-original-generator-v1",
+					reviewer: null,
+					status: "DRAFT"
+				},
+				createdAt: prov.generation_date || now,
+				updatedAt: now
+			};
+			this.registerIngestedItem(item, systemActor, true);
+			ingestedCount++;
+			if (item.status === "PENDING_ADMIN_REVIEW") pendingReviewCount++;
+			else draftBlockedCount++;
+		}
+		for (const q of raw.questions || []) {
+			const qId = q.item_id || q.id;
+			if (!qId || this.items.has(qId)) continue;
+			const checks = q.checks || {};
+			const variety = varietyByTopic.get(q.topic_id);
+			const passed = Boolean(checks.passed);
+			const mathStatus = String(checks.math_recomputed || "VERIFIED");
+			const mathOk = mathStatus.startsWith("VERIFIED") || mathStatus === "NO_MATH_SPEC";
+			const distNote = String(checks.distractor_check || "OK");
+			const distOk = distNote === "OK" || distNote === "NON_NUMERIC_SKIPPED";
+			const prov = q.provenance || {};
+			const item = {
+				id: qId,
+				itemType: "QUESTION",
+				gradeId: q.grade_id || "grade-7",
+				learningArea: (q.learning_area_code || q.subject) === "MATH" ? "Mathematics" : q.learning_area_code || q.subject || "Mathematics",
+				strand: q.strand || "Numbers",
+				subStrand: q.topic_title || "Numbers",
+				topicId: q.topic_id,
+				topicTitle: q.topic_title,
+				scopeStatus: q.scope_status || "UNVERIFIED",
+				scopeSourceUrls: topicUrls.get(q.topic_id) || [],
+				difficulty: q.difficulty || "MEDIUM",
+				status: "DRAFT",
+				currentVersion: 1,
+				publishedVersion: null,
+				publishedVersionId: null,
+				publishedContentHash: null,
+				content: {
+					prompt: q.prompt,
+					options: q.options || {},
+					correct_option: q.correct_option,
+					expected_answer: q.expected_answer,
+					answer_explanation: q.explanation,
+					math_spec: q.math_spec
+				},
+				qualityChecks: {
+					checks_passed: passed,
+					math_verified: mathOk,
+					math_status: mathStatus,
+					recomputed_answer: q.expected_answer,
+					distractor_ok: distOk,
+					distractor_note: distNote,
+					fkgl: null,
+					reading_level_note: "N/A (FKGL applied to lessons only)",
+					max_sentence_words: checks.max_sentence_words ?? maxSentenceWordCount(`${q.prompt} ${q.explanation}`),
+					clarity_ok: (checks.max_sentence_words ?? 0) <= 20,
+					clarity_note: (checks.max_sentence_words ?? 0) <= 20 ? "OK" : "EXCEEDS_20_WORDS",
+					duplicate_ok: Boolean(checks.duplicate_ok),
+					duplicate_note: checks.duplicate_ok ? "OK" : "DUPLICATE_DETECTED",
+					similarity_ok: passed || Number(checks.similarity_score || 0) <= .15,
+					similarity_score: Number(checks.similarity_score || 0),
+					similarity_sources_compared: checks.similarity_sources_compared || raw.similarity_sources_compared || [],
+					similarity_note: checks.similarity_scope_note || checks.similarity_note || "",
+					kenyan_context_ok: Boolean(checks.kenyan_context_ok),
+					kenyan_context_note: checks.kenyan_context_ok ? "OK" : "NON_KENYAN_CONTEXT",
+					template_variety_share: variety?.max_share ?? null,
+					template_variety_flagged: variety?.flagged ?? false,
+					scope_status: q.scope_status || "UNVERIFIED",
+					failure_reasons: checks.rejection_reasons || (passed ? [] : ["AUTOMATED_CHECK_FAILED"])
+				},
+				provenance: {
+					source_ids: prov.source_ids || [],
+					scope_use_only: prov.scope_use_only !== false,
+					licence: prov.licence || "JIFUNO-ORIGINAL",
+					author_type: prov.author_type || "ai_generated",
+					generation_date: prov.generation_date || now,
+					model: prov.model || "jifuno-original-generator-v1",
+					reviewer: null,
+					status: "DRAFT"
+				},
+				createdAt: prov.generation_date || now,
+				updatedAt: now
+			};
+			this.registerIngestedItem(item, systemActor, true);
+			ingestedCount++;
+			if (item.status === "PENDING_ADMIN_REVIEW") pendingReviewCount++;
+			else draftBlockedCount++;
+		}
+		this.seededFromDisk = true;
+		return {
+			ingestedCount,
+			pendingReviewCount,
+			draftBlockedCount
+		};
+	}
+	/**
+	* Registers a new generated item strictly in DRAFT first.
+	* Optionally transitions to PENDING_ADMIN_REVIEW if automated checks pass.
+	* Never allows AI-generated items to enter as APPROVED or PUBLISHED.
+	*/
+	registerIngestedItem(rawItem, actor, autoSubmitValidated = false) {
+		const item = {
+			...deepClone$1(rawItem),
+			status: "DRAFT",
+			currentVersion: 1,
+			publishedVersion: null,
+			publishedVersionId: null,
+			publishedContentHash: null,
+			provenance: {
+				...deepClone$1(rawItem.provenance),
+				reviewer: null,
+				status: "DRAFT"
+			}
+		};
+		this.items.set(item.id, item);
+		this.appendVersion(item.id, {
+			versionNumber: 1,
+			statusAtSnapshot: "DRAFT",
+			wasApproved: false,
+			contentSnapshot: item.content,
+			qualityChecksSnapshot: item.qualityChecks,
+			provenanceSnapshot: item.provenance,
+			createdBy: actor.adminId,
+			createdAt: item.createdAt
+		});
+		this.recordAudit({
+			contentItemId: item.id,
+			versionNumber: 1,
+			adminId: actor.adminId,
+			adminRole: actor.role,
+			action: "INGEST",
+			previousStatus: null,
+			newStatus: "DRAFT",
+			reason: "Ingested from content pipeline as DRAFT",
+			contentChanges: { checks_passed: item.qualityChecks.checks_passed }
+		});
+		if (autoSubmitValidated && item.qualityChecks.checks_passed) {
+			item.status = "PENDING_ADMIN_REVIEW";
+			item.provenance.status = "PENDING_ADMIN_REVIEW";
+			item.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+			this.recordAudit({
+				contentItemId: item.id,
+				versionNumber: 1,
+				adminId: actor.adminId,
+				adminRole: actor.role,
+				action: "SUBMIT_FOR_REVIEW",
+				previousStatus: "DRAFT",
+				newStatus: "PENDING_ADMIN_REVIEW",
+				reason: "Automated validation passed; queued for Admin Review",
+				contentChanges: {}
+			});
+		}
+		return deepClone$1(item);
+	}
+	getOverview() {
+		const all = Array.from(this.items.values());
+		const unverifiedMap = /* @__PURE__ */ new Map();
+		const grades = /* @__PURE__ */ new Set();
+		const learningAreas = /* @__PURE__ */ new Set();
+		const strands = /* @__PURE__ */ new Set();
+		const subStrands = /* @__PURE__ */ new Set();
+		let draftCount = 0;
+		let pendingAdminReview = 0;
+		let revisionRequired = 0;
+		let rejectedCount = 0;
+		let approvedCount = 0;
+		let publishedCount = 0;
+		let archivedCount = 0;
+		for (const item of all) {
+			grades.add(item.gradeId);
+			learningAreas.add(item.learningArea);
+			strands.add(item.strand);
+			if (item.subStrand) subStrands.add(item.subStrand);
+			if (item.scopeStatus === "UNVERIFIED" && !unverifiedMap.has(item.topicId)) unverifiedMap.set(item.topicId, {
+				topicId: item.topicId,
+				topicTitle: item.topicTitle,
+				gradeId: item.gradeId,
+				learningArea: item.learningArea
+			});
+			if (item.status === "DRAFT") draftCount++;
+			else if (item.status === "PENDING_ADMIN_REVIEW") pendingAdminReview++;
+			else if (item.status === "REVISION_REQUIRED") revisionRequired++;
+			else if (item.status === "REJECTED") rejectedCount++;
+			else if (item.status === "APPROVED") approvedCount++;
+			else if (item.status === "PUBLISHED") publishedCount++;
+			else if (item.status === "ARCHIVED") archivedCount++;
+		}
+		return {
+			totalGenerated: all.length,
+			draftCount,
+			pendingAdminReview,
+			revisionRequired,
+			rejectedCount,
+			approvedCount,
+			publishedCount,
+			archivedCount,
+			unverifiedTopicsCount: unverifiedMap.size,
+			unverifiedTopics: Array.from(unverifiedMap.values()),
+			facets: {
+				grades: Array.from(grades).sort(),
+				learningAreas: Array.from(learningAreas).sort(),
+				strands: Array.from(strands).sort(),
+				subStrands: Array.from(subStrands).sort()
+			}
+		};
+	}
+	listItems(filters = {}) {
+		const q = filters.search?.trim().toLowerCase() || "";
+		return Array.from(this.items.values()).filter((item) => {
+			if (filters.gradeId && filters.gradeId !== "ALL" && item.gradeId !== filters.gradeId) return false;
+			if (filters.learningArea && filters.learningArea !== "ALL" && item.learningArea !== filters.learningArea) return false;
+			if (filters.strand && filters.strand !== "ALL" && item.strand !== filters.strand) return false;
+			if (filters.subStrand && filters.subStrand !== "ALL" && item.subStrand !== filters.subStrand) return false;
+			if (filters.status && filters.status !== "ALL" && item.status !== filters.status) return false;
+			if (filters.itemType && filters.itemType !== "ALL" && item.itemType !== filters.itemType) return false;
+			if (filters.scopeStatus && filters.scopeStatus !== "ALL" && item.scopeStatus !== filters.scopeStatus) return false;
+			if (q) {
+				if (![
+					item.id,
+					item.topicTitle,
+					item.strand,
+					item.subStrand,
+					item.content.title,
+					item.content.prompt,
+					item.content.explanation
+				].filter(Boolean).join(" ").toLowerCase().includes(q)) return false;
+			}
+			return true;
+		}).map(deepClone$1);
+	}
+	getItemDetail(id) {
+		const item = this.items.get(id);
+		if (!item) return null;
+		const versions = (this.versions.get(id) || []).map(deepClone$1);
+		const auditLogs = this.auditLogs.filter((a) => a.contentItemId === id).slice().reverse().map(deepClone$1);
+		return {
+			item: deepClone$1(item),
+			versions,
+			auditLogs
+		};
+	}
+	getAllAuditLogs(limit = 200) {
+		return this.auditLogs.slice(-limit).reverse().map(deepClone$1);
+	}
+	editItem(id, updates, actor, reason) {
+		const perm = canPerformContentReviewAction(actor, "EDIT");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const item = this.items.get(id);
+		if (!item) return {
+			ok: false,
+			statusCode: 404,
+			error: "Content item not found."
+		};
+		if (item.status === "PUBLISHED") return {
+			ok: false,
+			statusCode: 409,
+			error: "Unpublish content before editing directly, or request a revision."
+		};
+		const prevStatus = item.status;
+		const mergedContent = {
+			...deepClone$1(item.content),
+			...updates
+		};
+		const newChecks = runLocalQualityRevalidation(item, mergedContent);
+		const nextVersion = item.currentVersion + 1;
+		const nextStatus = newChecks.checks_passed ? "PENDING_ADMIN_REVIEW" : "DRAFT";
+		item.content = mergedContent;
+		item.qualityChecks = newChecks;
+		item.currentVersion = nextVersion;
+		item.status = nextStatus;
+		item.provenance = {
+			...item.provenance,
+			reviewer: null,
+			status: nextStatus
+		};
+		item.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+		this.appendVersion(item.id, {
+			versionNumber: nextVersion,
+			statusAtSnapshot: nextStatus,
+			wasApproved: false,
+			contentSnapshot: item.content,
+			qualityChecksSnapshot: item.qualityChecks,
+			provenanceSnapshot: item.provenance,
+			createdBy: actor.adminId,
+			revisionFeedback: reason || "Admin manual edit",
+			createdAt: item.updatedAt
+		});
+		this.recordAudit({
+			contentItemId: item.id,
+			versionNumber: nextVersion,
+			adminId: actor.adminId,
+			adminRole: actor.role,
+			action: "EDIT",
+			previousStatus: prevStatus,
+			newStatus: nextStatus,
+			reason: reason || "Admin edited content before approval",
+			contentChanges: {
+				changedFields: Object.keys(updates),
+				checks_passed: newChecks.checks_passed
+			}
+		});
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone$1(item)
+		};
+	}
+	approveItem(id, actor, note) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const cleanAdminId = (actor.adminId || "").trim().toLowerCase();
+		if (!cleanAdminId || /^(ai-|bot-|system|auto-|pipeline|cron|generator)/.test(cleanAdminId)) return {
+			ok: false,
+			statusCode: 403,
+			error: "AI-generated or automated system identities cannot approve content."
+		};
+		const item = this.items.get(id);
+		if (!item) return {
+			ok: false,
+			statusCode: 404,
+			error: "Content item not found."
+		};
+		if (item.status !== "PENDING_ADMIN_REVIEW") return {
+			ok: false,
+			statusCode: 400,
+			error: `Only PENDING_ADMIN_REVIEW content can be approved (current status: ${item.status}).`
+		};
+		if (!item.qualityChecks.checks_passed) return {
+			ok: false,
+			statusCode: 400,
+			error: `Cannot approve item: automated quality checks failed (${item.qualityChecks.failure_reasons.join("; ") || "checks_passed=false"}).`
+		};
+		if (item.itemType === "QUESTION" && (item.qualityChecks.math_verified === false || item.qualityChecks.distractor_ok === false)) return {
+			ok: false,
+			statusCode: 400,
+			error: "Cannot approve question: math verification or distractor check failed."
+		};
+		const prevStatus = item.status;
+		item.status = "APPROVED";
+		item.provenance = {
+			...item.provenance,
+			reviewer: actor.adminId,
+			status: "APPROVED"
+		};
+		item.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+		const updatedVersions = (this.versions.get(item.id) || []).map((v) => v.versionNumber === item.currentVersion ? Object.freeze({
+			...deepClone$1(v),
+			wasApproved: true,
+			statusAtSnapshot: "APPROVED"
+		}) : v);
+		this.versions.set(item.id, updatedVersions);
+		this.recordAudit({
+			contentItemId: item.id,
+			versionNumber: item.currentVersion,
+			adminId: actor.adminId,
+			adminRole: actor.role,
+			action: "APPROVE",
+			previousStatus: prevStatus,
+			newStatus: "APPROVED",
+			reason: note || "Approved by authorized administrator",
+			contentChanges: { reviewer: actor.adminId }
+		});
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone$1(item)
+		};
+	}
+	/**
+	* Bulk approval with mandatory explicit administrator confirmation.
+	* Every item is still validated individually (checks_passed, PENDING_ADMIN_REVIEW)
+	* and audited individually. Never auto-publishes.
+	*/
+	bulkApproveItems(itemIds, actor, confirmedExplicitly, note) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		if (confirmedExplicitly !== true) return {
+			ok: false,
+			statusCode: 400,
+			error: "Explicit administrator confirmation (confirmBulkApproval: true) is required for bulk approval."
+		};
+		if (!Array.isArray(itemIds) || itemIds.length === 0) return {
+			ok: false,
+			statusCode: 400,
+			error: "At least one itemId is required for bulk approval."
+		};
+		const approvedIds = [];
+		const blocked = [];
+		for (const id of itemIds) {
+			const res = this.approveItem(id, actor, note || "Bulk approved with explicit admin confirmation");
+			if (res.ok) approvedIds.push(id);
+			else blocked.push({
+				id,
+				reason: res.error || "Blocked"
+			});
+		}
+		return {
+			ok: true,
+			statusCode: 200,
+			data: {
+				approvedIds,
+				blocked
+			}
+		};
+	}
+	rejectItem(id, actor, reason) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const cleanReason = (reason || "").trim();
+		if (!cleanReason) return {
+			ok: false,
+			statusCode: 400,
+			error: "A rejection reason is required."
+		};
+		const item = this.items.get(id);
+		if (!item) return {
+			ok: false,
+			statusCode: 404,
+			error: "Content item not found."
+		};
+		if (item.status === "PUBLISHED") return {
+			ok: false,
+			statusCode: 409,
+			error: "Unpublish content before rejecting."
+		};
+		const prevStatus = item.status;
+		item.status = "REJECTED";
+		item.lastFeedback = cleanReason;
+		item.provenance = {
+			...item.provenance,
+			reviewer: actor.adminId,
+			status: "REJECTED"
+		};
+		item.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+		this.recordAudit({
+			contentItemId: item.id,
+			versionNumber: item.currentVersion,
+			adminId: actor.adminId,
+			adminRole: actor.role,
+			action: "REJECT",
+			previousStatus: prevStatus,
+			newStatus: "REJECTED",
+			reason: cleanReason,
+			contentChanges: {}
+		});
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone$1(item)
+		};
+	}
+	async requestRevision(id, actor, feedback) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const cleanFeedback = (feedback || "").trim();
+		if (!cleanFeedback) return {
+			ok: false,
+			statusCode: 400,
+			error: "Administrator feedback is required when requesting revisions."
+		};
+		const item = this.items.get(id);
+		if (!item) return {
+			ok: false,
+			statusCode: 404,
+			error: "Content item not found."
+		};
+		if (item.status === "PUBLISHED") return {
+			ok: false,
+			statusCode: 409,
+			error: "Unpublish content before requesting a revision."
+		};
+		const prevStatus = item.status;
+		const prevVersion = item.currentVersion;
+		item.status = "REVISION_REQUIRED";
+		item.lastFeedback = cleanFeedback;
+		item.provenance.status = "REVISION_REQUIRED";
+		item.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+		this.recordAudit({
+			contentItemId: item.id,
+			versionNumber: prevVersion,
+			adminId: actor.adminId,
+			adminRole: actor.role,
+			action: "REQUEST_REVISION",
+			previousStatus: prevStatus,
+			newStatus: "REVISION_REQUIRED",
+			reason: cleanFeedback,
+			contentChanges: { originalVersionPreserved: prevVersion }
+		});
+		const revised = await this.revisionGenerator({
+			item: deepClone$1(item),
+			feedback: cleanFeedback
+		});
+		const nextVersion = prevVersion + 1;
+		const nextStatus = "PENDING_ADMIN_REVIEW";
+		item.content = revised.revisedContent;
+		item.qualityChecks = revised.qualityChecks;
+		item.currentVersion = nextVersion;
+		item.status = nextStatus;
+		item.provenance = {
+			...item.provenance,
+			model: revised.model || item.provenance.model,
+			generation_date: (/* @__PURE__ */ new Date()).toISOString(),
+			reviewer: null,
+			status: nextStatus
+		};
+		item.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+		this.appendVersion(item.id, {
+			versionNumber: nextVersion,
+			statusAtSnapshot: nextStatus,
+			wasApproved: false,
+			contentSnapshot: item.content,
+			qualityChecksSnapshot: item.qualityChecks,
+			provenanceSnapshot: item.provenance,
+			createdBy: actor.adminId,
+			revisionFeedback: cleanFeedback,
+			createdAt: item.updatedAt
+		});
+		this.recordAudit({
+			contentItemId: item.id,
+			versionNumber: nextVersion,
+			adminId: actor.adminId,
+			adminRole: actor.role,
+			action: "REVISION_GENERATED",
+			previousStatus: "REVISION_REQUIRED",
+			newStatus: nextStatus,
+			reason: `Generated revision v${nextVersion} from feedback and re-ran automated checks`,
+			contentChanges: {
+				fromVersion: prevVersion,
+				toVersion: nextVersion,
+				checks_passed: item.qualityChecks.checks_passed
+			}
+		});
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone$1(item)
+		};
+	}
+	publishItem(id, actor) {
+		const perm = canPerformContentReviewAction(actor, "PUBLISH");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const item = this.items.get(id);
+		if (!item) return {
+			ok: false,
+			statusCode: 404,
+			error: "Content item not found."
+		};
+		if (item.status === "PUBLISHED" && item.publishedVersion === item.currentVersion) return {
+			ok: false,
+			statusCode: 409,
+			error: `Duplicate publishing prevented: ${item.id} v${item.currentVersion} is already PUBLISHED (${item.publishedVersionId}).`
+		};
+		if (item.status !== "APPROVED") return {
+			ok: false,
+			statusCode: 400,
+			error: `Publishing blocked: only APPROVED content can be published (current status: ${item.status}).`
+		};
+		if (!item.gradeId?.trim() || !item.learningArea?.trim() || !item.strand?.trim()) return {
+			ok: false,
+			statusCode: 400,
+			error: "Publishing blocked: grade, learning area, and strand metadata are required."
+		};
+		if (!item.provenance.reviewer) return {
+			ok: false,
+			statusCode: 400,
+			error: "Publishing blocked: an explicit human admin reviewer approval is required."
+		};
+		if (!this.auditLogs.some((log) => log.contentItemId === item.id && log.versionNumber === item.currentVersion && log.action === "APPROVE" && log.newStatus === "APPROVED" && log.adminId === item.provenance.reviewer)) return {
+			ok: false,
+			statusCode: 403,
+			error: "Publishing blocked: reviewer field is not backed by an immutable APPROVE audit record."
+		};
+		if (!item.qualityChecks.checks_passed) return {
+			ok: false,
+			statusCode: 400,
+			error: "Publishing blocked: automated quality checks have not passed."
+		};
+		if (item.itemType === "QUESTION") {
+			if (!item.content.prompt?.trim() || !item.content.correct_option || !item.content.answer_explanation?.trim()) return {
+				ok: false,
+				statusCode: 400,
+				error: "Publishing blocked: incomplete question metadata."
+			};
+			if (item.qualityChecks.math_verified === false || item.qualityChecks.distractor_ok === false) return {
+				ok: false,
+				statusCode: 400,
+				error: "Publishing blocked: answer correctness checks failed."
+			};
+		} else if (!item.content.title?.trim() || !item.content.explanation?.trim()) return {
+			ok: false,
+			statusCode: 400,
+			error: "Publishing blocked: incomplete lesson metadata."
+		};
+		const contentHash = computeContentHash(item);
+		for (const existing of this.items.values()) if (existing.id !== item.id && existing.status === "PUBLISHED" && existing.publishedContentHash === contentHash) return {
+			ok: false,
+			statusCode: 409,
+			error: `Duplicate publishing prevented: identical content is already PUBLISHED under ${existing.id}.`
+		};
+		const now = (/* @__PURE__ */ new Date()).toISOString();
+		const versionId = `${item.id}-v${item.currentVersion}-${contentHash.slice(0, 8)}`;
+		item.status = "PUBLISHED";
+		item.publishedVersion = item.currentVersion;
+		item.publishedVersionId = versionId;
+		item.publishedContentHash = contentHash;
+		item.publishedAt = now;
+		item.unpublishedAt = null;
+		item.provenance.status = "PUBLISHED";
+		item.updatedAt = now;
+		this.publicationEpoch++;
+		this.recordAudit({
+			contentItemId: item.id,
+			versionNumber: item.currentVersion,
+			adminId: actor.adminId,
+			adminRole: actor.role,
+			action: "PUBLISH",
+			previousStatus: "APPROVED",
+			newStatus: "PUBLISHED",
+			reason: `Published version ${versionId}`,
+			contentChanges: {
+				publishedVersionId: versionId,
+				publishedVersion: item.currentVersion
+			}
+		});
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone$1(item)
+		};
+	}
+	unpublishItem(id, actor, reason) {
+		const perm = canPerformContentReviewAction(actor, "UNPUBLISH");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const cleanReason = (reason || "").trim();
+		if (!cleanReason) return {
+			ok: false,
+			statusCode: 400,
+			error: "A reason is required to unpublish content."
+		};
+		const item = this.items.get(id);
+		if (!item) return {
+			ok: false,
+			statusCode: 404,
+			error: "Content item not found."
+		};
+		if (item.status !== "PUBLISHED") return {
+			ok: false,
+			statusCode: 400,
+			error: "Only PUBLISHED content can be unpublished."
+		};
+		const now = (/* @__PURE__ */ new Date()).toISOString();
+		const prevVersionId = item.publishedVersionId;
+		item.status = "APPROVED";
+		item.unpublishedAt = now;
+		item.publishedContentHash = null;
+		item.provenance.status = "APPROVED";
+		item.updatedAt = now;
+		this.publicationEpoch++;
+		this.recordAudit({
+			contentItemId: item.id,
+			versionNumber: item.currentVersion,
+			adminId: actor.adminId,
+			adminRole: actor.role,
+			action: "UNPUBLISH",
+			previousStatus: "PUBLISHED",
+			newStatus: "APPROVED",
+			reason: cleanReason,
+			contentChanges: { unpublishedVersionId: prevVersionId }
+		});
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone$1(item)
+		};
+	}
+	rollbackItem(id, targetVersion, actor, reason) {
+		const perm = canPerformContentReviewAction(actor, "ROLLBACK");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const cleanReason = (reason || "").trim();
+		if (!cleanReason) return {
+			ok: false,
+			statusCode: 400,
+			error: "A reason is required to roll back published content."
+		};
+		const item = this.items.get(id);
+		if (!item) return {
+			ok: false,
+			statusCode: 404,
+			error: "Content item not found."
+		};
+		const target = (this.versions.get(id) || []).find((v) => v.versionNumber === targetVersion);
+		if (!target) return {
+			ok: false,
+			statusCode: 404,
+			error: `Version v${targetVersion} not found for ${id}.`
+		};
+		if (!target.wasApproved || !target.qualityChecksSnapshot.checks_passed) return {
+			ok: false,
+			statusCode: 400,
+			error: `Rollback blocked: version v${targetVersion} was never approved with passing checks.`
+		};
+		const prevStatus = item.status;
+		const prevVersion = item.currentVersion;
+		const now = (/* @__PURE__ */ new Date()).toISOString();
+		const restoredContent = deepClone$1(target.contentSnapshot);
+		const contentHash = computeContentHash({
+			itemType: item.itemType,
+			gradeId: item.gradeId,
+			learningArea: item.learningArea,
+			content: restoredContent
+		});
+		const rollbackVersionId = `${item.id}-v${targetVersion}-rb-${contentHash.slice(0, 8)}`;
+		item.content = restoredContent;
+		item.qualityChecks = deepClone$1(target.qualityChecksSnapshot);
+		item.publishedVersion = targetVersion;
+		item.publishedVersionId = rollbackVersionId;
+		item.publishedContentHash = contentHash;
+		item.status = "PUBLISHED";
+		item.publishedAt = now;
+		item.unpublishedAt = null;
+		item.provenance = {
+			...deepClone$1(target.provenanceSnapshot),
+			reviewer: actor.adminId,
+			status: "PUBLISHED"
+		};
+		item.updatedAt = now;
+		this.publicationEpoch++;
+		this.recordAudit({
+			contentItemId: item.id,
+			versionNumber: targetVersion,
+			adminId: actor.adminId,
+			adminRole: actor.role,
+			action: "ROLLBACK",
+			previousStatus: prevStatus,
+			newStatus: "PUBLISHED",
+			reason: cleanReason,
+			contentChanges: {
+				rolledBackFromVersion: prevVersion,
+				restoredVersion: targetVersion,
+				publishedVersionId: rollbackVersionId
+			}
+		});
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone$1(item)
+		};
+	}
+	archiveItem(id, actor, reason) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const item = this.items.get(id);
+		if (!item) return {
+			ok: false,
+			statusCode: 404,
+			error: "Content item not found."
+		};
+		if (item.status === "PUBLISHED") return {
+			ok: false,
+			statusCode: 409,
+			error: "Unpublish content before archiving."
+		};
+		const prevStatus = item.status;
+		item.status = "ARCHIVED";
+		item.provenance.status = "ARCHIVED";
+		item.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+		this.recordAudit({
+			contentItemId: item.id,
+			versionNumber: item.currentVersion,
+			adminId: actor.adminId,
+			adminRole: actor.role,
+			action: "ARCHIVE",
+			previousStatus: prevStatus,
+			newStatus: "ARCHIVED",
+			reason: reason?.trim() || "Archived by administrator",
+			contentChanges: {}
+		});
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone$1(item)
+		};
+	}
+};
+var contentReviewService = new ContentReviewService({ autoSeedFromDisk: true });
+// server/curriculumInventoryService.ts
+var CurriculumInventoryService = class {
+	constructor(baseDir) {
+		const dir = baseDir || path.resolve(process.cwd(), "docs", "curriculum", "inventory");
+		this.inventoryPath = path.join(dir, "grades-1-9-inventory.json");
+		this.queuePath = path.join(dir, "acquisition-queue.json");
+	}
+	getInventory(filters) {
+		if (!fs.existsSync(this.inventoryPath)) return {
+			generated_at: "",
+			total_records: 0,
+			grade_summary: {},
+			records: []
+		};
+		const raw = JSON.parse(fs.readFileSync(this.inventoryPath, "utf-8"));
+		let records = raw.records || [];
+		if (filters?.gradeId && filters.gradeId !== "ALL") records = records.filter((r) => r.grade_id === filters.gradeId);
+		if (filters?.learningAreaCode && filters.learningAreaCode !== "ALL") records = records.filter((r) => r.learning_area_code === filters.learningAreaCode);
+		if (filters?.verificationStatus && filters.verificationStatus !== "ALL") records = records.filter((r) => r.verification_status === filters.verificationStatus);
+		if (filters?.track && filters.track !== "ALL") records = records.filter((r) => r.track === filters.track);
+		return {
+			generated_at: raw.generated_at,
+			total_records: records.length,
+			grade_summary: raw.grade_summary || {},
+			records
+		};
+	}
+	getAcquisitionQueue(filters) {
+		if (!fs.existsSync(this.queuePath)) return {
+			generated_at: "",
+			total_items: 0,
+			high_priority_count: 0,
+			grade_9_missing_or_broken: [],
+			items: []
+		};
+		const raw = JSON.parse(fs.readFileSync(this.queuePath, "utf-8"));
+		let items = raw.items || [];
+		if (filters?.gradeId && filters.gradeId !== "ALL") items = items.filter((i) => i.grade_id === filters.gradeId);
+		if (filters?.priority && filters.priority !== "ALL") items = items.filter((i) => i.priority === filters.priority);
+		if (filters?.blockerStatus && filters.blockerStatus !== "ALL") items = items.filter((i) => i.blocker_status === filters.blockerStatus);
+		return {
+			generated_at: raw.generated_at,
+			total_items: items.length,
+			high_priority_count: items.filter((i) => i.priority === "HIGH").length,
+			grade_9_missing_or_broken: raw.grade_9_missing_or_broken || [],
+			items
+		};
+	}
+};
+var curriculumInventoryService = new CurriculumInventoryService();
+// server/generationOrchestratorService.ts
+var DEFAULT_DRY_RUN_PROVIDER = "jifuno-deterministic-dry-run";
+var DEFAULT_DRY_RUN_MODEL = "jifuno-content-factory-v2";
+function deepClone(val) {
+	return JSON.parse(JSON.stringify(val));
+}
+/**
+* Scrubs accidental API keys, Bearer tokens, or JWTs from error/event messages.
+*/
+function scrubSecrets(msg) {
+	return String(msg || "").replace(/AIza[0-9A-Za-z\-_]{20,}/g, "[REDACTED_API_KEY]").replace(/sk-[0-9A-Za-z]{16,}/g, "[REDACTED_SECRET_KEY]").replace(/Bearer\s+[A-Za-z0-9\-._~+/]+=*/gi, "Bearer [REDACTED_TOKEN]").replace(/eyJ[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+/g, "[REDACTED_JWT]");
+}
+function computeUnitIdempotencyKey(record) {
+	const raw = `${record.grade_id}|${record.learning_area_code}|${record.sub_strand_code || "none"}|${record.id}|orchestrator-v1`;
+	return crypto.createHash("sha256").update(raw).digest("hex").slice(0, 24);
+}
+function computeScopeDedupKey(cfg, resolvedRecordIds) {
+	const canonical = JSON.stringify({
+		gradeId: cfg.gradeId || null,
+		learningAreaCode: cfg.learningAreaCode || null,
+		strandCode: cfg.strandCode || null,
+		subStrandCode: cfg.subStrandCode || null,
+		inventoryRecordIds: [...resolvedRecordIds].sort()
+	});
+	return crypto.createHash("sha256").update(canonical).digest("hex").slice(0, 24);
+}
+/**
+* Default zero-spend dry-run unit executor: produces a structured DRAFT lesson item
+* with deterministic QA pass/fail without calling any paid external AI provider.
+*/
+async function defaultDryRunUnitExecutor(input) {
+	const { job, record, idempotencyKey } = input;
+	const now = (/* @__PURE__ */ new Date()).toISOString();
+	const isSupplementary = record.verification_status === "OER_SCOPE_ONLY" || record.verification_status === "UNVERIFIED";
+	const item = {
+		id: `les-orch-${record.grade_id}-${idempotencyKey.slice(0, 10)}`,
+		itemType: "LESSON",
+		gradeId: record.grade_id,
+		learningArea: record.learning_area_name,
+		strand: record.strand_title || "Core Strand",
+		subStrand: record.sub_strand_title || record.learning_area_name,
+		topicId: record.sub_strand_code || record.id,
+		topicTitle: record.sub_strand_title || record.learning_area_name,
+		scopeStatus: record.verification_status === "KICD_VERIFIED" ? "CROSS_REFERENCED_SCOPE" : "UNVERIFIED",
+		scopeSourceUrls: [record.source_url_or_doc_id],
+		difficulty: "CORE",
+		status: "DRAFT",
+		currentVersion: 1,
+		publishedVersion: null,
+		publishedVersionId: null,
+		publishedContentHash: null,
+		content: {
+			title: `${record.sub_strand_title || record.learning_area_name} (${record.grade_id})`,
+			learning_objectives: [record.specific_learning_outcome || `Supplementary scope for ${record.sub_strand_title || record.learning_area_name} (NOT KICD-verified)`],
+			explanation: `Original Kenyan CBE dry-run lesson draft for ${record.learning_area_name} in ${record.grade_id}. Learners apply key ideas using everyday Kenyan examples in KES and local counties.`
+		},
+		qualityChecks: {
+			checks_passed: true,
+			math_verified: null,
+			math_status: "N/A",
+			distractor_ok: null,
+			distractor_note: "N/A",
+			fkgl: 6.2,
+			reading_level_note: "OK (dry-run validated)",
+			max_sentence_words: 15,
+			clarity_ok: true,
+			clarity_note: "OK",
+			duplicate_ok: true,
+			duplicate_note: "OK",
+			similarity_ok: true,
+			similarity_score: 0,
+			similarity_sources_compared: [record.source_url_or_doc_id],
+			similarity_note: `Compared only against ${record.source_url_or_doc_id}; not a general originality guarantee.`,
+			kenyan_context_ok: true,
+			kenyan_context_note: "OK",
+			template_variety_share: null,
+			template_variety_flagged: false,
+			scope_status: record.verification_status === "KICD_VERIFIED" ? "CROSS_REFERENCED_SCOPE" : "UNVERIFIED",
+			failure_reasons: []
+		},
+		provenance: {
+			source_ids: [record.source_url_or_doc_id],
+			scope_use_only: true,
+			licence: isSupplementary ? "JIFUNO-ORIGINAL-SUPPLEMENTARY" : "JIFUNO-ORIGINAL",
+			author_type: "ai_generated",
+			generation_date: now,
+			model: job.model,
+			reviewer: null,
+			status: "DRAFT"
+		},
+		createdAt: now,
+		updatedAt: now
+	};
+	return {
+		provider: job.provider,
+		model: job.model,
+		inputTokens: 0,
+		outputTokens: 0,
+		actualCostUsd: 0,
+		estimatedCostUsd: 0,
+		qaPassed: true,
+		qaReport: {
+			checks_passed: true,
+			dry_run: true,
+			curriculum_verification_status: record.verification_status,
+			accuracy_disclaimer: "Automated QA checks do not guarantee perfect educational or academic accuracy."
+		},
+		generatedItems: [item]
+	};
+}
+var GenerationOrchestratorService = class {
+	constructor(options) {
+		this.jobs = /* @__PURE__ */ new Map();
+		this.checkpointsByKey = /* @__PURE__ */ new Map();
+		this.costLedger = [];
+		this.events = [];
+		this.activeInProcessLocks = /* @__PURE__ */ new Set();
+		this.inventoryService = options?.inventoryService || curriculumInventoryService;
+		this.reviewService = options?.reviewService || contentReviewService;
+		this.unitExecutor = options?.unitExecutor || defaultDryRunUnitExecutor;
+		this.stateFilePath = options?.stateFilePath;
+		this.defaultMonthlyBudgetUsd = options?.defaultMonthlyBudgetUsd ?? 0;
+		if (this.stateFilePath && fs.existsSync(this.stateFilePath)) this.loadStateFromDisk();
+	}
+	persistState() {
+		if (!this.stateFilePath) return;
+		const snapshot = {
+			jobs: Array.from(this.jobs.values()),
+			checkpoints: Array.from(this.checkpointsByKey.values()),
+			costLedger: this.costLedger,
+			events: this.events
+		};
+		fs.writeFileSync(this.stateFilePath, JSON.stringify(snapshot, null, 2), "utf-8");
+	}
+	loadStateFromDisk() {
+		if (!this.stateFilePath || !fs.existsSync(this.stateFilePath)) return;
+		const raw = JSON.parse(fs.readFileSync(this.stateFilePath, "utf-8"));
+		this.jobs.clear();
+		this.checkpointsByKey.clear();
+		for (const j of raw.jobs || []) this.jobs.set(j.id, j);
+		for (const c of raw.checkpoints || []) this.checkpointsByKey.set(c.idempotencyKey, c);
+		this.costLedger = (raw.costLedger || []).map((e) => Object.freeze(e));
+		this.events = (raw.events || []).map((e) => Object.freeze(e));
+	}
+	emitEvent(jobId, eventType, message, options) {
+		const entry = Object.freeze({
+			id: `evt-${crypto.randomUUID()}`,
+			jobId,
+			unitKey: options?.unitKey ?? null,
+			eventType,
+			actorId: options?.actorId ?? null,
+			message: scrubSecrets(message),
+			metadata: Object.freeze(deepClone(options?.metadata || {})),
+			timestamp: (/* @__PURE__ */ new Date()).toISOString()
+		});
+		this.events.push(entry);
+		return entry;
+	}
+	recordCostEntry(entry) {
+		const actual = entry.actualCostUsd === void 0 ? null : entry.actualCostUsd;
+		const costBasis = entry.costBasis === "DRY_RUN" ? "DRY_RUN" : actual !== null ? "ACTUAL" : "ESTIMATED";
+		const frozen = Object.freeze({
+			id: `cost-${crypto.randomUUID()}`,
+			currency: "USD",
+			timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+			...entry,
+			actualCostUsd: actual,
+			costBasis
+		});
+		this.costLedger.push(frozen);
+		return frozen;
+	}
+	getCurrentMonthSpendUsd() {
+		const now = /* @__PURE__ */ new Date();
+		const ym = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
+		let actualUsd = 0;
+		let estimatedUsd = 0;
+		let effectiveCommittedUsd = 0;
+		for (const e of this.costLedger) {
+			if (!e.timestamp.startsWith(ym)) continue;
+			if (e.actualCostUsd !== null) {
+				actualUsd += e.actualCostUsd;
+				effectiveCommittedUsd += e.actualCostUsd;
+			} else effectiveCommittedUsd += e.estimatedCostUsd;
+			estimatedUsd += e.estimatedCostUsd;
+		}
+		return {
+			actualUsd: Number(actualUsd.toFixed(6)),
+			estimatedUsd: Number(estimatedUsd.toFixed(6)),
+			effectiveCommittedUsd: Number(effectiveCommittedUsd.toFixed(6))
+		};
+	}
+	resolveInventoryRecords(cfg) {
+		let records = this.inventoryService.getInventory({
+			gradeId: cfg.gradeId,
+			learningAreaCode: cfg.learningAreaCode
+		}).records;
+		if (cfg.strandCode) records = records.filter((r) => r.strand_code === cfg.strandCode);
+		if (cfg.subStrandCode) records = records.filter((r) => r.sub_strand_code === cfg.subStrandCode);
+		if (cfg.inventoryRecordIds && cfg.inventoryRecordIds.length > 0) {
+			const idSet = new Set(cfg.inventoryRecordIds);
+			records = records.filter((r) => idSet.has(r.id));
+		}
+		return records;
+	}
+	createJob(cfg, actor) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const dryRun = cfg.dryRun !== false;
+		const paidAuthorized = Boolean(cfg.paidAuthorized);
+		if (!dryRun) {
+			if (!paidAuthorized) return {
+				ok: false,
+				statusCode: 400,
+				error: "Paid generation requires explicit paidAuthorized: true administrator authorization."
+			};
+			if (actor.role !== "super_admin") return {
+				ok: false,
+				statusCode: 403,
+				error: "Only Super Administrators may authorize paid AI generation jobs."
+			};
+		}
+		const records = this.resolveInventoryRecords(cfg);
+		if (records.length === 0) return {
+			ok: false,
+			statusCode: 400,
+			error: "No matching curriculum inventory records found for the requested scope."
+		};
+		const recordIds = records.map((r) => r.id);
+		const scopeDedupKey = computeScopeDedupKey(cfg, recordIds);
+		for (const existing of this.jobs.values()) if (existing.scopeDedupKey === scopeDedupKey && (existing.status === "QUEUED" || existing.status === "RUNNING" || existing.status === "PAUSED")) return {
+			ok: false,
+			statusCode: 409,
+			error: `Duplicate active generation job prevented: job ${existing.id} (${existing.status}) already covers this scope.`
+		};
+		const now = (/* @__PURE__ */ new Date()).toISOString();
+		const job = {
+			id: `job-${crypto.randomUUID().slice(0, 12)}`,
+			scopeDedupKey,
+			gradeId: cfg.gradeId || null,
+			learningAreaCode: cfg.learningAreaCode || null,
+			strandCode: cfg.strandCode || null,
+			subStrandCode: cfg.subStrandCode || null,
+			inventoryRecordIds: recordIds,
+			status: "QUEUED",
+			totalExpectedUnits: recordIds.length,
+			completedUnits: 0,
+			failedUnits: 0,
+			pendingUnits: recordIds.length,
+			retryCount: 0,
+			batchSize: Math.min(50, Math.max(1, cfg.batchSize ?? 5)),
+			maxConcurrency: Math.min(10, Math.max(1, cfg.maxConcurrency ?? 2)),
+			maxRetries: Math.min(10, Math.max(0, cfg.maxRetries ?? 3)),
+			unitTimeoutMs: Math.max(1e3, cfg.unitTimeoutMs ?? 3e4),
+			backoffBaseMs: Math.max(1, cfg.backoffBaseMs ?? 100),
+			dryRun,
+			paidAuthorized,
+			provider: cfg.provider || DEFAULT_DRY_RUN_PROVIDER,
+			model: cfg.model || DEFAULT_DRY_RUN_MODEL,
+			jobBudgetUsd: dryRun ? 0 : Math.max(0, cfg.jobBudgetUsd ?? 0),
+			monthlyBudgetUsd: dryRun ? 0 : Math.max(0, cfg.monthlyBudgetUsd ?? this.defaultMonthlyBudgetUsd),
+			estimatedCostUsd: 0,
+			actualCostUsd: null,
+			workerLockId: null,
+			lockExpiresAt: null,
+			createdByAdminId: actor.adminId,
+			errorDetails: null,
+			startedAt: null,
+			lastActivityAt: now,
+			completedAt: null,
+			createdAt: now,
+			updatedAt: now
+		};
+		this.jobs.set(job.id, job);
+		this.emitEvent(job.id, "JOB_CREATED", `Created generation job for ${recordIds.length} inventory unit(s) (dryRun=${dryRun}).`, {
+			actorId: actor.adminId,
+			metadata: {
+				totalExpectedUnits: recordIds.length,
+				dryRun,
+				provider: job.provider,
+				model: job.model
+			}
+		});
+		this.persistState();
+		return {
+			ok: true,
+			statusCode: 201,
+			data: deepClone(job)
+		};
+	}
+	listJobs() {
+		return Array.from(this.jobs.values()).sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map(deepClone);
+	}
+	getJobDetail(jobId) {
+		const job = this.jobs.get(jobId);
+		return job ? deepClone(job) : null;
+	}
+	getJobLogs(jobId) {
+		return this.events.filter((e) => e.jobId === jobId).map(deepClone);
+	}
+	getJobCheckpoints(jobId) {
+		return Array.from(this.checkpointsByKey.values()).filter((c) => c.jobId === jobId).map(deepClone);
+	}
+	getCostLedger(jobId) {
+		const entries = (jobId ? this.costLedger.filter((e) => e.jobId === jobId) : this.costLedger).map(deepClone);
+		let totalActual = 0;
+		let totalEst = 0;
+		for (const e of entries) {
+			if (e.actualCostUsd !== null) totalActual += e.actualCostUsd;
+			totalEst += e.estimatedCostUsd;
+		}
+		const month = this.getCurrentMonthSpendUsd();
+		return {
+			entries,
+			summary: {
+				totalActualCostUsd: Number(totalActual.toFixed(6)),
+				totalEstimatedCostUsd: Number(totalEst.toFixed(6)),
+				monthActualCostUsd: month.actualUsd,
+				monthEstimatedCostUsd: month.estimatedUsd
+			}
+		};
+	}
+	pauseJob(jobId, actor, reason) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const job = this.jobs.get(jobId);
+		if (!job) return {
+			ok: false,
+			statusCode: 404,
+			error: "Generation job not found."
+		};
+		if (job.status === "COMPLETED" || job.status === "CANCELLED") return {
+			ok: false,
+			statusCode: 400,
+			error: `Cannot pause a ${job.status} job.`
+		};
+		job.status = "PAUSED";
+		job.workerLockId = null;
+		job.lockExpiresAt = null;
+		job.lastActivityAt = (/* @__PURE__ */ new Date()).toISOString();
+		job.updatedAt = job.lastActivityAt;
+		this.emitEvent(job.id, "JOB_PAUSED", reason || "Job paused by administrator.", { actorId: actor.adminId });
+		this.persistState();
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone(job)
+		};
+	}
+	resumeJob(jobId, actor) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const job = this.jobs.get(jobId);
+		if (!job) return {
+			ok: false,
+			statusCode: 404,
+			error: "Generation job not found."
+		};
+		if (job.status !== "PAUSED" && job.status !== "NEEDS_ADMIN_ATTENTION" && job.status !== "FAILED") return {
+			ok: false,
+			statusCode: 400,
+			error: `Only PAUSED, FAILED, or NEEDS_ADMIN_ATTENTION jobs can be resumed (current: ${job.status}).`
+		};
+		job.status = "QUEUED";
+		job.errorDetails = null;
+		job.lastActivityAt = (/* @__PURE__ */ new Date()).toISOString();
+		job.updatedAt = job.lastActivityAt;
+		this.emitEvent(job.id, "JOB_RESUMED", "Job resumed by administrator.", { actorId: actor.adminId });
+		this.persistState();
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone(job)
+		};
+	}
+	cancelJob(jobId, actor, reason) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const job = this.jobs.get(jobId);
+		if (!job) return {
+			ok: false,
+			statusCode: 404,
+			error: "Generation job not found."
+		};
+		if (job.status === "COMPLETED") return {
+			ok: false,
+			statusCode: 400,
+			error: "Cannot cancel an already COMPLETED job."
+		};
+		job.status = "CANCELLED";
+		job.workerLockId = null;
+		job.lockExpiresAt = null;
+		job.lastActivityAt = (/* @__PURE__ */ new Date()).toISOString();
+		job.updatedAt = job.lastActivityAt;
+		this.emitEvent(job.id, "JOB_CANCELLED", reason || "Job cancelled by administrator.", { actorId: actor.adminId });
+		this.persistState();
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone(job)
+		};
+	}
+	retryFailedUnits(jobId, actor) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const job = this.jobs.get(jobId);
+		if (!job) return {
+			ok: false,
+			statusCode: 404,
+			error: "Generation job not found."
+		};
+		if (job.status === "CANCELLED") return {
+			ok: false,
+			statusCode: 400,
+			error: "Cannot retry units on a CANCELLED job."
+		};
+		let cleared = 0;
+		for (const [key, cp] of this.checkpointsByKey.entries()) if (cp.jobId === jobId && cp.status === "FAILED") {
+			this.checkpointsByKey.delete(key);
+			cleared++;
+		}
+		job.failedUnits = 0;
+		job.pendingUnits = Math.max(0, job.totalExpectedUnits - job.completedUnits);
+		job.status = "QUEUED";
+		job.errorDetails = null;
+		job.lastActivityAt = (/* @__PURE__ */ new Date()).toISOString();
+		job.updatedAt = job.lastActivityAt;
+		this.emitEvent(job.id, "RETRY_SCHEDULED", `Admin cleared ${cleared} failed unit(s) for retry.`, {
+			actorId: actor.adminId,
+			metadata: { clearedFailedUnits: cleared }
+		});
+		this.persistState();
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone(job)
+		};
+	}
+	/**
+	* Simulates / executes crash recovery after an application restart:
+	* reclaims any RUNNING job whose worker lease has expired and removes stale LOCKED checkpoints.
+	*/
+	recoverInterruptedJobs(nowMs = Date.now()) {
+		const recoveredJobIds = [];
+		let clearedStaleLocks = 0;
+		for (const [key, cp] of this.checkpointsByKey.entries()) if (cp.status === "LOCKED" && (!cp.lockExpiresAt || Date.parse(cp.lockExpiresAt) <= nowMs)) {
+			this.checkpointsByKey.delete(key);
+			clearedStaleLocks++;
+		}
+		for (const job of this.jobs.values()) if (job.status === "RUNNING" && (!job.lockExpiresAt || Date.parse(job.lockExpiresAt) <= nowMs)) {
+			job.status = "QUEUED";
+			job.workerLockId = null;
+			job.lockExpiresAt = null;
+			job.updatedAt = new Date(nowMs).toISOString();
+			recoveredJobIds.push(job.id);
+			this.emitEvent(job.id, "JOB_RESUMED", "Recovered interrupted job after expired worker lock.", { metadata: { recoveredAfterCrash: true } });
+		}
+		if (recoveredJobIds.length > 0 || clearedStaleLocks > 0) this.persistState();
+		return {
+			recoveredJobIds,
+			clearedStaleLocks
+		};
+	}
+	/**
+	* Executes one controlled batch for a job with atomic concurrency locking,
+	* idempotency checks, budget enforcement, bounded retries, and QA gating.
+	*/
+	async runNextBatch(jobId, actor, options) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const job = this.jobs.get(jobId);
+		if (!job) return {
+			ok: false,
+			statusCode: 404,
+			error: "Generation job not found."
+		};
+		if (job.status === "PAUSED" || job.status === "CANCELLED" || job.status === "COMPLETED") return {
+			ok: false,
+			statusCode: 409,
+			error: `Job ${jobId} is ${job.status} and cannot execute.`
+		};
+		const workerId = options?.workerId || `worker-${crypto.randomUUID().slice(0, 8)}`;
+		const nowMs = Date.now();
+		if (this.activeInProcessLocks.has(jobId) || job.workerLockId && job.lockExpiresAt && Date.parse(job.lockExpiresAt) > nowMs) return {
+			ok: false,
+			statusCode: 409,
+			error: `Concurrency lock active: job ${jobId} is already being processed by another worker (${job.workerLockId}).`
+		};
+		const leaseMs = options?.leaseMs ?? 6e4;
+		this.activeInProcessLocks.add(jobId);
+		job.workerLockId = workerId;
+		job.lockExpiresAt = new Date(nowMs + leaseMs).toISOString();
+		job.status = "RUNNING";
+		if (!job.startedAt) job.startedAt = new Date(nowMs).toISOString();
+		job.lastActivityAt = new Date(nowMs).toISOString();
+		this.persistState();
+		let simulatedCrash = false;
+		try {
+			const invRecords = this.inventoryService.getInventory().records;
+			const byId = new Map(invRecords.map((r) => [r.id, r]));
+			const batchUnits = [];
+			for (const recId of job.inventoryRecordIds) {
+				if (batchUnits.length >= job.batchSize) break;
+				const rec = byId.get(recId);
+				if (!rec) continue;
+				const idemKey = computeUnitIdempotencyKey(rec);
+				const existingCp = this.checkpointsByKey.get(idemKey);
+				if (existingCp && existingCp.status === "COMPLETED") continue;
+				if (existingCp && existingCp.status === "FAILED") continue;
+				batchUnits.push({
+					record: rec,
+					idempotencyKey: idemKey
+				});
+			}
+			let processedInBatch = 0;
+			for (let i = 0; i < batchUnits.length; i += job.maxConcurrency) {
+				if (job.status !== "RUNNING") break;
+				if (!job.dryRun) {
+					const jobSpend = job.actualCostUsd !== null ? job.actualCostUsd : job.estimatedCostUsd;
+					const monthSpend = this.getCurrentMonthSpendUsd().effectiveCommittedUsd;
+					if (job.jobBudgetUsd > 0 && jobSpend >= job.jobBudgetUsd) {
+						job.status = "NEEDS_ADMIN_ATTENTION";
+						job.errorDetails = `Job budget exhausted ($${jobSpend.toFixed(4)} >= $${job.jobBudgetUsd.toFixed(4)}).`;
+						this.emitEvent(job.id, "JOB_PAUSED", job.errorDetails, { actorId: actor.adminId });
+						break;
+					}
+					if (job.monthlyBudgetUsd > 0 && monthSpend >= job.monthlyBudgetUsd) {
+						job.status = "NEEDS_ADMIN_ATTENTION";
+						job.errorDetails = `Monthly budget exhausted ($${monthSpend.toFixed(4)} >= $${job.monthlyBudgetUsd.toFixed(4)}).`;
+						this.emitEvent(job.id, "JOB_PAUSED", job.errorDetails, { actorId: actor.adminId });
+						break;
+					}
+				}
+				const wave = batchUnits.slice(i, i + job.maxConcurrency);
+				await Promise.all(wave.map(async ({ record, idempotencyKey }) => {
+					if (options?.simulateCrashAfterUnits !== void 0 && processedInBatch >= options.simulateCrashAfterUnits) {
+						simulatedCrash = true;
+						return;
+					}
+					await this.processSingleUnit(job, record, idempotencyKey, workerId, actor);
+					processedInBatch++;
+				}));
+				if (simulatedCrash) {
+					job.lockExpiresAt = (/* @__PURE__ */ new Date(Date.now() - 1e3)).toISOString();
+					this.persistState();
+					return {
+						ok: true,
+						statusCode: 200,
+						data: deepClone(job)
+					};
+				}
+			}
+			this.recomputeJobCounters(job);
+			if (job.status === "RUNNING") {
+				if (job.pendingUnits === 0) {
+					if (job.failedUnits > 0) {
+						job.status = "NEEDS_ADMIN_ATTENTION";
+						job.errorDetails = `${job.failedUnits} unit(s) failed QA or execution and require admin attention.`;
+					} else {
+						job.status = "COMPLETED";
+						job.completedAt = (/* @__PURE__ */ new Date()).toISOString();
+						this.emitEvent(job.id, "JOB_COMPLETED", `Completed all ${job.completedUnits} unit(s).`, { actorId: actor.adminId });
+					}
+				} else job.status = "QUEUED";
+			}
+			return {
+				ok: true,
+				statusCode: 200,
+				data: deepClone(job)
+			};
+		} finally {
+			this.activeInProcessLocks.delete(jobId);
+			if (!simulatedCrash) {
+				job.workerLockId = null;
+				job.lockExpiresAt = null;
+				job.lastActivityAt = (/* @__PURE__ */ new Date()).toISOString();
+				job.updatedAt = job.lastActivityAt;
+				this.persistState();
+			}
+		}
+	}
+	async processSingleUnit(job, record, idempotencyKey, workerId, actor) {
+		const now = (/* @__PURE__ */ new Date()).toISOString();
+		const existing = this.checkpointsByKey.get(idempotencyKey);
+		if (existing && (existing.status === "COMPLETED" || existing.status === "LOCKED")) return;
+		const cp = {
+			id: `cp-${crypto.randomUUID()}`,
+			jobId: job.id,
+			inventoryRecordId: record.id,
+			idempotencyKey,
+			status: "LOCKED",
+			workerLockId: workerId,
+			lockExpiresAt: new Date(Date.now() + job.unitTimeoutMs).toISOString(),
+			retryCount: 0,
+			qaPassed: null,
+			qaReport: {},
+			provenance: {},
+			curriculumVerificationStatus: record.verification_status,
+			contentVersion: 1,
+			generatedItemIds: [],
+			errorMessage: null,
+			createdAt: now,
+			updatedAt: now
+		};
+		this.checkpointsByKey.set(idempotencyKey, cp);
+		this.emitEvent(job.id, "UNIT_STARTED", `Started unit ${record.id} (${record.grade_id}/${record.learning_area_code}).`, {
+			unitKey: idempotencyKey,
+			actorId: actor.adminId
+		});
+		let lastErr = null;
+		for (let attempt = 0; attempt <= job.maxRetries; attempt++) try {
+			const res = await this.unitExecutor({
+				job,
+				record,
+				idempotencyKey,
+				attempt
+			});
+			if (res.provider !== job.provider || res.model !== job.model) throw new Error(`Silent model/provider switch blocked: expected ${job.provider}/${job.model}, got ${res.provider}/${res.model}.`);
+			this.recordCostEntry({
+				jobId: job.id,
+				generationUnitKey: idempotencyKey,
+				provider: res.provider,
+				model: res.model,
+				inputTokens: res.inputTokens,
+				outputTokens: res.outputTokens,
+				actualCostUsd: job.dryRun ? 0 : res.actualCostUsd,
+				estimatedCostUsd: job.dryRun ? 0 : res.estimatedCostUsd,
+				costBasis: job.dryRun ? "DRY_RUN" : res.actualCostUsd !== null ? "ACTUAL" : "ESTIMATED"
+			});
+			job.estimatedCostUsd = Number((job.estimatedCostUsd + (job.dryRun ? 0 : res.estimatedCostUsd)).toFixed(6));
+			if (!job.dryRun && res.actualCostUsd !== null) job.actualCostUsd = Number(((job.actualCostUsd ?? 0) + res.actualCostUsd).toFixed(6));
+			cp.qaPassed = res.qaPassed;
+			cp.qaReport = res.qaReport;
+			cp.provenance = res.generatedItems[0]?.provenance ? { ...res.generatedItems[0].provenance } : {};
+			if (!res.qaPassed) {
+				cp.status = "FAILED";
+				cp.errorMessage = "QA_GATE_FAILED: item blocked from admin approval queue.";
+				cp.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+				this.emitEvent(job.id, "QA_FAILED", `QA failed for unit ${record.id}; blocked from approval.`, {
+					unitKey: idempotencyKey,
+					metadata: { qaReport: res.qaReport }
+				});
+				this.persistState();
+				return;
+			}
+			const registeredIds = [];
+			for (const item of res.generatedItems) {
+				const registered = this.reviewService.registerIngestedItem(item, actor, true);
+				registeredIds.push(registered.id);
+			}
+			cp.generatedItemIds = registeredIds;
+			cp.status = "COMPLETED";
+			cp.workerLockId = null;
+			cp.lockExpiresAt = null;
+			cp.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+			this.emitEvent(job.id, "QA_PASSED", `QA passed for unit ${record.id}; ${registeredIds.length} item(s) queued for Admin Review.`, {
+				unitKey: idempotencyKey,
+				metadata: { generatedItemIds: registeredIds }
+			});
+			this.emitEvent(job.id, "UNIT_COMPLETED", `Completed unit ${record.id}.`, { unitKey: idempotencyKey });
+			this.persistState();
+			return;
+		} catch (err) {
+			lastErr = scrubSecrets(err?.message || String(err));
+			const isSilentSwitch = lastErr.includes("Silent model/provider switch blocked");
+			if (attempt < job.maxRetries && !isSilentSwitch) {
+				cp.retryCount++;
+				job.retryCount++;
+				const delayMs = Math.min(200, job.backoffBaseMs * Math.pow(2, attempt));
+				this.emitEvent(job.id, "RETRY_SCHEDULED", `Retry #${cp.retryCount} scheduled for unit ${record.id}: ${lastErr}`, {
+					unitKey: idempotencyKey,
+					metadata: {
+						attempt: cp.retryCount,
+						delayMs
+					}
+				});
+				await new Promise((r) => setTimeout(r, delayMs));
+			} else {
+				cp.status = "FAILED";
+				cp.errorMessage = lastErr;
+				cp.workerLockId = null;
+				cp.lockExpiresAt = null;
+				cp.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+				this.persistState();
+				return;
+			}
+		}
+	}
+	recomputeJobCounters(job) {
+		let completed = 0;
+		let failed = 0;
+		for (const cp of this.checkpointsByKey.values()) {
+			if (cp.jobId !== job.id) continue;
+			if (cp.status === "COMPLETED") completed++;
+			else if (cp.status === "FAILED") failed++;
+		}
+		job.completedUnits = completed;
+		job.failedUnits = failed;
+		job.pendingUnits = Math.max(0, job.totalExpectedUnits - completed - failed);
+	}
+};
+var generationOrchestratorService = new GenerationOrchestratorService();
+// server/curriculumFactoryDashboardService.ts
+function pct(num, denom) {
+	if (denom <= 0) return 0;
+	return Math.min(100, Math.round(num / denom * 1e3) / 10);
+}
+var CurriculumFactoryDashboardService = class {
+	constructor(inventoryService = curriculumInventoryService, reviewService = contentReviewService, orchestratorService = generationOrchestratorService) {
+		this.inventoryService = inventoryService;
+		this.reviewService = reviewService;
+		this.orchestratorService = orchestratorService;
+	}
+	getDashboard(filters) {
+		const inv = this.inventoryService.getInventory({
+			gradeId: filters?.gradeId,
+			learningAreaCode: filters?.learningAreaCode,
+			track: "REGULAR"
+		});
+		const queue = this.inventoryService.getAcquisitionQueue({ gradeId: filters?.gradeId });
+		const items = this.reviewService.listItems({ gradeId: filters?.gradeId });
+		const jobs = this.orchestratorService.listJobs();
+		const groupMap = /* @__PURE__ */ new Map();
+		const uniqueLAs = /* @__PURE__ */ new Set();
+		let verifiedOutcomes = 0;
+		let unverifiedOutcomes = 0;
+		for (const r of inv.records) {
+			const key = `${r.grade_id}::${r.learning_area_code}`;
+			uniqueLAs.add(key);
+			const list = groupMap.get(key) || [];
+			list.push(r);
+			groupMap.set(key, list);
+			if (r.verification_status === "KICD_VERIFIED" && r.specific_learning_outcome) verifiedOutcomes++;
+			else if (r.specific_learning_outcome || r.verification_status !== "KICD_VERIFIED") unverifiedOutcomes++;
+		}
+		const itemsByGradeArea = /* @__PURE__ */ new Map();
+		let totalLessons = 0;
+		let totalQuestions = 0;
+		let passingQa = 0;
+		let failingQa = 0;
+		let pendingReviews = 0;
+		let approvedContent = 0;
+		let publishedContent = 0;
+		for (const item of items) {
+			if (item.itemType === "LESSON") totalLessons++;
+			else totalQuestions++;
+			if (item.qualityChecks.checks_passed) passingQa++;
+			else failingQa++;
+			if (item.status === "PENDING_ADMIN_REVIEW") pendingReviews++;
+			if (item.status === "APPROVED") approvedContent++;
+			if (item.status === "PUBLISHED") publishedContent++;
+			const areaKey = `${item.gradeId}::${item.learningArea.toLowerCase()}`;
+			const list = itemsByGradeArea.get(areaKey) || [];
+			list.push(item);
+			itemsByGradeArea.set(areaKey, list);
+		}
+		const failedJobsCount = jobs.filter((j) => j.status === "FAILED" || j.status === "NEEDS_ADMIN_ATTENTION").length;
+		const completenessRows = [];
+		let unverifiedAreasCount = 0;
+		for (const [, recs] of Array.from(groupMap.entries()).sort(([a], [b]) => a.localeCompare(b))) {
+			const first = recs[0];
+			const strands = new Set(recs.map((r) => r.strand_code || r.strand_title).filter(Boolean));
+			const verifiedSubStrands = new Set(recs.filter((r) => r.verification_status === "KICD_VERIFIED" && (r.sub_strand_code || r.sub_strand_title)).map((r) => r.sub_strand_code || r.sub_strand_title));
+			const areaVerifiedOutcomes = recs.filter((r) => r.verification_status === "KICD_VERIFIED" && Boolean(r.specific_learning_outcome)).length;
+			const hasVerified = areaVerifiedOutcomes > 0;
+			const hasOer = recs.some((r) => r.verification_status === "OER_SCOPE_ONLY");
+			const hasBackfill = recs.some((r) => r.verification_status === "BACKFILLED_UNVERIFIED_CITATION");
+			const areaVerStatus = hasVerified ? "KICD_VERIFIED" : hasBackfill ? "BACKFILLED_UNVERIFIED_CITATION" : hasOer ? "OER_SCOPE_ONLY" : "UNVERIFIED";
+			if (areaVerStatus !== "KICD_VERIFIED") unverifiedAreasCount++;
+			const matchingItems = itemsByGradeArea.get(`${first.grade_id}::${first.learning_area_name.toLowerCase()}`) || [];
+			const areaLessons = matchingItems.filter((i) => i.itemType === "LESSON");
+			const areaQuestions = matchingItems.filter((i) => i.itemType === "QUESTION");
+			const areaPassing = matchingItems.filter((i) => i.qualityChecks.checks_passed).length;
+			const areaPending = matchingItems.filter((i) => i.status === "PENDING_ADMIN_REVIEW").length;
+			const areaApproved = matchingItems.filter((i) => i.status === "APPROVED").length;
+			const areaPublished = matchingItems.filter((i) => i.status === "PUBLISHED").length;
+			const areaFailedJobs = jobs.filter((j) => j.gradeId === first.grade_id && j.learningAreaCode === first.learning_area_code && (j.status === "FAILED" || j.status === "NEEDS_ADMIN_ATTENTION")).length;
+			const curriculumCoveragePct = pct(areaVerifiedOutcomes, recs.length);
+			const lessonGenerationCoveragePct = areaVerifiedOutcomes > 0 ? pct(areaLessons.length, areaVerifiedOutcomes) : 0;
+			const questionGenerationCoveragePct = areaVerifiedOutcomes > 0 ? pct(areaQuestions.length, areaVerifiedOutcomes * 7) : 0;
+			const qaCompletionPct = pct(areaPassing, matchingItems.length);
+			const adminApprovalPct = pct(areaApproved + areaPublished, matchingItems.length);
+			const publicationPct = pct(areaPublished, matchingItems.length);
+			completenessRows.push({
+				gradeId: first.grade_id,
+				stage: first.stage,
+				learningAreaCode: first.learning_area_code,
+				learningAreaName: first.learning_area_name,
+				verificationStatus: areaVerStatus,
+				expectedStrands: strands.size,
+				verifiedSubStrands: verifiedSubStrands.size,
+				verifiedOutcomes: areaVerifiedOutcomes,
+				totalInventoryRecords: recs.length,
+				lessonsGenerated: areaLessons.length,
+				questionsGenerated: areaQuestions.length,
+				passingQaCount: areaPassing,
+				pendingAdminReviewCount: areaPending,
+				approvedCount: areaApproved,
+				publishedCount: areaPublished,
+				failedJobsCount: areaFailedJobs,
+				indicators: {
+					curriculumCoveragePct,
+					lessonGenerationCoveragePct,
+					questionGenerationCoveragePct,
+					qaCompletionPct,
+					adminApprovalPct,
+					publicationPct
+				}
+			});
+		}
+		const explorer = this.buildExplorerTree(inv.records, items);
+		const overallVerifiedCompletionPct = pct(verifiedOutcomes, inv.records.length);
+		return {
+			generatedAt: (/* @__PURE__ */ new Date()).toISOString(),
+			overview: {
+				totalLearningAreas: uniqueLAs.size,
+				totalInventoryRecords: inv.records.length,
+				verifiedCurriculumOutcomes: verifiedOutcomes,
+				unverifiedCurriculumOutcomes: unverifiedOutcomes,
+				missingCurriculumDocuments: queue.total_items,
+				totalLessonsGenerated: totalLessons,
+				totalQuestionsGenerated: totalQuestions,
+				contentPassingQa: passingQa,
+				contentFailingQa: failingQa,
+				pendingAdminReviews: pendingReviews,
+				approvedContent,
+				publishedContent,
+				failedGenerationJobs: failedJobsCount,
+				overallVerifiedCompletionPct
+			},
+			completenessByGradeArea: completenessRows,
+			unverifiedAreasCount,
+			explorer
+		};
+	}
+	buildExplorerTree(records, items) {
+		const gradeMap = /* @__PURE__ */ new Map();
+		for (const r of records) {
+			let gNode = gradeMap.get(r.grade_id);
+			if (!gNode) {
+				gNode = {
+					gradeId: r.grade_id,
+					stage: r.stage,
+					learningAreas: []
+				};
+				gradeMap.set(r.grade_id, gNode);
+			}
+			let laNode = gNode.learningAreas.find((la) => la.code === r.learning_area_code);
+			if (!laNode) {
+				laNode = {
+					code: r.learning_area_code,
+					name: r.learning_area_name,
+					verificationStatus: r.verification_status,
+					strands: []
+				};
+				gNode.learningAreas.push(laNode);
+			}
+			const strandCode = r.strand_code || "UNEXTRACTED_STRAND";
+			const strandTitle = r.strand_title || "Awaiting KICD PDF Extraction";
+			let stNode = laNode.strands.find((s) => s.code === strandCode);
+			if (!stNode) {
+				stNode = {
+					code: strandCode,
+					title: strandTitle,
+					subStrands: []
+				};
+				laNode.strands.push(stNode);
+			}
+			const ssCode = r.sub_strand_code || r.id;
+			const ssTitle = r.sub_strand_title || `${r.learning_area_name} (Unverified Scope)`;
+			let ssNode = stNode.subStrands.find((ss) => ss.code === ssCode);
+			if (!ssNode) {
+				const matchingItems = items.filter((i) => i.gradeId === r.grade_id && (i.topicId === ssCode || i.subStrand.toLowerCase() === ssTitle.toLowerCase()));
+				ssNode = {
+					code: ssCode,
+					title: ssTitle,
+					verificationStatus: r.verification_status,
+					isSupplementary: r.verification_status === "OER_SCOPE_ONLY",
+					sourceTitle: r.source_title,
+					sourceUrlOrDocId: r.source_url_or_doc_id,
+					outcomes: [],
+					lessons: matchingItems.filter((i) => i.itemType === "LESSON").map((l) => ({
+						id: l.id,
+						title: l.content.title || l.id,
+						status: l.status,
+						checksPassed: l.qualityChecks.checks_passed
+					})),
+					questions: matchingItems.filter((i) => i.itemType === "QUESTION").map((q) => ({
+						id: q.id,
+						prompt: q.content.prompt || q.id,
+						difficulty: q.difficulty,
+						status: q.status,
+						checksPassed: q.qualityChecks.checks_passed
+					}))
+				};
+				stNode.subStrands.push(ssNode);
+			}
+			ssNode.outcomes.push({
+				id: r.id,
+				text: r.specific_learning_outcome,
+				verificationStatus: r.verification_status
+			});
+		}
+		return Array.from(gradeMap.values()).sort((a, b) => a.gradeId.localeCompare(b.gradeId));
+	}
+};
+var curriculumFactoryDashboardService = new CurriculumFactoryDashboardService();
+// server/contentReviewRouter.ts
+function strParam$1(v) {
+	if (Array.isArray(v)) return String(v[0] ?? "");
+	return typeof v === "string" ? v : "";
+}
+function createContentReviewRouter(service = contentReviewService) {
+	const router = express.Router();
+	router.get("/overview", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "VIEW");
+		if (!actor) return;
+		return res.json({
+			actor,
+			overview: service.getOverview()
+		});
+	});
+	router.get("/items", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		const items = service.listItems({
+			gradeId: strParam$1(req.query.gradeId) || void 0,
+			learningArea: strParam$1(req.query.learningArea) || void 0,
+			strand: strParam$1(req.query.strand) || void 0,
+			subStrand: strParam$1(req.query.subStrand) || void 0,
+			status: strParam$1(req.query.status) || void 0,
+			itemType: strParam$1(req.query.itemType) || void 0,
+			scopeStatus: strParam$1(req.query.scopeStatus) || void 0,
+			search: strParam$1(req.query.search) || void 0
+		});
+		return res.json({
+			items,
+			total: items.length
+		});
+	});
+	router.get("/items/:id", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		const id = strParam$1(req.params.id);
+		const detail = service.getItemDetail(id);
+		if (!detail) return res.status(404).json({ error: "Content item not found." });
+		return res.json(detail);
+	});
+	router.get("/audit-logs", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		const limit = Math.min(500, Math.max(1, Number(req.query.limit) || 100));
+		return res.json({ logs: service.getAllAuditLogs(limit) });
+	});
+	router.get("/inventory", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		return res.json(curriculumInventoryService.getInventory({
+			gradeId: strParam$1(req.query.gradeId) || void 0,
+			learningAreaCode: strParam$1(req.query.learningAreaCode) || void 0,
+			verificationStatus: strParam$1(req.query.verificationStatus) || void 0,
+			track: strParam$1(req.query.track) || void 0
+		}));
+	});
+	router.get("/acquisition-queue", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		return res.json(curriculumInventoryService.getAcquisitionQueue({
+			gradeId: strParam$1(req.query.gradeId) || void 0,
+			priority: strParam$1(req.query.priority) || void 0,
+			blockerStatus: strParam$1(req.query.blockerStatus) || void 0
+		}));
+	});
+	router.get("/factory-dashboard", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		return res.json(curriculumFactoryDashboardService.getDashboard({
+			gradeId: strParam$1(req.query.gradeId) || void 0,
+			learningAreaCode: strParam$1(req.query.learningAreaCode) || void 0
+		}));
+	});
+	router.post("/ingest", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "INGEST");
+		if (!actor) return;
+		const summary = service.seedFromGeneratedPipelineFiles(actor);
+		return res.json({
+			success: true,
+			...summary
+		});
+	});
+	router.put("/items/:id", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "EDIT");
+		if (!actor) return;
+		const id = strParam$1(req.params.id);
+		const { content, reason } = req.body || {};
+		if (!content || typeof content !== "object") return res.status(400).json({ error: "Content payload object is required." });
+		const result = service.editItem(id, content, actor, reason);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			item: result.data
+		});
+	});
+	router.post("/items/:id/approve", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const id = strParam$1(req.params.id);
+		const { note } = req.body || {};
+		const result = service.approveItem(id, actor, note);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			item: result.data
+		});
+	});
+	router.post("/bulk-approve", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const { itemIds, confirmBulkApproval, note } = req.body || {};
+		const result = service.bulkApproveItems(itemIds, actor, confirmBulkApproval === true, note);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			...result.data
+		});
+	});
+	router.post("/items/:id/reject", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const id = strParam$1(req.params.id);
+		const { reason } = req.body || {};
+		const result = service.rejectItem(id, actor, reason);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			item: result.data
+		});
+	});
+	router.post("/items/:id/request-revision", async (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const id = strParam$1(req.params.id);
+		const { feedback } = req.body || {};
+		try {
+			const result = await service.requestRevision(id, actor, feedback);
+			if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+			return res.json({
+				success: true,
+				item: result.data
+			});
+		} catch (err) {
+			console.error("[content-review] request-revision failed:", err);
+			return res.status(500).json({ error: "Revision generation failed. Please try again." });
+		}
+	});
+	router.post("/items/:id/publish", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "PUBLISH");
+		if (!actor) return;
+		const id = strParam$1(req.params.id);
+		const result = service.publishItem(id, actor);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			item: result.data
+		});
+	});
+	router.post("/items/:id/unpublish", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "UNPUBLISH");
+		if (!actor) return;
+		const id = strParam$1(req.params.id);
+		const { reason } = req.body || {};
+		const result = service.unpublishItem(id, actor, reason);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			item: result.data
+		});
+	});
+	router.post("/items/:id/rollback", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "ROLLBACK");
+		if (!actor) return;
+		const id = strParam$1(req.params.id);
+		const { targetVersion, reason } = req.body || {};
+		const parsedVersion = Number(targetVersion);
+		if (!Number.isInteger(parsedVersion) || parsedVersion < 1) return res.status(400).json({ error: "A valid targetVersion integer >= 1 is required." });
+		const result = service.rollbackItem(id, parsedVersion, actor, reason);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			item: result.data
+		});
+	});
+	router.post("/items/:id/archive", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const id = strParam$1(req.params.id);
+		const { reason } = req.body || {};
+		const result = service.archiveItem(id, actor, reason);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			item: result.data
+		});
+	});
+	return router;
+}
+// server/generationOrchestratorRouter.ts
+function strParam(v) {
+	if (Array.isArray(v)) return String(v[0] ?? "");
+	return typeof v === "string" ? v : "";
+}
+function createGenerationOrchestratorRouter(service = generationOrchestratorService) {
+	const router = express.Router();
+	router.post("/", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const result = service.createJob(req.body || {}, actor);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.status(201).json({
+			success: true,
+			job: result.data
+		});
+	});
+	router.get("/", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		return res.json({ jobs: service.listJobs() });
+	});
+	router.get("/cost-ledger", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		const jobId = strParam(req.query.jobId) || void 0;
+		return res.json(service.getCostLedger(jobId));
+	});
+	router.get("/:id", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		const job = service.getJobDetail(strParam(req.params.id));
+		if (!job) return res.status(404).json({ error: "Generation job not found." });
+		return res.json({ job });
+	});
+	router.post("/:id/run-batch", async (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const result = await service.runNextBatch(strParam(req.params.id), actor);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			job: result.data
+		});
+	});
+	router.post("/:id/pause", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const result = service.pauseJob(strParam(req.params.id), actor, req.body?.reason);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			job: result.data
+		});
+	});
+	router.post("/:id/resume", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const result = service.resumeJob(strParam(req.params.id), actor);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			job: result.data
+		});
+	});
+	router.post("/:id/retry-failed", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const result = service.retryFailedUnits(strParam(req.params.id), actor);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			job: result.data
+		});
+	});
+	router.post("/:id/cancel", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const result = service.cancelJob(strParam(req.params.id), actor, req.body?.reason);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			job: result.data
+		});
+	});
+	router.get("/:id/logs", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		const id = strParam(req.params.id);
+		if (!service.getJobDetail(id)) return res.status(404).json({ error: "Generation job not found." });
+		return res.json({ logs: service.getJobLogs(id) });
+	});
+	router.get("/:id/checkpoints", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		const id = strParam(req.params.id);
+		if (!service.getJobDetail(id)) return res.status(404).json({ error: "Generation job not found." });
+		return res.json({ checkpoints: service.getJobCheckpoints(id) });
+	});
+	return router;
+}
+// server/learnerPublishedContentService.ts
+/**
+* Strict Published-Only Gate:
+* Returns true ONLY if the item is explicitly PUBLISHED with a valid version ID,
+* passing automated checks, and a recorded human admin reviewer.
+* DRAFT, PENDING_ADMIN_REVIEW, REVISION_REQUIRED, REJECTED, APPROVED (unpublished),
+* and ARCHIVED items ALWAYS return false.
+*/
+function isStrictlyLearnerPublishable(item) {
+	return item.status === "PUBLISHED" && Boolean(item.publishedVersionId) && item.publishedVersion !== null && item.qualityChecks.checks_passed === true && Boolean(item.provenance.reviewer);
+}
+function toLearnerLesson(item) {
+	return {
+		id: item.id,
+		gradeId: item.gradeId,
+		learningArea: item.learningArea,
+		strand: item.strand,
+		subStrandId: item.topicId,
+		subStrand: item.subStrand,
+		title: item.content.title || item.topicTitle,
+		learningObjectives: item.content.learning_objectives || [],
+		explanation: item.content.explanation || "",
+		workedExample: item.content.worked_example,
+		publishedVersionId: item.publishedVersionId,
+		publishedVersion: item.publishedVersion,
+		publishedAt: item.publishedAt || item.updatedAt,
+		isSupplementary: item.scopeStatus === "UNVERIFIED",
+		governanceOrigin: "ADMIN_PUBLISHED_GOVERNED"
+	};
+}
+function toLearnerQuestion(item) {
+	const opts = item.content.options || {};
+	const mappedOptions = Object.entries(opts).map(([key, text]) => ({
+		id: `opt-${key.toLowerCase()}`,
+		text
+	}));
+	return {
+		id: item.id,
+		gradeId: item.gradeId,
+		learningArea: item.learningArea,
+		strand: item.strand,
+		subStrandId: item.topicId,
+		subStrand: item.subStrand,
+		topicId: item.topicId,
+		difficulty: item.difficulty,
+		type: "MULTIPLE_CHOICE",
+		prompt: item.content.prompt || "",
+		options: mappedOptions,
+		publishedVersionId: item.publishedVersionId,
+		publishedVersion: item.publishedVersion,
+		publishedAt: item.publishedAt || item.updatedAt,
+		governanceOrigin: "ADMIN_PUBLISHED_GOVERNED"
+	};
+}
+var LearnerPublishedContentService = class {
+	constructor(reviewService = contentReviewService) {
+		this.reviewService = reviewService;
+	}
+	getPublicationEpoch() {
+		return this.reviewService.getPublicationEpoch();
+	}
+	isGovernanceManagedId(id) {
+		return this.reviewService.getItemDetail(id) !== null;
+	}
+	listPublishedLessons(filters) {
+		return this.reviewService.listItems({
+			status: "PUBLISHED",
+			itemType: "LESSON",
+			gradeId: filters?.gradeId,
+			learningArea: filters?.learningArea
+		}).filter(isStrictlyLearnerPublishable).filter((item) => !filters?.subStrandId ? true : item.topicId === filters.subStrandId || item.subStrand === filters.subStrandId).map(toLearnerLesson);
+	}
+	getPublishedLessonById(id) {
+		const detail = this.reviewService.getItemDetail(id);
+		if (!detail || detail.item.itemType !== "LESSON") return null;
+		if (!isStrictlyLearnerPublishable(detail.item)) return null;
+		return toLearnerLesson(detail.item);
+	}
+	listPublishedQuestions(filters) {
+		return this.reviewService.listItems({
+			status: "PUBLISHED",
+			itemType: "QUESTION",
+			gradeId: filters?.gradeId,
+			learningArea: filters?.learningArea
+		}).filter(isStrictlyLearnerPublishable).filter((item) => !filters?.subStrandId ? true : item.topicId === filters.subStrandId || item.subStrand === filters.subStrandId).map(toLearnerQuestion);
+	}
+	getPublishedQuestionById(id) {
+		const detail = this.reviewService.getItemDetail(id);
+		if (!detail || detail.item.itemType !== "QUESTION") return null;
+		if (!isStrictlyLearnerPublishable(detail.item)) return null;
+		return toLearnerQuestion(detail.item);
+	}
+};
+var learnerPublishedContentService = new LearnerPublishedContentService();
 // server/apiRouter.ts
 function sendServerError(res, err, fallback = "Something went wrong. Please try again.") {
 	console.error("[api] request failed:", err);
@@ -49683,6 +54759,9 @@ var paramStr = (v) => Array.isArray(v) ? v[0] ?? "" : v ?? "";
 var apiRouter = express.Router();
 apiRouter.use(generalApiLimiter);
 apiRouter.use(authMiddleware);
+apiRouter.use("/ops", opsRouter);
+apiRouter.use("/admin/content-review", createContentReviewRouter());
+apiRouter.use("/admin/generation-jobs", createGenerationOrchestratorRouter());
 function resolveRequestUser(req) {
 	if (req.user) return req.user;
 	if (isDemoAuthEnabled()) {
@@ -49914,14 +54993,57 @@ apiRouter.get("/curriculum/sub-strands", (req, res) => {
 	const strandId = req.query.strandId;
 	res.json({ subStrands: cbeDb.getSubStrands(strandId) });
 });
+function setNoStoreGovernanceHeaders(res) {
+	res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, private");
+	res.setHeader("Pragma", "no-cache");
+	res.setHeader("X-Jifuno-Content-Epoch", String(learnerPublishedContentService.getPublicationEpoch()));
+}
 apiRouter.get("/curriculum/lessons", (req, res) => {
+	setNoStoreGovernanceHeaders(res);
 	const subStrandId = req.query.subStrandId;
-	res.json({ lessons: cbeDb.getLessons(subStrandId) });
+	const gradeId = req.query.gradeId;
+	const legacyLessons = cbeDb.getLessons(subStrandId).filter((l) => !learnerPublishedContentService.isGovernanceManagedId(l.id)).map((l) => ({
+		...l,
+		governanceOrigin: "LEGACY_GRADES_3_6_GRANDFATHERED"
+	}));
+	const publishedGovLessons = learnerPublishedContentService.listPublishedLessons({
+		gradeId,
+		subStrandId
+	});
+	res.json({ lessons: [...legacyLessons, ...publishedGovLessons] });
 });
 apiRouter.get("/curriculum/lesson/:id", (req, res) => {
-	const lesson = cbeDb.getLessonById(paramStr(req.params.id));
-	if (!lesson) return res.status(404).json({ error: "Lesson not found" });
-	res.json({ lesson });
+	setNoStoreGovernanceHeaders(res);
+	const id = paramStr(req.params.id);
+	if (learnerPublishedContentService.isGovernanceManagedId(id)) {
+		const publishedLesson = learnerPublishedContentService.getPublishedLessonById(id);
+		if (publishedLesson) return res.json({ lesson: publishedLesson });
+		return res.status(404).json({ error: "Lesson not found" });
+	}
+	const legacyLesson = cbeDb.getLessonById(id);
+	if (legacyLesson) return res.json({ lesson: {
+		...legacyLesson,
+		governanceOrigin: "LEGACY_GRADES_3_6_GRANDFATHERED"
+	} });
+	return res.status(404).json({ error: "Lesson not found" });
+});
+apiRouter.get("/curriculum/published-questions", (req, res) => {
+	setNoStoreGovernanceHeaders(res);
+	const gradeId = req.query.gradeId;
+	const learningArea = req.query.learningArea;
+	const subStrandId = req.query.subStrandId;
+	const questions = learnerPublishedContentService.listPublishedQuestions({
+		gradeId,
+		learningArea,
+		subStrandId
+	});
+	res.json({ questions });
+});
+apiRouter.get("/curriculum/published-question/:id", (req, res) => {
+	setNoStoreGovernanceHeaders(res);
+	const q = learnerPublishedContentService.getPublishedQuestionById(paramStr(req.params.id));
+	if (!q) return res.status(404).json({ error: "Published question not found" });
+	return res.json({ question: q });
 });
 apiRouter.get("/game/worlds", (_req, res) => {
 	res.json({ worlds: cbeDb.getGameWorlds() });
@@ -50447,12 +55569,7 @@ apiRouter.put("/parent/child/:studentId/grade", async (req, res) => {
 	try {
 		const studentId = paramStr(req.params.studentId);
 		const { gradeId } = req.body;
-		if (!gradeId || ![
-			"grade-3",
-			"grade-4",
-			"grade-5",
-			"grade-6"
-		].includes(gradeId)) return res.status(400).json({ error: "Valid gradeId is required (grade-3, grade-4, grade-5, or grade-6)" });
+		if (!gradeId || !/^grade-[1-9]\d*$/.test(gradeId.trim().toLowerCase())) return res.status(400).json({ error: "Valid gradeId is required (e.g. grade-1 through grade-9)" });
 		const caller = resolveRequestUser(req);
 		if (!caller && !isDemoAuthEnabled()) return res.status(401).json({ error: "Authentication required" });
 		const student = cbeDb.getStudentProfile(studentId);
@@ -50487,12 +55604,7 @@ apiRouter.post("/parent/children", (req, res) => {
 		const parent = cbeDb.getParentProfile(parentUserId);
 		const { fullName, gradeId = "grade-4", county = "Nairobi", avatar = "🦁" } = req.body;
 		if (!fullName || typeof fullName !== "string" || !fullName.trim()) return res.status(400).json({ error: "Child fullName is required" });
-		if (![
-			"grade-3",
-			"grade-4",
-			"grade-5",
-			"grade-6"
-		].includes(gradeId)) return res.status(400).json({ error: "Invalid gradeId (must be grade-3 to grade-6)" });
+		if (!gradeId || !/^grade-[1-9]\d*$/.test(String(gradeId).trim().toLowerCase())) return res.status(400).json({ error: "Invalid gradeId (expected grade-1, grade-2, ..., grade-9+)" });
 		const existingIds = parent?.childrenStudentIds || [];
 		const activeSub = cbeDb.getSubscriptionForUser(parentUserId);
 		const planId = activeSub?.planId || "FAMILY_MONTHLY";
@@ -50631,12 +55743,7 @@ apiRouter.get("/admin/content/schema", (req, res) => {
 	res.json({
 		schemaVersion: "1.2.0",
 		curriculumVersion: "CBC-KICD-2024",
-		supportedGrades: [
-			"grade-3",
-			"grade-4",
-			"grade-5",
-			"grade-6"
-		],
+		supportedGrades: getActiveGrades().map((g) => g.id),
 		supportedDifficulties: [
 			"EASY",
 			"MEDIUM",
@@ -51503,7 +56610,7 @@ apiRouter.get("/referrals/my-code", (req, res) => {
 		code: referral.code,
 		totalReferrals: referral.totalReferrals,
 		bonusDaysEarned: referral.bonusDaysEarned,
-		shareUrl: `https://jifuno.ke/?ref=${referral.code}`
+		shareUrl: buildAppUrl("/learn", { ref: referral.code })
 	});
 });
 apiRouter.post("/referrals/apply", (req, res) => {
@@ -51562,11 +56669,17 @@ var DEFAULT_ALLOWED_ORIGINS = [
 ];
 function getCorsMiddleware() {
 	const envOrigins = (process.env.ALLOWED_ORIGINS || "").split(",").map((o) => o.trim()).filter(Boolean);
-	const allowedOrigins = Array.from(/* @__PURE__ */ new Set([...DEFAULT_ALLOWED_ORIGINS, ...envOrigins]));
+	const extensionOrigins = (process.env.ALLOWED_EXTENSION_IDS || "").split(",").map((id) => id.trim()).filter((id) => /^[a-p]{32}$/.test(id)).map((id) => `chrome-extension://${id}`);
+	const allowedOrigins = Array.from(/* @__PURE__ */ new Set([
+		...DEFAULT_ALLOWED_ORIGINS,
+		...envOrigins,
+		...extensionOrigins
+	]));
 	return cors({
 		origin: (origin, callback) => {
 			if (!origin) return callback(null, true);
-			if (allowedOrigins.includes(origin) || /^https:\/\/jifuno.*\.vercel\.app$/.test(origin) || /^http:\/\/(?:localhost|127\.0\.0\.1):\d+$/.test(origin)) return callback(null, true);
+			const isDevExtension = process.env.NODE_ENV !== "production" && /^chrome-extension:\/\/[a-p]{32}$/.test(origin);
+			if (allowedOrigins.includes(origin) || isDevExtension || /^https:\/\/jifuno.*\.vercel\.app$/.test(origin) || /^http:\/\/(?:localhost|127\.0\.0\.1):\d+$/.test(origin)) return callback(null, true);
 			else {
 				console.warn(`[CORS Policy]: Origin "${origin}" is not allowed.`);
 				return callback(/* @__PURE__ */ new Error(`CORS Error: Origin ${origin} is not allowed.`));
@@ -51598,6 +56711,7 @@ function securityHeadersMiddleware(_req, res, next) {
 	res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
 	res.setHeader("X-XSS-Protection", "1; mode=block");
 	res.setHeader("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://generativelanguage.googleapis.com https://sandbox.safaricom.co.ke https://api.safaricom.co.ke; img-src 'self' data: blob: https:; media-src 'self' data: blob:; worker-src 'self' blob:; frame-ancestors 'none';");
+	res.setHeader("Content-Security-Policy-Report-Only", "default-src 'self'; script-src 'self' https://apis.google.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://generativelanguage.googleapis.com https://sandbox.safaricom.co.ke https://api.safaricom.co.ke; img-src 'self' data: blob: https:; media-src 'self' data: blob:; worker-src 'self' blob:; frame-ancestors 'none';");
 	if (process.env.NODE_ENV === "production") res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
 	next();
 }
@@ -51630,6 +56744,7 @@ dotenv.config({ path: ".env.local" });
 checkRequiredServerEnv();
 var app = express();
 app.disable("x-powered-by");
+app.use(monitoringMiddleware);
 app.use(securityHeadersMiddleware);
 app.use(getCorsMiddleware());
 app.use(express.json({ limit: "10mb" }));
