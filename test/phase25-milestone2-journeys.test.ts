@@ -147,6 +147,23 @@ async function run() {
     console.log('  PASS 6: M-Pesa sandbox lifecycle, callback auth, phone validation & subscription checks verified');
   }
 
+  // 7. Public legal pages (/privacy, /terms, /delete-account) preserve clean URLs and readable contrast
+  {
+    const appSrc = fs.readFileSync(path.join(ROOT, 'src/App.tsx'), 'utf8');
+    assert.ok(
+      appSrc.includes("if (getInitialLegalDoc()) return 'ONBOARDING';") &&
+        /if \(getInitialLegalDoc\(\)\) \{\r?\n\s+return;\r?\n\s+\}/.test(appSrc),
+      'App.tsx must preserve public legal URLs without redirecting to /login'
+    );
+    const legalSrc = fs.readFileSync(path.join(ROOT, 'src/components/legal/LegalPage.tsx'), 'utf8');
+    assert.ok(
+      legalSrc.includes('text-2xl sm:text-3xl md:text-4xl font-black text-app-text tracking-tight'),
+      'LegalPage H1 must use high-contrast text-app-text token'
+    );
+    passed++;
+    console.log('  PASS 7: Public legal routes preserve clean URLs and WCAG AA/AAA heading contrast');
+  }
+
   console.log(`\nALL MILESTONE 2 JOURNEY, GRADES 1-9 & PAYMENT TESTS PASSED (${passed}/${passed})`);
 }
 

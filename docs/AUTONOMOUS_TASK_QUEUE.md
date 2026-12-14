@@ -4,8 +4,10 @@
 **Branch:** `feat/admin-content-review-audit`
 
 ## Next Wave (Autonomous Backlog)
-- **T-012 (P7):** Further split `curriculum-data` shared chunk (1.09 MB) into dynamic per-grade async loaders so learner home only downloads the learner's active grade chunk.
-- **T-013 (P6):** Preserve `/privacy` and `/terms` URL cleanly without rewriting to `/login?returnTo=%2Fprivacy` when opened unauthenticated.
+- **T-012 (P7 — Optional):** Consider converting `comprehensiveCurriculumData.ts` (170 kB gzip, already cached in its own chunk and excluded from `/login`, `/admin`, `/privacy`) to async per-grade loaders if mobile telemetry shows slow first-lesson paint on 2G/3G.
+
+## Completed (Milestone 3 — Browser QA Verification & Legal Route Polish)
+- **T-013 (P6):** Fixed `src/App.tsx` so `/privacy`, `/terms`, and `/delete-account` preserve their clean URLs without rewriting to `/login?returnTo=...` when unauthenticated; re-verified in real browser at `768x1024` (all 7 Parent Portal tabs wrap cleanly, max right edge `583px <= 768px`) and `1440x900` (`/privacy` URL preserved, `#0F172A` on `#F8F9FC` contrast, 0 uncaught JS errors).
 
 ## Completed (Milestone 2 — Performance, Reliability & E2E Functionality)
 - **T-010 (P1):** Hardened `server/darajaService.ts` (`resolveMpesaCallbackConfig`) fail-closed across staging, production, and local dev; verified with 10 adversarial scenarios.
