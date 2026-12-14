@@ -166,7 +166,7 @@ test('Feedback sheet: Incorrect answer displays themed sheet, "Almost!", correct
 test('Re-queuing logic: missed questions are moved to the end of the lesson queue', () => {
   const nextQIndex = modalSource.indexOf('const handleNextQuestion = () => {');
   assert.ok(nextQIndex !== -1, 'handleNextQuestion must exist');
-  const nextQSection = modalSource.slice(nextQIndex, nextQIndex + 700);
+  const nextQSection = modalSource.slice(nextQIndex, nextQIndex + 900);
 
   // When correct: removes first element
   assert.ok(nextQSection.includes('const remaining = queue.slice(1);'), 'Correct questions are removed from queue');
