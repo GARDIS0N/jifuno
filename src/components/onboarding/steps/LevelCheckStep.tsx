@@ -10,10 +10,19 @@ import { AnswerFeedback } from '../../common/AnswerFeedback.js';
 import { OptionCard, OptionCardState } from '../../ui/OptionCard.js';
 import { ChunkyButton } from '../../ui/ChunkyButton.js';
 import { LessonProgressBar } from '../../ui/LessonProgressBar.js';
+import { getLevelCheckCopyForGrade } from '../../../config/onboardingConfig.js';
 import { Buddy, BuddyAccessory, BUDDY_META, getBuddyForGrade } from '../../mascot/Buddy.js';
+
+export interface LevelCheckFeedbackState {
+  correctOptionId: string | null;
+  correctAnswerText: string;
+  explanation: string;
+  swahiliExplanation: string;
+}
 
 export interface LevelCheckStepProps {
   gradeNum: GradeTheme;
+  gradeId?: string;
   styles: GradeStyleSet;
   buddyAccessory?: BuddyAccessory;
   language: 'en' | 'sw';
@@ -21,7 +30,9 @@ export interface LevelCheckStepProps {
   currentQIndex: number;
   selectedOption: string | null;
   isAnswerChecked: boolean;
+  isCheckingAnswer?: boolean;
   isOptionCorrect: boolean | null;
+  checkedFeedback?: LevelCheckFeedbackState | null;
   onSelectOption: (optionId: string) => void;
   onCheckAnswer: () => void;
   onNextQuestion: () => void;
@@ -29,22 +40,27 @@ export interface LevelCheckStepProps {
 
 export const LevelCheckStep: React.FC<LevelCheckStepProps> = ({
   gradeNum,
+  gradeId,
   buddyAccessory = 'none',
   language,
   placementQuestions,
   currentQIndex,
   selectedOption,
   isAnswerChecked,
+  isCheckingAnswer = false,
   isOptionCorrect,
+  checkedFeedback,
   onSelectOption,
   onCheckAnswer,
   onNextQuestion
 }) => {
+  const effectiveGrade = gradeId || `grade-${gradeNum}`;
   const tokens = getGradeUiTokens(gradeNum);
+  const levelCheckCopy = getLevelCheckCopyForGrade(effectiveGrade);
   const currentQ = placementQuestions[currentQIndex];
   const totalQ = Math.max(1, placementQuestions.length);
   const questionProgress = Math.round(((currentQIndex + (isAnswerChecked ? 1 : 0)) / totalQ) * 100);
-  const buddyId = getBuddyForGrade(gradeNum);
+  const buddyId = getBuddyForGrade(effectiveGrade);
   const buddyMeta = BUDDY_META[buddyId];
   const buddyEmotion = !isAnswerChecked ? 'thinking' : isOptionCorrect ? 'cheering' : 'oops';
 
@@ -73,7 +89,7 @@ export const LevelCheckStep: React.FC<LevelCheckStepProps> = ({
               color: tokens.chipText
             }}
           >
-            {language === 'sw' ? 'Uhakiki wa Haraka' : 'Quick Level Check'}
+            {language === 'sw' ? levelCheckCopy.badgeSw : levelCheckCopy.badgeEn}
           </span>
         </div>
         <LessonProgressBar
@@ -110,7 +126,7 @@ export const LevelCheckStep: React.FC<LevelCheckStepProps> = ({
           <div className="space-y-2.5">
             {getShuffledOptions(currentQ.options || [], `onboarding_diagnostic_${currentQ.id}`).map((opt, idx) => {
               const isSelected = selectedOption === opt.id;
-              const correctId = getCorrectOptionId(currentQ);
+              const correctId = checkedFeedback?.correctOptionId || getCorrectOptionId(currentQ);
               let cardState: OptionCardState = 'default';
 
               if (isAnswerChecked) {
@@ -126,7 +142,7 @@ export const LevelCheckStep: React.FC<LevelCheckStepProps> = ({
                   grade={gradeNum}
                   state={cardState}
                   leading={String.fromCharCode(65 + idx)}
-                  disabled={isAnswerChecked}
+                  disabled={isAnswerChecked || isCheckingAnswer}
                   onClick={() => onSelectOption(opt.id)}
                 >
                   {opt.text}
@@ -138,11 +154,11 @@ export const LevelCheckStep: React.FC<LevelCheckStepProps> = ({
           {isAnswerChecked && (
             <AnswerFeedback
               isCorrect={Boolean(isOptionCorrect)}
-              correctAnswerText={resolveCorrectAnswerText(currentQ)}
+              correctAnswerText={checkedFeedback?.correctAnswerText || resolveCorrectAnswerText(currentQ)}
               explanation={
-                language === 'sw' && currentQ.swahiliExplanation
-                  ? currentQ.swahiliExplanation
-                  : currentQ.explanation
+                language === 'sw'
+                  ? (checkedFeedback?.swahiliExplanation || currentQ.swahiliExplanation || checkedFeedback?.explanation || currentQ.explanation)
+                  : (checkedFeedback?.explanation || currentQ.explanation)
               }
               language={language}
               gradeNum={gradeNum}
@@ -156,11 +172,13 @@ export const LevelCheckStep: React.FC<LevelCheckStepProps> = ({
             {!isAnswerChecked ? (
               <ChunkyButton
                 grade={gradeNum}
-                variant={selectedOption ? 'primary' : 'disabled'}
-                disabled={!selectedOption}
+                variant={selectedOption && !isCheckingAnswer ? 'primary' : 'disabled'}
+                disabled={!selectedOption || isCheckingAnswer}
                 onClick={onCheckAnswer}
               >
-                {language === 'sw' ? 'Kagua Jibu' : 'Check Answer'}
+                {isCheckingAnswer
+                  ? (language === 'sw' ? 'Inakagua...' : 'Checking...')
+                  : (language === 'sw' ? 'Kagua Jibu' : 'Check Answer')}
               </ChunkyButton>
             ) : (
               <ChunkyButton

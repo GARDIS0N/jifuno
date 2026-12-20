@@ -21,6 +21,7 @@ import {
   masteryProximity
 } from '../src/utils/adaptiveDifficulty.js';
 import { getQuestion as getCurriculumQuestionById } from '../src/data/curriculum/index.js';
+import { evaluateQuickCheckAnswer, normalizeOnboardingGradeId } from '../src/services/placementQuestions.js';
 import { enforcePlanLearnerLimit } from '../src/services/entitlementService.js';
 import { getActiveGrades } from '../src/config/gradesConfig.js';
 import { authMiddleware } from './authMiddleware.js';
@@ -2643,6 +2644,41 @@ apiRouter.post('/referrals/apply', (req: Request, res: Response) => {
   }
 
   return res.json(result);
+});
+
+// -------------------------------------------------------------
+// Onboarding Quick Check Authoritative Grader (Grades 1–9)
+// Allows anonymous onboarding learners to grade Quick Check questions
+// without embedding answer keys in the browser bundle.
+// -------------------------------------------------------------
+apiRouter.post('/onboarding/check-answer', answerCheckLimiter, (req: Request, res: Response) => {
+  const { gradeId, questionId, selectedOptionId } = req.body || {};
+  if (
+    typeof gradeId !== 'string' ||
+    typeof questionId !== 'string' ||
+    typeof selectedOptionId !== 'string' ||
+    !gradeId.trim() ||
+    !questionId.trim() ||
+    !selectedOptionId.trim()
+  ) {
+    return res.status(400).json({ error: 'gradeId, questionId, and selectedOptionId are required' });
+  }
+
+  const normalizedGrade = normalizeOnboardingGradeId(gradeId);
+  const result = evaluateQuickCheckAnswer(normalizedGrade, questionId.trim(), selectedOptionId.trim());
+  if (!result.found) {
+    return res.status(404).json({ error: 'Onboarding question not found for the selected grade' });
+  }
+
+  return res.json({
+    gradeId: normalizedGrade,
+    questionId: questionId.trim(),
+    isCorrect: result.isCorrect,
+    correctOptionId: result.correctOptionId,
+    correctAnswerText: result.correctAnswerText,
+    explanation: result.explanation,
+    swahiliExplanation: result.swahiliExplanation
+  });
 });
 
 // -------------------------------------------------------------
