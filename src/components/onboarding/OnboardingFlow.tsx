@@ -20,7 +20,9 @@ import {
 } from '../../services/onboardingStorage.js';
 import {
   ONBOARDING_STEPS_CONFIG,
-  OnboardingStepId
+  OnboardingStepId,
+  resolvePrevOnboardingStep,
+  resolveSkipOnboardingAction
 } from '../../config/onboardingConfig.js';
 import { getQuickCheckQuestionsForGrade } from '../../services/placementQuestions.js';
 import { trackEvent } from '../../services/analytics.js';
@@ -211,11 +213,18 @@ export const OnboardingFlow: React.FC<Props> = ({
   };
 
   const getPrevStepId = (fromStep: OnboardingStepId): OnboardingStepId | null => {
-    const currentIndex = enabledSteps.findIndex(s => s.id === fromStep);
-    if (currentIndex > 0) {
-      return enabledSteps[currentIndex - 1].id;
-    }
-    return null;
+    return resolvePrevOnboardingStep(
+      fromStep,
+      enabledSteps.map(s => s.id)
+    );
+  };
+
+  const resetTransientStepState = () => {
+    setWipeState(null);
+    setParentStepError(null);
+    setParentPin('');
+    setParentPinConfirm('');
+    setParentSubStep('PHONE');
   };
 
   // Step progression helper
@@ -450,14 +459,43 @@ export const OnboardingFlow: React.FC<Props> = ({
     }
   };
 
-  const handleSkipSaveProgress = () => {
-    sound.playClick();
-    trackEvent('save_progress_skipped');
-    if (!DEMO_MODE_ENABLED) {
-      goToStep('PARENT_STEP');
-    } else {
-      finishOnboardingAsGuest();
+  const handleSkipCurrentStep = () => {
+    const action = resolveSkipOnboardingAction(currentStep, DEMO_MODE_ENABLED);
+    if (action.type === 'LEVEL_CHECK_SKIP') {
+      handleSkipLevelCheck();
+      return;
     }
+    if (action.type === 'FINISH_GUEST') {
+      sound.playClick();
+      trackEvent('save_progress_skipped');
+      finishOnboardingAsGuest();
+      return;
+    }
+    if (action.type === 'GO_TO_STEP' && action.targetStep) {
+      sound.playClick();
+      trackEvent('save_progress_skipped');
+      setStepDirection(-1);
+      resetTransientStepState();
+      goToStep(action.targetStep);
+      return;
+    }
+    if (action.type === 'OPEN_LOGIN') {
+      sound.playClick();
+      trackEvent('save_progress_skipped');
+      resetTransientStepState();
+      onOpenLogin();
+    }
+  };
+
+  const handleSkipSaveProgress = () => {
+    handleSkipCurrentStep();
+  };
+
+  const handleChangeGrade = () => {
+    sound.playClick();
+    setStepDirection(-1);
+    resetTransientStepState();
+    goToStep('GRADE');
   };
 
   // Step 9: Parent Guardian handoff
@@ -685,6 +723,7 @@ export const OnboardingFlow: React.FC<Props> = ({
   // Back button navigation
   const handleBack = () => {
     sound.playClick();
+    setStepDirection(-1);
     if (currentStep === 'PARENT_STEP' && parentSubStep !== 'PHONE') {
       setParentStepError(null);
       setParentPin('');
@@ -693,6 +732,7 @@ export const OnboardingFlow: React.FC<Props> = ({
       return;
     }
 
+    resetTransientStepState();
     const prev = getPrevStepId(currentStep);
     if (prev) {
       goToStep(prev);
@@ -751,10 +791,8 @@ export const OnboardingFlow: React.FC<Props> = ({
           grade={gradeNum}
           progressPercent={progressPercent}
           onBack={handleBack}
-          onSkip={() => {
-            if (currentStep === 'LEVEL_CHECK') handleSkipLevelCheck();
-            else if (currentStep === 'SAVE_PROGRESS' || currentStep === 'PARENT_STEP') handleSkipSaveProgress();
-          }}
+          onSkip={handleSkipCurrentStep}
+          onChangeGrade={handleChangeGrade}
           language={activeLang}
         />
 

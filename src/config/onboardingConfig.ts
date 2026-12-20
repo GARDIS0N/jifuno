@@ -639,3 +639,58 @@ export function getDailyGoalOptionsForGrade(gradeId?: string): DailyGoalOption[]
   }
   return DAILY_GOAL_OPTIONS.map(o => ({ ...o }));
 }
+
+export type OnboardingSkipAction =
+  | { type: 'LEVEL_CHECK_SKIP' }
+  | { type: 'FINISH_GUEST' }
+  | { type: 'GO_TO_STEP'; targetStep: OnboardingStepId }
+  | { type: 'OPEN_LOGIN' }
+  | { type: 'NONE' };
+
+/**
+ * Resolves the previous interactive onboarding step when navigating Back.
+ * Skips FIRST_LESSON (full-screen DuolingoLessonModal) when stepping back
+ * from DAILY_GOAL so learners never get trapped in a DAILY_GOAL <-> modal loop.
+ */
+export function resolvePrevOnboardingStep(
+  fromStep: OnboardingStepId,
+  enabledStepIds: OnboardingStepId[] = ONBOARDING_STEPS_CONFIG.filter(s => s.enabled).map(s => s.id)
+): OnboardingStepId | null {
+  let idx = enabledStepIds.indexOf(fromStep) - 1;
+  while (idx >= 0) {
+    const candidate = enabledStepIds[idx];
+    if (candidate !== 'FIRST_LESSON') {
+      return candidate;
+    }
+    idx--;
+  }
+  return null;
+}
+
+/**
+ * Resolves the safe, non-no-op outcome for the onboarding Skip control.
+ * - In production (!demoModeEnabled):
+ *   * PARENT_STEP -> returns to SAVE_PROGRESS (never a no-op back to PARENT_STEP)
+ *   * SAVE_PROGRESS -> opens the Login / Sign Up screen cleanly
+ * - In demo mode (demoModeEnabled):
+ *   * SAVE_PROGRESS / PARENT_STEP -> finishes onboarding as guest
+ */
+export function resolveSkipOnboardingAction(
+  currentStep: OnboardingStepId,
+  demoModeEnabled: boolean
+): OnboardingSkipAction {
+  if (currentStep === 'LEVEL_CHECK') {
+    return { type: 'LEVEL_CHECK_SKIP' };
+  }
+  if (currentStep === 'PARENT_STEP') {
+    return demoModeEnabled
+      ? { type: 'FINISH_GUEST' }
+      : { type: 'GO_TO_STEP', targetStep: 'SAVE_PROGRESS' };
+  }
+  if (currentStep === 'SAVE_PROGRESS') {
+    return demoModeEnabled
+      ? { type: 'FINISH_GUEST' }
+      : { type: 'OPEN_LOGIN' };
+  }
+  return { type: 'NONE' };
+}
