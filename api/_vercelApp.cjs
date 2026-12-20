@@ -43893,7 +43893,42 @@ function ensureDirectory() {
 		if (!fs.existsSync(DATA_DIR$1)) fs.mkdirSync(DATA_DIR$1, { recursive: true });
 	} catch {}
 }
+var GRADE_DESCRIPTIONS = {
+	"grade-1": "Early years literacy, numeracy, environmental activities and playful discovery.",
+	"grade-2": "Building foundational reading, writing, arithmetic and creative skills.",
+	"grade-3": "Foundational literacy, numeracy and environmental awareness.",
+	"grade-4": "Upper primary transition focusing on core CBE competencies and practical inquiry.",
+	"grade-5": "Intermediate problem-solving, science, technology, agriculture, and languages.",
+	"grade-6": "Preparation for Junior School assessment with advanced competency mastery.",
+	"grade-7": "Junior School transition introducing integrated sciences, pre-technical studies and deeper inquiry.",
+	"grade-8": "Developing analytical thinking, independent study habits and applied CBC competencies.",
+	"grade-9": "KJSEA readiness with comprehensive Junior School mastery and pathway preparation."
+};
+function mapStageToLevelGroup(stageKey) {
+	if (stageKey === "lower_primary") return "LOWER_PRIMARY";
+	if (stageKey === "upper_primary") return "UPPER_PRIMARY";
+	if (stageKey === "junior_school") return "JUNIOR_SCHOOL";
+	return stageKey.toUpperCase();
+}
+function buildCanonicalGrades(existingGrades = []) {
+	const existingById = new Map(existingGrades.map((g) => [g.id, g]));
+	const canonical = getActiveGrades().map((cfg) => {
+		const existing = existingById.get(cfg.id);
+		if (existing) return existing;
+		return {
+			id: cfg.id,
+			code: `G${cfg.gradeNumber}`,
+			name: cfg.label,
+			levelGroup: mapStageToLevelGroup(cfg.stageKey),
+			description: GRADE_DESCRIPTIONS[cfg.id] || `${cfg.label} Kenyan CBC/CBE learning journey.`
+		};
+	});
+	const canonicalIds = new Set(canonical.map((g) => g.id));
+	for (const extra of existingGrades) if (!canonicalIds.has(extra.id)) canonical.push(extra);
+	return canonical;
+}
 function generateInitialDatabase() {
+	const grades = buildCanonicalGrades();
 	return {
 		users: [
 			{
@@ -43985,36 +44020,7 @@ function generateInitialDatabase() {
 			assignedMissionIds: ["mission-02-market-shillings", "mission-03-chapati-fractions"],
 			createdAt: "2026-09-05T08:00:00Z"
 		}],
-		grades: [
-			{
-				id: "grade-3",
-				code: "G3",
-				name: "Grade 3",
-				levelGroup: "LOWER_PRIMARY",
-				description: "Foundational literacy, numeracy and environmental awareness."
-			},
-			{
-				id: "grade-4",
-				code: "G4",
-				name: "Grade 4",
-				levelGroup: "UPPER_PRIMARY",
-				description: "Upper primary transition focusing on core CBE competencies and practical inquiry."
-			},
-			{
-				id: "grade-5",
-				code: "G5",
-				name: "Grade 5",
-				levelGroup: "UPPER_PRIMARY",
-				description: "Intermediate problem-solving, science, technology, agriculture, and languages."
-			},
-			{
-				id: "grade-6",
-				code: "G6",
-				name: "Grade 6",
-				levelGroup: "UPPER_PRIMARY",
-				description: "Preparation for Junior School assessment with advanced competency mastery."
-			}
-		],
+		grades,
 		learningAreas: [
 			{
 				id: "la-math-g4",
@@ -45679,7 +45685,7 @@ var CbeDatabase = class {
 		return true;
 	}
 	getGrades() {
-		return this.data.grades;
+		return buildCanonicalGrades(this.data.grades);
 	}
 	getLearningAreas(gradeId) {
 		if (!gradeId) return this.data.learningAreas;
@@ -53545,6 +53551,8 @@ apiRouter.post("/auth/register", authRateLimiter, async (req, res) => {
 	const { name, email, role = "STUDENT", gradeId = "grade-4", county = "Nairobi", schoolName = "Starehe Primary", avatar = "cheetah", consentAgreedAt, consentVersion, parentPhone, parentPin } = req.body;
 	if (!name || !email) return res.status(400).json({ error: "Name and email are required" });
 	if (!isAllowedSignupRole(role)) return res.status(400).json({ error: "This account type is not available for sign-up." });
+	const normalizedGradeId = String(gradeId || "grade-4").trim().toLowerCase();
+	if (!/^grade-[1-9]\d*$/.test(normalizedGradeId)) return res.status(400).json({ error: "Valid gradeId is required (e.g. grade-1 through grade-9)" });
 	let cleanParentPhone;
 	let parentPinHash;
 	if (parentPhone !== void 0 || parentPin !== void 0) {
@@ -53578,7 +53586,7 @@ apiRouter.post("/auth/register", authRateLimiter, async (req, res) => {
 			let student = cbeDb.getStudentProfile(studentId);
 			if (student) {
 				student.fullName = name;
-				student.gradeId = gradeId;
+				student.gradeId = normalizedGradeId;
 				student.county = county;
 				student.schoolName = schoolName;
 				student.avatar = avatar;
@@ -53612,7 +53620,7 @@ apiRouter.post("/auth/register", authRateLimiter, async (req, res) => {
 			id: newStudentId,
 			userId: newUserId,
 			fullName: name,
-			gradeId,
+			gradeId: normalizedGradeId,
 			schoolName,
 			county,
 			avatar,

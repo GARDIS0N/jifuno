@@ -107,40 +107,55 @@ function ensureDirectory() {
   }
 }
 
+const GRADE_DESCRIPTIONS: Record<string, string> = {
+  'grade-1': 'Early years literacy, numeracy, environmental activities and playful discovery.',
+  'grade-2': 'Building foundational reading, writing, arithmetic and creative skills.',
+  'grade-3': 'Foundational literacy, numeracy and environmental awareness.',
+  'grade-4': 'Upper primary transition focusing on core CBE competencies and practical inquiry.',
+  'grade-5': 'Intermediate problem-solving, science, technology, agriculture, and languages.',
+  'grade-6': 'Preparation for Junior School assessment with advanced competency mastery.',
+  'grade-7': 'Junior School transition introducing integrated sciences, pre-technical studies and deeper inquiry.',
+  'grade-8': 'Developing analytical thinking, independent study habits and applied CBC competencies.',
+  'grade-9': 'KJSEA readiness with comprehensive Junior School mastery and pathway preparation.'
+};
+
+function mapStageToLevelGroup(stageKey: string): Grade['levelGroup'] {
+  if (stageKey === 'lower_primary') return 'LOWER_PRIMARY';
+  if (stageKey === 'upper_primary') return 'UPPER_PRIMARY';
+  if (stageKey === 'junior_school') return 'JUNIOR_SCHOOL';
+  return stageKey.toUpperCase();
+}
+
+function buildCanonicalGrades(existingGrades: Grade[] = []): Grade[] {
+  const existingById = new Map(existingGrades.map(g => [g.id, g]));
+  const canonical: Grade[] = getActiveGrades().map(cfg => {
+    const existing = existingById.get(cfg.id);
+    if (existing) {
+      return existing;
+    }
+    return {
+      id: cfg.id,
+      code: `G${cfg.gradeNumber}`,
+      name: cfg.label,
+      levelGroup: mapStageToLevelGroup(cfg.stageKey),
+      description: GRADE_DESCRIPTIONS[cfg.id] || `${cfg.label} Kenyan CBC/CBE learning journey.`
+    };
+  });
+
+  const canonicalIds = new Set(canonical.map(g => g.id));
+  for (const extra of existingGrades) {
+    if (!canonicalIds.has(extra.id)) {
+      canonical.push(extra);
+    }
+  }
+  return canonical;
+}
+
 // -------------------------------------------------------------
 // Seed Generator: Authentic Kenyan CBE Curriculum & Game Engine Data
 // -------------------------------------------------------------
 function generateInitialDatabase(): CbeDatabaseSchema {
-  const grades: Grade[] = [
-    {
-      id: 'grade-3',
-      code: 'G3',
-      name: 'Grade 3',
-      levelGroup: 'LOWER_PRIMARY',
-      description: 'Foundational literacy, numeracy and environmental awareness.'
-    },
-    {
-      id: 'grade-4',
-      code: 'G4',
-      name: 'Grade 4',
-      levelGroup: 'UPPER_PRIMARY',
-      description: 'Upper primary transition focusing on core CBE competencies and practical inquiry.'
-    },
-    {
-      id: 'grade-5',
-      code: 'G5',
-      name: 'Grade 5',
-      levelGroup: 'UPPER_PRIMARY',
-      description: 'Intermediate problem-solving, science, technology, agriculture, and languages.'
-    },
-    {
-      id: 'grade-6',
-      code: 'G6',
-      name: 'Grade 6',
-      levelGroup: 'UPPER_PRIMARY',
-      description: 'Preparation for Junior School assessment with advanced competency mastery.'
-    }
-  ];
+  const grades: Grade[] = buildCanonicalGrades();
 
   const learningAreas: LearningArea[] = [
     {
@@ -1639,7 +1654,7 @@ export class CbeDatabase {
 
   // --- Curriculum Hierarchy ---
   public getGrades(): Grade[] {
-    return this.data.grades;
+    return buildCanonicalGrades(this.data.grades);
   }
 
   public getLearningAreas(gradeId?: string): LearningArea[] {
