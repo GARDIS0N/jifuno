@@ -241,6 +241,11 @@ apiRouter.post('/auth/register', authRateLimiter, async (req: Request, res: Resp
     return res.status(400).json({ error: 'This account type is not available for sign-up.' });
   }
 
+  const normalizedGradeId = String(gradeId || 'grade-4').trim().toLowerCase();
+  if (!/^grade-[1-9]\d*$/.test(normalizedGradeId)) {
+    return res.status(400).json({ error: 'Valid gradeId is required (e.g. grade-1 through grade-9)' });
+  }
+
   // Optional parent recovery details (sent by the onboarding handoff)
   let cleanParentPhone: string | undefined;
   let parentPinHash: string | undefined;
@@ -296,7 +301,7 @@ apiRouter.post('/auth/register', authRateLimiter, async (req: Request, res: Resp
       let student = cbeDb.getStudentProfile(studentId);
       if (student) {
         student.fullName = name;
-        student.gradeId = gradeId;
+        student.gradeId = normalizedGradeId;
         student.county = county;
         student.schoolName = schoolName;
         student.avatar = avatar;
@@ -340,7 +345,7 @@ apiRouter.post('/auth/register', authRateLimiter, async (req: Request, res: Resp
       id: newStudentId,
       userId: newUserId,
       fullName: name,
-      gradeId,
+      gradeId: normalizedGradeId,
       schoolName,
       county,
       avatar,

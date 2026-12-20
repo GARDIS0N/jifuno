@@ -56,7 +56,9 @@ export const LoginPage: React.FC<Props> = ({
   const [signUpEmail, setSignUpEmail] = useState('');
   const [signUpPassword, setSignUpPassword] = useState('');
   const [showSignUpPassword, setShowSignUpPassword] = useState(false);
-  const [signUpGradeId, setSignUpGradeId] = useState(grades[1]?.id || 'grade-4');
+  const [signUpGradeId, setSignUpGradeId] = useState(
+    grades.find(g => g.id === 'grade-4')?.id || grades[0]?.id || 'grade-4'
+  );
   const [signUpCounty, setSignUpCounty] = useState('Nakuru');
   const [signUpSchool, setSignUpSchool] = useState('Simba Primary Academy');
   const [signUpAvatar, setSignUpAvatar] = useState('cheetah');
@@ -791,7 +793,7 @@ export const LoginPage: React.FC<Props> = ({
                     >
                       {grades.map(g => (
                         <option key={g.id} value={g.id}>
-                          {g.name} ({g.levelGroup.replace('_', ' ')})
+                          {g.name} ({g.levelGroup.replace(/_/g, ' ')})
                         </option>
                       ))}
                     </select>
