@@ -4,16 +4,22 @@ import { registerServiceWorker } from './serviceWorkerRegistration.js';
 import { initGradeTheme } from './utils/themeManager.js';
 import { ThemeProvider } from './context/ThemeProvider.js';
 import { errorTracker } from './utils/errorTracking.js';
+import {
+  attemptChunkRecovery,
+  installGlobalChunkRecoveryListeners,
+  isChunkLoadError
+} from './utils/chunkRecovery.js';
 import './styles/fonts.css';
 import './index.css';
 
 errorTracker.init();
+installGlobalChunkRecoveryListeners();
 registerServiceWorker();
 initGradeTheme();
 
 const root = createRoot(document.getElementById('root')!);
 
-function Splash({ failed }: { failed?: boolean }) {
+function Splash({ failed, isUpdateError }: { failed?: boolean; isUpdateError?: boolean }) {
   return (
     <div
       role="status"
@@ -43,7 +49,11 @@ function Splash({ failed }: { failed?: boolean }) {
       <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: 0.5, color: 'var(--primary, #5B2EFF)' }}>Jifuno</div>
       {failed && (
         <>
-          <div style={{ fontSize: 14, opacity: 0.8 }}>Could not load the app. Check your connection.</div>
+          <div style={{ fontSize: 14, opacity: 0.85, textAlign: 'center', maxWidth: 320, padding: '0 16px' }}>
+            {isUpdateError
+              ? 'Jifuno was just updated, or your connection dropped. Tap Reload to get the latest version.'
+              : 'Could not load the app. Check your connection.'}
+          </div>
           <button
             onClick={() => window.location.reload()}
             style={{
@@ -56,7 +66,7 @@ function Splash({ failed }: { failed?: boolean }) {
               cursor: 'pointer',
             }}
           >
-            Try again
+            {isUpdateError ? 'Reload App' : 'Try again'}
           </button>
         </>
       )}
@@ -80,5 +90,9 @@ import('./App.js')
   })
   .catch((err) => {
     console.error('Failed to load app bundle', err);
-    root.render(<Splash failed />);
+    const recovery = attemptChunkRecovery(err);
+    if (recovery.recovered) {
+      return;
+    }
+    root.render(<Splash failed isUpdateError={isChunkLoadError(err)} />);
   });

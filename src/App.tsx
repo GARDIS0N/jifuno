@@ -27,28 +27,30 @@ import { pageTransitionVariants } from './motion/motionPresets.js';
 import { useReducedMotionPreference } from './utils/motion.js';
 import { ParentFamilyIcon, LockIcon, SparklesIcon, SpeakerIcon, SpeakerMuteIcon, CloseIcon } from './components/common/JifunoIcons.js';
 
-const ParentDashboard = React.lazy(() =>
+import { lazyWithRetry } from './utils/chunkRecovery.js';
+
+const ParentDashboard = lazyWithRetry(() =>
   import('./components/parent/ParentDashboard.js').then(m => ({ default: m.ParentDashboard }))
 );
-const TeacherDashboard = React.lazy(() =>
+const TeacherDashboard = lazyWithRetry(() =>
   import('./components/teacher/TeacherDashboard.js').then(m => ({ default: m.TeacherDashboard }))
 );
-const AdminDashboard = React.lazy(() =>
+const AdminDashboard = lazyWithRetry(() =>
   import('./components/admin/AdminDashboard.js').then(m => ({ default: m.AdminDashboard }))
 );
-const DuolingoLessonModal = React.lazy(() =>
+const DuolingoLessonModal = lazyWithRetry(() =>
   import('./components/session/DuolingoLessonModal.js').then(m => ({ default: m.DuolingoLessonModal }))
 );
-const CharacterGalleryModal = React.lazy(() =>
+const CharacterGalleryModal = lazyWithRetry(() =>
   import('./components/dev/CharacterGalleryModal.js').then(m => ({ default: m.CharacterGalleryModal }))
 );
-const UiComponentShowcase = React.lazy(() =>
+const UiComponentShowcase = lazyWithRetry(() =>
   import('./components/dev/UiComponentShowcase.js').then(m => ({ default: m.UiComponentShowcase }))
 );
-const DevThemesScreen = React.lazy(() =>
+const DevThemesScreen = lazyWithRetry(() =>
   import('./components/dev/DevThemesScreen.js').then(m => ({ default: m.DevThemesScreen }))
 );
-const DevBuddiesScreen = React.lazy(() =>
+const DevBuddiesScreen = lazyWithRetry(() =>
   import('./components/dev/DevBuddiesScreen.js').then(m => ({ default: m.DevBuddiesScreen }))
 );
 

@@ -1,8 +1,9 @@
 import React from 'react';
 import { LearningSessionResult } from '../../../types/cbe.js';
 import { QuizSkeleton } from '../../common/Skeletons.js';
+import { lazyWithRetry } from '../../../utils/chunkRecovery.js';
 
-const DuolingoLessonModal = React.lazy(() =>
+const DuolingoLessonModal = lazyWithRetry(() =>
   import('../../session/DuolingoLessonModal.js').then(m => ({ default: m.DuolingoLessonModal }))
 );
 
