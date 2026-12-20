@@ -75,9 +75,12 @@ import { adminService } from './services/adminService.js';
 import {
   captureCurrentDeepLink,
   consumePendingReturnTo,
+  isDirectAuthRoute,
   parseDeepLinkTarget,
   peekPendingReturnTo,
-  sanitizeReturnTo
+  resolveUnauthenticatedRoute,
+  sanitizeReturnTo,
+  savePendingReturnTo
 } from './utils/appUrl.js';
 
 /**
@@ -203,6 +206,15 @@ const DEFAULT_ADMIN_USER: User = DEMO_MODE_ENABLED
       createdAt: '2026-09-01T08:00:00Z'
     }
   : ({} as User);
+
+export function isVisitingLoginRoute(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return isDirectAuthRoute(window.location.pathname, window.location.hash);
+  } catch {
+    return false;
+  }
+}
 
 export function isVisitingAdminLoginRoute(): boolean {
   if (typeof window === 'undefined') return false;
@@ -341,17 +353,21 @@ export function App() {
         return 'DASHBOARD';
       }
       // Public legal pages (/privacy, /terms, /delete-account) do not redirect to LOGIN
-      if (getInitialLegalDoc()) return 'ONBOARDING';
-      // Capture any incoming email/deep-link destination before switching to LOGIN / ONBOARDING
-      const incomingDeepLink = captureCurrentDeepLink();
-      if (isReturningUser()) {
-        const persisted = getPersistedUserProfile();
-        if (persisted.user) return 'DASHBOARD';
-        return 'LOGIN';
+      const legalDoc = getInitialLegalDoc();
+      const persisted = isReturningUser() ? getPersistedUserProfile() : { user: null, studentProfile: null };
+      const decision = resolveUnauthenticatedRoute({
+        pathname: typeof window !== 'undefined' ? window.location.pathname : '/',
+        search: typeof window !== 'undefined' ? window.location.search : '',
+        hash: typeof window !== 'undefined' ? window.location.hash : '',
+        isReturningUser: isReturningUser(),
+        hasPersistedProfile: Boolean(persisted.user),
+        hasLegalDoc: Boolean(legalDoc),
+        pendingReturnTo: peekPendingReturnTo()
+      });
+      if (decision.sanitizedReturnTo) {
+        savePendingReturnTo(decision.sanitizedReturnTo);
       }
-      if (incomingDeepLink && !incomingDeepLink.includes('ref=')) {
-        return 'LOGIN';
-      }
+      return decision.view;
     } catch {}
     // First-time visitor: Duolingo onboarding flow (Value first, commitment second, account last)
     return 'ONBOARDING';
@@ -439,6 +455,11 @@ export function App() {
   // Legal Document Route (/privacy, /terms, /delete-account)
   const [legalDoc, setLegalDoc] = useState<'privacy' | 'terms' | 'delete-account' | null>(() => getInitialLegalDoc());
 
+  const currentUserRef = React.useRef<User | null>(currentUser);
+  useEffect(() => {
+    currentUserRef.current = currentUser;
+  }, [currentUser]);
+
   /**
    * Restores a validated `returnTo` URL (or in-place deep link) after authentication
    * and opens the specific lesson/report/billing view instead of dropping on generic home.
@@ -447,7 +468,16 @@ export function App() {
     if (typeof window === 'undefined') return;
     const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     const target = consumePendingReturnTo() || sanitizeReturnTo(currentUrl);
-    if (!target) return;
+    if (!target) {
+      if (isVisitingLoginRoute()) {
+        try {
+          window.history.replaceState({}, '', '/');
+        } catch {
+          // ignore history errors
+        }
+      }
+      return;
+    }
 
     const parsed = parseDeepLinkTarget(target);
     try {
@@ -481,6 +511,17 @@ export function App() {
       }
     }
     setCurrentView(adminRoute ? 'ADMIN_LOGIN' : 'LOGIN');
+  };
+
+  const openLoginFromApp = () => {
+    if (typeof window !== 'undefined' && !isVisitingLoginRoute()) {
+      try {
+        window.history.pushState({}, '', '/login');
+      } catch {
+        // ignore history errors
+      }
+    }
+    setCurrentView('LOGIN');
   };
 
   useEffect(() => {
@@ -527,6 +568,13 @@ export function App() {
         });
       } else if (!isVisitingAdminRoute()) {
         setAdminAccessDenied(false);
+        if (!getInitialLegalDoc() && !currentUserRef.current) {
+          if (isVisitingLoginRoute()) {
+            setCurrentView('LOGIN');
+          } else {
+            setCurrentView('ONBOARDING');
+          }
+        }
       }
     };
     window.addEventListener('popstate', handlePopState);
@@ -822,41 +870,60 @@ export function App() {
       }
 
       // Public legal routes (/privacy, /terms, /delete-account) keep their clean URL without redirecting to /login
-      if (getInitialLegalDoc()) {
+      const initialLegal = getInitialLegalDoc();
+      if (initialLegal) {
         return;
       }
 
-      // Check if user is returning who previously completed onboarding or has stored profile
-      const pendingDeepLink = captureCurrentDeepLink() || peekPendingReturnTo();
-      if (isReturningUser()) {
-        const persisted = getPersistedUserProfile();
-        if (persisted.user) {
-          setCurrentUser(persisted.user);
-          if (persisted.studentProfile) {
-            const hearts = getPersistedHearts(persisted.studentProfile.hearts ?? 5);
-            const fullStudent = { ...persisted.studentProfile, hearts };
-            setStudentProfile(fullStudent);
-            setSelectedGradeId(fullStudent.gradeId);
-          }
-          applyPostAuthDestination(persisted.user);
-          setCurrentView('DASHBOARD');
-          return;
+      const persisted = isReturningUser() ? getPersistedUserProfile() : { user: null, studentProfile: null };
+      const decision = resolveUnauthenticatedRoute({
+        pathname: typeof window !== 'undefined' ? window.location.pathname : '/',
+        search: typeof window !== 'undefined' ? window.location.search : '',
+        hash: typeof window !== 'undefined' ? window.location.hash : '',
+        isReturningUser: isReturningUser(),
+        hasPersistedProfile: Boolean(persisted.user),
+        hasLegalDoc: false,
+        pendingReturnTo: peekPendingReturnTo()
+      });
+
+      if (decision.sanitizedReturnTo) {
+        savePendingReturnTo(decision.sanitizedReturnTo);
+      }
+
+      if (decision.view === 'DASHBOARD' && persisted.user) {
+        setCurrentUser(persisted.user);
+        if (persisted.studentProfile) {
+          const hearts = getPersistedHearts(persisted.studentProfile.hearts ?? 5);
+          const fullStudent = { ...persisted.studentProfile, hearts };
+          setStudentProfile(fullStudent);
+          setSelectedGradeId(fullStudent.gradeId);
         }
-
-        // Returning user without active local profile -> show LOGIN preserving returnTo
-        setCurrentUser(null);
-        setStudentProfile(null);
-        setIsGuestMode(false);
-        redirectToLoginPreservingReturnTo(false);
+        applyPostAuthDestination(persisted.user);
+        setCurrentView('DASHBOARD');
         return;
       }
 
-      // Logged-out visitor opening a specific deep link (e.g. from email) -> send to LOGIN with returnTo
-      if (pendingDeepLink && !pendingDeepLink.includes('ref=')) {
+      if (decision.view === 'LOGIN') {
         setCurrentUser(null);
         setStudentProfile(null);
         setIsGuestMode(false);
-        redirectToLoginPreservingReturnTo(false);
+        if (decision.normalizeLoginUrl) {
+          if (isVisitingLoginRoute() && typeof window !== 'undefined') {
+            try {
+              const nextUrl = decision.sanitizedReturnTo
+                ? `/login?returnTo=${encodeURIComponent(decision.sanitizedReturnTo)}`
+                : '/login';
+              window.history.replaceState({}, '', nextUrl);
+            } catch {
+              // ignore history errors
+            }
+            setCurrentView('LOGIN');
+          } else {
+            redirectToLoginPreservingReturnTo(false);
+          }
+        } else {
+          setCurrentView('LOGIN');
+        }
         return;
       }
 
@@ -1175,7 +1242,7 @@ export function App() {
         <div className="flex-1">
           <OnboardingFlow
             onCompleteOnboarding={handleCompleteOnboarding}
-            onOpenLogin={() => setCurrentView('LOGIN')}
+            onOpenLogin={openLoginFromApp}
             language={uiLanguage}
             onNavigateLegal={(doc) => navigateToLegal(doc)}
           />
@@ -1295,6 +1362,13 @@ export function App() {
                 setSelectedGradeId(demoProfile.gradeId);
                 setCurrentView('DASHBOARD');
               } else {
+                if (typeof window !== 'undefined' && isVisitingLoginRoute()) {
+                  try {
+                    window.history.pushState({}, '', '/');
+                  } catch {
+                    // ignore history errors
+                  }
+                }
                 setCurrentView('ONBOARDING');
               }
             }}
