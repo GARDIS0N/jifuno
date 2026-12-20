@@ -536,8 +536,15 @@ export const OnboardingFlow: React.FC<Props> = ({
   });
 
   const handleParentSave = async () => {
-    const cleanPhone = parentPhone.replace(/\s+/g, '');
-    if (!cleanPhone || cleanPhone.length < 9 || parentPin.length < PIN_LENGTH || !learnerName.trim()) {
+    const rawDigits = parentPhone.replace(/\D/g, '');
+    const normalizedPhone =
+      rawDigits.startsWith('254') && rawDigits.length >= 12
+        ? `0${rawDigits.slice(3)}`
+        : /^[17][0-9]{8}$/.test(rawDigits)
+        ? `0${rawDigits}`
+        : rawDigits;
+
+    if (!normalizedPhone || normalizedPhone.length < 9 || parentPin.length < PIN_LENGTH || !learnerName.trim()) {
       setParentSubStep('PHONE');
       setParentStepError(language === 'sw' ? 'Tafadhali kamilisha hatua za awali' : 'Please finish the earlier steps first');
       return;
@@ -547,19 +554,19 @@ export const OnboardingFlow: React.FC<Props> = ({
     setParentStepError(null);
 
     try {
-      setParentContactInfo(cleanPhone, parentPin, learnerName.trim());
-
-      const fakeEmail = `${cleanPhone.replace(/[^0-9]/g, '')}@parent.jifuno.ke`;
+      const parentAccountEmail = `${normalizedPhone}@parent.jifuno.ke`;
       const regRes = await cbeApi.register({
         name: learnerName.trim(),
-        email: fakeEmail,
+        email: parentAccountEmail,
         role: 'STUDENT',
         gradeId: selectedGradeId,
         consentAgreedAt: new Date().toISOString(),
         consentVersion: LEGAL_VERSION,
-        parentPhone: cleanPhone,
+        parentPhone: normalizedPhone,
         parentPin
       }, { strict: true });
+
+      setParentContactInfo(normalizedPhone, parentPin, learnerName.trim());
 
       trackEvent('save_progress_completed', {
         hasPhone: true,
@@ -570,7 +577,7 @@ export const OnboardingFlow: React.FC<Props> = ({
       markOnboardingCompleted();
 
       const baseStudent: StudentProfile = {
-        id: `student-${Date.now()}`,
+        id: regRes.user.studentProfileId || `student-${Date.now()}`,
         userId: regRes.user.id,
         fullName: learnerName.trim(),
         gradeId: selectedGradeId,
@@ -603,12 +610,20 @@ export const OnboardingFlow: React.FC<Props> = ({
     } catch (err: any) {
       console.warn('[ParentSave] Registration failed:', err);
       const msg = String(err?.message || '');
-      const alreadyExists = msg.includes('already exists');
+      const alreadyExists = /already exists/i.test(msg);
+      const rateLimited = /too many|429/i.test(msg);
+      const validationError = /valid parent phone|4 digits|required|consent/i.test(msg);
       setParentStepError(
         alreadyExists
           ? (language === 'sw'
               ? 'Nambari hii tayari ina akaunti. Tafadhali ingia badala yake.'
               : 'This phone number already has an account. Please log in instead.')
+          : rateLimited
+          ? (language === 'sw'
+              ? 'Majaribio mengi sana. Tafadhali subiri dakika moja kisha ujaribu tena.'
+              : 'Too many attempts. Please wait a minute and try again.')
+          : validationError
+          ? msg
           : (language === 'sw'
               ? 'Hatukuweza kuhifadhi sasa. Angalia mtandao wako kisha ujaribu tena.'
               : "We couldn't save right now. Check your connection and try again.")

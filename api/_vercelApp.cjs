@@ -55481,12 +55481,13 @@ var DEFAULT_ALLOWED_ORIGINS = [
 	"https://jifuno.vercel.app"
 ];
 function getCorsMiddleware() {
-	const envOrigins = (process.env.ALLOWED_ORIGINS || "").split(",").map((o) => o.trim()).filter(Boolean);
-	const allowedOrigins = Array.from(/* @__PURE__ */ new Set([...DEFAULT_ALLOWED_ORIGINS, ...envOrigins]));
+	const rawEnvOrigins = [process.env.ALLOWED_ORIGINS || "", process.env.ALLOWED_ORIGIN || ""].join(",").split(",").map((o) => o.trim().replace(/\/+$/, "")).filter(Boolean);
+	const allowedOrigins = Array.from(/* @__PURE__ */ new Set([...DEFAULT_ALLOWED_ORIGINS, ...rawEnvOrigins]));
 	return cors({
 		origin: (origin, callback) => {
 			if (!origin) return callback(null, true);
-			if (allowedOrigins.includes(origin) || /^https:\/\/jifuno.*\.vercel\.app$/.test(origin) || /^http:\/\/(?:localhost|127\.0\.0\.1):\d+$/.test(origin)) return callback(null, true);
+			const normalizedOrigin = origin.trim().replace(/\/+$/, "");
+			if (allowedOrigins.includes(normalizedOrigin) || /^https:\/\/jifuno.*\.vercel\.app$/.test(normalizedOrigin) || /^http:\/\/(?:localhost|127\.0\.0\.1):\d+$/.test(normalizedOrigin)) return callback(null, true);
 			else {
 				console.warn(`[CORS Policy]: Origin "${origin}" is not allowed.`);
 				return callback(/* @__PURE__ */ new Error(`CORS Error: Origin ${origin} is not allowed.`));

@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { DEMO_MODE_ENABLED } from '../../../utils/demoMode.js';
 import { springTransition } from '../../../utils/motion.js';
 import { ChunkyButton } from '../../ui/ChunkyButton.js';
 
 export type ParentSubStep = 'PHONE' | 'PIN' | 'CONSENT';
+export type ParentConfirmationChoice = 'yes' | 'no' | null;
 
 export interface ParentStepProps {
   language: 'en' | 'sw';
@@ -16,6 +17,7 @@ export interface ParentStepProps {
   activePin: string;
   pinLength: number;
   isSubmitting: boolean;
+  initialParentChoice?: ParentConfirmationChoice;
   onChangeLearnerName: (name: string) => void;
   onChangeParentPhone: (phone: string) => void;
   onPhoneContinue: (e?: React.FormEvent) => void;
@@ -35,6 +37,7 @@ export const ParentStep: React.FC<ParentStepProps> = ({
   activePin,
   pinLength,
   isSubmitting,
+  initialParentChoice = null,
   onChangeLearnerName,
   onChangeParentPhone,
   onPhoneContinue,
@@ -42,7 +45,16 @@ export const ParentStep: React.FC<ParentStepProps> = ({
   onPinBackspace,
   onParentSave,
   onFinishAsGuest
-}) => (
+}) => {
+  const [parentChoice, setParentChoice] = useState<ParentConfirmationChoice>(initialParentChoice);
+
+  useEffect(() => {
+    if (parentSubStep !== 'CONSENT') {
+      setParentChoice(initialParentChoice);
+    }
+  }, [parentSubStep, initialParentChoice]);
+
+  return (
   <motion.div
     key={`parent-step-${parentSubStep}`}
     initial={{ opacity: 0, x: 20 }}
@@ -248,41 +260,99 @@ export const ParentStep: React.FC<ParentStepProps> = ({
         <div className="space-y-4">
           <div className="text-center space-y-1">
             <h2 className="text-xl sm:text-2xl font-black text-app-text">
-              {language === 'sw' ? 'Hatua ya mwisho' : 'Last step'}
+              {language === 'sw' ? 'Je, wewe ni mzazi au mlezi?' : 'Are you a parent or guardian?'}
             </h2>
             <p className="text-xs text-app-text-muted">
               {language === 'sw'
-                ? 'Mzazi au mlezi anahitaji kukubali'
-                : 'A parent or guardian needs to agree'}
+                ? 'Mzazi au mlezi anahitaji kuthibitisha kabla ya kuhifadhi.'
+                : 'A parent or guardian needs to confirm before saving progress.'}
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-app-surface border border-app-line space-y-2 text-center">
-            <p className="text-sm text-app-text leading-snug">
-              {language === 'sw'
-                ? 'Mimi ni mzazi/mlezi na ninakubali kuhifadhi matokeo ya mwanafunzi kulingana na sheria ya Kenya DPA (2019).'
-                : 'I am a parent or guardian and give permission to save learning progress under the Kenya Data Protection Act.'}
-            </p>
-            <p className="text-[11px] text-app-primary font-semibold">
-              🛡️ {language === 'sw' ? 'Hakuna matangazo au uuzaji wa data.' : 'Zero ads. Minimum data. Progress only.'}
-            </p>
+          <div className="grid grid-cols-2 gap-3" role="group" aria-label={language === 'sw' ? 'Uthibitisho wa mzazi au mlezi' : 'Parent or guardian confirmation'}>
+            <button
+              type="button"
+              aria-pressed={parentChoice === 'yes'}
+              disabled={isSubmitting}
+              onClick={() => setParentChoice('yes')}
+              className={`min-h-[52px] rounded-xl border-2 font-black text-base transition-all cursor-pointer ${
+                parentChoice === 'yes'
+                  ? 'bg-app-primary text-white border-app-primary shadow-md'
+                  : 'bg-app-surface text-app-text border-app-line hover:border-app-primary'
+              }`}
+            >
+              {language === 'sw' ? 'Ndiyo' : 'Yes'}
+            </button>
+            <button
+              type="button"
+              aria-pressed={parentChoice === 'no'}
+              disabled={isSubmitting}
+              onClick={() => setParentChoice('no')}
+              className={`min-h-[52px] rounded-xl border-2 font-black text-base transition-all cursor-pointer ${
+                parentChoice === 'no'
+                  ? 'bg-app-text text-app-card border-app-text shadow-md'
+                  : 'bg-app-surface text-app-text border-app-line hover:border-app-primary'
+              }`}
+            >
+              {language === 'sw' ? 'Hapana' : 'No'}
+            </button>
           </div>
 
-          <ChunkyButton
-            type="button"
-            grade="6"
-            variant={isSubmitting ? 'disabled' : 'primary'}
-            disabled={isSubmitting}
-            onClick={onParentSave}
-          >
-            {isSubmitting
-              ? language === 'sw'
-                ? 'Inahifadhi...'
-                : 'Saving...'
-              : language === 'sw'
-              ? 'Mimi ni mzazi. Nakubali'
-              : "I'm the parent. I agree"}
-          </ChunkyButton>
+          {parentChoice === 'yes' && (
+            <div className="space-y-3">
+              <div className="p-3.5 rounded-xl bg-app-surface border border-app-line space-y-1.5 text-center">
+                <p className="text-sm text-app-text leading-snug">
+                  {language === 'sw'
+                    ? 'Kwa kukubali, unatoa ruhusa ya kuhifadhi maendeleo ya mwanao kwa usalama kwenye Jifuno kulingana na Sheria ya Ulinzi wa Data ya Kenya.'
+                    : "By agreeing, you give permission to save your child's learning progress safely on Jifuno under Kenya's Data Protection Act."}
+                </p>
+                <p className="text-[11px] text-app-primary font-semibold">
+                  {language === 'sw' ? 'Hakuna matangazo. Hatutumii wala kuuza data.' : 'Zero ads. Minimum data. Progress only.'}
+                </p>
+              </div>
+
+              <ChunkyButton
+                type="button"
+                grade="6"
+                variant={isSubmitting ? 'disabled' : 'primary'}
+                disabled={isSubmitting}
+                onClick={onParentSave}
+              >
+                {isSubmitting
+                  ? language === 'sw'
+                    ? 'Inahifadhi...'
+                    : 'Saving...'
+                  : language === 'sw'
+                  ? 'Nakubali na kuhifadhi'
+                  : 'I agree & save progress'}
+              </ChunkyButton>
+            </div>
+          )}
+
+          {parentChoice === 'no' && (
+            <div
+              role="status"
+              className="p-4 rounded-xl bg-app-surface border border-app-line space-y-3 text-center"
+            >
+              <p className="text-sm font-bold text-app-text leading-snug">
+                {language === 'sw'
+                  ? 'Tafadhali mpe mzazi au mlezi simu hii akusaidie kuhifadhi maendeleo yako.'
+                  : 'Please hand this device to a parent or guardian so they can finish saving your progress.'}
+              </p>
+              <p className="text-xs text-app-text-muted">
+                {language === 'sw'
+                  ? 'Hatuwezi kuhifadhi akaunti bila idhini ya mzazi au mlezi.'
+                  : 'We only save your account once a parent or guardian agrees.'}
+              </p>
+              <button
+                type="button"
+                onClick={() => setParentChoice('yes')}
+                className="w-full min-h-[46px] px-4 rounded-xl border-2 border-app-primary text-app-primary font-extrabold text-sm hover:bg-app-primary/10 transition-colors cursor-pointer"
+              >
+                {language === 'sw' ? 'Mzazi au mlezi yuko hapa sasa' : 'A parent or guardian is here now'}
+              </button>
+            </div>
+          )}
 
           {DEMO_MODE_ENABLED && (
             <button
@@ -297,4 +367,5 @@ export const ParentStep: React.FC<ParentStepProps> = ({
       )}
     </div>
   </motion.div>
-);
+  );
+};
