@@ -265,7 +265,7 @@ async function run() {
       assert.ok(bundle.includes('https://jifuno.com'), 'api/_vercelApp.cjs must allow https://jifuno.com');
     });
 
-    await test('8. POST /api/analytics from https://www.jifuno.com and https://jifuno.com passes CORS (no longer fails with CORS 500)', async () => {
+    await test('8. POST /api/analytics from https://www.jifuno.com and https://jifuno.com records valid events (202) and rejects invalid events (400)', async () => {
       for (const origin of ['https://www.jifuno.com', 'https://jifuno.com']) {
         const res = await fetch(`${base}/analytics`, {
           method: 'POST',
@@ -274,11 +274,29 @@ async function run() {
             Origin: origin,
             'x-forwarded-for': '10.88.1.9'
           },
-          body: JSON.stringify({ event: 'onboarding_started', properties: { gradeId: 'grade-1' } })
+          body: JSON.stringify({
+            event: 'onboarding_started',
+            anonymousUserId: 'guest-test-1',
+            properties: { gradeId: 'grade-1' }
+          })
         });
-        assert.notEqual(res.status, 500, `/api/analytics from ${origin} must not fail with CORS 500`);
+        const json = await res.json();
+        assert.equal(res.status, 202, `Expected 202 for /api/analytics from ${origin}, got ${res.status}`);
         assert.equal(res.headers.get('access-control-allow-origin'), origin);
+        assert.equal(json.ok, true);
+        assert.equal(json.recorded, true);
       }
+
+      const invalidRes = await fetch(`${base}/analytics`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Origin: 'https://www.jifuno.com',
+          'x-forwarded-for': '10.88.1.10'
+        },
+        body: JSON.stringify({ event: 'unknown_arbitrary_event' })
+      });
+      assert.equal(invalidRes.status, 400, 'Invalid analytics event name must return 400');
     });
   } finally {
     await new Promise<void>((resolve) => {

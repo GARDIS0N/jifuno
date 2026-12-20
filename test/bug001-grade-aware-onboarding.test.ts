@@ -13,10 +13,13 @@
 process.env.NODE_ENV = 'test';
 
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import express from 'express';
 import { AddressInfo } from 'node:net';
+import { GradeOnboardingHeader } from '../src/components/onboarding/GradeOnboardingHeader.js';
 import {
   getQuickCheckQuestionsForGrade,
   getPlacementQuestionsForGrade,
@@ -294,6 +297,37 @@ async function run() {
         server.close(() => resolve());
       });
     }
+  });
+
+  await test('7. GradeOnboardingHeader uses accurate grade progress aria-label across G1-9 and DuolingoLessonModal reserves bottom footer clearance', () => {
+    const g1Html = renderToStaticMarkup(
+      React.createElement(GradeOnboardingHeader, {
+        currentStep: 'INTERESTS',
+        grade: '1',
+        onBack: () => {},
+        onSkip: () => {},
+        language: 'en'
+      })
+    );
+    const g9Html = renderToStaticMarkup(
+      React.createElement(GradeOnboardingHeader, {
+        currentStep: 'LEVEL_CHECK',
+        grade: '9',
+        onBack: () => {},
+        onSkip: () => {},
+        language: 'en'
+      })
+    );
+    assert.ok(g1Html.includes('Grade 1 Learning Progress'), 'Grade 1 header must label Grade 1 progress');
+    assert.ok(!g1Html.includes('Grade 6 Assessment Progress'), 'Grade 1 header must not fall back to Grade 6 label');
+    assert.ok(g9Html.includes('Grade 9 Learning Progress'), 'Grade 9 header must label Grade 9 progress');
+    assert.ok(!g9Html.includes('Grade 6 Assessment Progress'), 'Grade 9 header must not fall back to Grade 6 label');
+
+    const modalSrc = fs.readFileSync(path.resolve('src/components/session/DuolingoLessonModal.tsx'), 'utf8');
+    assert.ok(
+      modalSrc.includes('pb-24 sm:pb-28'),
+      'DuolingoLessonModal question body must reserve bottom clearance (pb-24 sm:pb-28) above sticky action bar'
+    );
   });
 
   console.log(`\nSummary: ${passed} passed, ${failed} failed, ${passed + failed} total\n`);

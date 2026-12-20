@@ -2205,6 +2205,48 @@ apiRouter.get('/parent/weekly-summary/:learnerId', async (req: Request, res: Res
 // -------------------------------------------------------------
 // Analytics Telemetry
 // -------------------------------------------------------------
+const ALLOWED_ONBOARDING_ANALYTICS_EVENTS = new Set([
+  'onboarding_started',
+  'grade_selected',
+  'interests_selected',
+  'level_check_completed',
+  'first_lesson_started',
+  'first_lesson_completed',
+  'daily_goal_set',
+  'save_progress_shown',
+  'save_progress_completed',
+  'save_progress_skipped',
+  'onboarding_abandoned'
+]);
+
+apiRouter.post('/analytics', generalApiLimiter, (req: Request, res: Response) => {
+  const { event, timestamp, anonymousUserId, properties } = req.body || {};
+  if (typeof event !== 'string' || !ALLOWED_ONBOARDING_ANALYTICS_EVENTS.has(event)) {
+    return res.status(400).json({ error: 'Valid analytics event name is required' });
+  }
+
+  const safeProperties: Record<string, string | number | boolean> = {};
+  if (properties && typeof properties === 'object' && !Array.isArray(properties)) {
+    const allowedPropKeys = ['gradeId', 'stageKey', 'step', 'topInterest', 'score', 'total', 'skipped', 'dailyGoalMinutes', 'durationSeconds', 'earnedXp', 'earnedCoins', 'hasPhone', 'hasPin'];
+    for (const key of allowedPropKeys) {
+      const val = (properties as Record<string, unknown>)[key];
+      if (typeof val === 'string' || typeof val === 'number' || typeof val === 'boolean') {
+        safeProperties[key] = typeof val === 'string' ? val.slice(0, 80) : val;
+      }
+    }
+  }
+
+  cbeDb.logAnalytics({
+    id: `evt-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    studentId: typeof anonymousUserId === 'string' ? anonymousUserId.slice(0, 64) : 'anon-learner',
+    eventType: event as any,
+    timestamp: typeof timestamp === 'string' ? timestamp : new Date().toISOString(),
+    metadata: safeProperties
+  });
+
+  return res.status(202).json({ ok: true, recorded: true });
+});
+
 apiRouter.get('/analytics/events', (req: Request, res: Response) => {
   if (!checkIsAdmin(req)) {
     return res.status(403).json({ error: 'Access denied: Admin role required.' });
