@@ -347,9 +347,10 @@ async function runTests() {
   test('data/cbe_database.json matches the clean baseline SHA256', () => {
     const dbPath = path.resolve('data/cbe_database.json');
     assert.ok(fs.existsSync(dbPath), 'data/cbe_database.json must exist');
-    const content = fs.readFileSync(dbPath);
-    const hash = crypto.createHash('sha256').update(content).digest('hex').toUpperCase();
-    const EXPECTED_HASH = 'DEA6C2D42D3369EB4B9E17C227662C06FD599C01A5E890B259DF5485CE15DEFB';
+    // Normalize CRLF -> LF so the integrity check is identical across Windows and Linux checkouts
+    const normalizedContent = fs.readFileSync(dbPath, 'utf8').replace(/\r\n/g, '\n');
+    const hash = crypto.createHash('sha256').update(normalizedContent, 'utf8').digest('hex').toUpperCase();
+    const EXPECTED_HASH = '33F613B330189A76E3F9BA03F7D38FACDC12CEBF224248604FCCFF2656EF758C';
     assert.strictEqual(
       hash,
       EXPECTED_HASH,

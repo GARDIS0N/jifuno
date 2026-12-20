@@ -159,12 +159,18 @@ async function main() {
   console.log('\n===========================================================');
   console.log(`TOTAL TESTS: ${passed + failed} | PASSED: ${passed} | FAILED: ${failed}`);
   console.log('===========================================================');
-  server.close();
-  process.exit(failed > 0 ? 1 : 0);
+  await new Promise<void>((resolve) => {
+    server.closeAllConnections?.();
+    server.close(() => resolve());
+  });
+  process.exitCode = failed > 0 ? 1 : 0;
 }
 
-main().catch(err => {
+main().catch(async err => {
   console.error(err);
-  server.close();
-  process.exit(1);
+  await new Promise<void>((resolve) => {
+    server.closeAllConnections?.();
+    server.close(() => resolve());
+  });
+  process.exitCode = 1;
 });
