@@ -100,6 +100,25 @@ export function attemptChunkRecovery(
 }
 
 /**
+ * Executes a dynamic import with bounded stale-chunk recovery.
+ */
+export async function retryDynamicImport<T>(
+  importer: () => Promise<T>,
+  options?: ChunkRecoveryOptions
+): Promise<T> {
+  try {
+    return await importer();
+  } catch (err) {
+    const result = attemptChunkRecovery(err, options);
+    if (result.recovered) {
+      // Keep Suspense pending briefly while the browser reloads
+      return await new Promise<T>(() => {});
+    }
+    throw err;
+  }
+}
+
+/**
  * Wraps React.lazy() so stale-chunk failures trigger bounded recovery before
  * propagating to an ErrorBoundary.
  */
@@ -107,18 +126,7 @@ export function lazyWithRetry<T extends React.ComponentType<any>>(
   importer: () => Promise<{ default: T }>,
   options?: ChunkRecoveryOptions
 ): React.LazyExoticComponent<T> {
-  return React.lazy(async () => {
-    try {
-      return await importer();
-    } catch (err) {
-      const result = attemptChunkRecovery(err, options);
-      if (result.recovered) {
-        // Keep Suspense pending briefly while the browser reloads
-        return await new Promise<{ default: T }>(() => {});
-      }
-      throw err;
-    }
-  });
+  return React.lazy(() => retryDynamicImport(importer, options));
 }
 
 let listenersInstalled = false;

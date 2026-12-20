@@ -12,13 +12,13 @@ import { DraftGradeBanner } from './DraftGradeBanner.js';
 import { MeProfileView } from './MeProfileView.js';
 import { AITutorModal } from '../tutor/AITutorModal.js';
 import { parentService, ParentControlsRecord } from '../../services/parentService.js';
-import { lazyWithRetry } from '../../utils/chunkRecovery.js';
+import { retryDynamicImport } from '../../utils/chunkRecovery.js';
 
-const QuestsHubView = lazyWithRetry(() =>
-  import('../quests/QuestsHubView.js').then(m => ({ default: m.QuestsHubView }))
+const QuestsHubView = React.lazy(() =>
+  retryDynamicImport(() => import('../quests/QuestsHubView.js').then(m => ({ default: m.QuestsHubView })))
 );
-const DukaniShopView = lazyWithRetry(() =>
-  import('../shop/DukaniShopView.js').then(m => ({ default: m.DukaniShopView }))
+const DukaniShopView = React.lazy(() =>
+  retryDynamicImport(() => import('../shop/DukaniShopView.js').then(m => ({ default: m.DukaniShopView })))
 );
 
 interface Props {
