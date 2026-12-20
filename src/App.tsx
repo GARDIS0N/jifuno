@@ -340,6 +340,8 @@ export function App() {
       if (DEMO_MODE_ENABLED && sessionStorage.getItem('jifuno_guest_mode') === 'true') {
         return 'DASHBOARD';
       }
+      // Public legal pages (/privacy, /terms, /delete-account) do not redirect to LOGIN
+      if (getInitialLegalDoc()) return 'ONBOARDING';
       // Capture any incoming email/deep-link destination before switching to LOGIN / ONBOARDING
       const incomingDeepLink = captureCurrentDeepLink();
       if (isReturningUser()) {
@@ -816,6 +818,11 @@ export function App() {
           setSelectedGradeId(fullStudent.gradeId);
         }
         setCurrentView('DASHBOARD');
+        return;
+      }
+
+      // Public legal routes (/privacy, /terms, /delete-account) keep their clean URL without redirecting to /login
+      if (getInitialLegalDoc()) {
         return;
       }
 

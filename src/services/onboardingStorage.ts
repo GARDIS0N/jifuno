@@ -40,6 +40,8 @@ export interface AnonymousStudentProgress {
   learnerName?: string;
   buddyAccessory?: 'none' | 'scarf' | 'cap' | 'sunglasses';
   religiousStream?: 'CRE' | 'IRE' | 'HRE';
+  learningPreference?: string;
+  onboardingAnswersGradeId?: string;
 }
 
 export interface OnboardingState {
@@ -179,14 +181,45 @@ export function setOnboardingStep(step: OnboardingStepId | OnboardingStep): Onbo
 
 /**
  * Sets the selected grade and syncs to guest progress.
+ * When the grade actually changes, resets grade-specific onboarding answers
+ * (placement score/completion and learning preference) so answers from a prior
+ * grade band never mix with the newly selected grade, while preserving learner
+ * identity, buddy accessory, and earned progress.
  */
 export function setOnboardingGrade(gradeId: string): OnboardingState {
   const current = getOnboardingState();
+  const gradeChanged = current.gradeId !== gradeId;
   return saveOnboardingState({
     gradeId,
     guestProgress: {
       ...current.guestProgress,
-      gradeId
+      gradeId,
+      ...(gradeChanged
+        ? {
+            placementScore: 0,
+            placementCompleted: false,
+            learningPreference: undefined,
+            onboardingAnswersGradeId: gradeId
+          }
+        : {
+            onboardingAnswersGradeId: current.guestProgress.onboardingAnswersGradeId || gradeId
+          })
+    }
+  });
+}
+
+/**
+ * Stores the learner's grade-appropriate onboarding personalization choice
+ * (e.g. learning style for G1-3, support style for G4-6, study goal for G7-9).
+ */
+export function setOnboardingLearningPreference(preferenceId: string, gradeId?: string): OnboardingState {
+  const current = getOnboardingState();
+  const effectiveGrade = gradeId || current.gradeId;
+  return saveOnboardingState({
+    guestProgress: {
+      ...current.guestProgress,
+      learningPreference: preferenceId,
+      onboardingAnswersGradeId: effectiveGrade
     }
   });
 }

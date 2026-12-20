@@ -57,7 +57,9 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
       ? 'Grade 4 Chapter Progress'
       : grade === '5'
       ? 'Grade 5 XP Progress'
-      : 'Grade 6 Assessment Progress';
+      : grade === '6'
+      ? 'Grade 6 Assessment Progress'
+      : `Grade ${grade} Learning Progress`;
 
   return (
     <header className="flex items-center justify-between gap-3 pt-2 pb-3 w-full">

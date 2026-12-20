@@ -119,10 +119,16 @@ async function run() {
 
 run()
   .catch(err => { console.error('Test run crashed:', err); failed++; })
-  .finally(() => {
-    server.close();
+  .finally(async () => {
+    await new Promise<void>((resolve) => {
+      server.closeAllConnections?.();
+      server.close(() => resolve());
+    });
     console.log(`\nRESULTS: ${passed} PASSED, ${failed} FAILED`);
-    if (failed > 0) process.exit(1);
+    if (failed > 0) {
+      process.exitCode = 1;
+      return;
+    }
     console.log('AUDIT HARDENING TESTS PASSED');
-    process.exit(0);
+    process.exitCode = 0;
   });
