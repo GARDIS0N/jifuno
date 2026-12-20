@@ -297,3 +297,345 @@ export const DAILY_GOAL_OPTIONS: DailyGoalOption[] = [
     xpExpected: 80
   }
 ];
+
+export type OnboardingGradeBand = 'lower_primary' | 'upper_primary' | 'junior_school';
+
+export interface OnboardingProfileChoice {
+  id: string;
+  labelEn: string;
+  labelSw: string;
+}
+
+export interface OnboardingProfilePrompt {
+  id: string;
+  band: OnboardingGradeBand;
+  questionEn: string;
+  questionSw: string;
+  choices: OnboardingProfileChoice[];
+}
+
+export function getOnboardingGradeNumber(gradeId?: string): number {
+  const match = String(gradeId || '').match(/([1-9])/);
+  return match ? parseInt(match[1], 10) : 3;
+}
+
+export function getOnboardingGradeBand(gradeId?: string): OnboardingGradeBand {
+  const num = getOnboardingGradeNumber(gradeId);
+  if (num <= 3) return 'lower_primary';
+  if (num <= 6) return 'upper_primary';
+  return 'junior_school';
+}
+
+const GRADE_BAND_INTEREST_SUBJECTS: Record<OnboardingGradeBand, InterestSubjectOption[]> = {
+  lower_primary: [
+    {
+      id: 'math',
+      code: 'math',
+      nameEn: 'Counting & Numbers',
+      nameSw: 'Kuhesabu na Nambari',
+      taglineEn: 'Count, add, shapes, and fun number games',
+      taglineSw: 'Kuhesabu, kujumlisha, maumbo na michezo ya nambari',
+      icon: '🔢',
+      colorClass: 'text-emerald-400',
+      bgClass: 'bg-emerald-950/40 hover:bg-emerald-900/40',
+      borderClass: 'border-emerald-500/40 hover:border-emerald-400'
+    },
+    {
+      id: 'english',
+      code: 'english',
+      nameEn: 'Reading & Words',
+      nameSw: 'Kusoma na Maneno',
+      taglineEn: 'Sounds, picture words, and short stories',
+      taglineSw: 'Sauti, maneno rahisi na hadithi fupi',
+      icon: '📖',
+      colorClass: 'text-amber-400',
+      bgClass: 'bg-amber-950/40 hover:bg-amber-900/40',
+      borderClass: 'border-amber-500/40 hover:border-amber-400'
+    },
+    {
+      id: 'kiswahili',
+      code: 'kiswahili',
+      nameEn: 'Kiswahili Rahisi',
+      nameSw: 'Kiswahili Rahisi',
+      taglineEn: 'Salamu, maneno ya kila siku na hadithi fupi',
+      taglineSw: 'Salamu, maneno ya kila siku na hadithi fupi',
+      icon: '🇰🇪',
+      colorClass: 'text-teal-400',
+      bgClass: 'bg-teal-950/40 hover:bg-teal-900/40',
+      borderClass: 'border-teal-500/40 hover:border-teal-400'
+    },
+    {
+      id: 'science',
+      code: 'science',
+      nameEn: 'Nature & Plants',
+      nameSw: 'Mazingira na Mimea',
+      taglineEn: 'Animals, weather, and caring for our home',
+      taglineSw: 'Wanyama, hali ya hewa na kutunza mazingira',
+      icon: '🔬',
+      colorClass: 'text-cyan-400',
+      bgClass: 'bg-cyan-950/40 hover:bg-cyan-900/40',
+      borderClass: 'border-cyan-500/40 hover:border-cyan-400'
+    },
+    {
+      id: 'social',
+      code: 'social',
+      nameEn: 'Family & Creative Fun',
+      nameSw: 'Familia na Sanaa',
+      taglineEn: 'Helping others, songs, drawing, and Kenya',
+      taglineSw: 'Kusaidiana, nyimbo, kuchora na Kenya yetu',
+      icon: '🌍',
+      colorClass: 'text-purple-400',
+      bgClass: 'bg-purple-950/40 hover:bg-purple-900/40',
+      borderClass: 'border-purple-500/40 hover:border-purple-400'
+    }
+  ],
+  upper_primary: [
+    {
+      id: 'math',
+      code: 'math',
+      nameEn: 'Mathematics',
+      nameSw: 'Hisabati',
+      taglineEn: 'Fractions, decimals, geometry, and Kenyan shillings',
+      taglineSw: 'Sehemu, desimali, maumbo na fedha za Kenya',
+      icon: '🔢',
+      colorClass: 'text-emerald-400',
+      bgClass: 'bg-emerald-950/40 hover:bg-emerald-900/40',
+      borderClass: 'border-emerald-500/40 hover:border-emerald-400'
+    },
+    {
+      id: 'english',
+      code: 'english',
+      nameEn: 'English Language',
+      nameSw: 'Kiingereza',
+      taglineEn: 'Comprehension, grammar, and confident writing',
+      taglineSw: 'Ufahamu, sarufi na uandishi bora',
+      icon: '📖',
+      colorClass: 'text-amber-400',
+      bgClass: 'bg-amber-950/40 hover:bg-amber-900/40',
+      borderClass: 'border-amber-500/40 hover:border-amber-400'
+    },
+    {
+      id: 'kiswahili',
+      code: 'kiswahili',
+      nameEn: 'Kiswahili Fasaha',
+      nameSw: 'Kiswahili Fasaha',
+      taglineEn: 'Ngeli, methali, ufahamu na insha',
+      taglineSw: 'Ngeli, methali, ufahamu na insha',
+      icon: '🇰🇪',
+      colorClass: 'text-teal-400',
+      bgClass: 'bg-teal-950/40 hover:bg-teal-900/40',
+      borderClass: 'border-teal-500/40 hover:border-teal-400'
+    },
+    {
+      id: 'science',
+      code: 'science',
+      nameEn: 'Science & Technology',
+      nameSw: 'Sayansi na Teknolojia',
+      taglineEn: 'Matter, human body, digital skills, and experiments',
+      taglineSw: 'Maada, mwili wa binadamu, teknolojia na majaribio',
+      icon: '🔬',
+      colorClass: 'text-cyan-400',
+      bgClass: 'bg-cyan-950/40 hover:bg-cyan-900/40',
+      borderClass: 'border-cyan-500/40 hover:border-cyan-400'
+    },
+    {
+      id: 'social',
+      code: 'social',
+      nameEn: 'Social Studies & Agriculture',
+      nameSw: 'Jamii na Kilimo',
+      taglineEn: 'Kenyan counties, farming, culture, and citizenship',
+      taglineSw: 'Kaunti za Kenya, kilimo, utamaduni na uraia',
+      icon: '🌍',
+      colorClass: 'text-purple-400',
+      bgClass: 'bg-purple-950/40 hover:bg-purple-900/40',
+      borderClass: 'border-purple-500/40 hover:border-purple-400'
+    }
+  ],
+  junior_school: [
+    {
+      id: 'math',
+      code: 'math',
+      nameEn: 'Junior School Mathematics',
+      nameSw: 'Hisabati (Shule ya Sekondari Msingi)',
+      taglineEn: 'Algebra, integers, ratios, geometry, and KJSEA prep',
+      taglineSw: 'Aljebra, nambari kamili, uwiano na maandalizi ya KJSEA',
+      icon: '🔢',
+      colorClass: 'text-emerald-400',
+      bgClass: 'bg-emerald-950/40 hover:bg-emerald-900/40',
+      borderClass: 'border-emerald-500/40 hover:border-emerald-400'
+    },
+    {
+      id: 'english',
+      code: 'english',
+      nameEn: 'English & Literature',
+      nameSw: 'Kiingereza na Fasihi',
+      taglineEn: 'Critical reading, essays, syntax, and formal writing',
+      taglineSw: 'Ufahamu wa kina, insha, sarufi na uandishi rasmi',
+      icon: '📖',
+      colorClass: 'text-amber-400',
+      bgClass: 'bg-amber-950/40 hover:bg-amber-900/40',
+      borderClass: 'border-amber-500/40 hover:border-amber-400'
+    },
+    {
+      id: 'kiswahili',
+      code: 'kiswahili',
+      nameEn: 'Kiswahili na Fasihi',
+      nameSw: 'Kiswahili na Fasihi',
+      taglineEn: 'Fasihi simulizi, tamathali za usemi na uchambuzi',
+      taglineSw: 'Fasihi simulizi, tamathali za usemi na uchambuzi',
+      icon: '🇰🇪',
+      colorClass: 'text-teal-400',
+      bgClass: 'bg-teal-950/40 hover:bg-teal-900/40',
+      borderClass: 'border-teal-500/40 hover:border-teal-400'
+    },
+    {
+      id: 'science',
+      code: 'science',
+      nameEn: 'Integrated Science',
+      nameSw: 'Sayansi Jumuishi',
+      taglineEn: 'Biology, chemistry, physics, and scientific inquiry',
+      taglineSw: 'Biolojia, kemia, fizikia na uchunguzi wa kisayansi',
+      icon: '🔬',
+      colorClass: 'text-cyan-400',
+      bgClass: 'bg-cyan-950/40 hover:bg-cyan-900/40',
+      borderClass: 'border-cyan-500/40 hover:border-cyan-400'
+    },
+    {
+      id: 'social',
+      code: 'social',
+      nameEn: 'Social Studies & Pre-Technical',
+      nameSw: 'Jamii na Masomo ya Kiufundi',
+      taglineEn: 'History, geography, digital literacy, and career skills',
+      taglineSw: 'Historia, jiografia, ujuzi wa kidijitali na taaluma',
+      icon: '🌍',
+      colorClass: 'text-purple-400',
+      bgClass: 'bg-purple-950/40 hover:bg-purple-900/40',
+      borderClass: 'border-purple-500/40 hover:border-purple-400'
+    }
+  ]
+};
+
+export function getInterestSubjectsForGrade(gradeId?: string): InterestSubjectOption[] {
+  const band = getOnboardingGradeBand(gradeId);
+  return GRADE_BAND_INTEREST_SUBJECTS[band].map(s => ({ ...s }));
+}
+
+const GRADE_BAND_PROFILE_PROMPTS: Record<OnboardingGradeBand, OnboardingProfilePrompt> = {
+  lower_primary: {
+    id: 'lp-learning-style',
+    band: 'lower_primary',
+    questionEn: 'How do you like to play and learn?',
+    questionSw: 'Unapenda kujifunza vipi?',
+    choices: [
+      { id: 'stories', labelEn: 'Fun stories', labelSw: 'Hadithi nzuri' },
+      { id: 'games', labelEn: 'Quick games', labelSw: 'Michezo fupi' },
+      { id: 'listen', labelEn: 'Listen & repeat', labelSw: 'Kusikiliza' }
+    ]
+  },
+  upper_primary: {
+    id: 'up-support-style',
+    band: 'upper_primary',
+    questionEn: 'What helps you feel most confident in a topic?',
+    questionSw: 'Nini hukusaidia kujiamini zaidi katika somo?',
+    choices: [
+      { id: 'step_hints', labelEn: 'Step-by-step hints', labelSw: 'Vidokezo hatua kwa hatua' },
+      { id: 'challenges', labelEn: 'Fast challenges', labelSw: 'Changamoto za haraka' },
+      { id: 'kenyan_examples', labelEn: 'Real-life examples', labelSw: 'Mifano halisi' }
+    ]
+  },
+  junior_school: {
+    id: 'js-study-goal',
+    band: 'junior_school',
+    questionEn: 'What is your main study goal this term?',
+    questionSw: 'Lengo lako kuu la masomo muhula huu ni lipi?',
+    choices: [
+      { id: 'master_tough', labelEn: 'Fix tricky topics', labelSw: 'Kumudu mada ngumu' },
+      { id: 'daily_habit', labelEn: 'Build daily study habits', labelSw: 'Kujenga ratiba ya kila siku' },
+      { id: 'exam_prep', labelEn: 'Prepare for KJSEA & exams', labelSw: 'Kujiandaa kwa KJSEA na mitihani' }
+    ]
+  }
+};
+
+export function getOnboardingProfilePromptForGrade(gradeId?: string): OnboardingProfilePrompt {
+  const band = getOnboardingGradeBand(gradeId);
+  const prompt = GRADE_BAND_PROFILE_PROMPTS[band];
+  return {
+    ...prompt,
+    choices: prompt.choices.map(c => ({ ...c }))
+  };
+}
+
+export function getInterestsCopyForGrade(gradeId?: string): {
+  headingEn: string;
+  headingSw: string;
+  subtitleEn: string;
+  subtitleSw: string;
+} {
+  const num = getOnboardingGradeNumber(gradeId);
+  const band = getOnboardingGradeBand(gradeId);
+  if (band === 'lower_primary') {
+    return {
+      headingEn: `What do you want to try first, Grade ${num}?`,
+      headingSw: `Ungependa kuanza na nini, Gredi ya ${num}?`,
+      subtitleEn: 'Tap a fun topic to begin!',
+      subtitleSw: 'Gusa somo moja ili uanze!'
+    };
+  }
+  if (band === 'upper_primary') {
+    return {
+      headingEn: `Pick your Grade ${num} starting subject`,
+      headingSw: `Chagua somo la kuanza kwa Gredi ya ${num}`,
+      subtitleEn: 'Choose how you learn best, then tap a CBC subject.',
+      subtitleSw: 'Chagua njia unayopenda, kisha gusa somo la CBC.'
+    };
+  }
+  return {
+    headingEn: `Personalise your Grade ${num} study path`,
+    headingSw: `Panga njia yako ya masomo ya Gredi ya ${num}`,
+    subtitleEn: 'Set your focus for this term, then choose your starting subject.',
+    subtitleSw: 'Weka lengo lako la muhula huu, kisha chagua somo la kuanza.'
+  };
+}
+
+export function getLevelCheckCopyForGrade(gradeId?: string): {
+  badgeEn: string;
+  badgeSw: string;
+} {
+  const num = getOnboardingGradeNumber(gradeId);
+  const band = getOnboardingGradeBand(gradeId);
+  if (band === 'lower_primary') {
+    return {
+      badgeEn: `Grade ${num} Warm-Up`,
+      badgeSw: `Mazoezi ya Gredi ${num}`
+    };
+  }
+  if (band === 'upper_primary') {
+    return {
+      badgeEn: `Grade ${num} Quick Check`,
+      badgeSw: `Uhakiki wa Gredi ${num}`
+    };
+  }
+  return {
+    badgeEn: `Grade ${num} Diagnostic`,
+    badgeSw: `Tathmini ya Gredi ${num}`
+  };
+}
+
+export function getDailyGoalOptionsForGrade(gradeId?: string): DailyGoalOption[] {
+  const band = getOnboardingGradeBand(gradeId);
+  if (band === 'lower_primary') {
+    return [
+      { minutes: 5, labelEn: '5 min / day', labelSw: 'Dakika 5 / siku', tierEn: 'Playful', tierSw: 'Rahisi', icon: '🌱', xpExpected: 25 },
+      { minutes: 10, labelEn: '10 min / day', labelSw: 'Dakika 10 / siku', tierEn: 'Steady', tierSw: 'Kawaida', icon: '⚡', xpExpected: 50 },
+      { minutes: 15, labelEn: '15 min / day', labelSw: 'Dakika 15 / siku', tierEn: 'Superstar', tierSw: 'Bingwa', icon: '🔥', xpExpected: 80 }
+    ];
+  }
+  if (band === 'junior_school') {
+    return [
+      { minutes: 10, labelEn: '10 min / day', labelSw: 'Dakika 10 / siku', tierEn: 'Focused Warm-Up', tierSw: 'Kawaida', icon: '🌱', xpExpected: 50 },
+      { minutes: 15, labelEn: '15 min / day', labelSw: 'Dakika 15 / siku', tierEn: 'Exam Ready', tierSw: 'Makini', icon: '⚡', xpExpected: 80 },
+      { minutes: 25, labelEn: '25 min / day', labelSw: 'Dakika 25 / siku', tierEn: 'KJSEA Mastery', tierSw: 'Umahiri wa KJSEA', icon: '🔥', xpExpected: 130 }
+    ];
+  }
+  return DAILY_GOAL_OPTIONS.map(o => ({ ...o }));
+}

@@ -17,8 +17,8 @@ console.log('🧪 Starting Task 6: Legal Documents & Compliance Test Suite...\n'
 // 1. Legal Constants and Versioning
 console.log('Test 1: Legal constants and version alignment');
 {
-  assert.strictEqual(LEGAL_VERSION, '2026-10-22', 'LEGAL_VERSION must be 2026-10-22');
-  assert.strictEqual(LAST_UPDATED_DATE, '22 October 2026', 'LAST_UPDATED_DATE must be 22 October 2026');
+  assert.strictEqual(LEGAL_VERSION, '2026-12-20', 'LEGAL_VERSION must be 2026-12-20');
+  assert.strictEqual(LAST_UPDATED_DATE, '20 December 2026', 'LAST_UPDATED_DATE must be 20 December 2026');
   assert.strictEqual(typeof legalContactLine(), 'string');
   assert.ok(legalContactLine().includes('ODPC'), 'Contact line must cite ODPC registration');
   console.log('  ✓ Legal version and metadata constants correctly specified');
@@ -78,7 +78,13 @@ console.log('Test 3: Privacy policy DPA 2019 statutory requirements');
   assert.ok(!fullPolicyText.includes('camera feature'), 'Must not claim camera features in privacy policy');
   assert.ok(!fullPolicyText.includes('voice features'), 'Must not claim voice recording features in privacy policy');
 
-  console.log('  ✓ Privacy policy satisfies Kenya DPA 2019, cross-border, and child safety rules');
+  // Grades 1-9 scope & no outdated Grades 3-6 references
+  assert.ok(fullPolicyText.includes('Grades 1 to 9'), 'Privacy policy must reflect Grades 1 to 9 scope');
+  assert.ok(!fullPolicyText.includes('Grades 3 to 6'), 'Privacy policy must not contain outdated Grades 3 to 6 scope');
+  assert.ok(!fullPolicyText.includes('Ghorofa ya 3'), 'Privacy policy must not contain outdated Swahili grade typo');
+  assert.ok(fullPolicyText.includes('Vercel') && fullPolicyText.includes('Safaricom Daraja M-Pesa'), 'Privacy policy must disclose third-party services');
+
+  console.log('  ✓ Privacy policy satisfies Kenya DPA 2019, cross-border, Grades 1-9, and child safety rules');
 }
 
 // 4. Terms of Service Requirements
@@ -103,7 +109,13 @@ console.log('Test 4: Terms of service and KICD disclaimers');
   // Governing law Kenya
   assert.ok(fullTermsText.includes('Laws of the Republic of Kenya'), 'Must specify Laws of the Republic of Kenya');
 
-  console.log('  ✓ Terms of service correctly outlines parent contract, KES billing, and KICD disclaimer');
+  // Grades 1-9 scope, intellectual property & suspension/termination
+  assert.ok(fullTermsText.includes('Grades 1 to 9'), 'Terms of Use must reflect Grades 1 to 9 scope');
+  assert.ok(!fullTermsText.includes('Grades 3 to 6'), 'Terms of Use must not contain outdated Grades 3 to 6 scope');
+  assert.ok(fullTermsText.includes('Intellectual Property'), 'Terms of Use must include Intellectual Property section');
+  assert.ok(fullTermsText.includes('Account Suspension'), 'Terms of Use must cover account suspension and termination');
+
+  console.log('  ✓ Terms of service correctly outlines parent contract, Grades 1-9, KES billing, IP, and KICD disclaimer');
 }
 
 console.log('\n🎉 All Task 6 legal documents and compliance requirements verified!\n');

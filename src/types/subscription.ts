@@ -148,7 +148,7 @@ export const SUBSCRIPTION_PLANS: Record<SubscriptionPlanId, SubscriptionPlan> = 
     features: [
       'Up to 3 distinct student profiles',
       'Individual progress tracking for each child',
-      'Unlimited lessons across all grades 3-6',
+      'Unlimited lessons across all Grades 1–9',
       'Family weekly comparison dashboard'
     ],
     maxLearners: 3
@@ -208,7 +208,7 @@ export const PROPOSED_AFFORDABLE_PLANS: Record<SubscriptionPlanId, SubscriptionP
     },
     features: [
       'Unlimited daily CBC lessons & practice',
-      'All Grades 3–6 subjects unlocked',
+      'All Grades 1–9 subjects unlocked',
       'Unlimited mistake recovery & worked examples',
       'Parent weekly progress summary'
     ],
@@ -224,7 +224,7 @@ export const PROPOSED_AFFORDABLE_PLANS: Record<SubscriptionPlanId, SubscriptionP
       sw: 'KSh 99 kwa siku 30 (KSh 3.30 kwa siku — okoa 23% kuliko Kila Wiki).'
     },
     features: [
-      'Unlimited daily CBC lessons across Grades 3–6',
+      'Unlimited daily CBC lessons across Grades 1–9',
       'Adaptive practice & spaced repetition',
       'Offline lesson & attempt sync',
       'Parent coaching tips & mastery breakdown'
@@ -259,7 +259,7 @@ export const PROPOSED_AFFORDABLE_PLANS: Record<SubscriptionPlanId, SubscriptionP
       sw: 'KSh 149 kwa mwezi kwa hadi watoto 3 (Okoa KSh 148 kwa familia).'
     },
     features: [
-      'Up to 3 separate child learner profiles (Grades 3–6)',
+      'Up to 3 separate child learner profiles (Grades 1–9)',
       'Individual grade, streak & mastery tracking per child',
       'Unlimited daily lessons & offline sync for all 3 children',
       'Unified parent family dashboard'

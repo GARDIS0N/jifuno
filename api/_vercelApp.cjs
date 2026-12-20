@@ -7,6 +7,267 @@ const { createClient } = require("@supabase/supabase-js");
 const { GoogleGenAI } = require("@google/genai");
 const _cors = require("cors"); const cors = _cors.default || _cors;
 const _grammy = require("grammy"); const { Bot, webhookCallback } = _grammy;
+// src/config/gradesConfig.ts
+var DEFAULT_EDUCATION_STAGES = [
+	{
+		id: "stage-lower-primary",
+		key: "lower_primary",
+		name: "Lower Primary",
+		nameSw: "Msingi wa Chini",
+		displayOrder: 1,
+		active: true
+	},
+	{
+		id: "stage-upper-primary",
+		key: "upper_primary",
+		name: "Upper Primary",
+		nameSw: "Msingi wa Juu",
+		displayOrder: 2,
+		active: true
+	},
+	{
+		id: "stage-junior-school",
+		key: "junior_school",
+		name: "Junior School",
+		nameSw: "Shule ya Sekondari ya Msingi",
+		displayOrder: 3,
+		active: true
+	}
+];
+var DEFAULT_GRADES = [
+	{
+		id: "grade-1",
+		frameworkId: "fw-kicd-cbc",
+		stageId: "stage-lower-primary",
+		stageKey: "lower_primary",
+		gradeNumber: 1,
+		label: "Grade 1",
+		labelSw: "Gredi ya 1",
+		displayOrder: 1,
+		active: true,
+		minAgeHint: 6,
+		maxAgeHint: 7,
+		themeKey: "1",
+		mascotKey: "kasuku",
+		isTerminalOfStage: false,
+		questionsPerLesson: 5,
+		featureFlags: {
+			weeklyChallenges: false,
+			classLeague: false,
+			sbaProjects: false,
+			focusMode: false,
+			stageTransitionReport: false
+		}
+	},
+	{
+		id: "grade-2",
+		frameworkId: "fw-kicd-cbc",
+		stageId: "stage-lower-primary",
+		stageKey: "lower_primary",
+		gradeNumber: 2,
+		label: "Grade 2",
+		labelSw: "Gredi ya 2",
+		displayOrder: 2,
+		active: true,
+		minAgeHint: 7,
+		maxAgeHint: 8,
+		themeKey: "2",
+		mascotKey: "kasuku",
+		isTerminalOfStage: false,
+		questionsPerLesson: 5,
+		featureFlags: {
+			weeklyChallenges: false,
+			classLeague: false,
+			sbaProjects: false,
+			focusMode: false,
+			stageTransitionReport: false
+		}
+	},
+	{
+		id: "grade-3",
+		frameworkId: "fw-kicd-cbc",
+		stageId: "stage-lower-primary",
+		stageKey: "lower_primary",
+		gradeNumber: 3,
+		label: "Grade 3",
+		labelSw: "Gredi ya 3",
+		displayOrder: 3,
+		active: true,
+		minAgeHint: 8,
+		maxAgeHint: 9,
+		themeKey: "3",
+		mascotKey: "duma",
+		isTerminalOfStage: true,
+		questionsPerLesson: 5,
+		featureFlags: {
+			weeklyChallenges: false,
+			classLeague: false,
+			sbaProjects: false,
+			focusMode: false,
+			stageTransitionReport: false
+		}
+	},
+	{
+		id: "grade-4",
+		frameworkId: "fw-kicd-cbc",
+		stageId: "stage-upper-primary",
+		stageKey: "upper_primary",
+		gradeNumber: 4,
+		label: "Grade 4",
+		labelSw: "Gredi ya 4",
+		displayOrder: 4,
+		active: true,
+		minAgeHint: 9,
+		maxAgeHint: 10,
+		themeKey: "4",
+		mascotKey: "sungura",
+		isTerminalOfStage: false,
+		questionsPerLesson: 6,
+		featureFlags: {
+			weeklyChallenges: false,
+			classLeague: false,
+			sbaProjects: false,
+			focusMode: false,
+			stageTransitionReport: false
+		}
+	},
+	{
+		id: "grade-5",
+		frameworkId: "fw-kicd-cbc",
+		stageId: "stage-upper-primary",
+		stageKey: "upper_primary",
+		gradeNumber: 5,
+		label: "Grade 5",
+		labelSw: "Gredi ya 5",
+		displayOrder: 5,
+		active: true,
+		minAgeHint: 10,
+		maxAgeHint: 11,
+		themeKey: "5",
+		mascotKey: "twiga",
+		isTerminalOfStage: false,
+		questionsPerLesson: 8,
+		featureFlags: {
+			weeklyChallenges: true,
+			classLeague: true,
+			sbaProjects: false,
+			focusMode: false,
+			stageTransitionReport: false
+		}
+	},
+	{
+		id: "grade-6",
+		frameworkId: "fw-kicd-cbc",
+		stageId: "stage-upper-primary",
+		stageKey: "upper_primary",
+		gradeNumber: 6,
+		label: "Grade 6",
+		labelSw: "Gredi ya 6",
+		displayOrder: 6,
+		active: true,
+		minAgeHint: 11,
+		maxAgeHint: 12,
+		themeKey: "6",
+		mascotKey: "tai",
+		isTerminalOfStage: true,
+		questionsPerLesson: 10,
+		featureFlags: {
+			weeklyChallenges: true,
+			classLeague: true,
+			sbaProjects: false,
+			focusMode: false,
+			stageTransitionReport: false
+		}
+	},
+	{
+		id: "grade-7",
+		frameworkId: "fw-kicd-cbc",
+		stageId: "stage-junior-school",
+		stageKey: "junior_school",
+		gradeNumber: 7,
+		label: "Grade 7",
+		labelSw: "Gredi ya 7",
+		displayOrder: 7,
+		active: true,
+		minAgeHint: 12,
+		maxAgeHint: 13,
+		themeKey: "7",
+		mascotKey: "tai",
+		isTerminalOfStage: false,
+		questionsPerLesson: 10,
+		featureFlags: {
+			weeklyChallenges: true,
+			classLeague: true,
+			sbaProjects: true,
+			focusMode: true,
+			stageTransitionReport: false
+		}
+	},
+	{
+		id: "grade-8",
+		frameworkId: "fw-kicd-cbc",
+		stageId: "stage-junior-school",
+		stageKey: "junior_school",
+		gradeNumber: 8,
+		label: "Grade 8",
+		labelSw: "Gredi ya 8",
+		displayOrder: 8,
+		active: true,
+		minAgeHint: 13,
+		maxAgeHint: 14,
+		themeKey: "8",
+		mascotKey: "tai",
+		isTerminalOfStage: false,
+		questionsPerLesson: 10,
+		featureFlags: {
+			weeklyChallenges: true,
+			classLeague: true,
+			sbaProjects: true,
+			focusMode: true,
+			stageTransitionReport: false
+		}
+	},
+	{
+		id: "grade-9",
+		frameworkId: "fw-kicd-cbc",
+		stageId: "stage-junior-school",
+		stageKey: "junior_school",
+		gradeNumber: 9,
+		label: "Grade 9",
+		labelSw: "Gredi ya 9",
+		displayOrder: 9,
+		active: true,
+		minAgeHint: 14,
+		maxAgeHint: 15,
+		themeKey: "9",
+		mascotKey: "tai",
+		isTerminalOfStage: true,
+		questionsPerLesson: 12,
+		featureFlags: {
+			weeklyChallenges: true,
+			classLeague: true,
+			sbaProjects: true,
+			focusMode: true,
+			stageTransitionReport: true
+		}
+	}
+];
+var activeStages = [...DEFAULT_EDUCATION_STAGES];
+var activeGrades = [...DEFAULT_GRADES];
+function getActiveStages() {
+	return activeStages.filter((s) => s.active).sort((a, b) => a.displayOrder - b.displayOrder);
+}
+function getActiveGrades() {
+	return activeGrades.filter((g) => g.active).sort((a, b) => a.displayOrder - b.displayOrder);
+}
+function getGradesGroupedByStage() {
+	const stages = getActiveStages();
+	const grades = getActiveGrades();
+	return stages.map((stage) => ({
+		stage,
+		grades: grades.filter((g) => g.stageId === stage.id || g.stageKey === stage.key)
+	}));
+}
 var grade3Curriculum = {
 	id: "grade-3",
 	code: "G3",
@@ -43040,7 +43301,7 @@ var SUBSCRIPTION_PLANS = {
 		features: [
 			"Up to 3 distinct student profiles",
 			"Individual progress tracking for each child",
-			"Unlimited lessons across all grades 3-6",
+			"Unlimited lessons across all Grades 1–9",
 			"Family weekly comparison dashboard"
 		],
 		maxLearners: 3
@@ -43196,6 +43457,77 @@ function evaluateLearnerEntitlement(params) {
 		subscriptionStatus: effectiveStatus,
 		expiryDate: params.subscription?.expiryDate
 	};
+}
+// src/utils/appUrl.ts
+var DEV_FALLBACK_URL = "https://jifuno.ke";
+function detectIsProduction(options) {
+	if (typeof options?.isProd === "boolean") return options.isProd;
+	const envObj = options?.env ?? (typeof process !== "undefined" ? process.env : void 0);
+	if (envObj?.NODE_ENV === "production" || envObj?.VERCEL_ENV === "production") return true;
+	try {
+		if (false && true) return true;
+	} catch {}
+	return false;
+}
+function readRawCanonicalEnv(options) {
+	if (typeof options?.baseUrl === "string") return options.baseUrl.trim();
+	if (options?.env) return (options.env.APP_URL || options.env.VITE_APP_URL || "").trim();
+	try {
+		const viteVal = false ? void 0 : void 0;
+		if (typeof viteVal === "string" && viteVal.trim()) return viteVal.trim();
+	} catch {}
+	if (typeof process !== "undefined" && process.env) {
+		const nodeVal = process.env.APP_URL || process.env.VITE_APP_URL || "";
+		if (nodeVal.trim()) return nodeVal.trim();
+	}
+	return "";
+}
+function isVercelAppHost(url) {
+	return url.hostname.toLowerCase().endsWith(".vercel.app") || url.hostname.toLowerCase() === "vercel.app";
+}
+/**
+* Resolves and validates the canonical application base URL (without trailing slash).
+* Fails loudly in production if `APP_URL` / `VITE_APP_URL` is missing or points to `vercel.app`.
+*/
+function getCanonicalAppUrl(options) {
+	const isProd = detectIsProduction(options);
+	const raw = readRawCanonicalEnv(options).replace(/^['"]|['"]$/g, "").trim();
+	if (!raw) {
+		if (isProd) throw new Error("[appUrl] APP_URL (or VITE_APP_URL in browser) must be configured in production. Refusing to fall back to vercel.app.");
+		if (!options?.env && typeof window !== "undefined" && window.location?.origin && /^https?:\/\//i.test(window.location.origin)) return window.location.origin.replace(/\/+$/, "");
+		return DEV_FALLBACK_URL;
+	}
+	let parsed;
+	try {
+		parsed = new URL(raw);
+	} catch {
+		throw new Error(`[appUrl] Invalid APP_URL value: "${raw}". Expected an http(s) URL.`);
+	}
+	if (parsed.protocol !== "http:" && parsed.protocol !== "https:") throw new Error(`[appUrl] APP_URL must use http:// or https:// (received "${parsed.protocol}").`);
+	if (isProd && isVercelAppHost(parsed)) throw new Error(`[appUrl] APP_URL must point to the canonical custom domain in production, not "${parsed.hostname}".`);
+	const basePath = parsed.pathname.replace(/\/+$/, "");
+	return `${parsed.origin}${basePath}`;
+}
+/**
+* Builds a canonical absolute URL for Jifuno emails, auth redirects, and share links.
+* Removes duplicate slashes and cleanly encodes query parameters.
+*/
+function buildAppUrl(path = "/", params, options) {
+	const base = getCanonicalAppUrl(options);
+	const [pathAndQuery, hashPart] = String(path || "/").trim().split("#");
+	const [pathOnly, inlineQuery] = pathAndQuery.split("?");
+	const cleanSegments = pathOnly.replace(/\\/g, "/").replace(/\/{2,}/g, "/").replace(/^\/+|\/+$/g, "");
+	const normalizedPath = cleanSegments ? `/${cleanSegments}` : "";
+	const searchParams = new URLSearchParams(inlineQuery || "");
+	if (params) for (const [key, value] of Object.entries(params)) {
+		if (value === void 0 || value === null) continue;
+		const str = String(value).trim();
+		if (str.length === 0) continue;
+		searchParams.set(key, str);
+	}
+	const queryStr = searchParams.toString();
+	const hashStr = hashPart ? `#${hashPart}` : "";
+	return `${base}${normalizedPath}${queryStr ? `?${queryStr}` : ""}${hashStr}`;
 }
 // src/services/supabaseClient.ts
 var INITIAL_URL_SNAPSHOT = (() => {
@@ -45536,14 +45868,8 @@ var CbeDatabase = class {
 		};
 	}
 	updateStudentGrade(studentId, gradeId) {
-		const allowedGrades = [
-			"grade-3",
-			"grade-4",
-			"grade-5",
-			"grade-6"
-		];
 		const normalized = gradeId.toLowerCase().trim();
-		if (!allowedGrades.includes(normalized)) return;
+		if (!getActiveGrades().some((g) => g.id === normalized)) return;
 		return this.updateStudent(studentId, { gradeId: normalized });
 	}
 	recordXpTransaction(studentId, amount, reason) {
@@ -46368,6 +46694,891 @@ Socratic Hint for this question: ${context.currentQuestion ? context.currentQues
 	}
 };
 var tutorEngine = new TutorEngine();
+// src/services/placementQuestions.ts
+function normalizeOnboardingGradeId(gradeId) {
+	const match = String(gradeId || "").trim().toLowerCase().replace(/_/g, "-").match(/([1-9])/);
+	if (match) return `grade-${match[1]}`;
+	return "grade-3";
+}
+/**
+* Dedicated Kenyan CBC/CBE Quick Check question bank for Grades 1–9.
+* Every grade has 3 distinct, age-calibrated questions (Mathematics, English, Kiswahili)
+* progressing from Lower Primary (G1–3) to Upper Primary (G4–6) to Junior School (G7–9).
+*/
+var GRADE_QUICK_CHECK_BANKS = {
+	"grade-1": [
+		{
+			id: "quick-check-grade-1-math",
+			subStrandId: "g1-math-numbers",
+			type: "MULTIPLE_CHOICE",
+			prompt: "Amina has 3 mangoes. Her brother gives her 2 more. How many mangoes does she have now?",
+			swahiliPrompt: "Amina ana maembe 3. Kaka yake akampa mengine 2. Ana maembe mangapi sasa?",
+			difficulty: "BEGINNER",
+			options: [
+				{
+					id: "opt-g1-m-5",
+					text: "5 mangoes"
+				},
+				{
+					id: "opt-g1-m-4",
+					text: "4 mangoes"
+				},
+				{
+					id: "opt-g1-m-6",
+					text: "6 mangoes"
+				}
+			],
+			correctOptionId: "opt-g1-m-5",
+			explanation: "3 mangoes plus 2 mangoes makes 5 mangoes.",
+			swahiliExplanation: "Maembe 3 kuongeza maembe 2 ni maembe 5.",
+			socraticHint: "Count 2 steps forward from 3: 4, 5.",
+			kenyanCulturalContext: "Mangoes are a favourite fruit in Kenyan homes and markets.",
+			sourceType: "CURRICULUM_ALIGNED"
+		},
+		{
+			id: "quick-check-grade-1-eng",
+			subStrandId: "g1-eng-greetings",
+			type: "MULTIPLE_CHOICE",
+			prompt: "What do you say to your teacher when you arrive at school in the morning?",
+			swahiliPrompt: "Unamwambiaje mwalimu wako ukifika shuleni asubuhi?",
+			difficulty: "BEGINNER",
+			options: [
+				{
+					id: "opt-g1-e-gm",
+					text: "Good morning, teacher!"
+				},
+				{
+					id: "opt-g1-e-gn",
+					text: "Good night, teacher!"
+				},
+				{
+					id: "opt-g1-e-bye",
+					text: "Goodbye, desk!"
+				}
+			],
+			correctOptionId: "opt-g1-e-gm",
+			explanation: "We say \"Good morning\" to greet politely in the morning.",
+			swahiliExplanation: "Tunasema \"Good morning\" kusalimia kwa heshima asubuhi.",
+			socraticHint: "Think about the polite greeting we use when the sun rises.",
+			kenyanCulturalContext: "Polite morning greetings start every primary school day in Kenya.",
+			sourceType: "CURRICULUM_ALIGNED"
+		},
+		{
+			id: "quick-check-grade-1-kisw",
+			subStrandId: "g1-kisw-salamu",
+			type: "MULTIPLE_CHOICE",
+			prompt: "Mwalimu akikuambia \"Hujambo!\", unajibu vipi?",
+			swahiliPrompt: "Mwalimu akikuambia \"Hujambo!\", unajibu vipi?",
+			difficulty: "BEGINNER",
+			options: [
+				{
+					id: "opt-g1-k-sijambo",
+					text: "Sijambo!"
+				},
+				{
+					id: "opt-g1-k-kwaheri",
+					text: "Kwaheri!"
+				},
+				{
+					id: "opt-g1-k-samahani",
+					text: "Samahani!"
+				}
+			],
+			correctOptionId: "opt-g1-k-sijambo",
+			explanation: "Ukisalimiwa \"Hujambo!\", jibu sahihi ni \"Sijambo!\".",
+			swahiliExplanation: "Ukisalimiwa \"Hujambo!\", jibu sahihi ni \"Sijambo!\".",
+			socraticHint: "Ni jibu la heshima linalomaanisha uko salama.",
+			kenyanCulturalContext: "Salamu ya Hujambo na Sijambo hutumika kote nchini Kenya.",
+			sourceType: "CURRICULUM_ALIGNED"
+		}
+	],
+	"grade-2": [
+		{
+			id: "quick-check-grade-2-math",
+			subStrandId: "g2-math-addition",
+			type: "MULTIPLE_CHOICE",
+			prompt: "Baraka counts 14 red beads and 5 blue beads. How many beads are there altogether?",
+			swahiliPrompt: "Baraka anahesabu shanga 14 nyekundu na shanga 5 za buluu. Kuna shanga ngapi kwa jumla?",
+			difficulty: "BEGINNER",
+			options: [
+				{
+					id: "opt-g2-m-19",
+					text: "19 beads"
+				},
+				{
+					id: "opt-g2-m-18",
+					text: "18 beads"
+				},
+				{
+					id: "opt-g2-m-20",
+					text: "20 beads"
+				}
+			],
+			correctOptionId: "opt-g2-m-19",
+			explanation: "14 + 5 = 19 beads altogether.",
+			swahiliExplanation: "14 + 5 = shanga 19 kwa jumla.",
+			socraticHint: "Add 4 + 5 in the ones place, then keep the 1 ten.",
+			kenyanCulturalContext: "Colourful beads are used in Kenyan beadwork and counting games.",
+			sourceType: "CURRICULUM_ALIGNED"
+		},
+		{
+			id: "quick-check-grade-2-eng",
+			subStrandId: "g2-eng-plurals",
+			type: "MULTIPLE_CHOICE",
+			prompt: "One book, two ____. Choose the correct word.",
+			swahiliPrompt: "Chagua neno sahihi la wingi: One book, two ____.",
+			difficulty: "BEGINNER",
+			options: [
+				{
+					id: "opt-g2-e-books",
+					text: "books"
+				},
+				{
+					id: "opt-g2-e-bookes",
+					text: "bookes"
+				},
+				{
+					id: "opt-g2-e-book",
+					text: "book"
+				}
+			],
+			correctOptionId: "opt-g2-e-books",
+			explanation: "We add -s to \"book\" to make the plural \"books\".",
+			swahiliExplanation: "Tunaongeza -s kwenye \"book\" kupata wingi \"books\".",
+			socraticHint: "Most naming words add -s when there is more than one.",
+			kenyanCulturalContext: "Learners share storybooks in Kenyan Grade 2 reading corners.",
+			sourceType: "CURRICULUM_ALIGNED"
+		},
+		{
+			id: "quick-check-grade-2-kisw",
+			subStrandId: "g2-kisw-msamiati",
+			type: "MULTIPLE_CHOICE",
+			prompt: "Neno \"kitabu\" kwa wingi ni lipi?",
+			swahiliPrompt: "Neno \"kitabu\" kwa wingi ni lipi?",
+			difficulty: "BEGINNER",
+			options: [
+				{
+					id: "opt-g2-k-vitabu",
+					text: "vitabu"
+				},
+				{
+					id: "opt-g2-k-matabu",
+					text: "matabu"
+				},
+				{
+					id: "opt-g2-k-mitabu",
+					text: "mitabu"
+				}
+			],
+			correctOptionId: "opt-g2-k-vitabu",
+			explanation: "Nomino za ngeli ya KI-VI hubadilika kutoka ki- kwenda vi-: kitabu → vitabu.",
+			swahiliExplanation: "Nomino za ngeli ya KI-VI hubadilika kutoka ki- kwenda vi-: kitabu → vitabu.",
+			socraticHint: "Badilisha silabi \"ki-\" iwe \"vi-\".",
+			kenyanCulturalContext: "Wanafunzi wa Gredi ya 2 hujifunza umoja na wingi wa vitu vya darasani.",
+			sourceType: "CURRICULUM_ALIGNED"
+		}
+	],
+	"grade-3": [
+		{
+			id: "quick-check-grade-3-math",
+			subStrandId: "g3-math-money",
+			type: "MULTIPLE_CHOICE",
+			prompt: "Wanjiku has KSh 50. She buys a pencil for KSh 20. How much change does she get?",
+			swahiliPrompt: "Wanjiku ana KSh 50. Ananunua penseli ya KSh 20. Atarudishiwa chenji ya pesa ngapi?",
+			difficulty: "EASY",
+			options: [
+				{
+					id: "opt-g3-m-30",
+					text: "KSh 30"
+				},
+				{
+					id: "opt-g3-m-25",
+					text: "KSh 25"
+				},
+				{
+					id: "opt-g3-m-70",
+					text: "KSh 70"
+				}
+			],
+			correctOptionId: "opt-g3-m-30",
+			explanation: "KSh 50 minus KSh 20 leaves KSh 30 in change.",
+			swahiliExplanation: "KSh 50 kutoa KSh 20 inabaki KSh 30.",
+			socraticHint: "Subtract 20 from 50 to find the remaining shillings.",
+			kenyanCulturalContext: "Practising Kenyan shilling change prepares learners for everyday shopping.",
+			sourceType: "CURRICULUM_ALIGNED"
+		},
+		{
+			id: "quick-check-grade-3-eng",
+			subStrandId: "g3-eng-verbs",
+			type: "MULTIPLE_CHOICE",
+			prompt: "Which word is the action word (verb) in this sentence: \"Otieno kicks the football.\"?",
+			swahiliPrompt: "Ni neno lipi ni kitendo (verb) katika sentensi: \"Otieno kicks the football.\"?",
+			difficulty: "EASY",
+			options: [
+				{
+					id: "opt-g3-e-kicks",
+					text: "kicks"
+				},
+				{
+					id: "opt-g3-e-football",
+					text: "football"
+				},
+				{
+					id: "opt-g3-e-otieno",
+					text: "Otieno"
+				}
+			],
+			correctOptionId: "opt-g3-e-kicks",
+			explanation: "\"Kicks\" tells us the action Otieno is doing.",
+			swahiliExplanation: "\"Kicks\" ni neno linaloonyesha kitendo anachofanya Otieno.",
+			socraticHint: "Ask yourself: what is Otieno doing?",
+			kenyanCulturalContext: "Football is a popular school game across Kenya.",
+			sourceType: "CURRICULUM_ALIGNED"
+		},
+		{
+			id: "quick-check-grade-3-kisw",
+			subStrandId: "g3-kisw-adabu",
+			type: "MULTIPLE_CHOICE",
+			prompt: "Rafiki yako akikupa zawadi, unapaswa kumwambia nini?",
+			swahiliPrompt: "Rafiki yako akikupa zawadi, unapaswa kumwambia nini?",
+			difficulty: "EASY",
+			options: [
+				{
+					id: "opt-g3-k-asante",
+					text: "Asante sana!"
+				},
+				{
+					id: "opt-g3-k-pole",
+					text: "Pole sana!"
+				},
+				{
+					id: "opt-g3-k-karibu",
+					text: "Kwaheri!"
+				}
+			],
+			correctOptionId: "opt-g3-k-asante",
+			explanation: "Tunasema \"Asante sana!\" kuonyesha shukrani tunapopewa zawadi au msaada.",
+			swahiliExplanation: "Tunasema \"Asante sana!\" kuonyesha shukrani tunapopewa zawadi au msaada.",
+			socraticHint: "Ni neno la shukrani kwa Kiswahili.",
+			kenyanCulturalContext: "Maneno ya adabu hujenga heshima katika jamii ya Kenya.",
+			sourceType: "CURRICULUM_ALIGNED"
+		}
+	],
+	"grade-4": [
+		{
+			id: "quick-check-grade-4-math",
+			subStrandId: "g4-math-multiplication",
+			type: "MULTIPLE_CHOICE",
+			prompt: "A Grade 4 classroom in Kisumu has 6 rows of desks with 4 desks in each row. How many desks are there in total?",
+			swahiliPrompt: "Darasa la Gredi ya 4 mjini Kisumu lina safu 6 za madawati na kila safu ina madawati 4. Kuna madawati mangapi kwa jumla?",
+			difficulty: "EASY",
+			options: [
+				{
+					id: "opt-g4-m-24",
+					text: "24 desks"
+				},
+				{
+					id: "opt-g4-m-10",
+					text: "10 desks"
+				},
+				{
+					id: "opt-g4-m-20",
+					text: "20 desks"
+				},
+				{
+					id: "opt-g4-m-28",
+					text: "28 desks"
+				}
+			],
+			correctOptionId: "opt-g4-m-24",
+			explanation: "6 rows × 4 desks per row = 24 desks in total.",
+			swahiliExplanation: "Safu 6 × madawati 4 = madawati 24 kwa jumla.",
+			socraticHint: "Multiply 6 by 4, or add 4 six times.",
+			kenyanCulturalContext: "Grade 4 CBC Mathematics builds fluency in multiplication arrays.",
+			sourceType: "CURRICULUM_ALIGNED"
+		},
+		{
+			id: "quick-check-grade-4-eng",
+			subStrandId: "g4-eng-tenses",
+			type: "MULTIPLE_CHOICE",
+			prompt: "Choose the correct past-tense verb: \"Yesterday, Zawadi ____ her homework before dinner.\"",
+			swahiliPrompt: "Chagua kitenzi sahihi cha wakati uliopita: \"Yesterday, Zawadi ____ her homework before dinner.\"",
+			difficulty: "EASY",
+			options: [
+				{
+					id: "opt-g4-e-finished",
+					text: "finished"
+				},
+				{
+					id: "opt-g4-e-finishes",
+					text: "finishes"
+				},
+				{
+					id: "opt-g4-e-finishing",
+					text: "finishing"
+				},
+				{
+					id: "opt-g4-e-finish",
+					text: "finish"
+				}
+			],
+			correctOptionId: "opt-g4-e-finished",
+			explanation: "\"Yesterday\" signals the simple past tense, so we use \"finished\".",
+			swahiliExplanation: "Neno \"Yesterday\" linaonyesha wakati uliopita, hivyo tunatumia \"finished\".",
+			socraticHint: "Look at the time word \"Yesterday\" at the start of the sentence.",
+			kenyanCulturalContext: "Upper Primary CBC English strengthens accurate tense use in daily writing.",
+			sourceType: "CURRICULUM_ALIGNED"
+		},
+		{
+			id: "quick-check-grade-4-kisw",
+			subStrandId: "g4-kisw-ngeli",
+			type: "MULTIPLE_CHOICE",
+			prompt: "Kamilisha sentensi hii kwa usahihi (Ngeli ya M-MI): \"Mti mrefu ____ shambani.\"",
+			swahiliPrompt: "Kamilisha sentensi hii kwa usahihi (Ngeli ya M-MI): \"Mti mrefu ____ shambani.\"",
+			difficulty: "EASY",
+			options: [
+				{
+					id: "opt-g4-k-umeota",
+					text: "umeota"
+				},
+				{
+					id: "opt-g4-k-imeota",
+					text: "imeota"
+				},
+				{
+					id: "opt-g4-k-kimeota",
+					text: "kimeota"
+				},
+				{
+					id: "opt-g4-k-limeota",
+					text: "limeota"
+				}
+			],
+			correctOptionId: "opt-g4-k-umeota",
+			explanation: "Katika ngeli ya M-MI (umoja), kiambishi cha ngeli ni u-: \"Mti mrefu umeota\".",
+			swahiliExplanation: "Katika ngeli ya M-MI (umoja), kiambishi cha ngeli ni u-: \"Mti mrefu umeota\".",
+			socraticHint: "Mti mmoja huchukua kiambishi \"u-\".",
+			kenyanCulturalContext: "Upandaji wa miti ni sehemu muhimu ya utunzaji mazingira nchini Kenya.",
+			sourceType: "CURRICULUM_ALIGNED"
+		}
+	],
+	"grade-5": [
+		{
+			id: "quick-check-grade-5-math",
+			subStrandId: "g5-math-fractions",
+			type: "MULTIPLE_CHOICE",
+			prompt: "A farmer in Machakos harvested 20 oranges and packed 3/4 of them for the market. How many oranges did she pack?",
+			swahiliPrompt: "Mkulima wa Machakos alivuna machungwa 20 na kufunga 3/4 yake kwa soko. Alifunga machungwa mangapi?",
+			difficulty: "MEDIUM",
+			options: [
+				{
+					id: "opt-g5-m-15",
+					text: "15 oranges"
+				},
+				{
+					id: "opt-g5-m-12",
+					text: "12 oranges"
+				},
+				{
+					id: "opt-g5-m-5",
+					text: "5 oranges"
+				},
+				{
+					id: "opt-g5-m-16",
+					text: "16 oranges"
+				}
+			],
+			correctOptionId: "opt-g5-m-15",
+			explanation: "1/4 of 20 is 5, so 3/4 of 20 is 3 × 5 = 15 oranges.",
+			swahiliExplanation: "1/4 ya 20 ni 5, kwa hivyo 3/4 ya 20 ni 3 × 5 = machungwa 15.",
+			socraticHint: "First divide 20 by 4 to find one quarter, then multiply by 3.",
+			kenyanCulturalContext: "Machakos County is well known for fruit farming in Kenya.",
+			sourceType: "CURRICULUM_ALIGNED"
+		},
+		{
+			id: "quick-check-grade-5-eng",
+			subStrandId: "g5-eng-conjunctions",
+			type: "MULTIPLE_CHOICE",
+			prompt: "Choose the best conjunction: \"We carried our umbrellas ____ dark rain clouds were gathering over the hills.\"",
+			swahiliPrompt: "Chagua kiunganishi bora: \"We carried our umbrellas ____ dark rain clouds were gathering over the hills.\"",
+			difficulty: "MEDIUM",
+			options: [
+				{
+					id: "opt-g5-e-because",
+					text: "because"
+				},
+				{
+					id: "opt-g5-e-but",
+					text: "but"
+				},
+				{
+					id: "opt-g5-e-or",
+					text: "or"
+				},
+				{
+					id: "opt-g5-e-unless",
+					text: "unless"
+				}
+			],
+			correctOptionId: "opt-g5-e-because",
+			explanation: "\"Because\" connects an action to the reason why it happened.",
+			swahiliExplanation: "\"Because\" huunganisha kitendo na sababu yake.",
+			socraticHint: "Does the second part give a reason or a contrast?",
+			kenyanCulturalContext: "Long rains (Masika) are a familiar seasonal pattern across Kenya.",
+			sourceType: "CURRICULUM_ALIGNED"
+		},
+		{
+			id: "quick-check-grade-5-kisw",
+			subStrandId: "g5-kisw-methali",
+			type: "MULTIPLE_CHOICE",
+			prompt: "Kamilisha methali hii ya Kiswahili: \"Haraka haraka ____.\"",
+			swahiliPrompt: "Kamilisha methali hii ya Kiswahili: \"Haraka haraka ____.\"",
+			difficulty: "MEDIUM",
+			options: [
+				{
+					id: "opt-g5-k-baraka",
+					text: "haina baraka"
+				},
+				{
+					id: "opt-g5-k-haraka",
+					text: "huleta faida"
+				},
+				{
+					id: "opt-g5-k-nguvu",
+					text: "ni nguvu"
+				},
+				{
+					id: "opt-g5-k-salamu",
+					text: "huleta amani"
+				}
+			],
+			correctOptionId: "opt-g5-k-baraka",
+			explanation: "\"Haraka haraka haina baraka\" hutufunza kufanya kazi kwa utulivu na umakini.",
+			swahiliExplanation: "\"Haraka haraka haina baraka\" hutufunza kufanya kazi kwa utulivu na umakini.",
+			socraticHint: "Methali hii inahimiza utulivu badala ya pupa.",
+			kenyanCulturalContext: "Methali za Kiswahili huimarisha hekima na maadili katika mtaala wa CBC.",
+			sourceType: "CURRICULUM_ALIGNED"
+		}
+	],
+	"grade-6": [
+		{
+			id: "quick-check-grade-6-math",
+			subStrandId: "g6-math-percentages",
+			type: "MULTIPLE_CHOICE",
+			prompt: "A school bookshop in Nakuru offers a 25% discount on a textbook priced at KSh 400. How much money do you save?",
+			swahiliPrompt: "Duka la vitabu mjini Nakuru linatoa punguzo la 25% kwa kitabu cha KSh 400. Unaokoa pesa ngapi?",
+			difficulty: "MEDIUM",
+			options: [
+				{
+					id: "opt-g6-m-100",
+					text: "KSh 100"
+				},
+				{
+					id: "opt-g6-m-75",
+					text: "KSh 75"
+				},
+				{
+					id: "opt-g6-m-25",
+					text: "KSh 25"
+				},
+				{
+					id: "opt-g6-m-300",
+					text: "KSh 300"
+				}
+			],
+			correctOptionId: "opt-g6-m-100",
+			explanation: "25% is 1/4, and 1/4 of KSh 400 is KSh 100 saved.",
+			swahiliExplanation: "25% ni robo (1/4), na robo ya KSh 400 ni KSh 100.",
+			socraticHint: "Remember that 25% is the same as dividing by 4.",
+			kenyanCulturalContext: "Grade 6 KPSEA readiness includes percentages and everyday Kenyan currency.",
+			sourceType: "CURRICULUM_ALIGNED"
+		},
+		{
+			id: "quick-check-grade-6-eng",
+			subStrandId: "g6-eng-vocabulary",
+			type: "MULTIPLE_CHOICE",
+			prompt: "Choose the word closest in meaning to \"conserve\" in: \"Kenyan communities work together to conserve water.\"",
+			swahiliPrompt: "Chagua neno lenye maana sawa na \"conserve\" katika: \"Kenyan communities work together to conserve water.\"",
+			difficulty: "MEDIUM",
+			options: [
+				{
+					id: "opt-g6-e-protect",
+					text: "protect and save"
+				},
+				{
+					id: "opt-g6-e-waste",
+					text: "waste quickly"
+				},
+				{
+					id: "opt-g6-e-ignore",
+					text: "ignore completely"
+				},
+				{
+					id: "opt-g6-e-boil",
+					text: "boil repeatedly"
+				}
+			],
+			correctOptionId: "opt-g6-e-protect",
+			explanation: "To conserve means to protect and use a resource carefully so it is not wasted.",
+			swahiliExplanation: "\"Conserve\" inamaanisha kutunza na kuhifadhi rasilimali bila kupoteza.",
+			socraticHint: "Think about what communities do with water during a dry season.",
+			kenyanCulturalContext: "Water conservation is a core Grade 6 CBC citizenship and science theme.",
+			sourceType: "CURRICULUM_ALIGNED"
+		},
+		{
+			id: "quick-check-grade-6-kisw",
+			subStrandId: "g6-kisw-nyakati",
+			type: "MULTIPLE_CHOICE",
+			prompt: "Badilisha sentensi hii iwe katika wakati ujao: \"Wanafunzi wanasoma vitabu.\"",
+			swahiliPrompt: "Badilisha sentensi hii iwe katika wakati ujao: \"Wanafunzi wanasoma vitabu.\"",
+			difficulty: "MEDIUM",
+			options: [
+				{
+					id: "opt-g6-k-watasoma",
+					text: "Wanafunzi watasoma vitabu."
+				},
+				{
+					id: "opt-g6-k-walisoma",
+					text: "Wanafunzi walisoma vitabu."
+				},
+				{
+					id: "opt-g6-k-wamesoma",
+					text: "Wanafunzi wamesoma vitabu."
+				},
+				{
+					id: "opt-g6-k-husoma",
+					text: "Wanafunzi husoma vitabu."
+				}
+			],
+			correctOptionId: "opt-g6-k-watasoma",
+			explanation: "Kiambishi \"-ta-\" huonyesha wakati ujao: \"watasoma\".",
+			swahiliExplanation: "Kiambishi \"-ta-\" huonyesha wakati ujao: \"watasoma\".",
+			socraticHint: "Ni kiambishi kipi cha wakati huonyesha jambo litakalofanyika baadaye?",
+			kenyanCulturalContext: "Matumizi sahihi ya nyakati ni nguzo kuu ya Kiswahili Gredi ya 6.",
+			sourceType: "CURRICULUM_ALIGNED"
+		}
+	],
+	"grade-7": [
+		{
+			id: "quick-check-grade-7-math",
+			subStrandId: "g7-math-algebra",
+			type: "MULTIPLE_CHOICE",
+			prompt: "Solve the linear equation for x: 3x + 4 = 19",
+			swahiliPrompt: "Tatua mlinganyo huu kutafuta thamani ya x: 3x + 4 = 19",
+			difficulty: "MEDIUM",
+			options: [
+				{
+					id: "opt-g7-m-5",
+					text: "x = 5"
+				},
+				{
+					id: "opt-g7-m-7",
+					text: "x = 7"
+				},
+				{
+					id: "opt-g7-m-15",
+					text: "x = 15"
+				},
+				{
+					id: "opt-g7-m-3",
+					text: "x = 3"
+				}
+			],
+			correctOptionId: "opt-g7-m-5",
+			explanation: "Subtract 4 from both sides to get 3x = 15, then divide by 3 so x = 5.",
+			swahiliExplanation: "Toa 4 pande zote kupata 3x = 15, kisha gawanya kwa 3 kupata x = 5.",
+			socraticHint: "Undo +4 first, then undo multiplying by 3.",
+			kenyanCulturalContext: "Grade 7 Junior School Mathematics introduces linear algebraic equations.",
+			sourceType: "CURRICULUM_ALIGNED"
+		},
+		{
+			id: "quick-check-grade-7-eng",
+			subStrandId: "g7-eng-clauses",
+			type: "MULTIPLE_CHOICE",
+			prompt: "In the sentence \"Although the matatu was delayed by rain, the debate team arrived on time,\" what role does \"Although\" play?",
+			swahiliPrompt: "Katika sentensi \"Although the matatu was delayed by rain, the debate team arrived on time,\" neno \"Although\" lina jukumu gani?",
+			difficulty: "MEDIUM",
+			options: [
+				{
+					id: "opt-g7-e-sub",
+					text: "Subordinating conjunction introducing a contrast"
+				},
+				{
+					id: "opt-g7-e-prep",
+					text: "Preposition showing physical location"
+				},
+				{
+					id: "opt-g7-e-noun",
+					text: "Collective noun naming the team"
+				},
+				{
+					id: "opt-g7-e-interj",
+					text: "Interjection showing sudden surprise"
+				}
+			],
+			correctOptionId: "opt-g7-e-sub",
+			explanation: "\"Although\" is a subordinating conjunction that links a contrasting dependent clause to the main clause.",
+			swahiliExplanation: "\"Although\" ni kiunganishi kinachoonyesha tofauti kati ya vishazi viwili.",
+			socraticHint: "Notice how the two parts of the sentence contrast with each other.",
+			kenyanCulturalContext: "Junior School English focuses on complex sentences and clear argumentation.",
+			sourceType: "CURRICULUM_ALIGNED"
+		},
+		{
+			id: "quick-check-grade-7-kisw",
+			subStrandId: "g7-kisw-methali",
+			type: "MULTIPLE_CHOICE",
+			prompt: "Maana ya methali \"Asiyefunzwa na mamaye hufunzwa na ulimwengu\" ni ipi?",
+			swahiliPrompt: "Maana ya methali \"Asiyefunzwa na mamaye hufunzwa na ulimwengu\" ni ipi?",
+			difficulty: "MEDIUM",
+			options: [
+				{
+					id: "opt-g7-k-adabu",
+					text: "Mtu asiyesikia ushauri wa wazazi hujifunza kupitia matatizo ya maisha."
+				},
+				{
+					id: "opt-g7-k-safari",
+					text: "Kila mwanafunzi anapaswa kusafiri nje ya nchi kusoma."
+				},
+				{
+					id: "opt-g7-k-michezo",
+					text: "Michezo ni muhimu kuliko masomo ya darasani."
+				},
+				{
+					id: "opt-g7-k-biashara",
+					text: "Wazazi hawapaswi kuwapa watoto wao ushauri."
+				}
+			],
+			correctOptionId: "opt-g7-k-adabu",
+			explanation: "Methali hii huonya kuwa anayepuuza malezi mema nyumbani atakumbana na mafunzo magumu maishani.",
+			swahiliExplanation: "Methali hii huonya kuwa anayepuuza malezi mema nyumbani atakumbana na mafunzo magumu maishani.",
+			socraticHint: "Fikiria kinachomtokea mtu anayepuuza ushauri mwema nyumbani.",
+			kenyanCulturalContext: "Uchambuzi wa methali ni sehemu muhimu ya Kiswahili Gredi ya 7.",
+			sourceType: "CURRICULUM_ALIGNED"
+		}
+	],
+	"grade-8": [
+		{
+			id: "quick-check-grade-8-math",
+			subStrandId: "g8-math-scale-ratio",
+			type: "MULTIPLE_CHOICE",
+			prompt: "On a map of Nairobi County, 1 cm represents 5 km. What actual distance is represented by 3.5 cm?",
+			swahiliPrompt: "Kwenye ramani ya Kaunti ya Nairobi, sm 1 inawakilisha km 5. Umbali halisi wa sm 3.5 ni upi?",
+			difficulty: "ADVANCED",
+			options: [
+				{
+					id: "opt-g8-m-175",
+					text: "17.5 km"
+				},
+				{
+					id: "opt-g8-m-85",
+					text: "8.5 km"
+				},
+				{
+					id: "opt-g8-m-15",
+					text: "15.0 km"
+				},
+				{
+					id: "opt-g8-m-35",
+					text: "35.0 km"
+				}
+			],
+			correctOptionId: "opt-g8-m-175",
+			explanation: "3.5 × 5 km = 17.5 km.",
+			swahiliExplanation: "3.5 × km 5 = km 17.5.",
+			socraticHint: "Multiply 3 × 5 = 15, then add half of 5 (2.5).",
+			kenyanCulturalContext: "Scale drawing and proportional reasoning connect Grade 8 Math and Social Studies.",
+			sourceType: "CURRICULUM_ALIGNED"
+		},
+		{
+			id: "quick-check-grade-8-eng",
+			subStrandId: "g8-eng-register",
+			type: "MULTIPLE_CHOICE",
+			prompt: "Which sentence uses the most appropriate formal tone for a Grade 8 Integrated Science lab report?",
+			swahiliPrompt: "Ni sentensi ipi ina toni rasmi inayofaa ripoti ya maabara ya Sayansi Jumuishi Gredi ya 8?",
+			difficulty: "ADVANCED",
+			options: [
+				{
+					id: "opt-g8-e-formal",
+					text: "The solution changed from blue to brick-red after heating for three minutes."
+				},
+				{
+					id: "opt-g8-e-slang",
+					text: "Whoa, the liquid turned super red really fast when we warmed it up!"
+				},
+				{
+					id: "opt-g8-e-vague",
+					text: "Stuff happened to the colour and it looked kinda different."
+				},
+				{
+					id: "opt-g8-e-chat",
+					text: "Tbh it went red lol after a bit."
+				}
+			],
+			correctOptionId: "opt-g8-e-formal",
+			explanation: "Formal scientific writing is objective, precise, and free of slang or vague wording.",
+			swahiliExplanation: "Uandishi rasmi wa kisayansi hutumia lugha sahihi, wazi, na isiyo na misimu.",
+			socraticHint: "Look for precise observations without exclamation marks or casual slang.",
+			kenyanCulturalContext: "Grade 8 CBC learners write structured lab reports in Integrated Science.",
+			sourceType: "CURRICULUM_ALIGNED"
+		},
+		{
+			id: "quick-check-grade-8-kisw",
+			subStrandId: "g8-kisw-vinyume",
+			type: "MULTIPLE_CHOICE",
+			prompt: "Chagua kinyume sahihi cha neno \"ukarimu\":",
+			swahiliPrompt: "Chagua kinyume sahihi cha neno \"ukarimu\":",
+			difficulty: "ADVANCED",
+			options: [
+				{
+					id: "opt-g8-k-ubakhili",
+					text: "ubakhili"
+				},
+				{
+					id: "opt-g8-k-upole",
+					text: "upole"
+				},
+				{
+					id: "opt-g8-k-ujasiri",
+					text: "ujasiri"
+				},
+				{
+					id: "opt-g8-k-uaminifu",
+					text: "uaminifu"
+				}
+			],
+			correctOptionId: "opt-g8-k-ubakhili",
+			explanation: "Ukarimu ni moyo wa kutoa; kinyume chake ni ubakhili (uchoyo).",
+			swahiliExplanation: "Ukarimu ni moyo wa kutoa; kinyume chake ni ubakhili (uchoyo).",
+			socraticHint: "Fikiria sifa ya mtu asiyependa kusaidia au kushiriki alicho nacho.",
+			kenyanCulturalContext: "Msamiati wa vinyume huimarisha uelewa wa lugha katika Gredi ya 8.",
+			sourceType: "CURRICULUM_ALIGNED"
+		}
+	],
+	"grade-9": [
+		{
+			id: "quick-check-grade-9-math",
+			subStrandId: "g9-math-linear-equations",
+			type: "MULTIPLE_CHOICE",
+			prompt: "Solve for x: 2(x - 3) = x + 5",
+			swahiliPrompt: "Tafuta thamani ya x: 2(x - 3) = x + 5",
+			difficulty: "ADVANCED",
+			options: [
+				{
+					id: "opt-g9-m-11",
+					text: "x = 11"
+				},
+				{
+					id: "opt-g9-m-8",
+					text: "x = 8"
+				},
+				{
+					id: "opt-g9-m-2",
+					text: "x = 2"
+				},
+				{
+					id: "opt-g9-m-1",
+					text: "x = -1"
+				}
+			],
+			correctOptionId: "opt-g9-m-11",
+			explanation: "Expand to 2x - 6 = x + 5, subtract x to get x - 6 = 5, then add 6 so x = 11.",
+			swahiliExplanation: "Panua kuwa 2x - 6 = x + 5, toa x kupata x - 6 = 5, kisha ongeza 6 kupata x = 11.",
+			socraticHint: "Expand the bracket first: 2 × x and 2 × (-3).",
+			kenyanCulturalContext: "Grade 9 KJSEA Mathematics tests multi-step linear equation solving.",
+			sourceType: "CURRICULUM_ALIGNED"
+		},
+		{
+			id: "quick-check-grade-9-eng",
+			subStrandId: "g9-eng-critical-reading",
+			type: "MULTIPLE_CHOICE",
+			prompt: "Which piece of evidence best strengthens a Grade 9 essay arguing for solar micro-grids in rural Kenya?",
+			swahiliPrompt: "Ni ushahidi upi unaimarisha zaidi insha ya Gredi ya 9 inayotetea umeme wa jua vijijini Kenya?",
+			difficulty: "ADVANCED",
+			options: [
+				{
+					id: "opt-g9-e-data",
+					text: "Verified county data showing solar micro-grids cut household lighting costs by 40% and extended evening study hours."
+				},
+				{
+					id: "opt-g9-e-opinion",
+					text: "A brief note saying solar panels look modern on rooftops."
+				},
+				{
+					id: "opt-g9-e-rumour",
+					text: "An unverified social media comment claiming electricity is always free."
+				},
+				{
+					id: "opt-g9-e-offtopic",
+					text: "A list of football teams that play near power stations."
+				}
+			],
+			correctOptionId: "opt-g9-e-data",
+			explanation: "Strong persuasive arguments rely on verified, measurable evidence directly linked to the claim.",
+			swahiliExplanation: "Hoja yenye nguvu hutegemea takwimu zilizothibitishwa zinazohusiana moja kwa moja na mada.",
+			socraticHint: "Choose the option backed by measurable, relevant evidence.",
+			kenyanCulturalContext: "Renewable energy and evidence-based writing are key Grade 9 CBC competencies.",
+			sourceType: "CURRICULUM_ALIGNED"
+		},
+		{
+			id: "quick-check-grade-9-kisw",
+			subStrandId: "g9-kisw-tamathali",
+			type: "MULTIPLE_CHOICE",
+			prompt: "Sentensi \"Yeye ni simba uwanjani\" ni mfano wa tamathali ipi ya usemi?",
+			swahiliPrompt: "Sentensi \"Yeye ni simba uwanjani\" ni mfano wa tamathali ipi ya usemi?",
+			difficulty: "ADVANCED",
+			options: [
+				{
+					id: "opt-g9-k-sitiari",
+					text: "Sitiari (Metaphor)"
+				},
+				{
+					id: "opt-g9-k-tashbihi",
+					text: "Tashbihi (Simile)"
+				},
+				{
+					id: "opt-g9-k-tashihisi",
+					text: "Tashihisi (Personification)"
+				},
+				{
+					id: "opt-g9-k-kinaya",
+					text: "Kinaya (Irony)"
+				}
+			],
+			correctOptionId: "opt-g9-k-sitiari",
+			explanation: "Sitiari hulinganisha vitu viwili moja kwa moja bila kutumia viunganishi kama \"kama\" au \"mithili ya\".",
+			swahiliExplanation: "Sitiari hulinganisha vitu viwili moja kwa moja bila kutumia viunganishi kama \"kama\" au \"mithili ya\".",
+			socraticHint: "Angalia kuwa hakuna neno \"kama\" katika ulinganisho huu wa moja kwa moja.",
+			kenyanCulturalContext: "Uchambuzi wa tamathali za usemi ni sehemu muhimu ya fasihi katika Gredi ya 9.",
+			sourceType: "CURRICULUM_ALIGNED"
+		}
+	]
+};
+/**
+* Server-authoritative evaluator for onboarding Quick Check questions.
+* Used by POST /api/onboarding/check-answer so production browser bundles
+* never need embedded answer keys.
+*/
+function evaluateQuickCheckAnswer(gradeId, questionId, selectedOptionId) {
+	const question = (GRADE_QUICK_CHECK_BANKS[normalizeOnboardingGradeId(gradeId)] || []).find((q) => q.id === questionId);
+	if (!question) return {
+		found: false,
+		isCorrect: false,
+		correctOptionId: null,
+		correctAnswerText: "",
+		explanation: "",
+		swahiliExplanation: ""
+	};
+	const correctId = question.correctOptionId || null;
+	const correctOpt = (question.options || []).find((opt) => opt.id === correctId);
+	return {
+		found: true,
+		isCorrect: Boolean(correctId && selectedOptionId === correctId),
+		correctOptionId: correctId,
+		correctAnswerText: correctOpt?.text || "",
+		explanation: question.explanation || "",
+		swahiliExplanation: question.swahiliExplanation || question.explanation || ""
+	};
+}
 function getSecret(secretOverride) {
 	const trimmed = ((secretOverride ?? (typeof process !== "undefined" ? process.env?.PARENT_SESSION_SECRET : "")) || "").trim();
 	return trimmed.length >= 32 ? trimmed : null;
@@ -46466,6 +47677,8 @@ async function syncSubscriptionFromPostgres(userId, studentProfileId) {
 var ACCEPTED_ADMIN_ROLES = [
 	"admin",
 	"super_admin",
+	"content_admin",
+	"read_only_admin",
 	"content_editor",
 	"support",
 	"finance",
@@ -46624,6 +47837,13 @@ async function authMiddleware(req, _res, next) {
 		else if (existingCbeUser.role !== appRole) existingCbeUser.role = appRole;
 		req.user = user;
 		req.resolvedRole = adminRoleRow?.role || dbProfile?.role || toDbRole(appRole);
+		if (appRole === "ADMIN") {
+			const effectiveRole = (adminRoleRow?.role || req.resolvedRole || "super_admin").toLowerCase().trim();
+			req.adminRoleInfo = {
+				role: effectiveRole,
+				canPublishContent: effectiveRole === "super_admin" || effectiveRole === "admin" ? true : Boolean(adminRoleRow?.can_publish_content)
+			};
+		}
 		req.studentProfile = studentProfile;
 		req.supabaseUser = sbUser;
 		await syncSubscriptionFromPostgres(userId, studentProfileId);
@@ -48260,12 +49480,7 @@ var QualityGate = class {
 			message: check1Pass ? "All required schema fields present" : "Missing prompt or question type"
 		});
 		if (!check1Pass) criticalFailures.push("Missing prompt or question type");
-		const gradeValid = [
-			"grade-3",
-			"grade-4",
-			"grade-5",
-			"grade-6"
-		].includes(target.gradeId);
+		const gradeValid = /^grade-[1-9]\d*$/.test(String(target.gradeId || "").trim().toLowerCase());
 		const subStrandValid = this.validSubStrandIds.has(target.subStrandId) || target.subStrandId.includes("grade");
 		const check2Pass = gradeValid && subStrandValid;
 		issues.push({
@@ -48612,8 +49827,8 @@ async function acquireGenerationLock(runId) {
 		console.warn("[AI Question Engine] Local concurrency lock is already held.");
 		return false;
 	}
-	if (isSupabaseConfigured()) try {
-		const { data, error } = await supabase.rpc("acquire_ai_generation_lock", {
+	if (isPostgresPersistenceActive()) try {
+		const { data, error } = await supabaseServer.rpc("acquire_ai_generation_lock", {
 			p_run_id: runId,
 			p_timeout_minutes: 10
 		});
@@ -48633,8 +49848,8 @@ async function acquireGenerationLock(runId) {
 async function releaseGenerationLock(runId) {
 	localLockAcquired = false;
 	localLockAcquiredAt = 0;
-	if (isSupabaseConfigured()) try {
-		await supabase.rpc("release_ai_generation_lock", { p_run_id: runId });
+	if (isPostgresPersistenceActive()) try {
+		await supabaseServer.rpc("release_ai_generation_lock", { p_run_id: runId });
 	} catch (err) {
 		console.warn("[AI Question Engine] Error releasing Supabase lock:", err.message);
 	}
@@ -48674,8 +49889,8 @@ async function executeScheduledQuestionGeneration(options = {}) {
 	};
 	store.runs.unshift(runEntry);
 	saveCandidateStore(store);
-	if (isSupabaseConfigured()) try {
-		await supabase.from("ai_generation_runs").insert({
+	if (isPostgresPersistenceActive()) try {
+		await supabaseServer.from("ai_generation_runs").insert({
 			id: runId,
 			trigger_source: triggerSource,
 			status: "RUNNING",
@@ -48704,8 +49919,8 @@ async function executeScheduledQuestionGeneration(options = {}) {
 		for (const cand of allCandidates) store.candidates.unshift(cand);
 		if (store.candidates.length > 500) store.candidates = store.candidates.slice(0, 500);
 		saveCandidateStore(store);
-		if (isSupabaseConfigured()) try {
-			await supabase.from("ai_generation_runs").update({
+		if (isPostgresPersistenceActive()) try {
+			await supabaseServer.from("ai_generation_runs").update({
 				status: "COMPLETED",
 				target_strand_count: runResult.gapAnalysis.targetTopicsCount,
 				allocated_questions: runResult.generation.totalRequested,
@@ -48717,30 +49932,33 @@ async function executeScheduledQuestionGeneration(options = {}) {
 				duration_ms: runResult.durationMs,
 				completed_at: runResult.completedAt
 			}).eq("id", runId);
-			if (allCandidates.length > 0) await supabase.from("ai_question_candidates").insert(allCandidates.map((c) => ({
-				id: c.id,
-				run_id: c.run_id,
-				grade: c.grade,
-				subject: c.subject,
-				topic: c.topic,
-				sub_strand_id: c.sub_strand_id,
-				strand_id: c.strand_id,
-				question_type: c.question_type,
-				question_text: c.question_text,
-				options: c.options,
-				correct_answer: c.correct_answer,
-				explanation: c.explanation,
-				difficulty: c.difficulty,
-				quality_score: c.quality_score,
-				validation_status: c.validation_status,
-				validation_notes: c.validation_notes,
-				arithmetic_verified: c.arithmetic_verified,
-				status: c.status,
-				rejection_reason: c.rejection_reason,
-				model: c.model,
-				tokens_used: c.tokens_used,
-				generation_cost_usd: 0
-			})));
+			if (allCandidates.length > 0) {
+				const { error: insertError } = await supabaseServer.from("ai_question_candidates").insert(allCandidates.map((c) => ({
+					id: c.id,
+					run_id: c.run_id,
+					grade: c.grade,
+					subject: c.subject,
+					topic: c.topic,
+					sub_strand_id: c.sub_strand_id,
+					strand_id: c.strand_id,
+					question_type: c.question_type,
+					question_text: c.question_text,
+					options: c.options,
+					correct_answer: c.correct_answer,
+					explanation: c.explanation,
+					difficulty: c.difficulty,
+					quality_score: c.quality_score,
+					validation_status: c.validation_status,
+					validation_notes: c.validation_notes,
+					arithmetic_verified: c.arithmetic_verified,
+					status: c.status,
+					rejection_reason: c.rejection_reason,
+					model: c.model,
+					tokens_used: c.tokens_used,
+					generation_cost_usd: 0
+				})));
+				if (insertError) console.error("[AI Question Engine] Could not save candidates to Supabase:", insertError.message);
+			}
 		} catch (err) {
 			console.warn("[AI Question Engine] Supabase candidates sync error:", err.message);
 		}
@@ -48754,8 +49972,8 @@ async function executeScheduledQuestionGeneration(options = {}) {
 		runEntry.error_message = err.message;
 		runEntry.completed_at = (/* @__PURE__ */ new Date()).toISOString();
 		saveCandidateStore(store);
-		if (isSupabaseConfigured()) try {
-			await supabase.from("ai_generation_runs").update({
+		if (isPostgresPersistenceActive()) try {
+			await supabaseServer.from("ai_generation_runs").update({
 				status: "FAILED",
 				error_message: err.message,
 				completed_at: (/* @__PURE__ */ new Date()).toISOString()
@@ -48783,8 +50001,8 @@ async function executeScheduledQuestionGeneration(options = {}) {
 */
 async function getAICandidates(filters = {}) {
 	const limit = filters.limit || 50;
-	if (isSupabaseConfigured()) try {
-		let query = supabase.from("ai_question_candidates").select("*");
+	if (isPostgresPersistenceActive()) try {
+		let query = supabaseServer.from("ai_question_candidates").select("*");
 		if (filters.status) query = query.eq("status", filters.status);
 		if (filters.grade) query = query.eq("grade", filters.grade);
 		if (filters.subject) query = query.eq("subject", filters.subject);
@@ -48812,8 +50030,8 @@ async function updateAICandidateStatus(candidateId, newStatus, rejectionReason, 
 	candidate.reviewed_at = (/* @__PURE__ */ new Date()).toISOString();
 	if (rejectionReason) candidate.rejection_reason = rejectionReason;
 	saveCandidateStore(store);
-	if (isSupabaseConfigured()) try {
-		await supabase.from("ai_question_candidates").update({
+	if (isPostgresPersistenceActive()) try {
+		await supabaseServer.from("ai_question_candidates").update({
 			status: newStatus,
 			rejection_reason: rejectionReason || candidate.rejection_reason,
 			reviewed_by: reviewerId || "admin",
@@ -48865,13 +50083,13 @@ async function publishAICandidate(candidateId, reviewerId) {
 	candidate.reviewed_by = reviewerId || "admin";
 	candidate.reviewed_at = (/* @__PURE__ */ new Date()).toISOString();
 	saveCandidateStore(store);
-	if (isSupabaseConfigured()) try {
-		const { data, error } = await supabase.rpc("publish_ai_candidate_question", {
+	if (isPostgresPersistenceActive()) try {
+		const { data, error } = await supabaseServer.rpc("publish_ai_candidate_question", {
 			p_candidate_id: candidateId,
 			p_reviewer_id: reviewerId || "admin"
 		});
 		if (error) {
-			await supabase.from("questions").insert({
+			await supabaseServer.from("questions").insert({
 				id: publishedId,
 				grade: candidate.grade,
 				subject: candidate.subject,
@@ -48887,7 +50105,7 @@ async function publishAICandidate(candidateId, reviewerId) {
 				quality_score: candidate.quality_score,
 				arithmetic_verified: candidate.arithmetic_verified
 			});
-			await supabase.from("ai_question_candidates").update({
+			await supabaseServer.from("ai_question_candidates").update({
 				status: "PUBLISHED",
 				reviewed_by: reviewerId || "admin",
 				reviewed_at: candidate.reviewed_at
@@ -48903,19 +50121,20 @@ async function publishAICandidate(candidateId, reviewerId) {
 }
 // bot/types.ts
 /**
-* Maps numeric grade (3-6) to authoritative Jifuno grade_id ('grade-3' to 'grade-6').
+* Maps numeric grade (>= 1) to authoritative Jifuno grade_id ('grade-N').
+* Configurable with no hardcoded upper cap.
 */
 function gradeNumberToGradeId(grade) {
-	return `grade-${Math.min(Math.max(grade, 3), 6)}`;
+	return `grade-${Number.isInteger(grade) && grade >= 1 ? grade : 4}`;
 }
 /**
-* Maps authoritative Jifuno grade_id ('grade-3' to 'grade-6') to integer (3-6).
+* Maps authoritative Jifuno grade_id ('grade-N') to integer (>= 1).
 */
 function gradeIdToGradeNumber(gradeId) {
 	const match = String(gradeId || "").match(/\d+/);
 	if (match) {
 		const num = parseInt(match[0], 10);
-		if (num >= 3 && num <= 6) return num;
+		if (num >= 1) return num;
 	}
 	return 4;
 }
@@ -49317,12 +50536,12 @@ async function getPublishedQuestionForGrade(grade, clientOverride) {
 	let normalizedGrade;
 	let gradeId;
 	if (typeof grade === "number") {
-		normalizedGrade = Math.min(Math.max(grade, 3), 6);
+		normalizedGrade = Number.isInteger(grade) && grade >= 1 ? grade : 4;
 		gradeId = `grade-${normalizedGrade}`;
 	} else {
 		const match = String(grade || "").match(/\d+/);
-		normalizedGrade = match ? parseInt(match[0], 10) : 4;
-		normalizedGrade = Math.min(Math.max(normalizedGrade, 3), 6);
+		const parsed = match ? parseInt(match[0], 10) : 4;
+		normalizedGrade = parsed >= 1 ? parsed : 4;
 		gradeId = `grade-${normalizedGrade}`;
 	}
 	const supabase = clientOverride || getSupabaseAdminClient();
@@ -49429,7 +50648,7 @@ function createBot(customToken, options) {
 			`You are now subscribed to receive daily CBC quiz questions for *Grade ${gradeNumber}*.`,
 			"",
 			"📚 *Available Commands:*",
-			"• `/grade 3`, `/grade 4`, `/grade 5`, `/grade 6` — change your grade",
+			"• `/grade 1` .. `/grade 9` — change your CBC grade",
 			"• `/quiz` — take a quiz question right now",
 			"• `/stop` — unsubscribe from daily quizzes",
 			"• `/help` — view instructions and commands",
@@ -49450,18 +50669,19 @@ function createBot(customToken, options) {
 		const match = ctx.match;
 		const rawInput = typeof match === "string" ? match.trim() : "";
 		const gradeNumber = parseInt(rawInput, 10);
-		if (isNaN(gradeNumber) || gradeNumber < 3 || gradeNumber > 6) {
+		const activeGradeNumbers = getActiveGrades().map((g) => g.gradeNumber);
+		if (isNaN(gradeNumber) || !activeGradeNumbers.includes(gradeNumber)) {
 			const currentGradeNum = gradeIdToGradeNumber((await telegramDb.getSubscriber(chatId))?.grade_id || "grade-4");
+			const groupedLines = getGradesGroupedByStage().map(({ stage, grades }) => {
+				const nums = grades.map((g) => `\`/grade ${g.gradeNumber}\``).join(", ");
+				return `• *${stage.name}*: ${nums}`;
+			});
 			await ctx.reply([
 				`ℹ️ *Grade Selection*`,
 				`Your current grade is: *Grade ${currentGradeNum}*`,
 				"",
-				"Please specify a valid CBC grade between 3 and 6.",
-				"Examples:",
-				"• `/grade 3` — Grade 3 (Foundational)",
-				"• `/grade 4` — Grade 4 (Upper Primary)",
-				"• `/grade 5` — Grade 5 (Upper Primary)",
-				"• `/grade 6` — Grade 6 (KPSEA Prep)"
+				"Choose any active CBC grade:",
+				...groupedLines
 			].join("\n"), { parse_mode: "Markdown" });
 			return;
 		}
@@ -49668,6 +50888,2554 @@ async function sendDailyQuizPolls(customBot, options) {
 	});
 	return result;
 }
+// server/contentReviewAuth.ts
+/**
+* Normalizes existing Jifuno admin_roles strings into the 3 governance tiers:
+* - super_admin / admin -> 'super_admin' (full access)
+* - content_admin / content_editor -> 'content_admin' (review/edit/approve; publish only if explicitly authorized)
+* - read_only_admin / analyst / support / finance -> 'read_only_admin' (inspect only)
+*/
+function normalizeGovernanceRole(rawRole) {
+	if (!rawRole || typeof rawRole !== "string") return null;
+	const r = rawRole.toLowerCase().trim();
+	if (r === "super_admin" || r === "admin") return "super_admin";
+	if (r === "content_admin" || r === "content_editor") return "content_admin";
+	if (r === "read_only_admin" || r === "analyst" || r === "support" || r === "finance") return "read_only_admin";
+	return null;
+}
+/**
+* Resolves the verified server-side ContentReviewActor from Express req.
+* Never trusts client-supplied role headers in production.
+*/
+function resolveContentReviewActor(req) {
+	if (req.user && req.user.role === "ADMIN") {
+		const role = normalizeGovernanceRole(req.adminRoleInfo?.role || req.resolvedRole);
+		if (!role) return null;
+		const canPublishContent = role === "super_admin" ? true : role === "content_admin" ? Boolean(req.adminRoleInfo?.canPublishContent) : false;
+		return {
+			adminId: req.user.id,
+			adminName: req.user.name,
+			role,
+			canPublishContent
+		};
+	}
+	if (isDemoAuthEnabled() && req.headers["x-user-id"] === "user-admin-cbe") return {
+		adminId: "user-admin-cbe",
+		adminName: "Demo Super Admin",
+		role: "super_admin",
+		canPublishContent: true
+	};
+	return null;
+}
+/**
+* Pure server-side permission matrix check.
+*/
+function canPerformContentReviewAction(actor, capability) {
+	if (!actor) return {
+		allowed: false,
+		statusCode: 403,
+		reason: "Access denied: Authorized Jifuno administrator role required."
+	};
+	if (capability === "VIEW") return {
+		allowed: true,
+		statusCode: 200
+	};
+	if (actor.role === "read_only_admin") return {
+		allowed: false,
+		statusCode: 403,
+		reason: `Read-only administrators cannot perform ${capability} operations.`
+	};
+	if (capability === "ROLLBACK" || capability === "INGEST") {
+		if (actor.role !== "super_admin") return {
+			allowed: false,
+			statusCode: 403,
+			reason: `Super Admin privileges are required for ${capability}.`
+		};
+		return {
+			allowed: true,
+			statusCode: 200
+		};
+	}
+	if (capability === "PUBLISH" || capability === "UNPUBLISH") {
+		if (actor.role === "super_admin" || actor.role === "content_admin" && actor.canPublishContent) return {
+			allowed: true,
+			statusCode: 200
+		};
+		return {
+			allowed: false,
+			statusCode: 403,
+			reason: "Publishing requires Super Admin or explicit Content Admin publish authorization."
+		};
+	}
+	if (actor.role === "super_admin" || actor.role === "content_admin") return {
+		allowed: true,
+		statusCode: 200
+	};
+	return {
+		allowed: false,
+		statusCode: 403,
+		reason: "Access denied: Insufficient administrator permissions."
+	};
+}
+/**
+* Express route guard that enforces server-side RBAC and returns the verified actor,
+* or sends 403 and returns null.
+*/
+function requireContentReviewCapability(req, res, capability) {
+	const actor = resolveContentReviewActor(req);
+	const verdict = canPerformContentReviewAction(actor, capability);
+	if (!verdict.allowed || !actor) {
+		res.status(verdict.statusCode).json({ error: verdict.reason || "Access denied." });
+		return null;
+	}
+	return actor;
+}
+// server/contentReviewService.ts
+function deepClone$1(obj) {
+	return JSON.parse(JSON.stringify(obj));
+}
+function computeContentHash(item) {
+	const canonical = JSON.stringify({
+		itemType: item.itemType,
+		gradeId: item.gradeId,
+		learningArea: item.learningArea,
+		title: item.content.title?.trim().toLowerCase() || "",
+		explanation: item.content.explanation?.trim().toLowerCase() || "",
+		prompt: item.content.prompt?.trim().toLowerCase() || "",
+		options: item.content.options || {},
+		correct_option: item.content.correct_option || ""
+	});
+	return crypto.createHash("sha256").update(canonical).digest("hex");
+}
+function countSyllables(word) {
+	const w = word.toLowerCase().replace(/[^a-z]/g, "");
+	if (!w || w.length <= 3) return 1;
+	const groups = w.replace(/e$/, "").match(/[aeiouy]+/g);
+	return Math.max(1, groups ? groups.length : 1);
+}
+function computeFkgl(text) {
+	const sents = text.split(/(?:\.(?!\d)|[!?])+/).map((s) => s.trim()).filter(Boolean);
+	const words = text.match(/[A-Za-z]+/g) || [];
+	if (!sents.length || !words.length) return 0;
+	const syllables = words.reduce((acc, w) => acc + countSyllables(w), 0);
+	const score = .39 * (words.length / sents.length) + 11.8 * (syllables / words.length) - 15.59;
+	return Math.round(score * 100) / 100;
+}
+function maxSentenceWordCount(text) {
+	return text.split(/(?:\.(?!\d)|[!?])+/).map((s) => s.trim()).filter(Boolean).reduce((max, s) => {
+		const count = (s.match(/[A-Za-z0-9]+/g) || []).length;
+		return Math.max(max, count);
+	}, 0);
+}
+function runLocalQualityRevalidation(item, content) {
+	const prev = item.qualityChecks;
+	const failures = [];
+	if (item.itemType === "LESSON") {
+		const combined = `${content.title || ""}. ${content.explanation || ""}`;
+		const fkgl = computeFkgl(combined);
+		const maxWords = maxSentenceWordCount(combined);
+		const fkOk = fkgl <= 10 && maxWords <= 30;
+		if (!fkOk) failures.push(`READING_LEVEL_TOO_HIGH (FKGL ${fkgl} > 10.0 or sentence > 30 words)`);
+		const hasForeign = /\b(dollars?|usd|\$\d|cents|south africa|rand|johannesburg|cape town|miles|fahrenheit)\b/i.test(combined);
+		if (hasForeign) failures.push("NON_KENYAN_CONTEXT_DETECTED");
+		if (!prev.similarity_ok) failures.push(prev.similarity_note);
+		if (!prev.duplicate_ok) failures.push(prev.duplicate_note || "DUPLICATE_DETECTED");
+		return {
+			...prev,
+			checks_passed: failures.length === 0,
+			fkgl,
+			reading_level_note: fkOk ? "OK" : `FKGL ${fkgl} exceeds Grade 7 cap (10.0)`,
+			max_sentence_words: maxWords,
+			kenyan_context_ok: !hasForeign,
+			kenyan_context_note: hasForeign ? "NON_KENYAN_CONTEXT_DETECTED" : "OK",
+			failure_reasons: failures
+		};
+	} else {
+		const combined = `${content.prompt || ""} ${content.answer_explanation || ""}`;
+		const maxWords = maxSentenceWordCount(combined);
+		const clarityOk = maxWords <= 20 && Boolean(content.prompt?.trim()) && Boolean(content.answer_explanation?.trim());
+		if (!clarityOk) failures.push(`QUESTION_SENTENCE_TOO_LONG (${maxWords} words > 20)`);
+		const hasForeign = /\b(dollars?|usd|\$\d|cents|south africa|rand|johannesburg|cape town|miles|fahrenheit)\b/i.test(combined);
+		if (hasForeign) failures.push("NON_KENYAN_CONTEXT_DETECTED");
+		if (prev.math_verified === false) failures.push(prev.math_status || "MATH_FAIL");
+		if (prev.distractor_ok === false) failures.push(prev.distractor_note || "DISTRACTOR_FAIL");
+		if (!prev.similarity_ok) failures.push(prev.similarity_note);
+		if (!prev.duplicate_ok) failures.push(prev.duplicate_note || "DUPLICATE_DETECTED");
+		return {
+			...prev,
+			checks_passed: failures.length === 0,
+			max_sentence_words: maxWords,
+			clarity_ok: clarityOk,
+			clarity_note: clarityOk ? "OK" : `Longest sentence is ${maxWords} words (max 20)`,
+			kenyan_context_ok: !hasForeign,
+			kenyan_context_note: hasForeign ? "NON_KENYAN_CONTEXT_DETECTED" : "OK",
+			failure_reasons: failures
+		};
+	}
+}
+/**
+* Default revision generator: attempts to invoke the Python pipeline reviser
+* (`scripts/content_pipeline/revise_item.py` which runs `checker.py`), falling back
+* to the deterministic TypeScript reviser + validator if Python is unavailable.
+*/
+async function defaultRevisionGenerator(input) {
+	const scriptPath = path.resolve(process.cwd(), "scripts", "content_pipeline", "revise_item.py");
+	if (fs.existsSync(scriptPath)) try {
+		const stdout = execFileSync("python", [scriptPath], {
+			input: JSON.stringify({
+				item: input.item,
+				feedback: input.feedback,
+				compared_source_ids: input.item.qualityChecks.similarity_sources_compared || [],
+				target_grade: Number(input.item.gradeId.replace(/\D/g, "")) || 7
+			}),
+			encoding: "utf-8",
+			timeout: 15e3
+		});
+		const parsed = JSON.parse(stdout);
+		if (parsed?.revised_content && parsed?.quality_checks) return {
+			revisedContent: parsed.revised_content,
+			qualityChecks: {
+				...input.item.qualityChecks,
+				...parsed.quality_checks
+			},
+			model: parsed.model || "jifuno-content-pipeline-reviser-v1"
+		};
+	} catch {}
+	const revisedContent = deepClone$1(input.item.content);
+	const cleanFeedback = input.feedback.trim().replace(/\.+$/, "");
+	if (input.item.itemType === "LESSON") {
+		const base = (revisedContent.explanation || "").trim();
+		const addendum = `Key point: ${cleanFeedback}.`;
+		if (addendum.split(/\s+/).length <= 20 && !base.toLowerCase().includes(cleanFeedback.toLowerCase())) revisedContent.explanation = `${base} ${addendum}`.trim();
+	} else {
+		const base = (revisedContent.answer_explanation || "").trim();
+		const addendum = `Note: ${cleanFeedback}.`;
+		if (addendum.split(/\s+/).length <= 18 && !base.toLowerCase().includes(cleanFeedback.toLowerCase())) revisedContent.answer_explanation = `${base} ${addendum}`.trim();
+	}
+	return {
+		revisedContent,
+		qualityChecks: runLocalQualityRevalidation(input.item, revisedContent),
+		model: "jifuno-content-pipeline-reviser-ts-v1"
+	};
+}
+var ContentReviewService = class {
+	getPublicationEpoch() {
+		return this.publicationEpoch;
+	}
+	constructor(options) {
+		this.items = /* @__PURE__ */ new Map();
+		this.versions = /* @__PURE__ */ new Map();
+		this.auditLogs = [];
+		this.seededFromDisk = false;
+		this.publicationEpoch = 1;
+		this.revisionGenerator = options?.revisionGenerator || defaultRevisionGenerator;
+		if (options?.autoSeedFromDisk) this.seedFromGeneratedPipelineFiles();
+	}
+	recordAudit(entry) {
+		const frozen = Object.freeze({
+			id: `audit-${crypto.randomUUID()}`,
+			timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+			...entry,
+			contentChanges: Object.freeze(deepClone$1(entry.contentChanges))
+		});
+		this.auditLogs.push(frozen);
+		return frozen;
+	}
+	appendVersion(itemId, version) {
+		const list = this.versions.get(itemId) || [];
+		const frozen = Object.freeze(deepClone$1(version));
+		list.push(frozen);
+		this.versions.set(itemId, list);
+	}
+	/**
+	* Loads the Grade 7 Mathematics (Numbers) pipeline output generated by PR #86
+	* into the governance store. All items start as DRAFT, then items whose automated
+	* validation passed transition to PENDING_ADMIN_REVIEW.
+	* Never auto-approves or auto-publishes.
+	*/
+	seedFromGeneratedPipelineFiles(actor) {
+		if (this.seededFromDisk && !actor) return {
+			ingestedCount: 0,
+			pendingReviewCount: 0,
+			draftBlockedCount: 0
+		};
+		const baseDir = path.resolve(process.cwd(), "docs", "content", "generated", "grade-7", "mathematics");
+		const itemsFile = path.join(baseDir, "lessons-and-questions.json");
+		const scopeFile = path.join(baseDir, "scope.json");
+		if (!fs.existsSync(itemsFile)) return {
+			ingestedCount: 0,
+			pendingReviewCount: 0,
+			draftBlockedCount: 0
+		};
+		const raw = JSON.parse(fs.readFileSync(itemsFile, "utf-8"));
+		const scopeRaw = fs.existsSync(scopeFile) ? JSON.parse(fs.readFileSync(scopeFile, "utf-8")) : null;
+		const topicUrls = /* @__PURE__ */ new Map();
+		for (const t of scopeRaw?.topics || []) topicUrls.set(t.topic_id, t.source_urls || []);
+		const varietyByTopic = /* @__PURE__ */ new Map();
+		const varietyMap = raw.template_variety?.by_topic || raw.template_variety;
+		if (varietyMap && typeof varietyMap === "object" && !Array.isArray(varietyMap)) {
+			for (const [topicId, v] of Object.entries(varietyMap)) if (v && typeof v === "object") varietyByTopic.set(topicId, {
+				max_share: Number(v.top_pattern_share ?? v.max_share ?? 0),
+				flagged: Boolean(v.flagged_low_variety ?? v.flagged_over_half)
+			});
+		}
+		const systemActor = actor || {
+			adminId: "system-pipeline-ingest",
+			adminName: "Content Pipeline Ingest",
+			role: "super_admin",
+			canPublishContent: true
+		};
+		let ingestedCount = 0;
+		let pendingReviewCount = 0;
+		let draftBlockedCount = 0;
+		const now = (/* @__PURE__ */ new Date()).toISOString();
+		for (const lesson of raw.lessons || []) {
+			const lessonId = lesson.item_id || lesson.id;
+			if (!lessonId || this.items.has(lessonId)) continue;
+			const checks = lesson.checks || {};
+			const passed = Boolean(checks.passed);
+			const prov = lesson.provenance || {};
+			const item = {
+				id: lessonId,
+				itemType: "LESSON",
+				gradeId: lesson.grade_id || "grade-7",
+				learningArea: (lesson.learning_area_code || lesson.subject) === "MATH" ? "Mathematics" : lesson.learning_area_code || lesson.subject || "Mathematics",
+				strand: lesson.strand || "Numbers",
+				subStrand: lesson.topic_title || "Numbers",
+				topicId: lesson.topic_id,
+				topicTitle: lesson.topic_title,
+				scopeStatus: lesson.scope_status || "UNVERIFIED",
+				scopeSourceUrls: topicUrls.get(lesson.topic_id) || [],
+				difficulty: "CORE",
+				status: "DRAFT",
+				currentVersion: 1,
+				publishedVersion: null,
+				publishedVersionId: null,
+				publishedContentHash: null,
+				content: {
+					title: lesson.title,
+					learning_objectives: [`Understand and apply ${lesson.topic_title} in everyday Kenyan contexts.`],
+					explanation: lesson.explanation,
+					worked_example: lesson.worked_example
+				},
+				qualityChecks: {
+					checks_passed: passed,
+					math_verified: null,
+					math_status: checks.math_recomputed || "N/A",
+					distractor_ok: null,
+					distractor_note: checks.distractor_check || "N/A",
+					fkgl: checks.fk_grade_level ?? checks.fkgl ?? null,
+					reading_level_note: passed ? "OK" : (checks.rejection_reasons || []).join("; "),
+					max_sentence_words: checks.max_sentence_words ?? maxSentenceWordCount(`${lesson.title}. ${lesson.explanation}`),
+					clarity_ok: true,
+					clarity_note: "Lesson checked via strict Flesch-Kincaid",
+					duplicate_ok: checks.duplicate_ok !== false,
+					duplicate_note: checks.duplicate_ok !== false ? "OK" : "DUPLICATE_DETECTED",
+					similarity_ok: passed || Number(checks.similarity_score || 0) <= .15,
+					similarity_score: Number(checks.similarity_score || 0),
+					similarity_sources_compared: checks.similarity_sources_compared || raw.similarity_sources_compared || [],
+					similarity_note: checks.similarity_scope_note || checks.similarity_note || "",
+					kenyan_context_ok: Boolean(checks.kenyan_context_ok),
+					kenyan_context_note: checks.kenyan_context_ok ? "OK" : "NON_KENYAN_CONTEXT",
+					template_variety_share: null,
+					template_variety_flagged: false,
+					scope_status: lesson.scope_status || "UNVERIFIED",
+					failure_reasons: checks.rejection_reasons || (passed ? [] : ["AUTOMATED_CHECK_FAILED"])
+				},
+				provenance: {
+					source_ids: prov.source_ids || [],
+					scope_use_only: prov.scope_use_only !== false,
+					licence: prov.licence || "JIFUNO-ORIGINAL",
+					author_type: prov.author_type || "ai_generated",
+					generation_date: prov.generation_date || now,
+					model: prov.model || "jifuno-original-generator-v1",
+					reviewer: null,
+					status: "DRAFT"
+				},
+				createdAt: prov.generation_date || now,
+				updatedAt: now
+			};
+			this.registerIngestedItem(item, systemActor, true);
+			ingestedCount++;
+			if (item.status === "PENDING_ADMIN_REVIEW") pendingReviewCount++;
+			else draftBlockedCount++;
+		}
+		for (const q of raw.questions || []) {
+			const qId = q.item_id || q.id;
+			if (!qId || this.items.has(qId)) continue;
+			const checks = q.checks || {};
+			const variety = varietyByTopic.get(q.topic_id);
+			const passed = Boolean(checks.passed);
+			const mathStatus = String(checks.math_recomputed || "VERIFIED");
+			const mathOk = mathStatus.startsWith("VERIFIED") || mathStatus === "NO_MATH_SPEC";
+			const distNote = String(checks.distractor_check || "OK");
+			const distOk = distNote === "OK" || distNote === "NON_NUMERIC_SKIPPED";
+			const prov = q.provenance || {};
+			const item = {
+				id: qId,
+				itemType: "QUESTION",
+				gradeId: q.grade_id || "grade-7",
+				learningArea: (q.learning_area_code || q.subject) === "MATH" ? "Mathematics" : q.learning_area_code || q.subject || "Mathematics",
+				strand: q.strand || "Numbers",
+				subStrand: q.topic_title || "Numbers",
+				topicId: q.topic_id,
+				topicTitle: q.topic_title,
+				scopeStatus: q.scope_status || "UNVERIFIED",
+				scopeSourceUrls: topicUrls.get(q.topic_id) || [],
+				difficulty: q.difficulty || "MEDIUM",
+				status: "DRAFT",
+				currentVersion: 1,
+				publishedVersion: null,
+				publishedVersionId: null,
+				publishedContentHash: null,
+				content: {
+					prompt: q.prompt,
+					options: q.options || {},
+					correct_option: q.correct_option,
+					expected_answer: q.expected_answer,
+					answer_explanation: q.explanation,
+					math_spec: q.math_spec
+				},
+				qualityChecks: {
+					checks_passed: passed,
+					math_verified: mathOk,
+					math_status: mathStatus,
+					recomputed_answer: q.expected_answer,
+					distractor_ok: distOk,
+					distractor_note: distNote,
+					fkgl: null,
+					reading_level_note: "N/A (FKGL applied to lessons only)",
+					max_sentence_words: checks.max_sentence_words ?? maxSentenceWordCount(`${q.prompt} ${q.explanation}`),
+					clarity_ok: (checks.max_sentence_words ?? 0) <= 20,
+					clarity_note: (checks.max_sentence_words ?? 0) <= 20 ? "OK" : "EXCEEDS_20_WORDS",
+					duplicate_ok: Boolean(checks.duplicate_ok),
+					duplicate_note: checks.duplicate_ok ? "OK" : "DUPLICATE_DETECTED",
+					similarity_ok: passed || Number(checks.similarity_score || 0) <= .15,
+					similarity_score: Number(checks.similarity_score || 0),
+					similarity_sources_compared: checks.similarity_sources_compared || raw.similarity_sources_compared || [],
+					similarity_note: checks.similarity_scope_note || checks.similarity_note || "",
+					kenyan_context_ok: Boolean(checks.kenyan_context_ok),
+					kenyan_context_note: checks.kenyan_context_ok ? "OK" : "NON_KENYAN_CONTEXT",
+					template_variety_share: variety?.max_share ?? null,
+					template_variety_flagged: variety?.flagged ?? false,
+					scope_status: q.scope_status || "UNVERIFIED",
+					failure_reasons: checks.rejection_reasons || (passed ? [] : ["AUTOMATED_CHECK_FAILED"])
+				},
+				provenance: {
+					source_ids: prov.source_ids || [],
+					scope_use_only: prov.scope_use_only !== false,
+					licence: prov.licence || "JIFUNO-ORIGINAL",
+					author_type: prov.author_type || "ai_generated",
+					generation_date: prov.generation_date || now,
+					model: prov.model || "jifuno-original-generator-v1",
+					reviewer: null,
+					status: "DRAFT"
+				},
+				createdAt: prov.generation_date || now,
+				updatedAt: now
+			};
+			this.registerIngestedItem(item, systemActor, true);
+			ingestedCount++;
+			if (item.status === "PENDING_ADMIN_REVIEW") pendingReviewCount++;
+			else draftBlockedCount++;
+		}
+		this.seededFromDisk = true;
+		return {
+			ingestedCount,
+			pendingReviewCount,
+			draftBlockedCount
+		};
+	}
+	/**
+	* Registers a new generated item strictly in DRAFT first.
+	* Optionally transitions to PENDING_ADMIN_REVIEW if automated checks pass.
+	* Never allows AI-generated items to enter as APPROVED or PUBLISHED.
+	*/
+	registerIngestedItem(rawItem, actor, autoSubmitValidated = false) {
+		const item = {
+			...deepClone$1(rawItem),
+			status: "DRAFT",
+			currentVersion: 1,
+			publishedVersion: null,
+			publishedVersionId: null,
+			publishedContentHash: null,
+			provenance: {
+				...deepClone$1(rawItem.provenance),
+				reviewer: null,
+				status: "DRAFT"
+			}
+		};
+		this.items.set(item.id, item);
+		this.appendVersion(item.id, {
+			versionNumber: 1,
+			statusAtSnapshot: "DRAFT",
+			wasApproved: false,
+			contentSnapshot: item.content,
+			qualityChecksSnapshot: item.qualityChecks,
+			provenanceSnapshot: item.provenance,
+			createdBy: actor.adminId,
+			createdAt: item.createdAt
+		});
+		this.recordAudit({
+			contentItemId: item.id,
+			versionNumber: 1,
+			adminId: actor.adminId,
+			adminRole: actor.role,
+			action: "INGEST",
+			previousStatus: null,
+			newStatus: "DRAFT",
+			reason: "Ingested from content pipeline as DRAFT",
+			contentChanges: { checks_passed: item.qualityChecks.checks_passed }
+		});
+		if (autoSubmitValidated && item.qualityChecks.checks_passed) {
+			item.status = "PENDING_ADMIN_REVIEW";
+			item.provenance.status = "PENDING_ADMIN_REVIEW";
+			item.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+			this.recordAudit({
+				contentItemId: item.id,
+				versionNumber: 1,
+				adminId: actor.adminId,
+				adminRole: actor.role,
+				action: "SUBMIT_FOR_REVIEW",
+				previousStatus: "DRAFT",
+				newStatus: "PENDING_ADMIN_REVIEW",
+				reason: "Automated validation passed; queued for Admin Review",
+				contentChanges: {}
+			});
+		}
+		return deepClone$1(item);
+	}
+	getOverview() {
+		const all = Array.from(this.items.values());
+		const unverifiedMap = /* @__PURE__ */ new Map();
+		const grades = /* @__PURE__ */ new Set();
+		const learningAreas = /* @__PURE__ */ new Set();
+		const strands = /* @__PURE__ */ new Set();
+		const subStrands = /* @__PURE__ */ new Set();
+		let draftCount = 0;
+		let pendingAdminReview = 0;
+		let revisionRequired = 0;
+		let rejectedCount = 0;
+		let approvedCount = 0;
+		let publishedCount = 0;
+		let archivedCount = 0;
+		for (const item of all) {
+			grades.add(item.gradeId);
+			learningAreas.add(item.learningArea);
+			strands.add(item.strand);
+			if (item.subStrand) subStrands.add(item.subStrand);
+			if (item.scopeStatus === "UNVERIFIED" && !unverifiedMap.has(item.topicId)) unverifiedMap.set(item.topicId, {
+				topicId: item.topicId,
+				topicTitle: item.topicTitle,
+				gradeId: item.gradeId,
+				learningArea: item.learningArea
+			});
+			if (item.status === "DRAFT") draftCount++;
+			else if (item.status === "PENDING_ADMIN_REVIEW") pendingAdminReview++;
+			else if (item.status === "REVISION_REQUIRED") revisionRequired++;
+			else if (item.status === "REJECTED") rejectedCount++;
+			else if (item.status === "APPROVED") approvedCount++;
+			else if (item.status === "PUBLISHED") publishedCount++;
+			else if (item.status === "ARCHIVED") archivedCount++;
+		}
+		return {
+			totalGenerated: all.length,
+			draftCount,
+			pendingAdminReview,
+			revisionRequired,
+			rejectedCount,
+			approvedCount,
+			publishedCount,
+			archivedCount,
+			unverifiedTopicsCount: unverifiedMap.size,
+			unverifiedTopics: Array.from(unverifiedMap.values()),
+			facets: {
+				grades: Array.from(grades).sort(),
+				learningAreas: Array.from(learningAreas).sort(),
+				strands: Array.from(strands).sort(),
+				subStrands: Array.from(subStrands).sort()
+			}
+		};
+	}
+	listItems(filters = {}) {
+		const q = filters.search?.trim().toLowerCase() || "";
+		return Array.from(this.items.values()).filter((item) => {
+			if (filters.gradeId && filters.gradeId !== "ALL" && item.gradeId !== filters.gradeId) return false;
+			if (filters.learningArea && filters.learningArea !== "ALL" && item.learningArea !== filters.learningArea) return false;
+			if (filters.strand && filters.strand !== "ALL" && item.strand !== filters.strand) return false;
+			if (filters.subStrand && filters.subStrand !== "ALL" && item.subStrand !== filters.subStrand) return false;
+			if (filters.status && filters.status !== "ALL" && item.status !== filters.status) return false;
+			if (filters.itemType && filters.itemType !== "ALL" && item.itemType !== filters.itemType) return false;
+			if (filters.scopeStatus && filters.scopeStatus !== "ALL" && item.scopeStatus !== filters.scopeStatus) return false;
+			if (q) {
+				if (![
+					item.id,
+					item.topicTitle,
+					item.strand,
+					item.subStrand,
+					item.content.title,
+					item.content.prompt,
+					item.content.explanation
+				].filter(Boolean).join(" ").toLowerCase().includes(q)) return false;
+			}
+			return true;
+		}).map(deepClone$1);
+	}
+	getItemDetail(id) {
+		const item = this.items.get(id);
+		if (!item) return null;
+		const versions = (this.versions.get(id) || []).map(deepClone$1);
+		const auditLogs = this.auditLogs.filter((a) => a.contentItemId === id).slice().reverse().map(deepClone$1);
+		return {
+			item: deepClone$1(item),
+			versions,
+			auditLogs
+		};
+	}
+	getAllAuditLogs(limit = 200) {
+		return this.auditLogs.slice(-limit).reverse().map(deepClone$1);
+	}
+	editItem(id, updates, actor, reason) {
+		const perm = canPerformContentReviewAction(actor, "EDIT");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const item = this.items.get(id);
+		if (!item) return {
+			ok: false,
+			statusCode: 404,
+			error: "Content item not found."
+		};
+		if (item.status === "PUBLISHED") return {
+			ok: false,
+			statusCode: 409,
+			error: "Unpublish content before editing directly, or request a revision."
+		};
+		const prevStatus = item.status;
+		const mergedContent = {
+			...deepClone$1(item.content),
+			...updates
+		};
+		const newChecks = runLocalQualityRevalidation(item, mergedContent);
+		const nextVersion = item.currentVersion + 1;
+		const nextStatus = newChecks.checks_passed ? "PENDING_ADMIN_REVIEW" : "DRAFT";
+		item.content = mergedContent;
+		item.qualityChecks = newChecks;
+		item.currentVersion = nextVersion;
+		item.status = nextStatus;
+		item.provenance = {
+			...item.provenance,
+			reviewer: null,
+			status: nextStatus
+		};
+		item.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+		this.appendVersion(item.id, {
+			versionNumber: nextVersion,
+			statusAtSnapshot: nextStatus,
+			wasApproved: false,
+			contentSnapshot: item.content,
+			qualityChecksSnapshot: item.qualityChecks,
+			provenanceSnapshot: item.provenance,
+			createdBy: actor.adminId,
+			revisionFeedback: reason || "Admin manual edit",
+			createdAt: item.updatedAt
+		});
+		this.recordAudit({
+			contentItemId: item.id,
+			versionNumber: nextVersion,
+			adminId: actor.adminId,
+			adminRole: actor.role,
+			action: "EDIT",
+			previousStatus: prevStatus,
+			newStatus: nextStatus,
+			reason: reason || "Admin edited content before approval",
+			contentChanges: {
+				changedFields: Object.keys(updates),
+				checks_passed: newChecks.checks_passed
+			}
+		});
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone$1(item)
+		};
+	}
+	approveItem(id, actor, note) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const cleanAdminId = (actor.adminId || "").trim().toLowerCase();
+		if (!cleanAdminId || /^(ai-|bot-|system|auto-|pipeline|cron|generator)/.test(cleanAdminId)) return {
+			ok: false,
+			statusCode: 403,
+			error: "AI-generated or automated system identities cannot approve content."
+		};
+		const item = this.items.get(id);
+		if (!item) return {
+			ok: false,
+			statusCode: 404,
+			error: "Content item not found."
+		};
+		if (item.status !== "PENDING_ADMIN_REVIEW") return {
+			ok: false,
+			statusCode: 400,
+			error: `Only PENDING_ADMIN_REVIEW content can be approved (current status: ${item.status}).`
+		};
+		if (!item.qualityChecks.checks_passed) return {
+			ok: false,
+			statusCode: 400,
+			error: `Cannot approve item: automated quality checks failed (${item.qualityChecks.failure_reasons.join("; ") || "checks_passed=false"}).`
+		};
+		if (item.itemType === "QUESTION" && (item.qualityChecks.math_verified === false || item.qualityChecks.distractor_ok === false)) return {
+			ok: false,
+			statusCode: 400,
+			error: "Cannot approve question: math verification or distractor check failed."
+		};
+		const prevStatus = item.status;
+		item.status = "APPROVED";
+		item.provenance = {
+			...item.provenance,
+			reviewer: actor.adminId,
+			status: "APPROVED"
+		};
+		item.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+		const updatedVersions = (this.versions.get(item.id) || []).map((v) => v.versionNumber === item.currentVersion ? Object.freeze({
+			...deepClone$1(v),
+			wasApproved: true,
+			statusAtSnapshot: "APPROVED"
+		}) : v);
+		this.versions.set(item.id, updatedVersions);
+		this.recordAudit({
+			contentItemId: item.id,
+			versionNumber: item.currentVersion,
+			adminId: actor.adminId,
+			adminRole: actor.role,
+			action: "APPROVE",
+			previousStatus: prevStatus,
+			newStatus: "APPROVED",
+			reason: note || "Approved by authorized administrator",
+			contentChanges: { reviewer: actor.adminId }
+		});
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone$1(item)
+		};
+	}
+	/**
+	* Bulk approval with mandatory explicit administrator confirmation.
+	* Every item is still validated individually (checks_passed, PENDING_ADMIN_REVIEW)
+	* and audited individually. Never auto-publishes.
+	*/
+	bulkApproveItems(itemIds, actor, confirmedExplicitly, note) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		if (confirmedExplicitly !== true) return {
+			ok: false,
+			statusCode: 400,
+			error: "Explicit administrator confirmation (confirmBulkApproval: true) is required for bulk approval."
+		};
+		if (!Array.isArray(itemIds) || itemIds.length === 0) return {
+			ok: false,
+			statusCode: 400,
+			error: "At least one itemId is required for bulk approval."
+		};
+		const approvedIds = [];
+		const blocked = [];
+		for (const id of itemIds) {
+			const res = this.approveItem(id, actor, note || "Bulk approved with explicit admin confirmation");
+			if (res.ok) approvedIds.push(id);
+			else blocked.push({
+				id,
+				reason: res.error || "Blocked"
+			});
+		}
+		return {
+			ok: true,
+			statusCode: 200,
+			data: {
+				approvedIds,
+				blocked
+			}
+		};
+	}
+	rejectItem(id, actor, reason) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const cleanReason = (reason || "").trim();
+		if (!cleanReason) return {
+			ok: false,
+			statusCode: 400,
+			error: "A rejection reason is required."
+		};
+		const item = this.items.get(id);
+		if (!item) return {
+			ok: false,
+			statusCode: 404,
+			error: "Content item not found."
+		};
+		if (item.status === "PUBLISHED") return {
+			ok: false,
+			statusCode: 409,
+			error: "Unpublish content before rejecting."
+		};
+		const prevStatus = item.status;
+		item.status = "REJECTED";
+		item.lastFeedback = cleanReason;
+		item.provenance = {
+			...item.provenance,
+			reviewer: actor.adminId,
+			status: "REJECTED"
+		};
+		item.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+		this.recordAudit({
+			contentItemId: item.id,
+			versionNumber: item.currentVersion,
+			adminId: actor.adminId,
+			adminRole: actor.role,
+			action: "REJECT",
+			previousStatus: prevStatus,
+			newStatus: "REJECTED",
+			reason: cleanReason,
+			contentChanges: {}
+		});
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone$1(item)
+		};
+	}
+	async requestRevision(id, actor, feedback) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const cleanFeedback = (feedback || "").trim();
+		if (!cleanFeedback) return {
+			ok: false,
+			statusCode: 400,
+			error: "Administrator feedback is required when requesting revisions."
+		};
+		const item = this.items.get(id);
+		if (!item) return {
+			ok: false,
+			statusCode: 404,
+			error: "Content item not found."
+		};
+		if (item.status === "PUBLISHED") return {
+			ok: false,
+			statusCode: 409,
+			error: "Unpublish content before requesting a revision."
+		};
+		const prevStatus = item.status;
+		const prevVersion = item.currentVersion;
+		item.status = "REVISION_REQUIRED";
+		item.lastFeedback = cleanFeedback;
+		item.provenance.status = "REVISION_REQUIRED";
+		item.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+		this.recordAudit({
+			contentItemId: item.id,
+			versionNumber: prevVersion,
+			adminId: actor.adminId,
+			adminRole: actor.role,
+			action: "REQUEST_REVISION",
+			previousStatus: prevStatus,
+			newStatus: "REVISION_REQUIRED",
+			reason: cleanFeedback,
+			contentChanges: { originalVersionPreserved: prevVersion }
+		});
+		const revised = await this.revisionGenerator({
+			item: deepClone$1(item),
+			feedback: cleanFeedback
+		});
+		const nextVersion = prevVersion + 1;
+		const nextStatus = "PENDING_ADMIN_REVIEW";
+		item.content = revised.revisedContent;
+		item.qualityChecks = revised.qualityChecks;
+		item.currentVersion = nextVersion;
+		item.status = nextStatus;
+		item.provenance = {
+			...item.provenance,
+			model: revised.model || item.provenance.model,
+			generation_date: (/* @__PURE__ */ new Date()).toISOString(),
+			reviewer: null,
+			status: nextStatus
+		};
+		item.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+		this.appendVersion(item.id, {
+			versionNumber: nextVersion,
+			statusAtSnapshot: nextStatus,
+			wasApproved: false,
+			contentSnapshot: item.content,
+			qualityChecksSnapshot: item.qualityChecks,
+			provenanceSnapshot: item.provenance,
+			createdBy: actor.adminId,
+			revisionFeedback: cleanFeedback,
+			createdAt: item.updatedAt
+		});
+		this.recordAudit({
+			contentItemId: item.id,
+			versionNumber: nextVersion,
+			adminId: actor.adminId,
+			adminRole: actor.role,
+			action: "REVISION_GENERATED",
+			previousStatus: "REVISION_REQUIRED",
+			newStatus: nextStatus,
+			reason: `Generated revision v${nextVersion} from feedback and re-ran automated checks`,
+			contentChanges: {
+				fromVersion: prevVersion,
+				toVersion: nextVersion,
+				checks_passed: item.qualityChecks.checks_passed
+			}
+		});
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone$1(item)
+		};
+	}
+	publishItem(id, actor) {
+		const perm = canPerformContentReviewAction(actor, "PUBLISH");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const item = this.items.get(id);
+		if (!item) return {
+			ok: false,
+			statusCode: 404,
+			error: "Content item not found."
+		};
+		if (item.status === "PUBLISHED" && item.publishedVersion === item.currentVersion) return {
+			ok: false,
+			statusCode: 409,
+			error: `Duplicate publishing prevented: ${item.id} v${item.currentVersion} is already PUBLISHED (${item.publishedVersionId}).`
+		};
+		if (item.status !== "APPROVED") return {
+			ok: false,
+			statusCode: 400,
+			error: `Publishing blocked: only APPROVED content can be published (current status: ${item.status}).`
+		};
+		if (!item.gradeId?.trim() || !item.learningArea?.trim() || !item.strand?.trim()) return {
+			ok: false,
+			statusCode: 400,
+			error: "Publishing blocked: grade, learning area, and strand metadata are required."
+		};
+		if (!item.provenance.reviewer) return {
+			ok: false,
+			statusCode: 400,
+			error: "Publishing blocked: an explicit human admin reviewer approval is required."
+		};
+		if (!this.auditLogs.some((log) => log.contentItemId === item.id && log.versionNumber === item.currentVersion && log.action === "APPROVE" && log.newStatus === "APPROVED" && log.adminId === item.provenance.reviewer)) return {
+			ok: false,
+			statusCode: 403,
+			error: "Publishing blocked: reviewer field is not backed by an immutable APPROVE audit record."
+		};
+		if (!item.qualityChecks.checks_passed) return {
+			ok: false,
+			statusCode: 400,
+			error: "Publishing blocked: automated quality checks have not passed."
+		};
+		if (item.itemType === "QUESTION") {
+			if (!item.content.prompt?.trim() || !item.content.correct_option || !item.content.answer_explanation?.trim()) return {
+				ok: false,
+				statusCode: 400,
+				error: "Publishing blocked: incomplete question metadata."
+			};
+			if (item.qualityChecks.math_verified === false || item.qualityChecks.distractor_ok === false) return {
+				ok: false,
+				statusCode: 400,
+				error: "Publishing blocked: answer correctness checks failed."
+			};
+		} else if (!item.content.title?.trim() || !item.content.explanation?.trim()) return {
+			ok: false,
+			statusCode: 400,
+			error: "Publishing blocked: incomplete lesson metadata."
+		};
+		const contentHash = computeContentHash(item);
+		for (const existing of this.items.values()) if (existing.id !== item.id && existing.status === "PUBLISHED" && existing.publishedContentHash === contentHash) return {
+			ok: false,
+			statusCode: 409,
+			error: `Duplicate publishing prevented: identical content is already PUBLISHED under ${existing.id}.`
+		};
+		const now = (/* @__PURE__ */ new Date()).toISOString();
+		const versionId = `${item.id}-v${item.currentVersion}-${contentHash.slice(0, 8)}`;
+		item.status = "PUBLISHED";
+		item.publishedVersion = item.currentVersion;
+		item.publishedVersionId = versionId;
+		item.publishedContentHash = contentHash;
+		item.publishedAt = now;
+		item.unpublishedAt = null;
+		item.provenance.status = "PUBLISHED";
+		item.updatedAt = now;
+		this.publicationEpoch++;
+		this.recordAudit({
+			contentItemId: item.id,
+			versionNumber: item.currentVersion,
+			adminId: actor.adminId,
+			adminRole: actor.role,
+			action: "PUBLISH",
+			previousStatus: "APPROVED",
+			newStatus: "PUBLISHED",
+			reason: `Published version ${versionId}`,
+			contentChanges: {
+				publishedVersionId: versionId,
+				publishedVersion: item.currentVersion
+			}
+		});
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone$1(item)
+		};
+	}
+	unpublishItem(id, actor, reason) {
+		const perm = canPerformContentReviewAction(actor, "UNPUBLISH");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const cleanReason = (reason || "").trim();
+		if (!cleanReason) return {
+			ok: false,
+			statusCode: 400,
+			error: "A reason is required to unpublish content."
+		};
+		const item = this.items.get(id);
+		if (!item) return {
+			ok: false,
+			statusCode: 404,
+			error: "Content item not found."
+		};
+		if (item.status !== "PUBLISHED") return {
+			ok: false,
+			statusCode: 400,
+			error: "Only PUBLISHED content can be unpublished."
+		};
+		const now = (/* @__PURE__ */ new Date()).toISOString();
+		const prevVersionId = item.publishedVersionId;
+		item.status = "APPROVED";
+		item.unpublishedAt = now;
+		item.publishedContentHash = null;
+		item.provenance.status = "APPROVED";
+		item.updatedAt = now;
+		this.publicationEpoch++;
+		this.recordAudit({
+			contentItemId: item.id,
+			versionNumber: item.currentVersion,
+			adminId: actor.adminId,
+			adminRole: actor.role,
+			action: "UNPUBLISH",
+			previousStatus: "PUBLISHED",
+			newStatus: "APPROVED",
+			reason: cleanReason,
+			contentChanges: { unpublishedVersionId: prevVersionId }
+		});
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone$1(item)
+		};
+	}
+	rollbackItem(id, targetVersion, actor, reason) {
+		const perm = canPerformContentReviewAction(actor, "ROLLBACK");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const cleanReason = (reason || "").trim();
+		if (!cleanReason) return {
+			ok: false,
+			statusCode: 400,
+			error: "A reason is required to roll back published content."
+		};
+		const item = this.items.get(id);
+		if (!item) return {
+			ok: false,
+			statusCode: 404,
+			error: "Content item not found."
+		};
+		const target = (this.versions.get(id) || []).find((v) => v.versionNumber === targetVersion);
+		if (!target) return {
+			ok: false,
+			statusCode: 404,
+			error: `Version v${targetVersion} not found for ${id}.`
+		};
+		if (!target.wasApproved || !target.qualityChecksSnapshot.checks_passed) return {
+			ok: false,
+			statusCode: 400,
+			error: `Rollback blocked: version v${targetVersion} was never approved with passing checks.`
+		};
+		const prevStatus = item.status;
+		const prevVersion = item.currentVersion;
+		const now = (/* @__PURE__ */ new Date()).toISOString();
+		const restoredContent = deepClone$1(target.contentSnapshot);
+		const contentHash = computeContentHash({
+			itemType: item.itemType,
+			gradeId: item.gradeId,
+			learningArea: item.learningArea,
+			content: restoredContent
+		});
+		const rollbackVersionId = `${item.id}-v${targetVersion}-rb-${contentHash.slice(0, 8)}`;
+		item.content = restoredContent;
+		item.qualityChecks = deepClone$1(target.qualityChecksSnapshot);
+		item.publishedVersion = targetVersion;
+		item.publishedVersionId = rollbackVersionId;
+		item.publishedContentHash = contentHash;
+		item.status = "PUBLISHED";
+		item.publishedAt = now;
+		item.unpublishedAt = null;
+		item.provenance = {
+			...deepClone$1(target.provenanceSnapshot),
+			reviewer: actor.adminId,
+			status: "PUBLISHED"
+		};
+		item.updatedAt = now;
+		this.publicationEpoch++;
+		this.recordAudit({
+			contentItemId: item.id,
+			versionNumber: targetVersion,
+			adminId: actor.adminId,
+			adminRole: actor.role,
+			action: "ROLLBACK",
+			previousStatus: prevStatus,
+			newStatus: "PUBLISHED",
+			reason: cleanReason,
+			contentChanges: {
+				rolledBackFromVersion: prevVersion,
+				restoredVersion: targetVersion,
+				publishedVersionId: rollbackVersionId
+			}
+		});
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone$1(item)
+		};
+	}
+	archiveItem(id, actor, reason) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const item = this.items.get(id);
+		if (!item) return {
+			ok: false,
+			statusCode: 404,
+			error: "Content item not found."
+		};
+		if (item.status === "PUBLISHED") return {
+			ok: false,
+			statusCode: 409,
+			error: "Unpublish content before archiving."
+		};
+		const prevStatus = item.status;
+		item.status = "ARCHIVED";
+		item.provenance.status = "ARCHIVED";
+		item.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+		this.recordAudit({
+			contentItemId: item.id,
+			versionNumber: item.currentVersion,
+			adminId: actor.adminId,
+			adminRole: actor.role,
+			action: "ARCHIVE",
+			previousStatus: prevStatus,
+			newStatus: "ARCHIVED",
+			reason: reason?.trim() || "Archived by administrator",
+			contentChanges: {}
+		});
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone$1(item)
+		};
+	}
+};
+var contentReviewService = new ContentReviewService({ autoSeedFromDisk: true });
+// server/curriculumInventoryService.ts
+var CurriculumInventoryService = class {
+	constructor(baseDir) {
+		const dir = baseDir || path.resolve(process.cwd(), "docs", "curriculum", "inventory");
+		this.inventoryPath = path.join(dir, "grades-1-9-inventory.json");
+		this.queuePath = path.join(dir, "acquisition-queue.json");
+	}
+	getInventory(filters) {
+		if (!fs.existsSync(this.inventoryPath)) return {
+			generated_at: "",
+			total_records: 0,
+			grade_summary: {},
+			records: []
+		};
+		const raw = JSON.parse(fs.readFileSync(this.inventoryPath, "utf-8"));
+		let records = raw.records || [];
+		if (filters?.gradeId && filters.gradeId !== "ALL") records = records.filter((r) => r.grade_id === filters.gradeId);
+		if (filters?.learningAreaCode && filters.learningAreaCode !== "ALL") records = records.filter((r) => r.learning_area_code === filters.learningAreaCode);
+		if (filters?.verificationStatus && filters.verificationStatus !== "ALL") records = records.filter((r) => r.verification_status === filters.verificationStatus);
+		if (filters?.track && filters.track !== "ALL") records = records.filter((r) => r.track === filters.track);
+		return {
+			generated_at: raw.generated_at,
+			total_records: records.length,
+			grade_summary: raw.grade_summary || {},
+			records
+		};
+	}
+	getAcquisitionQueue(filters) {
+		if (!fs.existsSync(this.queuePath)) return {
+			generated_at: "",
+			total_items: 0,
+			high_priority_count: 0,
+			grade_9_missing_or_broken: [],
+			items: []
+		};
+		const raw = JSON.parse(fs.readFileSync(this.queuePath, "utf-8"));
+		let items = raw.items || [];
+		if (filters?.gradeId && filters.gradeId !== "ALL") items = items.filter((i) => i.grade_id === filters.gradeId);
+		if (filters?.priority && filters.priority !== "ALL") items = items.filter((i) => i.priority === filters.priority);
+		if (filters?.blockerStatus && filters.blockerStatus !== "ALL") items = items.filter((i) => i.blocker_status === filters.blockerStatus);
+		return {
+			generated_at: raw.generated_at,
+			total_items: items.length,
+			high_priority_count: items.filter((i) => i.priority === "HIGH").length,
+			grade_9_missing_or_broken: raw.grade_9_missing_or_broken || [],
+			items
+		};
+	}
+};
+var curriculumInventoryService = new CurriculumInventoryService();
+// server/generationOrchestratorService.ts
+var DEFAULT_DRY_RUN_PROVIDER = "jifuno-deterministic-dry-run";
+var DEFAULT_DRY_RUN_MODEL = "jifuno-content-factory-v2";
+function deepClone(val) {
+	return JSON.parse(JSON.stringify(val));
+}
+/**
+* Scrubs accidental API keys, Bearer tokens, or JWTs from error/event messages.
+*/
+function scrubSecrets(msg) {
+	return String(msg || "").replace(/AIza[0-9A-Za-z\-_]{20,}/g, "[REDACTED_API_KEY]").replace(/sk-[0-9A-Za-z]{16,}/g, "[REDACTED_SECRET_KEY]").replace(/Bearer\s+[A-Za-z0-9\-._~+/]+=*/gi, "Bearer [REDACTED_TOKEN]").replace(/eyJ[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+/g, "[REDACTED_JWT]");
+}
+function computeUnitIdempotencyKey(record) {
+	const raw = `${record.grade_id}|${record.learning_area_code}|${record.sub_strand_code || "none"}|${record.id}|orchestrator-v1`;
+	return crypto.createHash("sha256").update(raw).digest("hex").slice(0, 24);
+}
+function computeScopeDedupKey(cfg, resolvedRecordIds) {
+	const canonical = JSON.stringify({
+		gradeId: cfg.gradeId || null,
+		learningAreaCode: cfg.learningAreaCode || null,
+		strandCode: cfg.strandCode || null,
+		subStrandCode: cfg.subStrandCode || null,
+		inventoryRecordIds: [...resolvedRecordIds].sort()
+	});
+	return crypto.createHash("sha256").update(canonical).digest("hex").slice(0, 24);
+}
+/**
+* Default zero-spend dry-run unit executor: produces a structured DRAFT lesson item
+* with deterministic QA pass/fail without calling any paid external AI provider.
+*/
+async function defaultDryRunUnitExecutor(input) {
+	const { job, record, idempotencyKey } = input;
+	const now = (/* @__PURE__ */ new Date()).toISOString();
+	const isSupplementary = record.verification_status === "OER_SCOPE_ONLY" || record.verification_status === "UNVERIFIED";
+	const item = {
+		id: `les-orch-${record.grade_id}-${idempotencyKey.slice(0, 10)}`,
+		itemType: "LESSON",
+		gradeId: record.grade_id,
+		learningArea: record.learning_area_name,
+		strand: record.strand_title || "Core Strand",
+		subStrand: record.sub_strand_title || record.learning_area_name,
+		topicId: record.sub_strand_code || record.id,
+		topicTitle: record.sub_strand_title || record.learning_area_name,
+		scopeStatus: record.verification_status === "KICD_VERIFIED" ? "CROSS_REFERENCED_SCOPE" : "UNVERIFIED",
+		scopeSourceUrls: [record.source_url_or_doc_id],
+		difficulty: "CORE",
+		status: "DRAFT",
+		currentVersion: 1,
+		publishedVersion: null,
+		publishedVersionId: null,
+		publishedContentHash: null,
+		content: {
+			title: `${record.sub_strand_title || record.learning_area_name} (${record.grade_id})`,
+			learning_objectives: [record.specific_learning_outcome || `Supplementary scope for ${record.sub_strand_title || record.learning_area_name} (NOT KICD-verified)`],
+			explanation: `Original Kenyan CBE dry-run lesson draft for ${record.learning_area_name} in ${record.grade_id}. Learners apply key ideas using everyday Kenyan examples in KES and local counties.`
+		},
+		qualityChecks: {
+			checks_passed: true,
+			math_verified: null,
+			math_status: "N/A",
+			distractor_ok: null,
+			distractor_note: "N/A",
+			fkgl: 6.2,
+			reading_level_note: "OK (dry-run validated)",
+			max_sentence_words: 15,
+			clarity_ok: true,
+			clarity_note: "OK",
+			duplicate_ok: true,
+			duplicate_note: "OK",
+			similarity_ok: true,
+			similarity_score: 0,
+			similarity_sources_compared: [record.source_url_or_doc_id],
+			similarity_note: `Compared only against ${record.source_url_or_doc_id}; not a general originality guarantee.`,
+			kenyan_context_ok: true,
+			kenyan_context_note: "OK",
+			template_variety_share: null,
+			template_variety_flagged: false,
+			scope_status: record.verification_status === "KICD_VERIFIED" ? "CROSS_REFERENCED_SCOPE" : "UNVERIFIED",
+			failure_reasons: []
+		},
+		provenance: {
+			source_ids: [record.source_url_or_doc_id],
+			scope_use_only: true,
+			licence: isSupplementary ? "JIFUNO-ORIGINAL-SUPPLEMENTARY" : "JIFUNO-ORIGINAL",
+			author_type: "ai_generated",
+			generation_date: now,
+			model: job.model,
+			reviewer: null,
+			status: "DRAFT"
+		},
+		createdAt: now,
+		updatedAt: now
+	};
+	return {
+		provider: job.provider,
+		model: job.model,
+		inputTokens: 0,
+		outputTokens: 0,
+		actualCostUsd: 0,
+		estimatedCostUsd: 0,
+		qaPassed: true,
+		qaReport: {
+			checks_passed: true,
+			dry_run: true,
+			curriculum_verification_status: record.verification_status,
+			accuracy_disclaimer: "Automated QA checks do not guarantee perfect educational or academic accuracy."
+		},
+		generatedItems: [item]
+	};
+}
+var GenerationOrchestratorService = class {
+	constructor(options) {
+		this.jobs = /* @__PURE__ */ new Map();
+		this.checkpointsByKey = /* @__PURE__ */ new Map();
+		this.costLedger = [];
+		this.events = [];
+		this.activeInProcessLocks = /* @__PURE__ */ new Set();
+		this.inventoryService = options?.inventoryService || curriculumInventoryService;
+		this.reviewService = options?.reviewService || contentReviewService;
+		this.unitExecutor = options?.unitExecutor || defaultDryRunUnitExecutor;
+		this.stateFilePath = options?.stateFilePath;
+		this.defaultMonthlyBudgetUsd = options?.defaultMonthlyBudgetUsd ?? 0;
+		if (this.stateFilePath && fs.existsSync(this.stateFilePath)) this.loadStateFromDisk();
+	}
+	persistState() {
+		if (!this.stateFilePath) return;
+		const snapshot = {
+			jobs: Array.from(this.jobs.values()),
+			checkpoints: Array.from(this.checkpointsByKey.values()),
+			costLedger: this.costLedger,
+			events: this.events
+		};
+		fs.writeFileSync(this.stateFilePath, JSON.stringify(snapshot, null, 2), "utf-8");
+	}
+	loadStateFromDisk() {
+		if (!this.stateFilePath || !fs.existsSync(this.stateFilePath)) return;
+		const raw = JSON.parse(fs.readFileSync(this.stateFilePath, "utf-8"));
+		this.jobs.clear();
+		this.checkpointsByKey.clear();
+		for (const j of raw.jobs || []) this.jobs.set(j.id, j);
+		for (const c of raw.checkpoints || []) this.checkpointsByKey.set(c.idempotencyKey, c);
+		this.costLedger = (raw.costLedger || []).map((e) => Object.freeze(e));
+		this.events = (raw.events || []).map((e) => Object.freeze(e));
+	}
+	emitEvent(jobId, eventType, message, options) {
+		const entry = Object.freeze({
+			id: `evt-${crypto.randomUUID()}`,
+			jobId,
+			unitKey: options?.unitKey ?? null,
+			eventType,
+			actorId: options?.actorId ?? null,
+			message: scrubSecrets(message),
+			metadata: Object.freeze(deepClone(options?.metadata || {})),
+			timestamp: (/* @__PURE__ */ new Date()).toISOString()
+		});
+		this.events.push(entry);
+		return entry;
+	}
+	recordCostEntry(entry) {
+		const actual = entry.actualCostUsd === void 0 ? null : entry.actualCostUsd;
+		const costBasis = entry.costBasis === "DRY_RUN" ? "DRY_RUN" : actual !== null ? "ACTUAL" : "ESTIMATED";
+		const frozen = Object.freeze({
+			id: `cost-${crypto.randomUUID()}`,
+			currency: "USD",
+			timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+			...entry,
+			actualCostUsd: actual,
+			costBasis
+		});
+		this.costLedger.push(frozen);
+		return frozen;
+	}
+	getCurrentMonthSpendUsd() {
+		const now = /* @__PURE__ */ new Date();
+		const ym = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
+		let actualUsd = 0;
+		let estimatedUsd = 0;
+		let effectiveCommittedUsd = 0;
+		for (const e of this.costLedger) {
+			if (!e.timestamp.startsWith(ym)) continue;
+			if (e.actualCostUsd !== null) {
+				actualUsd += e.actualCostUsd;
+				effectiveCommittedUsd += e.actualCostUsd;
+			} else effectiveCommittedUsd += e.estimatedCostUsd;
+			estimatedUsd += e.estimatedCostUsd;
+		}
+		return {
+			actualUsd: Number(actualUsd.toFixed(6)),
+			estimatedUsd: Number(estimatedUsd.toFixed(6)),
+			effectiveCommittedUsd: Number(effectiveCommittedUsd.toFixed(6))
+		};
+	}
+	resolveInventoryRecords(cfg) {
+		let records = this.inventoryService.getInventory({
+			gradeId: cfg.gradeId,
+			learningAreaCode: cfg.learningAreaCode
+		}).records;
+		if (cfg.strandCode) records = records.filter((r) => r.strand_code === cfg.strandCode);
+		if (cfg.subStrandCode) records = records.filter((r) => r.sub_strand_code === cfg.subStrandCode);
+		if (cfg.inventoryRecordIds && cfg.inventoryRecordIds.length > 0) {
+			const idSet = new Set(cfg.inventoryRecordIds);
+			records = records.filter((r) => idSet.has(r.id));
+		}
+		return records;
+	}
+	createJob(cfg, actor) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const dryRun = cfg.dryRun !== false;
+		const paidAuthorized = Boolean(cfg.paidAuthorized);
+		if (!dryRun) {
+			if (!paidAuthorized) return {
+				ok: false,
+				statusCode: 400,
+				error: "Paid generation requires explicit paidAuthorized: true administrator authorization."
+			};
+			if (actor.role !== "super_admin") return {
+				ok: false,
+				statusCode: 403,
+				error: "Only Super Administrators may authorize paid AI generation jobs."
+			};
+		}
+		const records = this.resolveInventoryRecords(cfg);
+		if (records.length === 0) return {
+			ok: false,
+			statusCode: 400,
+			error: "No matching curriculum inventory records found for the requested scope."
+		};
+		const recordIds = records.map((r) => r.id);
+		const scopeDedupKey = computeScopeDedupKey(cfg, recordIds);
+		for (const existing of this.jobs.values()) if (existing.scopeDedupKey === scopeDedupKey && (existing.status === "QUEUED" || existing.status === "RUNNING" || existing.status === "PAUSED")) return {
+			ok: false,
+			statusCode: 409,
+			error: `Duplicate active generation job prevented: job ${existing.id} (${existing.status}) already covers this scope.`
+		};
+		const now = (/* @__PURE__ */ new Date()).toISOString();
+		const job = {
+			id: `job-${crypto.randomUUID().slice(0, 12)}`,
+			scopeDedupKey,
+			gradeId: cfg.gradeId || null,
+			learningAreaCode: cfg.learningAreaCode || null,
+			strandCode: cfg.strandCode || null,
+			subStrandCode: cfg.subStrandCode || null,
+			inventoryRecordIds: recordIds,
+			status: "QUEUED",
+			totalExpectedUnits: recordIds.length,
+			completedUnits: 0,
+			failedUnits: 0,
+			pendingUnits: recordIds.length,
+			retryCount: 0,
+			batchSize: Math.min(50, Math.max(1, cfg.batchSize ?? 5)),
+			maxConcurrency: Math.min(10, Math.max(1, cfg.maxConcurrency ?? 2)),
+			maxRetries: Math.min(10, Math.max(0, cfg.maxRetries ?? 3)),
+			unitTimeoutMs: Math.max(1e3, cfg.unitTimeoutMs ?? 3e4),
+			backoffBaseMs: Math.max(1, cfg.backoffBaseMs ?? 100),
+			dryRun,
+			paidAuthorized,
+			provider: cfg.provider || DEFAULT_DRY_RUN_PROVIDER,
+			model: cfg.model || DEFAULT_DRY_RUN_MODEL,
+			jobBudgetUsd: dryRun ? 0 : Math.max(0, cfg.jobBudgetUsd ?? 0),
+			monthlyBudgetUsd: dryRun ? 0 : Math.max(0, cfg.monthlyBudgetUsd ?? this.defaultMonthlyBudgetUsd),
+			estimatedCostUsd: 0,
+			actualCostUsd: null,
+			workerLockId: null,
+			lockExpiresAt: null,
+			createdByAdminId: actor.adminId,
+			errorDetails: null,
+			startedAt: null,
+			lastActivityAt: now,
+			completedAt: null,
+			createdAt: now,
+			updatedAt: now
+		};
+		this.jobs.set(job.id, job);
+		this.emitEvent(job.id, "JOB_CREATED", `Created generation job for ${recordIds.length} inventory unit(s) (dryRun=${dryRun}).`, {
+			actorId: actor.adminId,
+			metadata: {
+				totalExpectedUnits: recordIds.length,
+				dryRun,
+				provider: job.provider,
+				model: job.model
+			}
+		});
+		this.persistState();
+		return {
+			ok: true,
+			statusCode: 201,
+			data: deepClone(job)
+		};
+	}
+	listJobs() {
+		return Array.from(this.jobs.values()).sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map(deepClone);
+	}
+	getJobDetail(jobId) {
+		const job = this.jobs.get(jobId);
+		return job ? deepClone(job) : null;
+	}
+	getJobLogs(jobId) {
+		return this.events.filter((e) => e.jobId === jobId).map(deepClone);
+	}
+	getJobCheckpoints(jobId) {
+		return Array.from(this.checkpointsByKey.values()).filter((c) => c.jobId === jobId).map(deepClone);
+	}
+	getCostLedger(jobId) {
+		const entries = (jobId ? this.costLedger.filter((e) => e.jobId === jobId) : this.costLedger).map(deepClone);
+		let totalActual = 0;
+		let totalEst = 0;
+		for (const e of entries) {
+			if (e.actualCostUsd !== null) totalActual += e.actualCostUsd;
+			totalEst += e.estimatedCostUsd;
+		}
+		const month = this.getCurrentMonthSpendUsd();
+		return {
+			entries,
+			summary: {
+				totalActualCostUsd: Number(totalActual.toFixed(6)),
+				totalEstimatedCostUsd: Number(totalEst.toFixed(6)),
+				monthActualCostUsd: month.actualUsd,
+				monthEstimatedCostUsd: month.estimatedUsd
+			}
+		};
+	}
+	pauseJob(jobId, actor, reason) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const job = this.jobs.get(jobId);
+		if (!job) return {
+			ok: false,
+			statusCode: 404,
+			error: "Generation job not found."
+		};
+		if (job.status === "COMPLETED" || job.status === "CANCELLED") return {
+			ok: false,
+			statusCode: 400,
+			error: `Cannot pause a ${job.status} job.`
+		};
+		job.status = "PAUSED";
+		job.workerLockId = null;
+		job.lockExpiresAt = null;
+		job.lastActivityAt = (/* @__PURE__ */ new Date()).toISOString();
+		job.updatedAt = job.lastActivityAt;
+		this.emitEvent(job.id, "JOB_PAUSED", reason || "Job paused by administrator.", { actorId: actor.adminId });
+		this.persistState();
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone(job)
+		};
+	}
+	resumeJob(jobId, actor) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const job = this.jobs.get(jobId);
+		if (!job) return {
+			ok: false,
+			statusCode: 404,
+			error: "Generation job not found."
+		};
+		if (job.status !== "PAUSED" && job.status !== "NEEDS_ADMIN_ATTENTION" && job.status !== "FAILED") return {
+			ok: false,
+			statusCode: 400,
+			error: `Only PAUSED, FAILED, or NEEDS_ADMIN_ATTENTION jobs can be resumed (current: ${job.status}).`
+		};
+		job.status = "QUEUED";
+		job.errorDetails = null;
+		job.lastActivityAt = (/* @__PURE__ */ new Date()).toISOString();
+		job.updatedAt = job.lastActivityAt;
+		this.emitEvent(job.id, "JOB_RESUMED", "Job resumed by administrator.", { actorId: actor.adminId });
+		this.persistState();
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone(job)
+		};
+	}
+	cancelJob(jobId, actor, reason) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const job = this.jobs.get(jobId);
+		if (!job) return {
+			ok: false,
+			statusCode: 404,
+			error: "Generation job not found."
+		};
+		if (job.status === "COMPLETED") return {
+			ok: false,
+			statusCode: 400,
+			error: "Cannot cancel an already COMPLETED job."
+		};
+		job.status = "CANCELLED";
+		job.workerLockId = null;
+		job.lockExpiresAt = null;
+		job.lastActivityAt = (/* @__PURE__ */ new Date()).toISOString();
+		job.updatedAt = job.lastActivityAt;
+		this.emitEvent(job.id, "JOB_CANCELLED", reason || "Job cancelled by administrator.", { actorId: actor.adminId });
+		this.persistState();
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone(job)
+		};
+	}
+	retryFailedUnits(jobId, actor) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const job = this.jobs.get(jobId);
+		if (!job) return {
+			ok: false,
+			statusCode: 404,
+			error: "Generation job not found."
+		};
+		if (job.status === "CANCELLED") return {
+			ok: false,
+			statusCode: 400,
+			error: "Cannot retry units on a CANCELLED job."
+		};
+		let cleared = 0;
+		for (const [key, cp] of this.checkpointsByKey.entries()) if (cp.jobId === jobId && cp.status === "FAILED") {
+			this.checkpointsByKey.delete(key);
+			cleared++;
+		}
+		job.failedUnits = 0;
+		job.pendingUnits = Math.max(0, job.totalExpectedUnits - job.completedUnits);
+		job.status = "QUEUED";
+		job.errorDetails = null;
+		job.lastActivityAt = (/* @__PURE__ */ new Date()).toISOString();
+		job.updatedAt = job.lastActivityAt;
+		this.emitEvent(job.id, "RETRY_SCHEDULED", `Admin cleared ${cleared} failed unit(s) for retry.`, {
+			actorId: actor.adminId,
+			metadata: { clearedFailedUnits: cleared }
+		});
+		this.persistState();
+		return {
+			ok: true,
+			statusCode: 200,
+			data: deepClone(job)
+		};
+	}
+	/**
+	* Simulates / executes crash recovery after an application restart:
+	* reclaims any RUNNING job whose worker lease has expired and removes stale LOCKED checkpoints.
+	*/
+	recoverInterruptedJobs(nowMs = Date.now()) {
+		const recoveredJobIds = [];
+		let clearedStaleLocks = 0;
+		for (const [key, cp] of this.checkpointsByKey.entries()) if (cp.status === "LOCKED" && (!cp.lockExpiresAt || Date.parse(cp.lockExpiresAt) <= nowMs)) {
+			this.checkpointsByKey.delete(key);
+			clearedStaleLocks++;
+		}
+		for (const job of this.jobs.values()) if (job.status === "RUNNING" && (!job.lockExpiresAt || Date.parse(job.lockExpiresAt) <= nowMs)) {
+			job.status = "QUEUED";
+			job.workerLockId = null;
+			job.lockExpiresAt = null;
+			job.updatedAt = new Date(nowMs).toISOString();
+			recoveredJobIds.push(job.id);
+			this.emitEvent(job.id, "JOB_RESUMED", "Recovered interrupted job after expired worker lock.", { metadata: { recoveredAfterCrash: true } });
+		}
+		if (recoveredJobIds.length > 0 || clearedStaleLocks > 0) this.persistState();
+		return {
+			recoveredJobIds,
+			clearedStaleLocks
+		};
+	}
+	/**
+	* Executes one controlled batch for a job with atomic concurrency locking,
+	* idempotency checks, budget enforcement, bounded retries, and QA gating.
+	*/
+	async runNextBatch(jobId, actor, options) {
+		const perm = canPerformContentReviewAction(actor, "REVIEW");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		const job = this.jobs.get(jobId);
+		if (!job) return {
+			ok: false,
+			statusCode: 404,
+			error: "Generation job not found."
+		};
+		if (job.status === "PAUSED" || job.status === "CANCELLED" || job.status === "COMPLETED") return {
+			ok: false,
+			statusCode: 409,
+			error: `Job ${jobId} is ${job.status} and cannot execute.`
+		};
+		const workerId = options?.workerId || `worker-${crypto.randomUUID().slice(0, 8)}`;
+		const nowMs = Date.now();
+		if (this.activeInProcessLocks.has(jobId) || job.workerLockId && job.lockExpiresAt && Date.parse(job.lockExpiresAt) > nowMs) return {
+			ok: false,
+			statusCode: 409,
+			error: `Concurrency lock active: job ${jobId} is already being processed by another worker (${job.workerLockId}).`
+		};
+		const leaseMs = options?.leaseMs ?? 6e4;
+		this.activeInProcessLocks.add(jobId);
+		job.workerLockId = workerId;
+		job.lockExpiresAt = new Date(nowMs + leaseMs).toISOString();
+		job.status = "RUNNING";
+		if (!job.startedAt) job.startedAt = new Date(nowMs).toISOString();
+		job.lastActivityAt = new Date(nowMs).toISOString();
+		this.persistState();
+		let simulatedCrash = false;
+		try {
+			const invRecords = this.inventoryService.getInventory().records;
+			const byId = new Map(invRecords.map((r) => [r.id, r]));
+			const batchUnits = [];
+			for (const recId of job.inventoryRecordIds) {
+				if (batchUnits.length >= job.batchSize) break;
+				const rec = byId.get(recId);
+				if (!rec) continue;
+				const idemKey = computeUnitIdempotencyKey(rec);
+				const existingCp = this.checkpointsByKey.get(idemKey);
+				if (existingCp && existingCp.status === "COMPLETED") continue;
+				if (existingCp && existingCp.status === "FAILED") continue;
+				batchUnits.push({
+					record: rec,
+					idempotencyKey: idemKey
+				});
+			}
+			let processedInBatch = 0;
+			for (let i = 0; i < batchUnits.length; i += job.maxConcurrency) {
+				if (job.status !== "RUNNING") break;
+				if (!job.dryRun) {
+					const jobSpend = job.actualCostUsd !== null ? job.actualCostUsd : job.estimatedCostUsd;
+					const monthSpend = this.getCurrentMonthSpendUsd().effectiveCommittedUsd;
+					if (job.jobBudgetUsd > 0 && jobSpend >= job.jobBudgetUsd) {
+						job.status = "NEEDS_ADMIN_ATTENTION";
+						job.errorDetails = `Job budget exhausted ($${jobSpend.toFixed(4)} >= $${job.jobBudgetUsd.toFixed(4)}).`;
+						this.emitEvent(job.id, "JOB_PAUSED", job.errorDetails, { actorId: actor.adminId });
+						break;
+					}
+					if (job.monthlyBudgetUsd > 0 && monthSpend >= job.monthlyBudgetUsd) {
+						job.status = "NEEDS_ADMIN_ATTENTION";
+						job.errorDetails = `Monthly budget exhausted ($${monthSpend.toFixed(4)} >= $${job.monthlyBudgetUsd.toFixed(4)}).`;
+						this.emitEvent(job.id, "JOB_PAUSED", job.errorDetails, { actorId: actor.adminId });
+						break;
+					}
+				}
+				const wave = batchUnits.slice(i, i + job.maxConcurrency);
+				await Promise.all(wave.map(async ({ record, idempotencyKey }) => {
+					if (options?.simulateCrashAfterUnits !== void 0 && processedInBatch >= options.simulateCrashAfterUnits) {
+						simulatedCrash = true;
+						return;
+					}
+					await this.processSingleUnit(job, record, idempotencyKey, workerId, actor);
+					processedInBatch++;
+				}));
+				if (simulatedCrash) {
+					job.lockExpiresAt = (/* @__PURE__ */ new Date(Date.now() - 1e3)).toISOString();
+					this.persistState();
+					return {
+						ok: true,
+						statusCode: 200,
+						data: deepClone(job)
+					};
+				}
+			}
+			this.recomputeJobCounters(job);
+			if (job.status === "RUNNING") {
+				if (job.pendingUnits === 0) {
+					if (job.failedUnits > 0) {
+						job.status = "NEEDS_ADMIN_ATTENTION";
+						job.errorDetails = `${job.failedUnits} unit(s) failed QA or execution and require admin attention.`;
+					} else {
+						job.status = "COMPLETED";
+						job.completedAt = (/* @__PURE__ */ new Date()).toISOString();
+						this.emitEvent(job.id, "JOB_COMPLETED", `Completed all ${job.completedUnits} unit(s).`, { actorId: actor.adminId });
+					}
+				} else job.status = "QUEUED";
+			}
+			return {
+				ok: true,
+				statusCode: 200,
+				data: deepClone(job)
+			};
+		} finally {
+			this.activeInProcessLocks.delete(jobId);
+			if (!simulatedCrash) {
+				job.workerLockId = null;
+				job.lockExpiresAt = null;
+				job.lastActivityAt = (/* @__PURE__ */ new Date()).toISOString();
+				job.updatedAt = job.lastActivityAt;
+				this.persistState();
+			}
+		}
+	}
+	async processSingleUnit(job, record, idempotencyKey, workerId, actor) {
+		const now = (/* @__PURE__ */ new Date()).toISOString();
+		const existing = this.checkpointsByKey.get(idempotencyKey);
+		if (existing && (existing.status === "COMPLETED" || existing.status === "LOCKED")) return;
+		const cp = {
+			id: `cp-${crypto.randomUUID()}`,
+			jobId: job.id,
+			inventoryRecordId: record.id,
+			idempotencyKey,
+			status: "LOCKED",
+			workerLockId: workerId,
+			lockExpiresAt: new Date(Date.now() + job.unitTimeoutMs).toISOString(),
+			retryCount: 0,
+			qaPassed: null,
+			qaReport: {},
+			provenance: {},
+			curriculumVerificationStatus: record.verification_status,
+			contentVersion: 1,
+			generatedItemIds: [],
+			errorMessage: null,
+			createdAt: now,
+			updatedAt: now
+		};
+		this.checkpointsByKey.set(idempotencyKey, cp);
+		this.emitEvent(job.id, "UNIT_STARTED", `Started unit ${record.id} (${record.grade_id}/${record.learning_area_code}).`, {
+			unitKey: idempotencyKey,
+			actorId: actor.adminId
+		});
+		let lastErr = null;
+		for (let attempt = 0; attempt <= job.maxRetries; attempt++) try {
+			const res = await this.unitExecutor({
+				job,
+				record,
+				idempotencyKey,
+				attempt
+			});
+			if (res.provider !== job.provider || res.model !== job.model) throw new Error(`Silent model/provider switch blocked: expected ${job.provider}/${job.model}, got ${res.provider}/${res.model}.`);
+			this.recordCostEntry({
+				jobId: job.id,
+				generationUnitKey: idempotencyKey,
+				provider: res.provider,
+				model: res.model,
+				inputTokens: res.inputTokens,
+				outputTokens: res.outputTokens,
+				actualCostUsd: job.dryRun ? 0 : res.actualCostUsd,
+				estimatedCostUsd: job.dryRun ? 0 : res.estimatedCostUsd,
+				costBasis: job.dryRun ? "DRY_RUN" : res.actualCostUsd !== null ? "ACTUAL" : "ESTIMATED"
+			});
+			job.estimatedCostUsd = Number((job.estimatedCostUsd + (job.dryRun ? 0 : res.estimatedCostUsd)).toFixed(6));
+			if (!job.dryRun && res.actualCostUsd !== null) job.actualCostUsd = Number(((job.actualCostUsd ?? 0) + res.actualCostUsd).toFixed(6));
+			cp.qaPassed = res.qaPassed;
+			cp.qaReport = res.qaReport;
+			cp.provenance = res.generatedItems[0]?.provenance ? { ...res.generatedItems[0].provenance } : {};
+			if (!res.qaPassed) {
+				cp.status = "FAILED";
+				cp.errorMessage = "QA_GATE_FAILED: item blocked from admin approval queue.";
+				cp.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+				this.emitEvent(job.id, "QA_FAILED", `QA failed for unit ${record.id}; blocked from approval.`, {
+					unitKey: idempotencyKey,
+					metadata: { qaReport: res.qaReport }
+				});
+				this.persistState();
+				return;
+			}
+			const registeredIds = [];
+			for (const item of res.generatedItems) {
+				const registered = this.reviewService.registerIngestedItem(item, actor, true);
+				registeredIds.push(registered.id);
+			}
+			cp.generatedItemIds = registeredIds;
+			cp.status = "COMPLETED";
+			cp.workerLockId = null;
+			cp.lockExpiresAt = null;
+			cp.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+			this.emitEvent(job.id, "QA_PASSED", `QA passed for unit ${record.id}; ${registeredIds.length} item(s) queued for Admin Review.`, {
+				unitKey: idempotencyKey,
+				metadata: { generatedItemIds: registeredIds }
+			});
+			this.emitEvent(job.id, "UNIT_COMPLETED", `Completed unit ${record.id}.`, { unitKey: idempotencyKey });
+			this.persistState();
+			return;
+		} catch (err) {
+			lastErr = scrubSecrets(err?.message || String(err));
+			const isSilentSwitch = lastErr.includes("Silent model/provider switch blocked");
+			if (attempt < job.maxRetries && !isSilentSwitch) {
+				cp.retryCount++;
+				job.retryCount++;
+				const delayMs = Math.min(200, job.backoffBaseMs * Math.pow(2, attempt));
+				this.emitEvent(job.id, "RETRY_SCHEDULED", `Retry #${cp.retryCount} scheduled for unit ${record.id}: ${lastErr}`, {
+					unitKey: idempotencyKey,
+					metadata: {
+						attempt: cp.retryCount,
+						delayMs
+					}
+				});
+				await new Promise((r) => setTimeout(r, delayMs));
+			} else {
+				cp.status = "FAILED";
+				cp.errorMessage = lastErr;
+				cp.workerLockId = null;
+				cp.lockExpiresAt = null;
+				cp.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+				this.persistState();
+				return;
+			}
+		}
+	}
+	recomputeJobCounters(job) {
+		let completed = 0;
+		let failed = 0;
+		for (const cp of this.checkpointsByKey.values()) {
+			if (cp.jobId !== job.id) continue;
+			if (cp.status === "COMPLETED") completed++;
+			else if (cp.status === "FAILED") failed++;
+		}
+		job.completedUnits = completed;
+		job.failedUnits = failed;
+		job.pendingUnits = Math.max(0, job.totalExpectedUnits - completed - failed);
+	}
+};
+var generationOrchestratorService = new GenerationOrchestratorService();
+// server/curriculumFactoryDashboardService.ts
+function pct(num, denom) {
+	if (denom <= 0) return 0;
+	return Math.min(100, Math.round(num / denom * 1e3) / 10);
+}
+var CurriculumFactoryDashboardService = class {
+	constructor(inventoryService = curriculumInventoryService, reviewService = contentReviewService, orchestratorService = generationOrchestratorService) {
+		this.inventoryService = inventoryService;
+		this.reviewService = reviewService;
+		this.orchestratorService = orchestratorService;
+	}
+	getDashboard(filters) {
+		const inv = this.inventoryService.getInventory({
+			gradeId: filters?.gradeId,
+			learningAreaCode: filters?.learningAreaCode,
+			track: "REGULAR"
+		});
+		const queue = this.inventoryService.getAcquisitionQueue({ gradeId: filters?.gradeId });
+		const items = this.reviewService.listItems({ gradeId: filters?.gradeId });
+		const jobs = this.orchestratorService.listJobs();
+		const groupMap = /* @__PURE__ */ new Map();
+		const uniqueLAs = /* @__PURE__ */ new Set();
+		let verifiedOutcomes = 0;
+		let unverifiedOutcomes = 0;
+		for (const r of inv.records) {
+			const key = `${r.grade_id}::${r.learning_area_code}`;
+			uniqueLAs.add(key);
+			const list = groupMap.get(key) || [];
+			list.push(r);
+			groupMap.set(key, list);
+			if (r.verification_status === "KICD_VERIFIED" && r.specific_learning_outcome) verifiedOutcomes++;
+			else if (r.specific_learning_outcome || r.verification_status !== "KICD_VERIFIED") unverifiedOutcomes++;
+		}
+		const itemsByGradeArea = /* @__PURE__ */ new Map();
+		let totalLessons = 0;
+		let totalQuestions = 0;
+		let passingQa = 0;
+		let failingQa = 0;
+		let pendingReviews = 0;
+		let approvedContent = 0;
+		let publishedContent = 0;
+		for (const item of items) {
+			if (item.itemType === "LESSON") totalLessons++;
+			else totalQuestions++;
+			if (item.qualityChecks.checks_passed) passingQa++;
+			else failingQa++;
+			if (item.status === "PENDING_ADMIN_REVIEW") pendingReviews++;
+			if (item.status === "APPROVED") approvedContent++;
+			if (item.status === "PUBLISHED") publishedContent++;
+			const areaKey = `${item.gradeId}::${item.learningArea.toLowerCase()}`;
+			const list = itemsByGradeArea.get(areaKey) || [];
+			list.push(item);
+			itemsByGradeArea.set(areaKey, list);
+		}
+		const failedJobsCount = jobs.filter((j) => j.status === "FAILED" || j.status === "NEEDS_ADMIN_ATTENTION").length;
+		const completenessRows = [];
+		let unverifiedAreasCount = 0;
+		for (const [, recs] of Array.from(groupMap.entries()).sort(([a], [b]) => a.localeCompare(b))) {
+			const first = recs[0];
+			const strands = new Set(recs.map((r) => r.strand_code || r.strand_title).filter(Boolean));
+			const verifiedSubStrands = new Set(recs.filter((r) => r.verification_status === "KICD_VERIFIED" && (r.sub_strand_code || r.sub_strand_title)).map((r) => r.sub_strand_code || r.sub_strand_title));
+			const areaVerifiedOutcomes = recs.filter((r) => r.verification_status === "KICD_VERIFIED" && Boolean(r.specific_learning_outcome)).length;
+			const hasVerified = areaVerifiedOutcomes > 0;
+			const hasOer = recs.some((r) => r.verification_status === "OER_SCOPE_ONLY");
+			const hasBackfill = recs.some((r) => r.verification_status === "BACKFILLED_UNVERIFIED_CITATION");
+			const areaVerStatus = hasVerified ? "KICD_VERIFIED" : hasBackfill ? "BACKFILLED_UNVERIFIED_CITATION" : hasOer ? "OER_SCOPE_ONLY" : "UNVERIFIED";
+			if (areaVerStatus !== "KICD_VERIFIED") unverifiedAreasCount++;
+			const matchingItems = itemsByGradeArea.get(`${first.grade_id}::${first.learning_area_name.toLowerCase()}`) || [];
+			const areaLessons = matchingItems.filter((i) => i.itemType === "LESSON");
+			const areaQuestions = matchingItems.filter((i) => i.itemType === "QUESTION");
+			const areaPassing = matchingItems.filter((i) => i.qualityChecks.checks_passed).length;
+			const areaPending = matchingItems.filter((i) => i.status === "PENDING_ADMIN_REVIEW").length;
+			const areaApproved = matchingItems.filter((i) => i.status === "APPROVED").length;
+			const areaPublished = matchingItems.filter((i) => i.status === "PUBLISHED").length;
+			const areaFailedJobs = jobs.filter((j) => j.gradeId === first.grade_id && j.learningAreaCode === first.learning_area_code && (j.status === "FAILED" || j.status === "NEEDS_ADMIN_ATTENTION")).length;
+			const curriculumCoveragePct = pct(areaVerifiedOutcomes, recs.length);
+			const lessonGenerationCoveragePct = areaVerifiedOutcomes > 0 ? pct(areaLessons.length, areaVerifiedOutcomes) : 0;
+			const questionGenerationCoveragePct = areaVerifiedOutcomes > 0 ? pct(areaQuestions.length, areaVerifiedOutcomes * 7) : 0;
+			const qaCompletionPct = pct(areaPassing, matchingItems.length);
+			const adminApprovalPct = pct(areaApproved + areaPublished, matchingItems.length);
+			const publicationPct = pct(areaPublished, matchingItems.length);
+			completenessRows.push({
+				gradeId: first.grade_id,
+				stage: first.stage,
+				learningAreaCode: first.learning_area_code,
+				learningAreaName: first.learning_area_name,
+				verificationStatus: areaVerStatus,
+				expectedStrands: strands.size,
+				verifiedSubStrands: verifiedSubStrands.size,
+				verifiedOutcomes: areaVerifiedOutcomes,
+				totalInventoryRecords: recs.length,
+				lessonsGenerated: areaLessons.length,
+				questionsGenerated: areaQuestions.length,
+				passingQaCount: areaPassing,
+				pendingAdminReviewCount: areaPending,
+				approvedCount: areaApproved,
+				publishedCount: areaPublished,
+				failedJobsCount: areaFailedJobs,
+				indicators: {
+					curriculumCoveragePct,
+					lessonGenerationCoveragePct,
+					questionGenerationCoveragePct,
+					qaCompletionPct,
+					adminApprovalPct,
+					publicationPct
+				}
+			});
+		}
+		const explorer = this.buildExplorerTree(inv.records, items);
+		const overallVerifiedCompletionPct = pct(verifiedOutcomes, inv.records.length);
+		return {
+			generatedAt: (/* @__PURE__ */ new Date()).toISOString(),
+			overview: {
+				totalLearningAreas: uniqueLAs.size,
+				totalInventoryRecords: inv.records.length,
+				verifiedCurriculumOutcomes: verifiedOutcomes,
+				unverifiedCurriculumOutcomes: unverifiedOutcomes,
+				missingCurriculumDocuments: queue.total_items,
+				totalLessonsGenerated: totalLessons,
+				totalQuestionsGenerated: totalQuestions,
+				contentPassingQa: passingQa,
+				contentFailingQa: failingQa,
+				pendingAdminReviews: pendingReviews,
+				approvedContent,
+				publishedContent,
+				failedGenerationJobs: failedJobsCount,
+				overallVerifiedCompletionPct
+			},
+			completenessByGradeArea: completenessRows,
+			unverifiedAreasCount,
+			explorer
+		};
+	}
+	buildExplorerTree(records, items) {
+		const gradeMap = /* @__PURE__ */ new Map();
+		for (const r of records) {
+			let gNode = gradeMap.get(r.grade_id);
+			if (!gNode) {
+				gNode = {
+					gradeId: r.grade_id,
+					stage: r.stage,
+					learningAreas: []
+				};
+				gradeMap.set(r.grade_id, gNode);
+			}
+			let laNode = gNode.learningAreas.find((la) => la.code === r.learning_area_code);
+			if (!laNode) {
+				laNode = {
+					code: r.learning_area_code,
+					name: r.learning_area_name,
+					verificationStatus: r.verification_status,
+					strands: []
+				};
+				gNode.learningAreas.push(laNode);
+			}
+			const strandCode = r.strand_code || "UNEXTRACTED_STRAND";
+			const strandTitle = r.strand_title || "Awaiting KICD PDF Extraction";
+			let stNode = laNode.strands.find((s) => s.code === strandCode);
+			if (!stNode) {
+				stNode = {
+					code: strandCode,
+					title: strandTitle,
+					subStrands: []
+				};
+				laNode.strands.push(stNode);
+			}
+			const ssCode = r.sub_strand_code || r.id;
+			const ssTitle = r.sub_strand_title || `${r.learning_area_name} (Unverified Scope)`;
+			let ssNode = stNode.subStrands.find((ss) => ss.code === ssCode);
+			if (!ssNode) {
+				const matchingItems = items.filter((i) => i.gradeId === r.grade_id && (i.topicId === ssCode || i.subStrand.toLowerCase() === ssTitle.toLowerCase()));
+				ssNode = {
+					code: ssCode,
+					title: ssTitle,
+					verificationStatus: r.verification_status,
+					isSupplementary: r.verification_status === "OER_SCOPE_ONLY",
+					sourceTitle: r.source_title,
+					sourceUrlOrDocId: r.source_url_or_doc_id,
+					outcomes: [],
+					lessons: matchingItems.filter((i) => i.itemType === "LESSON").map((l) => ({
+						id: l.id,
+						title: l.content.title || l.id,
+						status: l.status,
+						checksPassed: l.qualityChecks.checks_passed
+					})),
+					questions: matchingItems.filter((i) => i.itemType === "QUESTION").map((q) => ({
+						id: q.id,
+						prompt: q.content.prompt || q.id,
+						difficulty: q.difficulty,
+						status: q.status,
+						checksPassed: q.qualityChecks.checks_passed
+					}))
+				};
+				stNode.subStrands.push(ssNode);
+			}
+			ssNode.outcomes.push({
+				id: r.id,
+				text: r.specific_learning_outcome,
+				verificationStatus: r.verification_status
+			});
+		}
+		return Array.from(gradeMap.values()).sort((a, b) => a.gradeId.localeCompare(b.gradeId));
+	}
+};
+var curriculumFactoryDashboardService = new CurriculumFactoryDashboardService();
+// server/contentReviewRouter.ts
+function strParam$1(v) {
+	if (Array.isArray(v)) return String(v[0] ?? "");
+	return typeof v === "string" ? v : "";
+}
+function createContentReviewRouter(service = contentReviewService) {
+	const router = express.Router();
+	router.get("/overview", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "VIEW");
+		if (!actor) return;
+		return res.json({
+			actor,
+			overview: service.getOverview()
+		});
+	});
+	router.get("/items", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		const items = service.listItems({
+			gradeId: strParam$1(req.query.gradeId) || void 0,
+			learningArea: strParam$1(req.query.learningArea) || void 0,
+			strand: strParam$1(req.query.strand) || void 0,
+			subStrand: strParam$1(req.query.subStrand) || void 0,
+			status: strParam$1(req.query.status) || void 0,
+			itemType: strParam$1(req.query.itemType) || void 0,
+			scopeStatus: strParam$1(req.query.scopeStatus) || void 0,
+			search: strParam$1(req.query.search) || void 0
+		});
+		return res.json({
+			items,
+			total: items.length
+		});
+	});
+	router.get("/items/:id", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		const id = strParam$1(req.params.id);
+		const detail = service.getItemDetail(id);
+		if (!detail) return res.status(404).json({ error: "Content item not found." });
+		return res.json(detail);
+	});
+	router.get("/audit-logs", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		const limit = Math.min(500, Math.max(1, Number(req.query.limit) || 100));
+		return res.json({ logs: service.getAllAuditLogs(limit) });
+	});
+	router.get("/inventory", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		return res.json(curriculumInventoryService.getInventory({
+			gradeId: strParam$1(req.query.gradeId) || void 0,
+			learningAreaCode: strParam$1(req.query.learningAreaCode) || void 0,
+			verificationStatus: strParam$1(req.query.verificationStatus) || void 0,
+			track: strParam$1(req.query.track) || void 0
+		}));
+	});
+	router.get("/acquisition-queue", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		return res.json(curriculumInventoryService.getAcquisitionQueue({
+			gradeId: strParam$1(req.query.gradeId) || void 0,
+			priority: strParam$1(req.query.priority) || void 0,
+			blockerStatus: strParam$1(req.query.blockerStatus) || void 0
+		}));
+	});
+	router.get("/factory-dashboard", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		return res.json(curriculumFactoryDashboardService.getDashboard({
+			gradeId: strParam$1(req.query.gradeId) || void 0,
+			learningAreaCode: strParam$1(req.query.learningAreaCode) || void 0
+		}));
+	});
+	router.post("/ingest", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "INGEST");
+		if (!actor) return;
+		const summary = service.seedFromGeneratedPipelineFiles(actor);
+		return res.json({
+			success: true,
+			...summary
+		});
+	});
+	router.put("/items/:id", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "EDIT");
+		if (!actor) return;
+		const id = strParam$1(req.params.id);
+		const { content, reason } = req.body || {};
+		if (!content || typeof content !== "object") return res.status(400).json({ error: "Content payload object is required." });
+		const result = service.editItem(id, content, actor, reason);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			item: result.data
+		});
+	});
+	router.post("/items/:id/approve", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const id = strParam$1(req.params.id);
+		const { note } = req.body || {};
+		const result = service.approveItem(id, actor, note);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			item: result.data
+		});
+	});
+	router.post("/bulk-approve", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const { itemIds, confirmBulkApproval, note } = req.body || {};
+		const result = service.bulkApproveItems(itemIds, actor, confirmBulkApproval === true, note);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			...result.data
+		});
+	});
+	router.post("/items/:id/reject", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const id = strParam$1(req.params.id);
+		const { reason } = req.body || {};
+		const result = service.rejectItem(id, actor, reason);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			item: result.data
+		});
+	});
+	router.post("/items/:id/request-revision", async (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const id = strParam$1(req.params.id);
+		const { feedback } = req.body || {};
+		try {
+			const result = await service.requestRevision(id, actor, feedback);
+			if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+			return res.json({
+				success: true,
+				item: result.data
+			});
+		} catch (err) {
+			console.error("[content-review] request-revision failed:", err);
+			return res.status(500).json({ error: "Revision generation failed. Please try again." });
+		}
+	});
+	router.post("/items/:id/publish", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "PUBLISH");
+		if (!actor) return;
+		const id = strParam$1(req.params.id);
+		const result = service.publishItem(id, actor);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			item: result.data
+		});
+	});
+	router.post("/items/:id/unpublish", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "UNPUBLISH");
+		if (!actor) return;
+		const id = strParam$1(req.params.id);
+		const { reason } = req.body || {};
+		const result = service.unpublishItem(id, actor, reason);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			item: result.data
+		});
+	});
+	router.post("/items/:id/rollback", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "ROLLBACK");
+		if (!actor) return;
+		const id = strParam$1(req.params.id);
+		const { targetVersion, reason } = req.body || {};
+		const parsedVersion = Number(targetVersion);
+		if (!Number.isInteger(parsedVersion) || parsedVersion < 1) return res.status(400).json({ error: "A valid targetVersion integer >= 1 is required." });
+		const result = service.rollbackItem(id, parsedVersion, actor, reason);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			item: result.data
+		});
+	});
+	router.post("/items/:id/archive", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const id = strParam$1(req.params.id);
+		const { reason } = req.body || {};
+		const result = service.archiveItem(id, actor, reason);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			item: result.data
+		});
+	});
+	return router;
+}
+// server/generationOrchestratorRouter.ts
+function strParam(v) {
+	if (Array.isArray(v)) return String(v[0] ?? "");
+	return typeof v === "string" ? v : "";
+}
+function createGenerationOrchestratorRouter(service = generationOrchestratorService) {
+	const router = express.Router();
+	router.post("/", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const result = service.createJob(req.body || {}, actor);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.status(201).json({
+			success: true,
+			job: result.data
+		});
+	});
+	router.get("/", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		return res.json({ jobs: service.listJobs() });
+	});
+	router.get("/cost-ledger", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		const jobId = strParam(req.query.jobId) || void 0;
+		return res.json(service.getCostLedger(jobId));
+	});
+	router.get("/:id", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		const job = service.getJobDetail(strParam(req.params.id));
+		if (!job) return res.status(404).json({ error: "Generation job not found." });
+		return res.json({ job });
+	});
+	router.post("/:id/run-batch", async (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const result = await service.runNextBatch(strParam(req.params.id), actor);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			job: result.data
+		});
+	});
+	router.post("/:id/pause", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const result = service.pauseJob(strParam(req.params.id), actor, req.body?.reason);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			job: result.data
+		});
+	});
+	router.post("/:id/resume", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const result = service.resumeJob(strParam(req.params.id), actor);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			job: result.data
+		});
+	});
+	router.post("/:id/retry-failed", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const result = service.retryFailedUnits(strParam(req.params.id), actor);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			job: result.data
+		});
+	});
+	router.post("/:id/cancel", (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "REVIEW");
+		if (!actor) return;
+		const result = service.cancelJob(strParam(req.params.id), actor, req.body?.reason);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		return res.json({
+			success: true,
+			job: result.data
+		});
+	});
+	router.get("/:id/logs", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		const id = strParam(req.params.id);
+		if (!service.getJobDetail(id)) return res.status(404).json({ error: "Generation job not found." });
+		return res.json({ logs: service.getJobLogs(id) });
+	});
+	router.get("/:id/checkpoints", (req, res) => {
+		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		const id = strParam(req.params.id);
+		if (!service.getJobDetail(id)) return res.status(404).json({ error: "Generation job not found." });
+		return res.json({ checkpoints: service.getJobCheckpoints(id) });
+	});
+	return router;
+}
+// server/learnerPublishedContentService.ts
+/**
+* Strict Published-Only Gate:
+* Returns true ONLY if the item is explicitly PUBLISHED with a valid version ID,
+* passing automated checks, and a recorded human admin reviewer.
+* DRAFT, PENDING_ADMIN_REVIEW, REVISION_REQUIRED, REJECTED, APPROVED (unpublished),
+* and ARCHIVED items ALWAYS return false.
+*/
+function isStrictlyLearnerPublishable(item) {
+	return item.status === "PUBLISHED" && Boolean(item.publishedVersionId) && item.publishedVersion !== null && item.qualityChecks.checks_passed === true && Boolean(item.provenance.reviewer);
+}
+function toLearnerLesson(item) {
+	return {
+		id: item.id,
+		gradeId: item.gradeId,
+		learningArea: item.learningArea,
+		strand: item.strand,
+		subStrandId: item.topicId,
+		subStrand: item.subStrand,
+		title: item.content.title || item.topicTitle,
+		learningObjectives: item.content.learning_objectives || [],
+		explanation: item.content.explanation || "",
+		workedExample: item.content.worked_example,
+		publishedVersionId: item.publishedVersionId,
+		publishedVersion: item.publishedVersion,
+		publishedAt: item.publishedAt || item.updatedAt,
+		isSupplementary: item.scopeStatus === "UNVERIFIED",
+		governanceOrigin: "ADMIN_PUBLISHED_GOVERNED"
+	};
+}
+function toLearnerQuestion(item) {
+	const opts = item.content.options || {};
+	const mappedOptions = Object.entries(opts).map(([key, text]) => ({
+		id: `opt-${key.toLowerCase()}`,
+		text
+	}));
+	return {
+		id: item.id,
+		gradeId: item.gradeId,
+		learningArea: item.learningArea,
+		strand: item.strand,
+		subStrandId: item.topicId,
+		subStrand: item.subStrand,
+		topicId: item.topicId,
+		difficulty: item.difficulty,
+		type: "MULTIPLE_CHOICE",
+		prompt: item.content.prompt || "",
+		options: mappedOptions,
+		publishedVersionId: item.publishedVersionId,
+		publishedVersion: item.publishedVersion,
+		publishedAt: item.publishedAt || item.updatedAt,
+		governanceOrigin: "ADMIN_PUBLISHED_GOVERNED"
+	};
+}
+var LearnerPublishedContentService = class {
+	constructor(reviewService = contentReviewService) {
+		this.reviewService = reviewService;
+	}
+	getPublicationEpoch() {
+		return this.reviewService.getPublicationEpoch();
+	}
+	isGovernanceManagedId(id) {
+		return this.reviewService.getItemDetail(id) !== null;
+	}
+	listPublishedLessons(filters) {
+		return this.reviewService.listItems({
+			status: "PUBLISHED",
+			itemType: "LESSON",
+			gradeId: filters?.gradeId,
+			learningArea: filters?.learningArea
+		}).filter(isStrictlyLearnerPublishable).filter((item) => !filters?.subStrandId ? true : item.topicId === filters.subStrandId || item.subStrand === filters.subStrandId).map(toLearnerLesson);
+	}
+	getPublishedLessonById(id) {
+		const detail = this.reviewService.getItemDetail(id);
+		if (!detail || detail.item.itemType !== "LESSON") return null;
+		if (!isStrictlyLearnerPublishable(detail.item)) return null;
+		return toLearnerLesson(detail.item);
+	}
+	listPublishedQuestions(filters) {
+		return this.reviewService.listItems({
+			status: "PUBLISHED",
+			itemType: "QUESTION",
+			gradeId: filters?.gradeId,
+			learningArea: filters?.learningArea
+		}).filter(isStrictlyLearnerPublishable).filter((item) => !filters?.subStrandId ? true : item.topicId === filters.subStrandId || item.subStrand === filters.subStrandId).map(toLearnerQuestion);
+	}
+	getPublishedQuestionById(id) {
+		const detail = this.reviewService.getItemDetail(id);
+		if (!detail || detail.item.itemType !== "QUESTION") return null;
+		if (!isStrictlyLearnerPublishable(detail.item)) return null;
+		return toLearnerQuestion(detail.item);
+	}
+};
+var learnerPublishedContentService = new LearnerPublishedContentService();
 // server/apiRouter.ts
 function sendServerError(res, err, fallback = "Something went wrong. Please try again.") {
 	console.error("[api] request failed:", err);
@@ -49683,6 +53451,8 @@ var paramStr = (v) => Array.isArray(v) ? v[0] ?? "" : v ?? "";
 var apiRouter = express.Router();
 apiRouter.use(generalApiLimiter);
 apiRouter.use(authMiddleware);
+apiRouter.use("/admin/content-review", createContentReviewRouter());
+apiRouter.use("/admin/generation-jobs", createGenerationOrchestratorRouter());
 function resolveRequestUser(req) {
 	if (req.user) return req.user;
 	if (isDemoAuthEnabled()) {
@@ -49784,7 +53554,7 @@ apiRouter.post("/auth/register", authRateLimiter, async (req, res) => {
 		parentPinHash = hashPin(parentPin);
 	}
 	if (!consentAgreedAt) return res.status(400).json({ error: "Parent or guardian consent (consentAgreedAt) is strictly required before an account can be created." });
-	const resolvedConsentVersion = consentVersion || "2026-10-22";
+	const resolvedConsentVersion = consentVersion || "2026-12-20";
 	if (req.user) {
 		req.user.name = name;
 		if (req.user.role !== "ADMIN" && req.user.role !== "TEACHER") req.user.role = role;
@@ -49914,14 +53684,57 @@ apiRouter.get("/curriculum/sub-strands", (req, res) => {
 	const strandId = req.query.strandId;
 	res.json({ subStrands: cbeDb.getSubStrands(strandId) });
 });
+function setNoStoreGovernanceHeaders(res) {
+	res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, private");
+	res.setHeader("Pragma", "no-cache");
+	res.setHeader("X-Jifuno-Content-Epoch", String(learnerPublishedContentService.getPublicationEpoch()));
+}
 apiRouter.get("/curriculum/lessons", (req, res) => {
+	setNoStoreGovernanceHeaders(res);
 	const subStrandId = req.query.subStrandId;
-	res.json({ lessons: cbeDb.getLessons(subStrandId) });
+	const gradeId = req.query.gradeId;
+	const legacyLessons = cbeDb.getLessons(subStrandId).filter((l) => !learnerPublishedContentService.isGovernanceManagedId(l.id)).map((l) => ({
+		...l,
+		governanceOrigin: "LEGACY_GRADES_3_6_GRANDFATHERED"
+	}));
+	const publishedGovLessons = learnerPublishedContentService.listPublishedLessons({
+		gradeId,
+		subStrandId
+	});
+	res.json({ lessons: [...legacyLessons, ...publishedGovLessons] });
 });
 apiRouter.get("/curriculum/lesson/:id", (req, res) => {
-	const lesson = cbeDb.getLessonById(paramStr(req.params.id));
-	if (!lesson) return res.status(404).json({ error: "Lesson not found" });
-	res.json({ lesson });
+	setNoStoreGovernanceHeaders(res);
+	const id = paramStr(req.params.id);
+	if (learnerPublishedContentService.isGovernanceManagedId(id)) {
+		const publishedLesson = learnerPublishedContentService.getPublishedLessonById(id);
+		if (publishedLesson) return res.json({ lesson: publishedLesson });
+		return res.status(404).json({ error: "Lesson not found" });
+	}
+	const legacyLesson = cbeDb.getLessonById(id);
+	if (legacyLesson) return res.json({ lesson: {
+		...legacyLesson,
+		governanceOrigin: "LEGACY_GRADES_3_6_GRANDFATHERED"
+	} });
+	return res.status(404).json({ error: "Lesson not found" });
+});
+apiRouter.get("/curriculum/published-questions", (req, res) => {
+	setNoStoreGovernanceHeaders(res);
+	const gradeId = req.query.gradeId;
+	const learningArea = req.query.learningArea;
+	const subStrandId = req.query.subStrandId;
+	const questions = learnerPublishedContentService.listPublishedQuestions({
+		gradeId,
+		learningArea,
+		subStrandId
+	});
+	res.json({ questions });
+});
+apiRouter.get("/curriculum/published-question/:id", (req, res) => {
+	setNoStoreGovernanceHeaders(res);
+	const q = learnerPublishedContentService.getPublishedQuestionById(paramStr(req.params.id));
+	if (!q) return res.status(404).json({ error: "Published question not found" });
+	return res.json({ question: q });
 });
 apiRouter.get("/game/worlds", (_req, res) => {
 	res.json({ worlds: cbeDb.getGameWorlds() });
@@ -50447,12 +54260,7 @@ apiRouter.put("/parent/child/:studentId/grade", async (req, res) => {
 	try {
 		const studentId = paramStr(req.params.studentId);
 		const { gradeId } = req.body;
-		if (!gradeId || ![
-			"grade-3",
-			"grade-4",
-			"grade-5",
-			"grade-6"
-		].includes(gradeId)) return res.status(400).json({ error: "Valid gradeId is required (grade-3, grade-4, grade-5, or grade-6)" });
+		if (!gradeId || !/^grade-[1-9]\d*$/.test(gradeId.trim().toLowerCase())) return res.status(400).json({ error: "Valid gradeId is required (e.g. grade-1 through grade-9)" });
 		const caller = resolveRequestUser(req);
 		if (!caller && !isDemoAuthEnabled()) return res.status(401).json({ error: "Authentication required" });
 		const student = cbeDb.getStudentProfile(studentId);
@@ -50487,12 +54295,7 @@ apiRouter.post("/parent/children", (req, res) => {
 		const parent = cbeDb.getParentProfile(parentUserId);
 		const { fullName, gradeId = "grade-4", county = "Nairobi", avatar = "🦁" } = req.body;
 		if (!fullName || typeof fullName !== "string" || !fullName.trim()) return res.status(400).json({ error: "Child fullName is required" });
-		if (![
-			"grade-3",
-			"grade-4",
-			"grade-5",
-			"grade-6"
-		].includes(gradeId)) return res.status(400).json({ error: "Invalid gradeId (must be grade-3 to grade-6)" });
+		if (!gradeId || !/^grade-[1-9]\d*$/.test(String(gradeId).trim().toLowerCase())) return res.status(400).json({ error: "Invalid gradeId (expected grade-1, grade-2, ..., grade-9+)" });
 		const existingIds = parent?.childrenStudentIds || [];
 		const activeSub = cbeDb.getSubscriptionForUser(parentUserId);
 		const planId = activeSub?.planId || "FAMILY_MONTHLY";
@@ -50631,12 +54434,7 @@ apiRouter.get("/admin/content/schema", (req, res) => {
 	res.json({
 		schemaVersion: "1.2.0",
 		curriculumVersion: "CBC-KICD-2024",
-		supportedGrades: [
-			"grade-3",
-			"grade-4",
-			"grade-5",
-			"grade-6"
-		],
+		supportedGrades: getActiveGrades().map((g) => g.id),
 		supportedDifficulties: [
 			"EASY",
 			"MEDIUM",
@@ -51503,7 +55301,7 @@ apiRouter.get("/referrals/my-code", (req, res) => {
 		code: referral.code,
 		totalReferrals: referral.totalReferrals,
 		bonusDaysEarned: referral.bonusDaysEarned,
-		shareUrl: `https://jifuno.ke/?ref=${referral.code}`
+		shareUrl: buildAppUrl("/learn", { ref: referral.code })
 	});
 });
 apiRouter.post("/referrals/apply", (req, res) => {
@@ -51514,6 +55312,22 @@ apiRouter.post("/referrals/apply", (req, res) => {
 	const result = cbeDb.applyReferralCode(user.id, referralCode);
 	if (!result.success) return res.status(400).json({ error: result.message });
 	return res.json(result);
+});
+apiRouter.post("/onboarding/check-answer", answerCheckLimiter, (req, res) => {
+	const { gradeId, questionId, selectedOptionId } = req.body || {};
+	if (typeof gradeId !== "string" || typeof questionId !== "string" || typeof selectedOptionId !== "string" || !gradeId.trim() || !questionId.trim() || !selectedOptionId.trim()) return res.status(400).json({ error: "gradeId, questionId, and selectedOptionId are required" });
+	const normalizedGrade = normalizeOnboardingGradeId(gradeId);
+	const result = evaluateQuickCheckAnswer(normalizedGrade, questionId.trim(), selectedOptionId.trim());
+	if (!result.found) return res.status(404).json({ error: "Onboarding question not found for the selected grade" });
+	return res.json({
+		gradeId: normalizedGrade,
+		questionId: questionId.trim(),
+		isCorrect: result.isCorrect,
+		correctOptionId: result.correctOptionId,
+		correctAnswerText: result.correctAnswerText,
+		explanation: result.explanation,
+		swahiliExplanation: result.swahiliExplanation
+	});
 });
 apiRouter.get("/health", async (_req, res) => {
 	let dbStatus = "disconnected";
@@ -51556,17 +55370,21 @@ apiRouter.get("/health", async (_req, res) => {
 var DEFAULT_ALLOWED_ORIGINS = [
 	"http://localhost:5173",
 	"http://localhost:3000",
+	"https://jifuno.com",
+	"https://www.jifuno.com",
+	"https://staging.jifuno.com",
 	"https://jifuno.ke",
 	"https://www.jifuno.ke",
 	"https://jifuno.vercel.app"
 ];
 function getCorsMiddleware() {
-	const envOrigins = (process.env.ALLOWED_ORIGINS || "").split(",").map((o) => o.trim()).filter(Boolean);
-	const allowedOrigins = Array.from(/* @__PURE__ */ new Set([...DEFAULT_ALLOWED_ORIGINS, ...envOrigins]));
+	const rawEnvOrigins = [process.env.ALLOWED_ORIGINS || "", process.env.ALLOWED_ORIGIN || ""].join(",").split(",").map((o) => o.trim().replace(/\/+$/, "")).filter(Boolean);
+	const allowedOrigins = Array.from(/* @__PURE__ */ new Set([...DEFAULT_ALLOWED_ORIGINS, ...rawEnvOrigins]));
 	return cors({
 		origin: (origin, callback) => {
 			if (!origin) return callback(null, true);
-			if (allowedOrigins.includes(origin) || /^https:\/\/jifuno.*\.vercel\.app$/.test(origin) || /^http:\/\/(?:localhost|127\.0\.0\.1):\d+$/.test(origin)) return callback(null, true);
+			const normalizedOrigin = origin.trim().replace(/\/+$/, "");
+			if (allowedOrigins.includes(normalizedOrigin) || /^https:\/\/jifuno.*\.vercel\.app$/.test(normalizedOrigin) || /^http:\/\/(?:localhost|127\.0\.0\.1):\d+$/.test(normalizedOrigin)) return callback(null, true);
 			else {
 				console.warn(`[CORS Policy]: Origin "${origin}" is not allowed.`);
 				return callback(/* @__PURE__ */ new Error(`CORS Error: Origin ${origin} is not allowed.`));
@@ -51598,6 +55416,7 @@ function securityHeadersMiddleware(_req, res, next) {
 	res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
 	res.setHeader("X-XSS-Protection", "1; mode=block");
 	res.setHeader("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://generativelanguage.googleapis.com https://sandbox.safaricom.co.ke https://api.safaricom.co.ke; img-src 'self' data: blob: https:; media-src 'self' data: blob:; worker-src 'self' blob:; frame-ancestors 'none';");
+	res.setHeader("Content-Security-Policy-Report-Only", "default-src 'self'; script-src 'self' https://apis.google.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://generativelanguage.googleapis.com https://sandbox.safaricom.co.ke https://api.safaricom.co.ke; img-src 'self' data: blob: https:; media-src 'self' data: blob:; worker-src 'self' blob:; frame-ancestors 'none';");
 	if (process.env.NODE_ENV === "production") res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
 	next();
 }
