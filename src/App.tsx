@@ -20,7 +20,12 @@ import { LoginPage } from './components/auth/LoginPage.js';
 import { AdminLoginPage } from './components/auth/AdminLoginPage.js';
 import { OnboardingFlow } from './components/onboarding/OnboardingFlow.js';
 import { LegalPage } from './components/legal/LegalPage.js';
-import { applyGradeTheme, resetGradeTheme } from './utils/themeManager.js';
+import {
+  applyGradeTheme,
+  GRADE_THEME_STORAGE_KEY,
+  resetGradeTheme,
+  resolvePreferredGradeId
+} from './utils/themeManager.js';
 import { getActiveGrades } from './config/gradesConfig.js';
 import { OfflineBanner } from './components/common/OfflineBanner.js';
 import { pageTransitionVariants } from './motion/motionPresets.js';
@@ -65,6 +70,7 @@ const DashboardLoadingFallback: React.FC = () => (
   <HomeSkeleton />
 );
 import {
+  getOnboardingState,
   isReturningUser,
   getPersistedUserProfile,
   savePersistedUserProfile,
@@ -411,11 +417,19 @@ export function App() {
 
   const [grades, setGrades] = useState<Grade[]>(DEFAULT_GRADES);
   const [selectedGradeId, setSelectedGradeId] = useState<string>(() => {
-    if (isReturningUser()) {
-      const persisted = getPersistedUserProfile();
-      return persisted.studentProfile?.gradeId || 'grade-3';
+    try {
+      const persisted = isReturningUser() ? getPersistedUserProfile() : { user: null, studentProfile: null };
+      const onboarding = getOnboardingState();
+      const storedThemeGrade =
+        typeof localStorage !== 'undefined' ? localStorage.getItem(GRADE_THEME_STORAGE_KEY) : null;
+      return resolvePreferredGradeId({
+        persistedProfileGradeId: persisted.studentProfile?.gradeId,
+        onboardingGradeId: onboarding?.gradeId,
+        storedThemeGrade
+      });
+    } catch {
+      return 'grade-3';
     }
-    return 'grade-3';
   });
 
   useEffect(() => {
@@ -570,6 +584,14 @@ export function App() {
         });
       } else if (!isVisitingAdminRoute()) {
         setAdminAccessDenied(false);
+        const preferredGrade = resolvePreferredGradeId({
+          persistedProfileGradeId: isReturningUser() ? getPersistedUserProfile().studentProfile?.gradeId : null,
+          onboardingGradeId: getOnboardingState()?.gradeId,
+          storedThemeGrade:
+            typeof localStorage !== 'undefined' ? localStorage.getItem(GRADE_THEME_STORAGE_KEY) : null
+        });
+        setSelectedGradeId(preferredGrade);
+        applyGradeTheme(preferredGrade);
         if (!getInitialLegalDoc() && !currentUserRef.current) {
           if (isVisitingLoginRoute()) {
             setCurrentView('LOGIN');
@@ -590,6 +612,14 @@ export function App() {
   const navigateToLegal = (target: 'privacy' | 'terms' | 'delete-account' | 'app') => {
     if (target === 'app') {
       setLegalDoc(null);
+      const preferredGrade = resolvePreferredGradeId({
+        persistedProfileGradeId: isReturningUser() ? getPersistedUserProfile().studentProfile?.gradeId : null,
+        onboardingGradeId: getOnboardingState()?.gradeId,
+        storedThemeGrade:
+          typeof localStorage !== 'undefined' ? localStorage.getItem(GRADE_THEME_STORAGE_KEY) : null
+      });
+      setSelectedGradeId(preferredGrade);
+      applyGradeTheme(preferredGrade);
       if (['/privacy', '/terms', '/delete-account'].includes(window.location.pathname) || window.location.hash === '#delete-account') {
         window.history.pushState({}, '', '/');
       }
@@ -1245,6 +1275,7 @@ export function App() {
           <OnboardingFlow
             onCompleteOnboarding={handleCompleteOnboarding}
             onOpenLogin={openLoginFromApp}
+            onGradeChange={(gradeId) => setSelectedGradeId(gradeId)}
             language={uiLanguage}
             onNavigateLegal={(doc) => navigateToLegal(doc)}
           />
