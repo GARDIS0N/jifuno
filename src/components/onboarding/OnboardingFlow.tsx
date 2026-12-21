@@ -54,6 +54,7 @@ import { ParentGate } from '../common/ParentGate.js';
 interface Props {
   onCompleteOnboarding: (user: User, studentProfile: StudentProfile) => void;
   onOpenLogin: () => void;
+  onGradeChange?: (gradeId: string) => void;
   language?: 'en' | 'sw';
   onNavigateLegal?: (doc: 'privacy' | 'terms') => void;
 }
@@ -76,6 +77,7 @@ export { getCorrectOptionId };
 export const OnboardingFlow: React.FC<Props> = ({
   onCompleteOnboarding,
   onOpenLogin,
+  onGradeChange,
   language = 'en',
   onNavigateLegal
 }) => {
@@ -110,6 +112,12 @@ export const OnboardingFlow: React.FC<Props> = ({
   const [selectedGradeId, setSelectedGradeId] = useState<string>(persistedState.gradeId || 'grade-3');
   const gradeNum: GradeTheme = normalizeGrade(selectedGradeId);
   const styles = getGradeStyles(gradeNum);
+
+  // Keep <html data-grade> strictly synchronized with the active onboarding grade
+  // whenever OnboardingFlow mounts or resumes after navigating back from /terms, /privacy, or /login.
+  useEffect(() => {
+    applyGradeTheme(selectedGradeId);
+  }, [selectedGradeId]);
 
   // Wipe transition state
   const [wipeState, setWipeState] = useState<{
@@ -248,6 +256,7 @@ export const OnboardingFlow: React.FC<Props> = ({
     }
     setSelectedGradeId(gradeId);
     applyGradeTheme(gradeId);
+    onGradeChange?.(gradeId);
     setOnboardingGrade(gradeId);
     trackEvent('grade_selected', { gradeId });
 
