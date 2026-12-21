@@ -9,6 +9,7 @@ const DuolingoLessonModal = lazyWithRetry(() =>
 
 export interface FirstLessonStepProps {
   missionId: string;
+  gradeId?: string;
   learnerName: string;
   language: 'en' | 'sw';
   onClose: () => void;
@@ -17,6 +18,7 @@ export interface FirstLessonStepProps {
 
 export const FirstLessonStep: React.FC<FirstLessonStepProps> = ({
   missionId,
+  gradeId,
   learnerName,
   language,
   onClose,
@@ -33,6 +35,7 @@ export const FirstLessonStep: React.FC<FirstLessonStepProps> = ({
       <DuolingoLessonModal
         isOpen={true}
         missionId={missionId}
+        gradeId={gradeId}
         studentId="guest-learner"
         studentName={learnerName || 'Learner'}
         initialHearts={5}

@@ -42317,8 +42317,10 @@ comprehensiveGrades.forEach((g) => {
 	});
 });
 function getComprehensiveGrade(gradeId) {
-	const normalizedId = gradeId.includes("grade-") ? gradeId : `grade-${gradeId.replace("grade", "")}`;
-	return comprehensiveGradesMap.get(normalizedId) || comprehensiveGradesMap.get(gradeId) || comprehensiveGrades[1];
+	if (!gradeId) return void 0;
+	const clean = String(gradeId).trim().toLowerCase().replace("_", "-");
+	const normalizedId = clean.includes("grade-") ? clean : `grade-${clean.replace(/^(?:grade|g)/, "")}`;
+	return comprehensiveGradesMap.get(normalizedId) || comprehensiveGradesMap.get(clean);
 }
 function getAllComprehensiveGrades() {
 	return comprehensiveGrades;
@@ -42585,11 +42587,12 @@ function getAllGrades() {
 	return getAllComprehensiveGrades();
 }
 function getGrade(gradeId) {
+	if (!gradeId) return void 0;
 	const comp = getComprehensiveGrade(gradeId);
 	if (comp) return comp;
-	const normalized = gradeId.replace("_", "-");
-	const withHyphen = normalized.includes("grade-") ? normalized : normalized.replace("grade", "grade-");
-	return gradesMap.get(gradeId) || gradesMap.get(normalized) || gradesMap.get(withHyphen) || gradesMap.get("grade-4") || ALL_CURRICULUM_GRADES[1];
+	const normalized = String(gradeId).trim().toLowerCase().replace("_", "-");
+	const withHyphen = normalized.includes("grade-") ? normalized : normalized.replace(/^(?:grade|g)/, "grade-");
+	return gradesMap.get(gradeId) || gradesMap.get(normalized) || gradesMap.get(withHyphen);
 }
 var getCurriculumGrade = getGrade;
 function getSubStrand(subStrandId) {
@@ -42862,7 +42865,30 @@ function calculateExplainableMastery(params) {
 * 4. Completed lessons history
 */
 function recommendNextLesson(params) {
-	const grade = getCurriculumGrade(params.gradeId || "grade-4") || getCurriculumGrade("grade-4");
+	const grade = getCurriculumGrade(params.gradeId || "grade-4");
+	if (!grade) return {
+		questId: "",
+		questTitle: {
+			en: "Coming Soon",
+			sw: "Inakuja Hivi Karibuni"
+		},
+		subjectId: "",
+		subjectTitle: {
+			en: "Curriculum Coming Soon",
+			sw: "Mtaala Unakuja"
+		},
+		strandId: "",
+		strandTitle: {
+			en: "",
+			sw: ""
+		},
+		subStrandId: "",
+		reason: "NEXT_IN_CURRICULUM_ORDER",
+		characterName: "Rafiki",
+		characterAvatar: "owl",
+		xpReward: 0,
+		coinReward: 0
+	};
 	const completed = new Set(params.completedLessonIds || []);
 	const subjects = grade.subjects || [];
 	let orderedSubjects = [...subjects];
@@ -45699,9 +45725,39 @@ var CbeDatabase = class {
 		if (!strandId) return this.data.subStrands;
 		return this.data.subStrands.filter((ss) => ss.strandId === strandId);
 	}
-	getLessons(subStrandId) {
-		if (!subStrandId) return this.data.lessons;
-		return this.data.lessons.filter((l) => l.subStrandId === subStrandId);
+	normalizeGradeId(gradeId) {
+		if (!gradeId) return void 0;
+		const cleaned = String(gradeId).trim().toLowerCase().replace("_", "-");
+		if (/^grade-[1-9]\d*$/.test(cleaned)) return cleaned;
+		const match = cleaned.match(/^(?:grade|g)?([1-9]\d*)$/);
+		return match ? `grade-${match[1]}` : cleaned;
+	}
+	resolveGradeIdForSubStrand(subStrandId) {
+		if (!subStrandId) return void 0;
+		const ss = this.data.subStrands.find((s) => s.id === subStrandId);
+		if (ss) {
+			const strand = this.data.strands.find((st) => st.id === ss.strandId);
+			if (strand) {
+				const la = this.data.learningAreas.find((l) => l.id === strand.learningAreaId);
+				if (la?.gradeId) return this.normalizeGradeId(la.gradeId);
+			}
+		}
+		const prefixMatch = subStrandId.toLowerCase().match(/(?:^|[-_])g([1-9]\d*)[-_]/);
+		return prefixMatch ? `grade-${prefixMatch[1]}` : void 0;
+	}
+	getLessonGradeId(lesson) {
+		const explicit = lesson.gradeId;
+		return this.normalizeGradeId(explicit) || this.resolveGradeIdForSubStrand(lesson.subStrandId);
+	}
+	getMissionGradeId(mission) {
+		const explicit = mission.gradeId;
+		return this.normalizeGradeId(explicit) || this.resolveGradeIdForSubStrand(mission.subStrandId);
+	}
+	getLessons(subStrandId, gradeId) {
+		let lessons = subStrandId ? this.data.lessons.filter((l) => l.subStrandId === subStrandId) : this.data.lessons;
+		const targetGrade = this.normalizeGradeId(gradeId);
+		if (targetGrade) lessons = lessons.filter((l) => this.getLessonGradeId(l) === targetGrade);
+		return lessons;
 	}
 	getLessonById(lessonId) {
 		return this.data.lessons.find((l) => l.id === lessonId);
@@ -45709,17 +45765,29 @@ var CbeDatabase = class {
 	getGameWorlds() {
 		return this.data.gameWorlds;
 	}
-	getMissions(worldId) {
-		if (!worldId) return this.data.missions;
-		return this.data.missions.filter((m) => m.worldId === worldId);
+	getMissions(worldId, gradeId) {
+		let missions = worldId ? this.data.missions.filter((m) => m.worldId === worldId) : this.data.missions;
+		const targetGrade = this.normalizeGradeId(gradeId);
+		if (targetGrade) missions = missions.filter((m) => this.getMissionGradeId(m) === targetGrade);
+		return missions;
 	}
 	getMissionById(missionId) {
 		return this.data.missions.find((m) => m.id === missionId);
 	}
-	getQuestionsForMission(missionId) {
+	getQuestionsForMission(missionId, expectedGradeId) {
 		const mission = this.getMissionById(missionId);
 		if (!mission) return [];
-		return this.data.questions.filter((q) => mission.questionIds.includes(q.id));
+		const missionGrade = this.getMissionGradeId(mission);
+		const targetGrade = this.normalizeGradeId(expectedGradeId);
+		if (targetGrade && missionGrade && missionGrade !== targetGrade) return [];
+		if (targetGrade && !missionGrade) return [];
+		const effectiveGrade = targetGrade || missionGrade;
+		return this.data.questions.filter((q) => {
+			if (!mission.questionIds.includes(q.id)) return false;
+			if (!effectiveGrade) return true;
+			const inferredQGrade = this.normalizeGradeId(q.gradeId) || this.resolveGradeIdForSubStrand(q.subStrandId);
+			return !inferredQGrade || inferredQGrade === effectiveGrade;
+		});
 	}
 	getAllQuestions() {
 		return this.data.questions;
@@ -53701,7 +53769,7 @@ apiRouter.get("/curriculum/lessons", (req, res) => {
 	setNoStoreGovernanceHeaders(res);
 	const subStrandId = req.query.subStrandId;
 	const gradeId = req.query.gradeId;
-	const legacyLessons = cbeDb.getLessons(subStrandId).filter((l) => !learnerPublishedContentService.isGovernanceManagedId(l.id)).map((l) => ({
+	const legacyLessons = cbeDb.getLessons(subStrandId, gradeId).filter((l) => !learnerPublishedContentService.isGovernanceManagedId(l.id)).map((l) => ({
 		...l,
 		governanceOrigin: "LEGACY_GRADES_3_6_GRANDFATHERED"
 	}));
@@ -53749,15 +53817,24 @@ apiRouter.get("/game/worlds", (_req, res) => {
 });
 apiRouter.get("/game/missions", (req, res) => {
 	const worldId = req.query.worldId;
-	res.json({ missions: cbeDb.getMissions(worldId) });
+	const gradeId = req.query.gradeId;
+	res.json({ missions: cbeDb.getMissions(worldId, gradeId) });
 });
 apiRouter.get("/game/mission/:id", (req, res) => {
 	const mission = cbeDb.getMissionById(paramStr(req.params.id));
 	if (!mission) return res.status(404).json({ error: "Mission not found" });
-	const rawQuestions = cbeDb.getQuestionsForMission(mission.id);
+	const requestedGradeId = typeof req.query.gradeId === "string" ? req.query.gradeId.trim().toLowerCase() : void 0;
+	const missionGradeId = cbeDb.getMissionGradeId(mission);
+	if (requestedGradeId && missionGradeId !== requestedGradeId) return res.status(404).json({
+		error: "No published mission found for the requested grade",
+		requestedGradeId,
+		missionGradeId: missionGradeId || null
+	});
+	const rawQuestions = cbeDb.getQuestionsForMission(mission.id, requestedGradeId);
 	const lesson = cbeDb.getLessonById(mission.lessonId);
 	res.json({
 		mission,
+		gradeId: missionGradeId || null,
 		lesson,
 		questions: rawQuestions
 	});

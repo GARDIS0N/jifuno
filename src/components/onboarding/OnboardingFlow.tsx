@@ -410,13 +410,22 @@ export const OnboardingFlow: React.FC<Props> = ({
       total: placementQuestions.length,
       skipped
     });
-    lessonStartTimeRef.current = Date.now();
-    trackEvent('first_lesson_started', {
-      questId: firstQuest.id,
-      gradeId: selectedGradeId,
-      topInterest
-    });
-    goToStep(getNextStepId('LEVEL_CHECK'));
+    const nextStep = getNextStepId('LEVEL_CHECK');
+    if (nextStep === 'FIRST_LESSON' && !firstQuest) {
+      // Strict grade isolation: when no published lesson exists yet for this grade,
+      // skip FIRST_LESSON cleanly instead of loading another grade's mission.
+      goToStep(getNextStepId('FIRST_LESSON'));
+      return;
+    }
+    if (firstQuest) {
+      lessonStartTimeRef.current = Date.now();
+      trackEvent('first_lesson_started', {
+        questId: firstQuest.id,
+        gradeId: selectedGradeId,
+        topInterest
+      });
+    }
+    goToStep(nextStep);
   };
 
   const handleSkipLevelCheck = () => {
@@ -426,6 +435,7 @@ export const OnboardingFlow: React.FC<Props> = ({
 
   // Step 6: First Lesson Modal Handlers
   const handleFirstLessonCompleted = (result: LearningSessionResult) => {
+    if (!firstQuest) return;
     const duration = Math.round((Date.now() - lessonStartTimeRef.current) / 1000);
     recordFirstLessonCompletion(firstQuest.id, result.xpEarned || 25, result.coinsEarned || 10);
     trackEvent('first_lesson_completed', {
@@ -646,7 +656,7 @@ export const OnboardingFlow: React.FC<Props> = ({
       };
 
       const mergedProfile = mergeGuestProgressIntoProfile(baseStudent);
-      if (mergedProfile.completedMissionIds.includes(firstQuest.id)) {
+      if (firstQuest && mergedProfile.completedMissionIds.includes(firstQuest.id)) {
         mergedProfile.badges = Array.from(new Set([...(mergedProfile.badges || []), 'badge-seedling-starter']));
       }
 
@@ -721,7 +731,7 @@ export const OnboardingFlow: React.FC<Props> = ({
     };
 
     const merged = mergeGuestProgressIntoProfile(baseStudent);
-    if (merged.completedMissionIds.includes(firstQuest.id)) {
+    if (firstQuest && merged.completedMissionIds.includes(firstQuest.id)) {
       merged.badges = Array.from(new Set([...(merged.badges || []), 'badge-seedling-starter']));
     }
 
@@ -753,11 +763,12 @@ export const OnboardingFlow: React.FC<Props> = ({
   const maxStepIndex = Math.max(1, enabledSteps.length - 2);
   const progressPercent = Math.min(100, Math.round((Math.max(0, progressIndex) / maxStepIndex) * 100));
 
-  // If in FIRST_LESSON step, render DuolingoLessonModal full screen
-  if (currentStep === 'FIRST_LESSON') {
+  // If in FIRST_LESSON step and this grade has a published quest, render DuolingoLessonModal full screen
+  if (currentStep === 'FIRST_LESSON' && firstQuest) {
     return (
       <FirstLessonStep
         missionId={firstQuest.id}
+        gradeId={selectedGradeId}
         learnerName={learnerName}
         language={activeLang}
         onClose={handleFirstLessonClose}

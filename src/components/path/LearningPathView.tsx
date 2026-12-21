@@ -61,13 +61,14 @@ export const LearningPathView: React.FC<Props> = ({
 }) => {
   const reducedMotion = useReducedMotionPreference();
   const grade = useMemo(() => {
-    return getCurriculumGrade(gradeId) || getCurriculumGrade('grade-4')!;
+    return getCurriculumGrade(gradeId) || null;
   }, [gradeId]);
 
   const religiousStream = student.religiousStream || 'CRE';
 
   // 1. Filter subjects strictly for learner's grade, family's stream, and parent controls
   const filteredSubjects = useMemo(() => {
+    if (!grade) return [];
     return grade.subjects
       .filter(subj => {
         // Exclude parent-hidden subjects
@@ -131,7 +132,7 @@ export const LearningPathView: React.FC<Props> = ({
         }
         return subj;
       });
-  }, [grade.subjects, religiousStream]);
+  }, [grade, religiousStream]);
 
   // Subject selection: default to learner's top interest from onboarding or first subject
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>(() => {
@@ -152,12 +153,12 @@ export const LearningPathView: React.FC<Props> = ({
         if (matched) return matched.id;
       }
     } catch (_) {}
-    return filteredSubjects[0]?.id || grade.subjects[0]?.id || 'la-math-g4';
+    return filteredSubjects[0]?.id || grade?.subjects[0]?.id || '';
   });
 
   const activeSubject = useMemo(() => {
-    return filteredSubjects.find(s => s.id === selectedSubjectId) || filteredSubjects[0] || grade.subjects[0];
-  }, [filteredSubjects, selectedSubjectId, grade.subjects]);
+    return filteredSubjects.find(s => s.id === selectedSubjectId) || filteredSubjects[0] || grade?.subjects[0];
+  }, [filteredSubjects, selectedSubjectId, grade]);
 
   // Flatten all quests in the active subject to calculate next uncompleted quest
   const subjectQuests = useMemo(() => {

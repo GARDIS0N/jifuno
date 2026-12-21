@@ -1451,6 +1451,7 @@ export function App() {
             <DuolingoLessonModal
               isOpen={Boolean(activeMissionId)}
               missionId={activeMissionId}
+              gradeId={studentProfile.gradeId}
               studentId={studentProfile.id}
               studentName={studentProfile.fullName}
               initialHearts={studentProfile.hearts ?? 5}
@@ -1760,6 +1761,7 @@ export function App() {
           <DuolingoLessonModal
             isOpen={Boolean(activeMissionId)}
             missionId={activeMissionId}
+            gradeId={studentProfile.gradeId}
             studentId={studentProfile.id}
             studentName={studentProfile.fullName}
             initialHearts={studentProfile.hearts ?? 5}
