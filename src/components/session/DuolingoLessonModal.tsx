@@ -43,6 +43,7 @@ const ENCOURAGING_WRONG_SW = 'Karibu upate! Tujifunze hili.';
 interface Props {
   isOpen: boolean;
   missionId: string | null;
+  gradeId?: string;
   studentId: string;
   studentName?: string;
   initialHearts?: number;
@@ -58,6 +59,7 @@ interface Props {
 export const DuolingoLessonModal: React.FC<Props> = ({
   isOpen,
   missionId,
+  gradeId,
   studentId,
   studentName = 'Amina',
   initialHearts = 5,
@@ -70,6 +72,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
   language = 'en'
 }) => {
   const gradeUI = useGradeUI();
+  const effectiveGradeId = gradeId || `grade-${gradeUI.grade}`;
   const reducedMotion = useReducedMotionPreference();
 
   const getInitialHearts = (): number => {
@@ -131,9 +134,9 @@ export const DuolingoLessonModal: React.FC<Props> = ({
 
   useEffect(() => {
     if (isOpen && missionId) {
-      loadQuestData(missionId);
+      loadQuestData(missionId, effectiveGradeId);
     }
-  }, [isOpen, missionId]);
+  }, [isOpen, missionId, effectiveGradeId]);
 
   // Phase 1 Optimization: Prefetch next quest when user reaches last remaining question
   useEffect(() => {
@@ -143,12 +146,12 @@ export const DuolingoLessonModal: React.FC<Props> = ({
         const prefix = match[1];
         const num = parseInt(match[2], 10);
         const nextId = `${prefix}${String(num + 1).padStart(match[2].length, '0')}`;
-        prefetchNextQuest(nextId, () => cbeApi.getMissionDetails(nextId));
+        prefetchNextQuest(`${effectiveGradeId}:${nextId}`, () => cbeApi.getMissionDetails(nextId, effectiveGradeId));
       }
     }
-  }, [isOpen, missionId, queue.length]);
+  }, [isOpen, missionId, queue.length, effectiveGradeId]);
 
-  const loadQuestData = async (mId: string) => {
+  const loadQuestData = async (mId: string, targetGradeId: string) => {
     setLoading(true);
     setAnswerSubmitted(false);
     setIsCurrentCorrect(null);
@@ -163,7 +166,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
     setCurrentTeachCardIdx(0);
 
     try {
-      const data = await cbeApi.getMissionDetails(mId);
+      const data = await cbeApi.getMissionDetails(mId, targetGradeId);
       const isKisw = Boolean(mId.includes('kisw') || data.mission.subStrandId?.includes('kisw'));
       setQuestTitle(isKisw && data.mission.swahiliTitle ? data.mission.swahiliTitle : data.mission.title);
       setQuestSwahiliTitle('');
@@ -186,6 +189,10 @@ export const DuolingoLessonModal: React.FC<Props> = ({
       }
     } catch (err) {
       console.error('Failed to load quest questions:', err);
+      setQueue([]);
+      setTotalInitialCount(0);
+      setTeachCards([]);
+      setIsTeaching(false);
     } finally {
       setLoading(false);
     }

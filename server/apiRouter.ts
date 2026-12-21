@@ -445,7 +445,7 @@ apiRouter.get('/curriculum/lessons', (req: Request, res: Response) => {
   // Legacy Grades 3-6 lessons are explicitly tagged as grandfathered; any ID managed by governance
   // must pass the strict PUBLISHED gate (prevents spoofing a legacy ID to bypass unpublish).
   const legacyLessons = cbeDb
-    .getLessons(subStrandId)
+    .getLessons(subStrandId, gradeId)
     .filter(l => !learnerPublishedContentService.isGovernanceManagedId(l.id))
     .map(l => ({ ...l, governanceOrigin: 'LEGACY_GRADES_3_6_GRANDFATHERED' as const }));
   const publishedGovLessons = learnerPublishedContentService.listPublishedLessons({
@@ -503,19 +503,31 @@ apiRouter.get('/game/worlds', (_req: Request, res: Response) => {
 
 apiRouter.get('/game/missions', (req: Request, res: Response) => {
   const worldId = req.query.worldId as string | undefined;
-  res.json({ missions: cbeDb.getMissions(worldId) });
+  const gradeId = req.query.gradeId as string | undefined;
+  res.json({ missions: cbeDb.getMissions(worldId, gradeId) });
 });
 
 apiRouter.get('/game/mission/:id', (req: Request, res: Response) => {
   const mission = cbeDb.getMissionById(paramStr(req.params.id));
   if (!mission) return res.status(404).json({ error: 'Mission not found' });
 
-  // Pass complete questions to allow client-side validation and rich feedback
-  const rawQuestions = cbeDb.getQuestionsForMission(mission.id);
+  const requestedGradeId = typeof req.query.gradeId === 'string' ? req.query.gradeId.trim().toLowerCase() : undefined;
+  const missionGradeId = cbeDb.getMissionGradeId(mission);
+  if (requestedGradeId && missionGradeId !== requestedGradeId) {
+    return res.status(404).json({
+      error: 'No published mission found for the requested grade',
+      requestedGradeId,
+      missionGradeId: missionGradeId || null
+    });
+  }
+
+  // Pass grade-isolated questions to allow client-side validation and rich feedback
+  const rawQuestions = cbeDb.getQuestionsForMission(mission.id, requestedGradeId);
   const lesson = cbeDb.getLessonById(mission.lessonId);
 
   res.json({
     mission,
+    gradeId: missionGradeId || null,
     lesson,
     questions: rawQuestions
   });

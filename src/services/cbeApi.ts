@@ -40,6 +40,7 @@ import {
   getStrandsForSubject as getCurriculumStrands,
   getSubStrandsForStrand as getCurriculumSubStrands,
   getQuest as getCurriculumQuest,
+  getQuestGradeId,
   getAllQuests as getCurriculumAllQuests
 } from '../data/curriculum/index.js';
 
@@ -358,12 +359,17 @@ class CbeApiService {
     }
   }
 
-  public async getMissionDetails(missionId: string): Promise<MissionDetailsResponse> {
+  public async getMissionDetails(missionId: string, expectedGradeId?: string): Promise<MissionDetailsResponse> {
+    const normalizedExpected = expectedGradeId
+      ? expectedGradeId.trim().toLowerCase().replace('_', '-')
+      : undefined;
     try {
-      return await this.request(`/api/game/mission/${encodeURIComponent(missionId)}`);
+      const query = normalizedExpected ? `?gradeId=${encodeURIComponent(normalizedExpected)}` : '';
+      return await this.request(`/api/game/mission/${encodeURIComponent(missionId)}${query}`);
     } catch {
       const curQuest = getCurriculumQuest(missionId);
-      if (curQuest) {
+      const curQuestGrade = curQuest ? getQuestGradeId(curQuest.id) : undefined;
+      if (curQuest && (!normalizedExpected || curQuestGrade === normalizedExpected)) {
         const mission: Mission = {
           id: curQuest.id,
           worldId: 'world-math-kingdom',
@@ -449,13 +455,21 @@ class CbeApiService {
         return { mission, lesson, questions };
       }
 
-      const mission = fallbackMissions.find(m => m.id === missionId) || fallbackMissions[0];
+      // Strict grade isolation: never silently serve another grade's fallback mission/questions.
+      if (normalizedExpected && normalizedExpected !== 'grade-4') {
+        throw new Error(`No published lessons are available yet for ${normalizedExpected}.`);
+      }
+
+      const mission = fallbackMissions.find(m => m.id === missionId);
+      if (!mission) {
+        throw new Error(`Mission ${missionId} is unavailable.`);
+      }
       const lesson = fallbackLessons.find(l => l.id === mission.lessonId) || fallbackLessons[0];
       const questions = fallbackQuestions.filter(q => mission.questionIds.includes(q.id));
       return {
         mission,
         lesson,
-        questions: questions.length > 0 ? questions : fallbackQuestions
+        questions
       };
     }
   }
