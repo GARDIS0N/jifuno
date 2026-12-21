@@ -248,6 +248,38 @@ class CbeApiService {
     }
   }
 
+  public async getGradeMissions(gradeId: string): Promise<{
+    gradeId: string;
+    totalQuestions: number;
+    subjects: Array<{
+      id: string;
+      key: string;
+      name: string;
+      swahiliName: string;
+      icon: string;
+      color: string;
+      questionCount: number;
+      missionCount: number;
+    }>;
+    missions: Array<{
+      id: string;
+      gradeId: string;
+      subjectKey: string;
+      subjectName: string;
+      subStrandId: string;
+      title: string;
+      questionCount: number;
+      xpReward: number;
+      coinReward: number;
+    }>;
+  }> {
+    try {
+      return await this.request(`/api/curriculum/grade-missions?gradeId=${encodeURIComponent(gradeId)}`);
+    } catch {
+      return { gradeId, totalQuestions: 0, subjects: [], missions: [] };
+    }
+  }
+
   public async getLearningAreas(gradeId?: string): Promise<{ learningAreas: LearningArea[] }> {
     try {
       const query = gradeId ? `?gradeId=${encodeURIComponent(gradeId)}` : '';
