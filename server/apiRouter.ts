@@ -473,18 +473,220 @@ apiRouter.get('/curriculum/lesson/:id', (req: Request, res: Response) => {
   return res.status(404).json({ error: 'Lesson not found' });
 });
 
-// Strictly PUBLISHED-only learner practice questions (answer keys stripped; ignores client status/preview params)
-apiRouter.get('/curriculum/published-questions', (req: Request, res: Response) => {
+const SUBJECT_LABELS: Record<string, { name: string; swahiliName: string; icon: string; color: string }> = {
+  math: { name: 'Mathematics', swahiliName: 'Hisabati', icon: 'calculator', color: '#10B981' },
+  english: { name: 'English', swahiliName: 'Kiingereza', icon: 'feather', color: '#8B5CF6' },
+  kiswahili: { name: 'Kiswahili', swahiliName: 'Kiswahili', icon: 'book-open', color: '#F59E0B' },
+  env: { name: 'Environmental Activities', swahiliName: 'Shughuli za Mazingira', icon: 'sprout', color: '#14B8A6' },
+  creative: { name: 'Creative Arts & Sports', swahiliName: 'Sanaa na Michezo', icon: 'palette', color: '#EC4899' },
+  int: { name: 'Integrated Science', swahiliName: 'Sayansi Jumuishi', icon: 'microscope', color: '#3B82F6' },
+  agri: { name: 'Agriculture & Nutrition', swahiliName: 'Kilimo na Lishe', icon: 'sprout', color: '#22C55E' },
+  pre: { name: 'Pre-Technical Studies', swahiliName: 'Masomo ya Ufundi', icon: 'wrench', color: '#6366F1' },
+  social: { name: 'Social Studies', swahiliName: 'Masomo ya Jamii', icon: 'globe', color: '#F97316' }
+};
+
+function parseSubStrandMetadata(subStrandId: string) {
+  const parts = String(subStrandId || '').replace(/^substrand-/, '').split('-');
+  const subjectKey = (parts[0] || 'general').toLowerCase();
+  const subjectMeta = SUBJECT_LABELS[subjectKey] || {
+    name: subjectKey.charAt(0).toUpperCase() + subjectKey.slice(1),
+    swahiliName: subjectKey,
+    icon: 'book-open',
+    color: '#6366F1'
+  };
+  const gradeIdx = parts.findIndex(p => /^g\d+$/.test(p));
+  const topicParts = gradeIdx >= 0 ? parts.slice(gradeIdx + 1) : parts.slice(1);
+  const title = topicParts
+    .filter(p => !/^\d+$/.test(p))
+    .map(p => p.charAt(0).toUpperCase() + p.slice(1))
+    .join(' ') || subjectMeta.name;
+  return { subjectKey, subjectMeta, title };
+}
+
+function mapSupabaseRowToMissionQuestion(row: any) {
+  return {
+    id: row.id,
+    gradeId: row.grade_id,
+    subStrandId: row.sub_strand_id,
+    type: row.type,
+    prompt: row.prompt,
+    swahiliPrompt: row.swahili_prompt || undefined,
+    storyScenario: row.story_scenario || undefined,
+    swahiliStoryScenario: row.swahili_story_scenario || undefined,
+    difficulty: row.difficulty || 'MEDIUM',
+    options: Array.isArray(row.options) ? row.options : undefined,
+    correctOptionId: row.correct_option_id || undefined,
+    correctBoolean: typeof row.correct_boolean === 'boolean' ? row.correct_boolean : undefined,
+    matchingPairs: Array.isArray(row.matching_pairs) ? row.matching_pairs : undefined,
+    correctOrderIds: Array.isArray(row.correct_order_ids) ? row.correct_order_ids : undefined,
+    fillBlankAnswers: Array.isArray(row.fill_blank_answers) ? row.fill_blank_answers : undefined,
+    blankTemplate: row.blank_template || undefined,
+    explanation: row.explanation || '',
+    swahiliExplanation: row.swahili_explanation || undefined,
+    socraticHint: row.hint || undefined,
+    swahiliSocraticHint: row.swahili_hint || undefined,
+    contentStatus: row.content_status || 'PUBLISHED'
+  };
+}
+
+// Strictly PUBLISHED + VERIFIED learner practice questions (answer keys stripped; ignores client status/preview params)
+apiRouter.get('/curriculum/published-questions', async (req: Request, res: Response) => {
   setNoStoreGovernanceHeaders(res);
-  const gradeId = req.query.gradeId as string | undefined;
-  const learningArea = req.query.learningArea as string | undefined;
-  const subStrandId = req.query.subStrandId as string | undefined;
-  const questions = learnerPublishedContentService.listPublishedQuestions({
+  const gradeId = typeof req.query.gradeId === 'string' ? req.query.gradeId.trim().toLowerCase() : undefined;
+  const learningArea = typeof req.query.learningArea === 'string' ? req.query.learningArea.trim().toLowerCase() : undefined;
+  const subStrandId = typeof req.query.subStrandId === 'string' ? req.query.subStrandId.trim() : undefined;
+  const limit = Math.min(200, Math.max(1, Number(req.query.limit) || 100));
+
+  const govQuestions = learnerPublishedContentService.listPublishedQuestions({
     gradeId,
     learningArea,
     subStrandId
   });
-  res.json({ questions });
+
+  if (!isSupabaseConfigured()) {
+    return res.json({ questions: govQuestions });
+  }
+
+  try {
+    let query = supabaseServer
+      .from('questions')
+      .select('id, grade_id, sub_strand_id, type, prompt, swahili_prompt, difficulty, options, content_status, verification_status, updated_at')
+      .eq('content_status', 'PUBLISHED')
+      .eq('verification_status', 'VERIFIED')
+      .order('id', { ascending: true })
+      .limit(limit);
+
+    if (gradeId) query = query.eq('grade_id', gradeId);
+    if (subStrandId) query = query.eq('sub_strand_id', subStrandId);
+
+    const { data, error } = await query;
+    if (error || !Array.isArray(data)) {
+      return res.json({ questions: govQuestions });
+    }
+
+    const dbQuestions = data
+      .filter((row: any) => {
+        if (!learningArea) return true;
+        const meta = parseSubStrandMetadata(row.sub_strand_id);
+        return meta.subjectKey === learningArea || meta.subjectMeta.name.toLowerCase().includes(learningArea);
+      })
+      .map((row: any) => {
+        const meta = parseSubStrandMetadata(row.sub_strand_id);
+        return {
+          id: row.id,
+          gradeId: row.grade_id,
+          learningArea: meta.subjectMeta.name,
+          strand: meta.title,
+          subStrandId: row.sub_strand_id,
+          subStrand: meta.title,
+          topicId: row.sub_strand_id,
+          difficulty: row.difficulty || 'MEDIUM',
+          type: row.type,
+          prompt: row.prompt,
+          options: Array.isArray(row.options) ? row.options : [],
+          publishedAt: row.updated_at,
+          governanceOrigin: 'SUPABASE_VERIFIED_PUBLISHED' as const
+        };
+      });
+
+    return res.json({ questions: [...govQuestions, ...dbQuestions] });
+  } catch {
+    return res.json({ questions: govQuestions });
+  }
+});
+
+// Grade-isolated playable missions grouped by subject & sub-strand from Supabase PUBLISHED + VERIFIED questions
+apiRouter.get('/curriculum/grade-missions', async (req: Request, res: Response) => {
+  setNoStoreGovernanceHeaders(res);
+  const gradeId = typeof req.query.gradeId === 'string' ? req.query.gradeId.trim().toLowerCase() : '';
+  if (!/^grade-[1-9]\d*$/.test(gradeId)) {
+    return res.status(400).json({ error: 'Valid gradeId is required (e.g. grade-1 through grade-9)' });
+  }
+
+  if (!isSupabaseConfigured()) {
+    return res.json({ gradeId, totalQuestions: 0, subjects: [], missions: [] });
+  }
+
+  try {
+    // Paginate cleanly past PostgREST 1000-row cap for large grades (e.g. Grade 7/8/9)
+    const allRows: Array<{ id: string; sub_strand_id: string }> = [];
+    const pageSize = 1000;
+    for (let from = 0; from < 3000; from += pageSize) {
+      const { data, error } = await supabaseServer
+        .from('questions')
+        .select('id, sub_strand_id')
+        .eq('grade_id', gradeId)
+        .eq('content_status', 'PUBLISHED')
+        .eq('verification_status', 'VERIFIED')
+        .order('id', { ascending: true })
+        .range(from, from + pageSize - 1);
+
+      if (error || !Array.isArray(data) || data.length === 0) break;
+      allRows.push(...data);
+      if (data.length < pageSize) break;
+    }
+
+    const bySubStrand = new Map<string, number>();
+    for (const row of allRows) {
+      if (!row.sub_strand_id) continue;
+      bySubStrand.set(row.sub_strand_id, (bySubStrand.get(row.sub_strand_id) || 0) + 1);
+    }
+
+    const subjectsMap = new Map<string, { id: string; key: string; name: string; swahiliName: string; icon: string; color: string; questionCount: number; missionCount: number }>();
+    const missions: Array<{
+      id: string;
+      gradeId: string;
+      subjectKey: string;
+      subjectName: string;
+      subStrandId: string;
+      title: string;
+      questionCount: number;
+      xpReward: number;
+      coinReward: number;
+    }> = [];
+
+    for (const [subStrandId, count] of Array.from(bySubStrand.entries()).sort((a, b) => a[0].localeCompare(b[0]))) {
+      const { subjectKey, subjectMeta, title } = parseSubStrandMetadata(subStrandId);
+      missions.push({
+        id: `db-mission-${subStrandId}`,
+        gradeId,
+        subjectKey,
+        subjectName: subjectMeta.name,
+        subStrandId,
+        title,
+        questionCount: count,
+        xpReward: 25,
+        coinReward: 10
+      });
+
+      const existing = subjectsMap.get(subjectKey);
+      if (existing) {
+        existing.questionCount += count;
+        existing.missionCount += 1;
+      } else {
+        subjectsMap.set(subjectKey, {
+          id: `${gradeId}-${subjectKey}`,
+          key: subjectKey,
+          name: subjectMeta.name,
+          swahiliName: subjectMeta.swahiliName,
+          icon: subjectMeta.icon,
+          color: subjectMeta.color,
+          questionCount: count,
+          missionCount: 1
+        });
+      }
+    }
+
+    return res.json({
+      gradeId,
+      totalQuestions: allRows.length,
+      subjects: Array.from(subjectsMap.values()),
+      missions
+    });
+  } catch (err) {
+    console.warn('[grade-missions] Supabase query failed:', err);
+    return res.json({ gradeId, totalQuestions: 0, subjects: [], missions: [] });
+  }
 });
 
 apiRouter.get('/curriculum/published-question/:id', (req: Request, res: Response) => {
@@ -507,11 +709,86 @@ apiRouter.get('/game/missions', (req: Request, res: Response) => {
   res.json({ missions: cbeDb.getMissions(worldId, gradeId) });
 });
 
-apiRouter.get('/game/mission/:id', (req: Request, res: Response) => {
-  const mission = cbeDb.getMissionById(paramStr(req.params.id));
+apiRouter.get('/game/mission/:id', async (req: Request, res: Response) => {
+  const missionId = paramStr(req.params.id);
+  const requestedGradeId = typeof req.query.gradeId === 'string' ? req.query.gradeId.trim().toLowerCase() : undefined;
+
+  // Serve strictly grade-isolated PUBLISHED + VERIFIED Supabase sub-strand missions (Grades 1, 2, 7, 8, 9+)
+  if (missionId.startsWith('db-mission-')) {
+    const subStrandId = missionId.slice('db-mission-'.length);
+    const inferredMatch = subStrandId.toLowerCase().match(/(?:^|[-_])g([1-9]\d*)[-_]/);
+    const inferredGradeId = inferredMatch ? `grade-${inferredMatch[1]}` : undefined;
+    if (requestedGradeId && inferredGradeId && requestedGradeId !== inferredGradeId) {
+      return res.status(404).json({
+        error: 'No published mission found for the requested grade',
+        requestedGradeId,
+        missionGradeId: inferredGradeId
+      });
+    }
+    const targetGradeId = requestedGradeId || inferredGradeId;
+    if (!targetGradeId || !isSupabaseConfigured()) {
+      return res.status(404).json({ error: 'Mission not found' });
+    }
+
+    try {
+      const { data, error } = await supabaseServer
+        .from('questions')
+        .select('*')
+        .eq('grade_id', targetGradeId)
+        .eq('sub_strand_id', subStrandId)
+        .eq('content_status', 'PUBLISHED')
+        .eq('verification_status', 'VERIFIED')
+        .order('id', { ascending: true })
+        .limit(20);
+
+      if (error || !Array.isArray(data) || data.length === 0) {
+        return res.status(404).json({
+          error: 'No published questions available for this grade and sub-strand',
+          gradeId: targetGradeId,
+          subStrandId
+        });
+      }
+
+      const { subjectMeta, title } = parseSubStrandMetadata(subStrandId);
+      const questions = data.map(mapSupabaseRowToMissionQuestion);
+      return res.json({
+        mission: {
+          id: missionId,
+          worldId: `world-${targetGradeId}`,
+          subStrandId,
+          lessonId: `lesson-${subStrandId}`,
+          order: 1,
+          title: `${subjectMeta.name}: ${title}`,
+          swahiliTitle: `${subjectMeta.swahiliName}: ${title}`,
+          storyContext: `Kenyan CBC ${targetGradeId.replace('grade-', 'Grade ')} verified practice in ${subjectMeta.name}.`,
+          characterName: 'Rafiki',
+          characterAvatar: 'owl',
+          difficulty: 'MEDIUM',
+          xpReward: 25,
+          coinReward: 10,
+          questionIds: questions.map(q => q.id)
+        },
+        gradeId: targetGradeId,
+        lesson: {
+          id: `lesson-${subStrandId}`,
+          subStrandId,
+          title: `${subjectMeta.name}: ${title}`,
+          conceptIntro: `Verified Kenyan CBC ${targetGradeId.replace('grade-', 'Grade ')} practice for ${title}.`,
+          kenyanContextNote: 'Kenyan CBC/CBE Curriculum Aligned',
+          keyVocabulary: [],
+          didYouKnowKenyanFact: 'Consistent daily practice builds lasting mastery.',
+          activitiesCount: questions.length
+        },
+        questions
+      });
+    } catch {
+      return res.status(500).json({ error: 'Failed to load verified grade mission' });
+    }
+  }
+
+  const mission = cbeDb.getMissionById(missionId);
   if (!mission) return res.status(404).json({ error: 'Mission not found' });
 
-  const requestedGradeId = typeof req.query.gradeId === 'string' ? req.query.gradeId.trim().toLowerCase() : undefined;
   const missionGradeId = cbeDb.getMissionGradeId(mission);
   if (requestedGradeId && missionGradeId !== requestedGradeId) {
     return res.status(404).json({
