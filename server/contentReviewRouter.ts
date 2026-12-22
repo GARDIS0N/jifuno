@@ -3,7 +3,68 @@ import { requireContentReviewCapability } from './contentReviewAuth.js';
 import { ContentReviewService, contentReviewService } from './contentReviewService.js';
 import { curriculumInventoryService } from './curriculumInventoryService.js';
 import { curriculumFactoryDashboardService } from './curriculumFactoryDashboardService.js';
-import { ContentItemType, ContentReviewStatus } from '../src/types/contentReview.js';
+import { ContentItemType, ContentReviewItem, ContentReviewStatus } from '../src/types/contentReview.js';
+import { isSupabaseConfigured } from '../src/services/supabaseClient.js';
+import { supabaseServer } from './postgresStore.js';
+
+/**
+ * Guard-compliant Supabase persistence for an APPROVED + quality-checked QUESTION published via Content Review.
+ * Respects Stage B guard_question_publication():
+ *  1) Upserts row as REVIEW + VERIFIED (never INSERT as PUBLISHED)
+ *  2) Updates row to PUBLISHED + VERIFIED so learners immediately see it via /api/curriculum/grade-missions
+ */
+export async function persistPublishedReviewQuestionToSupabase(
+  item: ContentReviewItem,
+  client: any = supabaseServer
+): Promise<{ ok: boolean; error?: string }> {
+  if (item.itemType !== 'QUESTION') return { ok: true };
+  if (!client || typeof client.from !== 'function') return { ok: true };
+
+  const opts = item.content?.options || {};
+  const mappedOptions = Object.entries(opts).map(([key, text]) => ({
+    id: key.toLowerCase(),
+    text: String(text)
+  }));
+  const correctOptionId = item.content?.correct_option
+    ? String(item.content.correct_option).trim().toLowerCase()
+    : null;
+
+  const baseRow = {
+    id: item.id,
+    grade_id: item.gradeId,
+    sub_strand_id: item.topicId,
+    type: 'MULTIPLE_CHOICE',
+    prompt: item.content?.prompt || '',
+    options: mappedOptions,
+    correct_option_id: correctOptionId,
+    explanation: item.content?.explanation || '',
+    difficulty: item.difficulty || 'MEDIUM',
+    content_status: 'REVIEW',
+    verification_status: 'VERIFIED',
+    source_reference: item.provenance?.source_ids?.[0] || 'ADMIN_CONTENT_REVIEW'
+  };
+
+  const { error: upsertErr } = await client
+    .from('questions')
+    .upsert(baseRow, { onConflict: 'id' });
+  if (upsertErr) {
+    return { ok: false, error: `Failed to stage verified question in Supabase: ${upsertErr.message}` };
+  }
+
+  const { error: pubErr } = await client
+    .from('questions')
+    .update({
+      content_status: 'PUBLISHED',
+      verification_status: 'VERIFIED',
+      updated_at: new Date().toISOString()
+    })
+    .eq('id', item.id);
+  if (pubErr) {
+    return { ok: false, error: `Failed to publish verified question in Supabase: ${pubErr.message}` };
+  }
+
+  return { ok: true };
+}
 
 function strParam(v: unknown): string {
   if (Array.isArray(v)) return String(v[0] ?? '');
@@ -180,7 +241,7 @@ export function createContentReviewRouter(service: ContentReviewService = conten
   });
 
   // POST /api/admin/content-review/items/:id/publish (separate from approve)
-  router.post('/items/:id/publish', (req: Request, res: Response) => {
+  router.post('/items/:id/publish', async (req: Request, res: Response) => {
     const actor = requireContentReviewCapability(req, res, 'PUBLISH');
     if (!actor) return;
     const id = strParam(req.params.id);
@@ -188,11 +249,18 @@ export function createContentReviewRouter(service: ContentReviewService = conten
     if (!result.ok) {
       return res.status(result.statusCode).json({ error: result.error });
     }
+    if (result.data && isSupabaseConfigured() && result.data.itemType === 'QUESTION') {
+      const persisted = await persistPublishedReviewQuestionToSupabase(result.data);
+      if (!persisted.ok) {
+        service.unpublishItem(id, actor, `Automatic rollback: ${persisted.error}`);
+        return res.status(500).json({ error: persisted.error || 'Failed to persist published question to database.' });
+      }
+    }
     return res.json({ success: true, item: result.data });
   });
 
   // POST /api/admin/content-review/items/:id/unpublish
-  router.post('/items/:id/unpublish', (req: Request, res: Response) => {
+  router.post('/items/:id/unpublish', async (req: Request, res: Response) => {
     const actor = requireContentReviewCapability(req, res, 'UNPUBLISH');
     if (!actor) return;
     const id = strParam(req.params.id);
@@ -200,6 +268,12 @@ export function createContentReviewRouter(service: ContentReviewService = conten
     const result = service.unpublishItem(id, actor, reason);
     if (!result.ok) {
       return res.status(result.statusCode).json({ error: result.error });
+    }
+    if (result.data && isSupabaseConfigured() && result.data.itemType === 'QUESTION' && supabaseServer) {
+      await supabaseServer
+        .from('questions')
+        .update({ content_status: 'DRAFT', updated_at: new Date().toISOString() })
+        .eq('id', id);
     }
     return res.json({ success: true, item: result.data });
   });

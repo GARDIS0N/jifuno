@@ -479,26 +479,56 @@ const SUBJECT_LABELS: Record<string, { name: string; swahiliName: string; icon: 
   kiswahili: { name: 'Kiswahili', swahiliName: 'Kiswahili', icon: 'book-open', color: '#F59E0B' },
   env: { name: 'Environmental Activities', swahiliName: 'Shughuli za Mazingira', icon: 'sprout', color: '#14B8A6' },
   creative: { name: 'Creative Arts & Sports', swahiliName: 'Sanaa na Michezo', icon: 'palette', color: '#EC4899' },
+  sci: { name: 'Science & Technology', swahiliName: 'Sayansi na Teknolojia', icon: 'microscope', color: '#3B82F6' },
   int: { name: 'Integrated Science', swahiliName: 'Sayansi Jumuishi', icon: 'microscope', color: '#3B82F6' },
   agri: { name: 'Agriculture & Nutrition', swahiliName: 'Kilimo na Lishe', icon: 'sprout', color: '#22C55E' },
   pre: { name: 'Pre-Technical Studies', swahiliName: 'Masomo ya Ufundi', icon: 'wrench', color: '#6366F1' },
-  social: { name: 'Social Studies', swahiliName: 'Masomo ya Jamii', icon: 'globe', color: '#F97316' }
+  social: { name: 'Social Studies', swahiliName: 'Masomo ya Jamii', icon: 'globe', color: '#F97316' },
+  cre: { name: 'Christian Religious Education', swahiliName: 'Elimu ya Dini ya Kikristo', icon: 'book-open', color: '#0EA5E9' },
+  ire: { name: 'Islamic Religious Education', swahiliName: 'Elimu ya Dini ya Kiislamu', icon: 'book-open', color: '#0EA5E9' }
 };
 
-function parseSubStrandMetadata(subStrandId: string) {
-  const parts = String(subStrandId || '').replace(/^substrand-/, '').split('-');
-  const subjectKey = (parts[0] || 'general').toLowerCase();
+const SUBJECT_KEY_ALIASES: Record<string, string> = {
+  cr: 'creative',
+  art: 'creative',
+  eng: 'english',
+  kisw: 'kiswahili',
+  kis: 'kiswahili',
+  mat: 'math',
+  isci: 'int',
+  ss: 'social',
+  soc: 'social',
+  agr: 'agri'
+};
+
+export function parseSubStrandMetadata(subStrandId: string) {
+  const parts = String(subStrandId || '').replace(/^substrand-/, '').split('-').filter(Boolean);
+  const gradeIdx = parts.findIndex(p => /^g\d+$/.test(p));
+
+  // Support both `substrand-<subject>-g<N>-<topic>` (G1/2/7/8/9)
+  // and `substrand-g<N>-<subject>-<topic>` (G3/4/5/6, e.g. `substrand-g3-cr-u1`).
+  let rawSubject = 'general';
+  let topicParts: string[] = [];
+
+  if (gradeIdx === 0 && parts.length >= 2) {
+    rawSubject = parts[1].toLowerCase();
+    topicParts = parts.slice(2);
+  } else {
+    rawSubject = (parts[0] || 'general').toLowerCase();
+    topicParts = gradeIdx >= 0 ? parts.slice(gradeIdx + 1) : parts.slice(1);
+  }
+
+  const subjectKey = SUBJECT_KEY_ALIASES[rawSubject] || rawSubject;
   const subjectMeta = SUBJECT_LABELS[subjectKey] || {
     name: subjectKey.charAt(0).toUpperCase() + subjectKey.slice(1),
     swahiliName: subjectKey,
     icon: 'book-open',
     color: '#6366F1'
   };
-  const gradeIdx = parts.findIndex(p => /^g\d+$/.test(p));
-  const topicParts = gradeIdx >= 0 ? parts.slice(gradeIdx + 1) : parts.slice(1);
+
   const title = topicParts
     .filter(p => !/^\d+$/.test(p))
-    .map(p => p.charAt(0).toUpperCase() + p.slice(1))
+    .map(p => (/^u\d+$/i.test(p) ? `Unit ${p.slice(1)}` : p.charAt(0).toUpperCase() + p.slice(1)))
     .join(' ') || subjectMeta.name;
   return { subjectKey, subjectMeta, title };
 }
@@ -645,8 +675,26 @@ apiRouter.get('/curriculum/grade-missions', async (req: Request, res: Response) 
       coinReward: number;
     }> = [];
 
+    // Resolve authoritative sub-strand titles from public.sub_strands when available
+    const subStrandIds = Array.from(bySubStrand.keys());
+    const dbSubStrandTitles = new Map<string, string>();
+    if (subStrandIds.length > 0) {
+      try {
+        const { data: ssRows } = await supabaseServer
+          .from('sub_strands')
+          .select('id, name')
+          .in('id', subStrandIds);
+        if (Array.isArray(ssRows)) {
+          for (const ss of ssRows) {
+            if (ss?.id && ss?.name) dbSubStrandTitles.set(ss.id, ss.name);
+          }
+        }
+      } catch (_) {}
+    }
+
     for (const [subStrandId, count] of Array.from(bySubStrand.entries()).sort((a, b) => a[0].localeCompare(b[0]))) {
-      const { subjectKey, subjectMeta, title } = parseSubStrandMetadata(subStrandId);
+      const { subjectKey, subjectMeta, title: parsedTitle } = parseSubStrandMetadata(subStrandId);
+      const title = dbSubStrandTitles.get(subStrandId) || parsedTitle;
       missions.push({
         id: `db-mission-${subStrandId}`,
         gradeId,

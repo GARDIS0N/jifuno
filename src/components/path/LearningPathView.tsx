@@ -40,6 +40,7 @@ interface Props {
   language?: 'en' | 'sw';
   hiddenSubjectIds?: string[];
   isLoading?: boolean;
+  onVerifiedMissionsLoaded?: (count: number) => void;
 }
 
 function getLocalized(val: any, lang: 'en' | 'sw' = 'en'): string {
@@ -58,7 +59,8 @@ export const LearningPathView: React.FC<Props> = ({
   onStartQuest,
   language = 'en',
   hiddenSubjectIds = [],
-  isLoading = false
+  isLoading = false,
+  onVerifiedMissionsLoaded
 }) => {
   const reducedMotion = useReducedMotionPreference();
   const grade = useMemo(() => {
@@ -90,22 +92,25 @@ export const LearningPathView: React.FC<Props> = ({
   }>>([]);
   const [selectedDbSubjectKey, setSelectedDbSubjectKey] = useState<string>('all');
 
+  // Fetch live Supabase PUBLISHED + VERIFIED missions for ALL configured grades (Grades 1–9)
   useEffect(() => {
-    if (grade) return;
     let cancelled = false;
     setDbGradeLoading(true);
     setSelectedDbSubjectKey('all');
     cbeApi.getGradeMissions(gradeId).then((res) => {
       if (cancelled) return;
-      setDbGradeSubjects(res.subjects || []);
-      setDbGradeMissions(res.missions || []);
+      const subjects = res.subjects || [];
+      const missions = res.missions || [];
+      setDbGradeSubjects(subjects);
+      setDbGradeMissions(missions);
+      onVerifiedMissionsLoaded?.(missions.length);
     }).finally(() => {
       if (!cancelled) setDbGradeLoading(false);
     });
     return () => {
       cancelled = true;
     };
-  }, [grade, gradeId]);
+  }, [gradeId]);
 
   const religiousStream = student.religiousStream || 'CRE';
 
@@ -534,6 +539,63 @@ export const LearningPathView: React.FC<Props> = ({
         dailyGoalMinutes={dailyGoalMinutes}
         language={language}
       />
+
+      {/* Live Supabase PUBLISHED + VERIFIED quests for Grades 3–6 (strictly grade-isolated) */}
+      {dbGradeMissions.length > 0 && (
+        <section
+          data-testid="verified-db-missions-section"
+          className="rounded-3xl bg-card border border-line p-4 sm:p-5 shadow-sm space-y-3"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-primary/15 text-primary">
+                {language === 'sw' ? 'Maswali Mapya Yaliyothibitishwa' : 'New Verified CBC Quests'}
+              </span>
+              <h3 className="text-base font-black text-foreground mt-1">
+                {language === 'sw'
+                  ? `Mazoezi Yaliyochapishwa (${getLocalized(grade.name, language)})`
+                  : `Published ${getLocalized(grade.name, language)} Practice`}
+              </h3>
+            </div>
+            <span className="text-xs font-extrabold text-muted-foreground">
+              {dbGradeMissions.reduce((sum, m) => sum + m.questionCount, 0)}{' '}
+              {language === 'sw' ? 'maswali' : 'questions'}
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {dbGradeMissions.map((m) => {
+              const isDone = Boolean(student.completedMissionIds?.includes(m.id));
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => {
+                    sound.playClick();
+                    onStartQuest(m.id);
+                  }}
+                  className="text-left rounded-2xl bg-surface/60 border-2 border-line hover:border-primary p-3.5 transition-all cursor-pointer flex flex-col justify-between gap-2"
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-extrabold uppercase tracking-wide text-primary">
+                        {m.subjectName}
+                      </span>
+                      {isDone && (
+                        <span className="text-[11px] font-black text-emerald-600">✓ Done</span>
+                      )}
+                    </div>
+                    <h4 className="text-sm font-black text-foreground leading-snug">{m.title}</h4>
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] font-bold text-muted-foreground pt-1 border-t border-line/60">
+                    <span>{m.questionCount} questions</span>
+                    <span className="text-primary font-extrabold">Play →</span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* =========================================================================
           1. ONE LARGE CONTINUE CARD DIRECTLY UNDER TOP BAR
