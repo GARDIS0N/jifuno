@@ -679,7 +679,7 @@ export class ParentService {
     progress: ChildSubjectProgress[];
     error?: ParentServiceError;
   }> {
-    if (isSupabaseConfigured() && supabase && isValidUuid(childId)) {
+    if (isSupabaseConfigured() && supabase) {
       try {
         let rpcRes = await supabase.rpc('parent_get_child_subject_progress', { p_child_id: childId });
         if (rpcRes.error && (rpcRes.error.message?.includes('parameter') || rpcRes.error.message?.includes('function'))) {

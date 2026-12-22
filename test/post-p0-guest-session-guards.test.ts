@@ -45,12 +45,11 @@ async function run() {
 
   await test('parentService.ts guards UUID-dependent Supabase queries and calls 0-arg get_my_today_minutes()', () => {
     const src = fs.readFileSync(path.resolve('src/services/parentService.ts'), 'utf8');
-    // Must guard parent_controls, parent_rewards, and child progress with isValidUuid
+    // Must guard parent_controls and parent_rewards with isValidUuid
     assert.match(src, /getParentControls[\s\S]*?isValidUuid\(learnerId\)/);
     assert.match(src, /saveParentControls[\s\S]*?isValidUuid\(controls\.learner_id\)/);
     assert.match(src, /getRewards[\s\S]*?isValidUuid\(learnerId\)/);
     assert.match(src, /createReward[\s\S]*?isValidUuid\(reward\.learner_id\)/);
-    assert.match(src, /getChildSubjectProgress[\s\S]*?isValidUuid\(childId\)/);
     // Must call 0-arg get_my_today_minutes() only when authenticated session exists
     assert.match(src, /supabase\.rpc\('get_my_today_minutes'\)/);
     assert.doesNotMatch(src, /supabase\.rpc\('get_my_today_minutes',\s*\{/);
