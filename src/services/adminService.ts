@@ -720,10 +720,20 @@ export class AdminService {
   }
 
   /**
+   * Infers canonical grade_id (e.g. 'grade-3') from a sub_strand_id when gradeId is omitted.
+   */
+  private inferGradeIdFromSubStrand(subStrandId?: string): string | null {
+    if (!subStrandId) return null;
+    const match = subStrandId.toLowerCase().match(/(?:^|[-_])g([1-9]\d*)(?:[-_]|$)/);
+    return match ? `grade-${match[1]}` : null;
+  }
+
+  /**
    * Changes question status using admin_set_question_status RPC and server API.
+   * Surfaces DB publication guard / verification errors instead of silently returning success.
    */
   public async setQuestionStatus(questionId: string, status: ContentStatus): Promise<{ success: boolean; error?: AdminServiceError }> {
-    let rpcDenied: AdminServiceError | undefined;
+    let rpcError: AdminServiceError | undefined;
 
     if (await this.shouldQuerySupabase()) {
       try {
@@ -731,15 +741,25 @@ export class AdminService {
           p_question_id: questionId,
           p_status: status
         });
-        if (error && error.code === '42501') {
-          rpcDenied = handleSupabaseError(error);
+        if (error) {
+          const msg = String(error.message || '');
+          if (msg.includes('Publication blocked') || msg.includes('verification_status')) {
+            rpcError = { isAccessDenied: false, message: msg };
+          } else {
+            rpcError = handleSupabaseError(error);
+          }
         }
       } catch (err: any) {
-        if (err?.code === '42501') rpcDenied = handleSupabaseError(err);
+        const msg = String(err?.message || '');
+        if (msg.includes('Publication blocked') || msg.includes('verification_status')) {
+          rpcError = { isAccessDenied: false, message: msg };
+        } else {
+          rpcError = handleSupabaseError(err);
+        }
       }
     }
 
-    if (rpcDenied) return { success: false, error: rpcDenied };
+    if (rpcError) return { success: false, error: rpcError };
     // Server-side RPC admin_set_question_status already inserts into admin_audit_log.
     this.invalidateCache('audit_logs');
 
@@ -766,12 +786,12 @@ export class AdminService {
   }
 
   /**
-   * Bulk updates question status.
+   * Bulk updates question status. Stops and surfaces the first error instead of silently reporting success.
    */
   public async bulkSetQuestionStatus(questionIds: string[], status: ContentStatus): Promise<{ success: boolean; error?: AdminServiceError }> {
     for (const id of questionIds) {
       const res = await this.setQuestionStatus(id, status);
-      if (!res.success && res.error?.isAccessDenied) {
+      if (!res.success) {
         return res;
       }
     }
@@ -779,7 +799,7 @@ export class AdminService {
   }
 
   /**
-   * Creates or edits a curriculum question via /api/admin/questions and Supabase.
+   * Creates or edits a curriculum question via /api/admin/questions and Supabase public.questions.
    */
   public async saveQuestion(question: Partial<Question>, isEdit: boolean = false): Promise<{ success: boolean; question?: Question; error?: AdminServiceError }> {
     try {
@@ -806,22 +826,40 @@ export class AdminService {
 
       const savedQuestion: Question = json.question || (question as Question);
 
-      // Best-effort sync to public.questions in Supabase
+      // Persist to public.questions in Supabase using actual schema columns and surface any DB error
       if (isSupabaseConfigured() && supabase && savedQuestion.id) {
-        try {
-          await supabase.from('questions').upsert({
-            id: savedQuestion.id,
-            sub_strand_id: savedQuestion.subStrandId || 'substrand-numbers',
-            question_type: savedQuestion.type || 'MULTIPLE_CHOICE',
-            prompt: savedQuestion.prompt,
-            options: savedQuestion.options || [],
-            correct_answer: savedQuestion.correctOptionId || '',
-            explanation: savedQuestion.explanation || '',
-            socratic_hint: savedQuestion.socraticHint || '',
-            difficulty: savedQuestion.difficulty || 'EASY',
-            content_status: savedQuestion.contentStatus || 'PUBLISHED'
-          }, { onConflict: 'id' });
-        } catch (_) {}
+        const subStrandId = savedQuestion.subStrandId || 'substrand-numbers';
+        const gradeId = (question as any).gradeId || (savedQuestion as any).gradeId || this.inferGradeIdFromSubStrand(subStrandId);
+        const targetStatus: ContentStatus = isEdit
+          ? (savedQuestion.contentStatus || 'DRAFT')
+          : (savedQuestion.contentStatus === 'PUBLISHED' ? 'DRAFT' : (savedQuestion.contentStatus || 'DRAFT'));
+
+        const dbPayload: Record<string, any> = {
+          id: savedQuestion.id,
+          sub_strand_id: subStrandId,
+          type: savedQuestion.type || 'MULTIPLE_CHOICE',
+          prompt: savedQuestion.prompt,
+          options: savedQuestion.options || [],
+          correct_option_id: savedQuestion.correctOptionId || null,
+          explanation: savedQuestion.explanation || '',
+          hint: savedQuestion.socraticHint || null,
+          difficulty: savedQuestion.difficulty || 'MEDIUM',
+          content_status: targetStatus
+        };
+        if (gradeId) {
+          dbPayload.grade_id = gradeId;
+        }
+
+        const { error: dbError } = await supabase.from('questions').upsert(dbPayload, { onConflict: 'id' });
+        if (dbError) {
+          const msg = String(dbError.message || 'Failed to persist question to Supabase.');
+          return {
+            success: false,
+            error: msg.includes('Publication blocked') || msg.includes('verification_status')
+              ? { isAccessDenied: false, message: msg }
+              : handleSupabaseError(dbError)
+          };
+        }
       }
 
       return { success: true, question: savedQuestion };
