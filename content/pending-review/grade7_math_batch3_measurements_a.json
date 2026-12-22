@@ -1,0 +1,1605 @@
+{
+  "batchId": "grade7-math-batch3-measurements-a",
+  "gradeId": "grade-7",
+  "learningArea": "Mathematics",
+  "status": "PENDING_ADMIN_REVIEW",
+  "subStrands": [
+    {
+      "gradeId": "grade-7",
+      "learningArea": "Mathematics",
+      "strandCode": "3.0",
+      "strandTitle": "Measurements",
+      "subStrandCode": "3.1",
+      "subStrandTitle": "Pythagorean Relationship",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "KICD Grade 7 Mathematics Curriculum Design (2024), ISBN 978-9914-43-932-8",
+      "lesson": {
+        "title": "Discovering and Applying the Pythagorean Relationship",
+        "conceptIntro": "In any right-angled triangle, the longest side opposite the 90° angle is called the hypotenuse (c), while the two shorter perpendicular sides are called the legs (a and b). The Pythagorean relationship states that the square of the hypotenuse equals the sum of the squares of the other two sides: a² + b² = c². You can also rearrange this to find a missing shorter side: a² = c² - b². Remember to take the square root at the final step!",
+        "workedExample": "Example: A ladder is placed 6 m from the base of a vertical wall and reaches 8 m up the wall. How long is the ladder?\nStep 1: Identify the right-angled triangle: legs a = 6 m and b = 8 m; the ladder is the hypotenuse c.\nStep 2: Apply a² + b² = c² -> 6² + 8² = 36 + 64 = 100.\nStep 3: Take the square root: c = √100 = 10 m.\nCheck: 10² = 100 = 36 + 64, so the ladder is 10 m long.",
+        "kenyanContextNote": "Masons and fundis across Kenya use the 3-4-5 rule when laying out right-angled corners for house foundations, mabati roof trusses, and rectangular shamba plots—measuring 3 m along one string, 4 m along the perpendicular string, and checking that the diagonal is exactly 5 m."
+      },
+      "questions": [
+        {
+          "id": "g7-math-3-1-q01",
+          "subStrandId": "g7-math-3-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "In any right-angled triangle, which side is always the longest?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "The hypotenuse (the side opposite the 90° angle)"
+            },
+            {
+              "id": "opt-2",
+              "text": "The base (the horizontal side at the bottom)",
+              "whyWrong": "The horizontal side can be shorter than the vertical side or the slanted side; the longest side is always opposite the right angle."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "In a right-angled triangle, the 90° angle is the largest angle, so the side opposite it—the hypotenuse—is always the longest side.",
+          "socraticHint": "Which angle in a right-angled triangle is the largest, and where is the side facing it?",
+          "kenyanCulturalContext": "When carpenters in Gikomba build triangular roof trusses, the longest sloping timber beam is the hypotenuse opposite the vertical-horizontal right angle.",
+          "independentCheck": "Angles sum to 180°; one angle is 90°, so the other two are acute (< 90°). The side opposite the largest angle (90°) is strictly the longest side (hypotenuse)."
+        },
+        {
+          "id": "g7-math-3-1-q02",
+          "subStrandId": "g7-math-3-1",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: In a right-angled triangle with shorter sides a and b and hypotenuse c, the relationship a² + b² = c² always holds.",
+          "correctBoolean": true,
+          "explanation": "True. The Pythagorean relationship states that the sum of the squares of the two shorter perpendicular sides equals the square of the hypotenuse: a² + b² = c².",
+          "socraticHint": "Think of squares drawn on each side of a 3-4-5 right-angled triangle: does 3² + 4² equal 5²?",
+          "kenyanCulturalContext": "Grade 7 learners in Kenyan junior schools verify this by cutting grid squares of side 3, 4, and 5 units on squared exercise-book paper.",
+          "independentCheck": "For a right-angled triangle with legs a and b and hypotenuse c, by Pythagoras' theorem a² + b² = c². Example: 3² + 4² = 9 + 16 = 25 = 5². Statement is true."
+        },
+        {
+          "id": "g7-math-3-1-q03",
+          "subStrandId": "g7-math-3-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "A right-angled triangular corner of a sukuma wiki garden in Kisii has perpendicular sides of 3 m and 4 m. What is the length of the hypotenuse?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "7 m",
+              "whyWrong": "You added 3 + 4 = 7 directly instead of squaring each side first and taking the square root."
+            },
+            {
+              "id": "opt-2",
+              "text": "5 m"
+            },
+            {
+              "id": "opt-3",
+              "text": "25 m",
+              "whyWrong": "25 is c² (3² + 4² = 9 + 16 = 25). You forgot to take the square root of 25 to find c."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Using a² + b² = c²: 3² + 4² = 9 + 16 = 25. Taking the square root gives c = √25 = 5 m.",
+          "socraticHint": "After calculating 3² + 4² = 25, what final operation gives the length c from c²?",
+          "kenyanCulturalContext": "Farmers in Kisii often lay out neat triangular or rectangular kitchen-garden beds using pegs and sisal twine.",
+          "independentCheck": "c² = 3² + 4² = 9 + 16 = 25; c = √25 = 5 m. Check: 5² = 25."
+        },
+        {
+          "id": "g7-math-3-1-q04",
+          "subStrandId": "g7-math-3-1",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "In a right-angled triangle, the longest side opposite the 90° angle is called the ______.",
+          "fillBlankAnswers": [
+            "hypotenuse",
+            "the hypotenuse"
+          ],
+          "explanation": "The side opposite the right angle (90°) in a right-angled triangle is called the hypotenuse.",
+          "socraticHint": "It starts with the letter 'h' and is the side labeled c in a² + b² = c².",
+          "kenyanCulturalContext": "Junior school mathematics teachers across Kenya introduce the term hypotenuse when learners construct right-angled triangles with a set square.",
+          "independentCheck": "Standard geometric terminology: the side opposite the 90° angle in a right-angled triangle is the hypotenuse."
+        },
+        {
+          "id": "g7-math-3-1-q05",
+          "subStrandId": "g7-math-3-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "A carpenter in Eldoret cuts a right-angled wooden brace with perpendicular sides of 6 cm and 8 cm. What is the length of the longest side?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "14 cm",
+              "whyWrong": "14 cm comes from adding 6 + 8 directly. In a right-angled triangle, you must square the sides, add them, and then take the square root."
+            },
+            {
+              "id": "opt-2",
+              "text": "10 cm"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Compute 6² + 8² = 36 + 64 = 100. Then take the square root: √100 = 10 cm.",
+          "socraticHint": "Square 6 and square 8, add those two squares together, and find what number multiplied by itself gives that sum.",
+          "kenyanCulturalContext": "Jua kali carpenters in Eldoret use right-angled triangular braces to reinforce school desks and wooden gates.",
+          "independentCheck": "c² = 6² + 8² = 36 + 64 = 100; c = √100 = 10 cm."
+        },
+        {
+          "id": "g7-math-3-1-q06",
+          "subStrandId": "g7-math-3-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A rectangular football training grid at a Nakuru school is 12 m long and 5 m wide. What is the length of the diagonal across the grid?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "17 m",
+              "whyWrong": "17 m is simply 12 + 5, which is the distance along two edges rather than the straight diagonal."
+            },
+            {
+              "id": "opt-2",
+              "text": "169 m",
+              "whyWrong": "169 is 12² + 5² = c². You forgot to take the square root of 169."
+            },
+            {
+              "id": "opt-3",
+              "text": "13 m"
+            },
+            {
+              "id": "opt-4",
+              "text": "7 m",
+              "whyWrong": "7 m is 12 - 5. The diagonal is the hypotenuse, so it must be longer than both 12 m and 5 m."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "The diagonal forms the hypotenuse of a right-angled triangle with legs 12 m and 5 m: d² = 12² + 5² = 144 + 25 = 169, so d = √169 = 13 m.",
+          "socraticHint": "A rectangle's diagonal splits it into two right-angled triangles. Which side of the triangle is the diagonal?",
+          "kenyanCulturalContext": "School coaches in Nakuru mark rectangular passing grids with cones for football practice.",
+          "independentCheck": "d = √(12² + 5²) = √(144 + 25) = √169 = 13 m."
+        },
+        {
+          "id": "g7-math-3-1-q07",
+          "subStrandId": "g7-math-3-1",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "A 15 m ladder leans against a vertical classroom wall in Thika. The foot of the ladder is 9 m away from the base of the wall on level ground. How high up the wall (in metres) does the ladder reach?",
+          "numericAnswer": {
+            "value": 12,
+            "tolerance": 0,
+            "unit": "m"
+          },
+          "explanation": "The ladder (15 m) is the hypotenuse and 9 m is the base. So height² = 15² - 9² = 225 - 81 = 144. Taking the square root gives height = √144 = 12 m.",
+          "socraticHint": "Since the ladder is the hypotenuse (longest side), do you add or subtract squares to find the vertical height?",
+          "kenyanCulturalContext": "Maintenance workers at schools in Thika use ladders to inspect gutters and rainwater harvesting pipes along classroom walls.",
+          "independentCheck": "h² = 15² - 9² = 225 - 81 = 144; h = √144 = 12 m. Check: 9² + 12² = 81 + 144 = 225 = 15²."
+        },
+        {
+          "id": "g7-math-3-1-q08",
+          "subStrandId": "g7-math-3-1",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Wanjiku is checking if the corner of her rectangular vegetable plot in Nyeri is a true 90° right angle. She measures 8 m along one edge, 15 m along the other edge, and 17 m diagonally between the two marks. Is the corner a right angle?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Yes, because 8² + 15² = 64 + 225 = 289, which equals 17²"
+            },
+            {
+              "id": "opt-2",
+              "text": "No, because 8 + 15 = 23, which does not equal 17",
+              "whyWrong": "The Pythagorean test compares the squares of the sides (a² + b² = c²), not the plain sum a + b = c."
+            },
+            {
+              "id": "opt-3",
+              "text": "No, because 17² - 8² = 225, and 225 is much larger than 15",
+              "whyWrong": "225 is 15², not 15. Taking the square root gives √225 = 15, which matches the 15 m side."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "To check for a right angle, test if a² + b² = c². Here 8² + 15² = 64 + 225 = 289, and 17² = 289. Since they are equal, the corner is a true 90° right angle.",
+          "socraticHint": "Square each of the three measurements (8, 15, and 17) and check whether the two smaller squares add up to the largest square.",
+          "kenyanCulturalContext": "Farmers in Nyeri use string triangles when squaring off greenhouses and raised vegetable beds.",
+          "independentCheck": "8² = 64, 15² = 225, 64 + 225 = 289. 17² = 289. Since 8² + 15² = 17², the triangle is right-angled."
+        },
+        {
+          "id": "g7-math-3-1-q09",
+          "subStrandId": "g7-math-3-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "Which of the following sets of three side lengths forms a right-angled triangle?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "4 cm, 5 cm, 6 cm",
+              "whyWrong": "4² + 5² = 16 + 25 = 41, which is not equal to 6² = 36."
+            },
+            {
+              "id": "opt-2",
+              "text": "5 cm, 6 cm, 8 cm",
+              "whyWrong": "5² + 6² = 25 + 36 = 61, which is not equal to 8² = 64."
+            },
+            {
+              "id": "opt-3",
+              "text": "6 cm, 7 cm, 10 cm",
+              "whyWrong": "6² + 7² = 36 + 49 = 85, which is not equal to 10² = 100."
+            },
+            {
+              "id": "opt-4",
+              "text": "7 cm, 24 cm, 25 cm"
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "Check 7² + 24² = 49 + 576 = 625. Since 25² = 625, (7, 24, 25) is a Pythagorean triple and forms a right-angled triangle.",
+          "socraticHint": "In each option, square the two smaller numbers, add them, and compare the sum to the square of the largest number.",
+          "kenyanCulturalContext": "Learners in Kenyan junior schools explore Pythagorean triples like (3,4,5), (5,12,13), and (7,24,25) in class activities.",
+          "independentCheck": "7² + 24² = 49 + 576 = 625 = 25². All other options fail: 41≠36, 61≠64, 85≠100."
+        },
+        {
+          "id": "g7-math-3-1-q10",
+          "subStrandId": "g7-math-3-1",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: A triangle with sides measuring 5 cm, 7 cm, and 9 cm is a right-angled triangle.",
+          "correctBoolean": false,
+          "explanation": "False. Testing a² + b² = c² gives 5² + 7² = 25 + 49 = 74, whereas 9² = 81. Because 74 ≠ 81, it is not a right-angled triangle.",
+          "socraticHint": "Compute 5² + 7² and compare it with 9². Are they equal?",
+          "kenyanCulturalContext": "When checking triangular plots or metal brackets in a workshop, equal spacing between side lengths (like 5, 7, 9) does not guarantee a right angle.",
+          "independentCheck": "5² + 7² = 25 + 49 = 74; 9² = 81. 74 ≠ 81, so not right-angled (False)."
+        },
+        {
+          "id": "g7-math-3-1-q11",
+          "subStrandId": "g7-math-3-1",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A 26 m steel guy wire supports a vertical telecom mast in Machakos. The wire is attached to the top of the 24 m mast and anchored to the level ground. How far from the base of the mast is the wire anchored?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "2 m",
+              "whyWrong": "You subtracted 26 - 24 = 2 directly without squaring the lengths first."
+            },
+            {
+              "id": "opt-2",
+              "text": "10 m"
+            },
+            {
+              "id": "opt-3",
+              "text": "100 m",
+              "whyWrong": "100 is 26² - 24² = b². You forgot to take the square root of 100."
+            },
+            {
+              "id": "opt-4",
+              "text": "35.4 m",
+              "whyWrong": "You added 26² + 24² instead of subtracting. The 26 m wire is already the hypotenuse, so the base must be shorter than 26 m."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "The guy wire (26 m) is the hypotenuse and the mast (24 m) is one leg. So base² = 26² - 24² = 676 - 576 = 100, and base = √100 = 10 m.",
+          "socraticHint": "Which length is the hypotenuse: the vertical mast or the slanted guy wire? Rearrange a² + b² = c² accordingly.",
+          "kenyanCulturalContext": "Telecom and radio masts on hills around Machakos use slanted guy wires anchored into concrete blocks to withstand strong winds.",
+          "independentCheck": "b² = 26² - 24² = 676 - 576 = 100; b = √100 = 10 m. Check: 10² + 24² = 100 + 576 = 676 = 26²."
+        },
+        {
+          "id": "g7-math-3-1-q12",
+          "subStrandId": "g7-math-3-1",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "A rectangular shamba in Kitale measures 40 m by 9 m. Otieno walks straight along the diagonal from one corner to the opposite corner instead of walking along the two outer edges. How many metres shorter is the diagonal shortcut than walking along the two edges?",
+          "numericAnswer": {
+            "value": 8,
+            "tolerance": 0,
+            "unit": "m"
+          },
+          "explanation": "First find the diagonal: d = √(40² + 9²) = √(1600 + 81) = √1681 = 41 m. Walking along the two edges is 40 + 9 = 49 m. The shortcut saves 49 - 41 = 8 m.",
+          "socraticHint": "Find the diagonal length first using Pythagoras, then subtract it from the sum of the length and width (40 + 9).",
+          "kenyanCulturalContext": "Across rural Kitale and school compounds, footpaths often cut diagonally across rectangular fields to save distance.",
+          "independentCheck": "Diagonal = √(1600 + 81) = √1681 = 41 m. Two edges = 40 + 9 = 49 m. Savings = 49 - 41 = 8 m."
+        },
+        {
+          "id": "g7-math-3-1-q13",
+          "subStrandId": "g7-math-3-1",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A symmetric roof truss for a new classroom in Meru is an isosceles triangle with a horizontal base of 16 m and two equal sloping rafters of 10 m each. What is the vertical height of the roof peak above the horizontal base?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "12.8 m",
+              "whyWrong": "You added 10² + 8² instead of subtracting. The 10 m rafter is the hypotenuse, so the vertical height must be shorter than 10 m."
+            },
+            {
+              "id": "opt-2",
+              "text": "36 m",
+              "whyWrong": "36 is h² (10² - 8² = 100 - 64 = 36). You forgot to take the square root of 36."
+            },
+            {
+              "id": "opt-3",
+              "text": "6 m"
+            },
+            {
+              "id": "opt-4",
+              "text": "2 m",
+              "whyWrong": "You subtracted 10 - 8 directly instead of using squares (10² - 8²)."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Dropping a vertical height from the peak splits the isosceles triangle into two identical right-angled triangles, each with base 16 ÷ 2 = 8 m and hypotenuse 10 m. Thus h² = 10² - 8² = 100 - 64 = 36, so h = √36 = 6 m.",
+          "socraticHint": "When you draw the vertical height down the middle of the 16 m base, what is the base of each right-angled half?",
+          "kenyanCulturalContext": "Classrooms in Meru use pitched timber or steel roof trusses so heavy highland rains drain quickly off the mabati sheets.",
+          "independentCheck": "Half base = 16 / 2 = 8 m. Hypotenuse = 10 m. h = √(10² - 8²) = √(100 - 64) = √36 = 6 m."
+        },
+        {
+          "id": "g7-math-3-1-q14",
+          "subStrandId": "g7-math-3-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "A cyclist in Naivasha rides 15 km due East and then turns 90° to ride 20 km due North. What is the cyclist's straight-line distance from the starting point, and what is the total distance ridden?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "25 km straight-line; 35 km total ridden"
+            },
+            {
+              "id": "opt-2",
+              "text": "35 km straight-line; 25 km total ridden",
+              "whyWrong": "You swapped the two values: the straight-line hypotenuse (25 km) is always shorter than the two-leg path (35 km)."
+            },
+            {
+              "id": "opt-3",
+              "text": "25 km straight-line; 50 km total ridden",
+              "whyWrong": "The total distance ridden is 15 + 20 = 35 km, not 50 km."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "East and North meet at 90°, forming a right-angled triangle. Straight-line distance = √(15² + 20²) = √(225 + 400) = √625 = 25 km. Total distance ridden = 15 + 20 = 35 km.",
+          "socraticHint": "Use Pythagoras for the direct straight-line distance, and simple addition for the total distance ridden along both roads.",
+          "kenyanCulturalContext": "Cyclists training along the flat roads around Lake Naivasha often track both total route distance and straight-line displacement.",
+          "independentCheck": "Straight line = √(15² + 20²) = √625 = 25 km. Total ridden = 15 + 20 = 35 km."
+        },
+        {
+          "id": "g7-math-3-1-q15",
+          "subStrandId": "g7-math-3-1",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A 13 m ladder leans against a vertical wall in Kakamega with its foot 5 m from the wall. The foot is then pulled back along the level ground until it is 12 m from the wall. By how many metres does the top of the ladder slide down the wall?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "5 m",
+              "whyWrong": "5 m is the new height of the ladder on the wall, not the distance it slid down."
+            },
+            {
+              "id": "opt-2",
+              "text": "12 m",
+              "whyWrong": "12 m is the starting height of the ladder before its foot was moved."
+            },
+            {
+              "id": "opt-3",
+              "text": "119 m",
+              "whyWrong": "119 is 144 - 25 (subtracting h₁² - h₂² without taking the square roots first)."
+            },
+            {
+              "id": "opt-4",
+              "text": "7 m"
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "Initially, height h₁ = √(13² - 5²) = √(169 - 25) = √144 = 12 m. After pulling back, height h₂ = √(13² - 12²) = √(169 - 144) = √25 = 5 m. The top slides down by 12 - 5 = 7 m.",
+          "socraticHint": "Calculate the ladder's height on the wall in the first position, then in the second position, and find the difference.",
+          "kenyanCulturalContext": "Painters and roofers in Kakamega adjust ladder angles carefully—notice how pulling the foot out by 7 m also lowers the top by 7 m here!",
+          "independentCheck": "h₁ = √(169 - 25) = √144 = 12 m; h₂ = √(169 - 144) = √25 = 5 m; drop = 12 - 5 = 7 m."
+        }
+      ]
+    },
+    {
+      "gradeId": "grade-7",
+      "learningArea": "Mathematics",
+      "strandCode": "3.0",
+      "strandTitle": "Measurements",
+      "subStrandCode": "3.2",
+      "subStrandTitle": "Length",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "KICD Grade 7 Mathematics Curriculum Design (2024), ISBN 978-9914-43-932-8",
+      "lesson": {
+        "title": "Units of Length, Perimeter, and Circumference",
+        "conceptIntro": "Metric units of length are related by powers of 10: 1 km = 10 Hm = 100 Dm = 1,000 m, and 1 m = 100 cm = 1,000 mm. Perimeter is the total distance around the outer boundary of a plane figure. For a circle, this boundary distance is called the circumference: C = πd = 2πr (often using π = 22/7). For a closed semicircle, remember to add the straight diameter to the curved half-circumference!",
+        "workedExample": "Example: Find the perimeter of a semicircular metal arch of diameter 14 cm (use π = 22/7).\nStep 1: Curved arc length = ½ × π × d = ½ × (22/7) × 14 = 22 cm.\nStep 2: Add the straight base (diameter) = 14 cm.\nStep 3: Total perimeter = 22 + 14 = 36 cm.",
+        "kenyanContextNote": "Length and perimeter are used daily in Kenya—from measuring metres of kitenge cloth at a tailor, to calculating barbed-wire strands for fencing a shamba, to measuring 400 m laps on athletics tracks in Iten and Eldoret."
+      },
+      "questions": [
+        {
+          "id": "g7-math-3-2-q01",
+          "subStrandId": "g7-math-3-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "How many metres are in 1 hectometre (1 Hm)?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "100 m"
+            },
+            {
+              "id": "opt-2",
+              "text": "10 m",
+              "whyWrong": "10 m equals 1 decametre (Dm). One hectometre (Hm) equals 100 metres ('hecto-' means one hundred)."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "The prefix 'hecto-' means one hundred, so 1 hectometre (Hm) = 100 metres.",
+          "socraticHint": "Remember the metric ladder: 1 Dm = 10 m, 1 Hm = ___ m, 1 km = 1,000 m.",
+          "kenyanCulturalContext": "Land surveyors in Kenya use hectometres (100 m) when measuring large school fields and 1-hectare (1 Hm × 1 Hm) farm plots.",
+          "independentCheck": "By metric definition, 1 Hm = 100 m. Matches opt-1."
+        },
+        {
+          "id": "g7-math-3-2-q02",
+          "subStrandId": "g7-math-3-2",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: A distance of 3.5 kilometres is equal to 3,500 metres.",
+          "correctBoolean": true,
+          "explanation": "True. Since 1 km = 1,000 m, multiplying 3.5 by 1,000 gives 3,500 m.",
+          "socraticHint": "How many metres are in 1 kilometre? Multiply 3.5 by that number.",
+          "kenyanCulturalContext": "Road signs along Kenyan highways like Thika Superhighway show distances in kilometres, while shorter approach signs show metres.",
+          "independentCheck": "3.5 km × 1,000 m/km = 3,500 m. Statement is true."
+        },
+        {
+          "id": "g7-math-3-2-q03",
+          "subStrandId": "g7-math-3-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "A tailor in Kisumu cuts a piece of kitenge fabric that is 2.4 m long. What is this length in centimetres?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "24 cm",
+              "whyWrong": "You multiplied by 10 instead of 100. Remember 1 m = 100 cm, not 10 cm."
+            },
+            {
+              "id": "opt-2",
+              "text": "2,400 cm",
+              "whyWrong": "You multiplied by 1,000 instead of 100. Multiplying 2.4 m by 1,000 gives millimetres (2,400 mm), not centimetres."
+            },
+            {
+              "id": "opt-3",
+              "text": "240 cm"
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "To convert metres to centimetres, multiply by 100: 2.4 × 100 = 240 cm.",
+          "socraticHint": "1 m is 100 cm. Move the decimal point two places to the right when multiplying 2.4 by 100.",
+          "kenyanCulturalContext": "Tailors at Kibuye Market in Kisumu measure school uniforms and kitenge dresses in metres and centimetres.",
+          "independentCheck": "2.4 m × 100 cm/m = 240 cm."
+        },
+        {
+          "id": "g7-math-3-2-q04",
+          "subStrandId": "g7-math-3-2",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "The total distance around the outer edge of a circle is called its ______.",
+          "fillBlankAnswers": [
+            "circumference",
+            "the circumference"
+          ],
+          "explanation": "The perimeter (distance around the outside) of a circle is specially called its circumference.",
+          "socraticHint": "It starts with 'circum-' and is calculated using C = πd or C = 2πr.",
+          "kenyanCulturalContext": "Grade 7 learners measure the circumference of circular sufuria lids and tin cans using string and a ruler.",
+          "independentCheck": "Standard definition: the boundary length of a circle is its circumference."
+        },
+        {
+          "id": "g7-math-3-2-q05",
+          "subStrandId": "g7-math-3-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "A rectangular classroom chalkboard in Embu is 3 m long and 1.2 m wide. What is its perimeter?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "4.2 m",
+              "whyWrong": "4.2 m is only one length plus one width (3 + 1.2). A rectangle has two lengths and two widths."
+            },
+            {
+              "id": "opt-2",
+              "text": "8.4 m"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Perimeter of a rectangle = 2(l + w) = 2(3 + 1.2) = 2(4.2) = 8.4 m.",
+          "socraticHint": "How many sides does a rectangle have? Add all four sides: 3 + 1.2 + 3 + 1.2.",
+          "kenyanCulturalContext": "School carpenters in Embu measure the perimeter of chalkboards to cut the exact length of wooden beading for the frame.",
+          "independentCheck": "P = 2 × (3 + 1.2) = 2 × 4.2 = 8.4 m."
+        },
+        {
+          "id": "g7-math-3-2-q06",
+          "subStrandId": "g7-math-3-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Convert 4.75 hectometres (Hm) into metres (m).",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "47.5 m",
+              "whyWrong": "You multiplied by 10, which is for decametres (Dm). One hectometre is 100 metres."
+            },
+            {
+              "id": "opt-2",
+              "text": "475 m"
+            },
+            {
+              "id": "opt-3",
+              "text": "4,750 m",
+              "whyWrong": "You multiplied by 1,000, which is for kilometres (km), not hectometres (Hm)."
+            },
+            {
+              "id": "opt-4",
+              "text": "0.0475 m",
+              "whyWrong": "You divided by 100 instead of multiplying. Since a hectometre is larger than a metre, the number of metres must be larger."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "1 hectometre (Hm) = 100 metres (m). Therefore, 4.75 Hm = 4.75 × 100 = 475 m.",
+          "socraticHint": "In the metric ladder (km, Hm, Dm, m), how many steps of 10 are there from Hm down to m?",
+          "kenyanCulturalContext": "Land surveyors in Kenya use hectometres (100 m) as the side length of a 1-hectare square plot.",
+          "independentCheck": "1 Hm = 100 m; 4.75 × 100 = 475 m."
+        },
+        {
+          "id": "g7-math-3-2-q07",
+          "subStrandId": "g7-math-3-2",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "A circular roundabout in Nakuru has a radius of 14 m. Using π = 22/7, calculate its circumference in metres.",
+          "numericAnswer": {
+            "value": 88,
+            "tolerance": 0,
+            "unit": "m"
+          },
+          "explanation": "Use C = 2πr = 2 × (22/7) × 14. Since 14 ÷ 7 = 2, C = 2 × 22 × 2 = 88 m.",
+          "socraticHint": "Are you given the radius or the diameter? Use C = 2πr with r = 14 m.",
+          "kenyanCulturalContext": "Town planners in Nakuru design circular roundabouts and calculate the kerbstone length needed around the outer edge.",
+          "independentCheck": "C = 2 × (22/7) × 14 = 44 × 2 = 88 m."
+        },
+        {
+          "id": "g7-math-3-2-q08",
+          "subStrandId": "g7-math-3-2",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Kamau jogs around a rectangular school field in Iten measuring 90 m by 60 m. If he completes 3 full laps, what total distance does he run?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "900 m"
+            },
+            {
+              "id": "opt-2",
+              "text": "450 m",
+              "whyWrong": "You computed (90 + 60) × 3 = 450 m, forgetting that one full lap around a rectangle is 2(90 + 60) = 300 m."
+            },
+            {
+              "id": "opt-3",
+              "text": "300 m",
+              "whyWrong": "300 m is the distance for only 1 lap. Kamau ran 3 full laps."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "One lap = perimeter = 2(90 + 60) = 2(150) = 300 m. For 3 laps: 3 × 300 = 900 m.",
+          "socraticHint": "Find the distance of 1 full lap around all four sides first, then multiply by 3.",
+          "kenyanCulturalContext": "Iten in Elgeyo-Marakwet County is known as the Home of Champions, where young athletes train by counting laps around school fields.",
+          "independentCheck": "1 lap = 2 × (90 + 60) = 300 m. 3 laps = 3 × 300 = 900 m."
+        },
+        {
+          "id": "g7-math-3-2-q09",
+          "subStrandId": "g7-math-3-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "A matatu travels 3 km 650 m from the stage to a junction, and then 2 km 780 m from the junction to the market. What is the total distance travelled?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "5 km 430 m",
+              "whyWrong": "You forgot to carry the 1 km from 1,430 m (= 1 km 430 m) over to the kilometres column."
+            },
+            {
+              "id": "opt-2",
+              "text": "6 km 330 m",
+              "whyWrong": "Check your metre addition: 650 + 780 = 1,430 m, which leaves 430 m, not 330 m."
+            },
+            {
+              "id": "opt-3",
+              "text": "5 km 143 m",
+              "whyWrong": "You wrote 1,430 m incorrectly without converting 1,000 m into 1 km."
+            },
+            {
+              "id": "opt-4",
+              "text": "6 km 430 m"
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "Add the metres: 650 m + 780 m = 1,430 m = 1 km 430 m. Add the kilometres: 3 km + 2 km + 1 km = 6 km. Total = 6 km 430 m.",
+          "socraticHint": "Add the metres first. Since the sum is more than 1,000 m, regroup 1,000 m as 1 km.",
+          "kenyanCulturalContext": "Commuters and matatu drivers along Kenyan routes often add distances between stages in kilometres and metres.",
+          "independentCheck": "3,650 m + 2,780 m = 6,430 m = 6 km 430 m."
+        },
+        {
+          "id": "g7-math-3-2-q10",
+          "subStrandId": "g7-math-3-2",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: The total perimeter of a closed semicircle of diameter 14 cm (using π = 22/7) is 22 cm.",
+          "correctBoolean": false,
+          "explanation": "False. The curved arc alone is ½ × (22/7) × 14 = 22 cm, but a closed semicircle also includes the 14 cm straight diameter, making the total perimeter 22 + 14 = 36 cm.",
+          "socraticHint": "If you trace all the way around a D-shaped semicircle with your finger, do you only trace the curved part, or also the flat edge?",
+          "kenyanCulturalContext": "A D-shaped semicircular window arch needs trim along both the curved top and the straight bottom sill.",
+          "independentCheck": "Arc = ½ × (22/7) × 14 = 22 cm. Total perimeter = 22 + 14 = 36 cm ≠ 22 cm. Statement is false."
+        },
+        {
+          "id": "g7-math-3-2-q11",
+          "subStrandId": "g7-math-3-2",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A welder in Bungoma bends a steel strip into a closed semicircular frame with a diameter of 28 cm (including the straight base). Using π = 22/7, what total length of steel strip is needed?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "44 cm",
+              "whyWrong": "44 cm is only the curved arc length. You forgot to add the 28 cm straight base."
+            },
+            {
+              "id": "opt-2",
+              "text": "88 cm",
+              "whyWrong": "88 cm is the circumference of a full circle of diameter 28 cm, not a semicircle."
+            },
+            {
+              "id": "opt-3",
+              "text": "72 cm"
+            },
+            {
+              "id": "opt-4",
+              "text": "58 cm",
+              "whyWrong": "You added only the radius (14 cm) instead of the full diameter (28 cm) to the 44 cm curved arc."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Curved arc = ½ × π × d = ½ × (22/7) × 28 = 44 cm. Adding the straight diameter of 28 cm gives total perimeter = 44 + 28 = 72 cm.",
+          "socraticHint": "Find half the circumference of a circle with diameter 28 cm, then add the straight 28 cm base.",
+          "kenyanCulturalContext": "Jua kali welders in Bungoma fabricate semicircular steel grills for vents and doorway arches.",
+          "independentCheck": "Arc = ½ × (22/7) × 28 = 44 cm. Perimeter = 44 + 28 = 72 cm."
+        },
+        {
+          "id": "g7-math-3-2-q12",
+          "subStrandId": "g7-math-3-2",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "A farmer in Nandi fences a rectangular shamba measuring 85 m by 55 m using 4 strands of barbed wire, leaving a 5 m wide gate unfenced. What total length of barbed wire (in metres) does the farmer need?",
+          "numericAnswer": {
+            "value": 1100,
+            "tolerance": 0,
+            "unit": "m"
+          },
+          "explanation": "Perimeter = 2(85 + 55) = 2(140) = 280 m. Subtract the 5 m gate: 280 - 5 = 275 m per strand. For 4 strands: 275 × 4 = 1,100 m.",
+          "socraticHint": "Calculate the full perimeter, subtract the 5 m gate opening, and then multiply by 4 strands.",
+          "kenyanCulturalContext": "Dairy farmers in Nandi County fence grazing paddocks with 4 strands of barbed wire and leave a wide gate for cattle and tractors.",
+          "independentCheck": "P = 2(85 + 55) = 280 m. Per strand = 280 - 5 = 275 m. 4 strands = 275 × 4 = 1,100 m."
+        },
+        {
+          "id": "g7-math-3-2-q13",
+          "subStrandId": "g7-math-3-2",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A bicycle wheel in Kisumu has a diameter of 70 cm. Using π = 22/7, how many full revolutions does the wheel make to travel a distance of 1.1 km?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "250 revolutions",
+              "whyWrong": "You used 2πd instead of πd, getting double the true circumference (4.4 m instead of 2.2 m)."
+            },
+            {
+              "id": "opt-2",
+              "text": "500 revolutions"
+            },
+            {
+              "id": "opt-3",
+              "text": "50 revolutions",
+              "whyWrong": "You converted 1.1 km as 110 m instead of 1,100 m."
+            },
+            {
+              "id": "opt-4",
+              "text": "5,000 revolutions",
+              "whyWrong": "You converted 220 cm as 0.22 m instead of 2.2 m."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "In 1 revolution, the wheel covers its circumference: C = πd = (22/7) × 70 = 220 cm = 2.2 m. Total distance = 1.1 km = 1,100 m. Number of revolutions = 1,100 ÷ 2.2 = 500.",
+          "socraticHint": "Find the wheel's circumference in metres, convert 1.1 km to metres, and divide total distance by one circumference.",
+          "kenyanCulturalContext": "Bicycles are widely used around Kisumu for commuting and transporting produce between lakeside markets.",
+          "independentCheck": "C = (22/7) × 70 = 220 cm = 2.2 m. Distance = 1.1 × 1,000 = 1,100 m. Revolutions = 1,100 / 2.2 = 500."
+        },
+        {
+          "id": "g7-math-3-2-q14",
+          "subStrandId": "g7-math-3-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "An athletics running track has two straight sides of 100 m each and two semicircular ends each of radius 35 m. Using π = 22/7, what is the distance of one complete lap around the track?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "310 m",
+              "whyWrong": "You only added one semicircle (110 m) instead of both semicircular ends (220 m)."
+            },
+            {
+              "id": "opt-2",
+              "text": "320 m",
+              "whyWrong": "You only counted one 100 m straight side instead of both straight sides (200 m)."
+            },
+            {
+              "id": "opt-3",
+              "text": "420 m"
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Two straight sides = 2 × 100 = 200 m. The two semicircles together form one full circle of radius 35 m, with circumference 2 × (22/7) × 35 = 220 m. Total lap = 200 + 220 = 420 m.",
+          "socraticHint": "Put the two semicircular ends together—what single shape do they form? Then add the two 100 m straight sections.",
+          "kenyanCulturalContext": "Standard Kenyan stadium tracks like Kipchoge Keino Stadium combine two straightaways with two semicircular curves.",
+          "independentCheck": "Straights = 2 × 100 = 200 m. Two semicircles = 2 × (22/7) × 35 = 220 m. Total = 200 + 220 = 420 m."
+        },
+        {
+          "id": "g7-math-3-2-q15",
+          "subStrandId": "g7-math-3-2",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A trapezium-shaped plot in Kajiado has parallel sides of 40 m and 28 m, and two equal non-parallel sides of 10 m each. If wooden fencing posts are placed every 2 m all around the closed boundary, how many posts are needed?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "44 posts"
+            },
+            {
+              "id": "opt-2",
+              "text": "45 posts",
+              "whyWrong": "You added 1 post as if it were an open straight fence. Around a closed loop, the last post meets the first post, so you do not add 1."
+            },
+            {
+              "id": "opt-3",
+              "text": "39 posts",
+              "whyWrong": "You only added one 10 m side (40 + 28 + 10 = 78 m, 78 ÷ 2 = 39) instead of both non-parallel sides."
+            },
+            {
+              "id": "opt-4",
+              "text": "88 posts",
+              "whyWrong": "88 m is the perimeter of the plot. You forgot to divide by the 2 m spacing between posts."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Perimeter = 40 + 28 + 10 + 10 = 88 m. Because the fence forms a closed loop, the number of posts = Perimeter ÷ spacing = 88 ÷ 2 = 44 posts.",
+          "socraticHint": "Find the sum of all four sides first, then divide by 2 m. Remember: in a closed loop, the start and end meet at the same post.",
+          "kenyanCulturalContext": "Plot owners in Kajiado buy cedar or concrete fencing posts based on exact perimeter and 2-metre post intervals.",
+          "independentCheck": "P = 40 + 28 + 10 + 10 = 88 m. Posts in closed loop = 88 / 2 = 44."
+        }
+      ]
+    },
+    {
+      "gradeId": "grade-7",
+      "learningArea": "Mathematics",
+      "strandCode": "3.0",
+      "strandTitle": "Measurements",
+      "subStrandCode": "3.3",
+      "subStrandTitle": "Area",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "KICD Grade 7 Mathematics Curriculum Design (2024), ISBN 978-9914-43-932-8",
+      "lesson": {
+        "title": "Units of Area, Plane Figures, and Combined Shapes",
+        "conceptIntro": "Area measures the amount of flat surface inside a 2D shape. Key unit conversions: 1 m² = 10,000 cm² (100 × 100), 1 are = 100 m², and 1 hectare (ha) = 10,000 m² = 100 ares. Key formulas: Rectangle = l × w; Triangle = ½ × b × h; Parallelogram = b × perpendicular h; Trapezium = ½(a + b) × h; Circle = πr². For borders or rings, subtract the inner area from the outer area.",
+        "workedExample": "Example: Find the area of a trapezium with parallel sides 12 cm and 18 cm and perpendicular height 10 cm.\nStep 1: Add the parallel sides: a + b = 12 + 18 = 30 cm.\nStep 2: Apply A = ½(a + b) × h = ½ × 30 × 10 = 15 × 10 = 150 cm².",
+        "kenyanContextNote": "Agricultural land in Kericho, Trans Nzoia, and Nyeri is measured in hectares and ares, while builders calculate wall and floor areas in m² to buy the right number of ceramic tiles or litres of paint."
+      },
+      "questions": [
+        {
+          "id": "g7-math-3-3-q01",
+          "subStrandId": "g7-math-3-3",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "What is the area of a rectangular classroom floor measuring 8.5 m long by 6 m wide?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "51 m²"
+            },
+            {
+              "id": "opt-2",
+              "text": "29 m²",
+              "whyWrong": "29 m is the perimeter 2(8.5 + 6), not the area. Area of a rectangle is length × width."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Area of a rectangle = length × width = 8.5 m × 6 m = (8 × 6) + (0.5 × 6) = 48 + 3 = 51 m².",
+          "socraticHint": "To find the floor space covered by a rectangle, multiply length by width rather than adding all four sides.",
+          "kenyanCulturalContext": "Contractors tiling Junior Secondary classrooms across Kenya calculate floor area in square metres to order the right number of tiles.",
+          "independentCheck": "A = 8.5 × 6 = 51 m². Perimeter = 2(8.5 + 6) = 29 m. Matches opt-1."
+        },
+        {
+          "id": "g7-math-3-3-q02",
+          "subStrandId": "g7-math-3-3",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: One hectare (1 ha) is equal to 10,000 square metres (10,000 m²).",
+          "correctBoolean": true,
+          "explanation": "True. A hectare is the area of a square measuring 100 m by 100 m, which is 100 × 100 = 10,000 m².",
+          "socraticHint": "Calculate the area of a square whose sides are each 100 m long.",
+          "kenyanCulturalContext": "Title deeds issued by the Ministry of Lands in Kenya state farm sizes in hectares (ha).",
+          "independentCheck": "1 ha = 100 m × 100 m = 10,000 m². Statement is true."
+        },
+        {
+          "id": "g7-math-3-3-q03",
+          "subStrandId": "g7-math-3-3",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "A triangular sports-day pennant at a Nyeri school has a base of 12 cm and a perpendicular height of 8 cm. What is its area?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "96 cm²",
+              "whyWrong": "96 cm² is base × height (12 × 8), which is the area of a rectangle. You forgot to multiply by ½ for a triangle."
+            },
+            {
+              "id": "opt-2",
+              "text": "48 cm²"
+            },
+            {
+              "id": "opt-3",
+              "text": "20 cm²",
+              "whyWrong": "20 comes from adding 12 + 8 instead of using the triangle area formula ½ × b × h."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Area of a triangle = ½ × base × height = ½ × 12 × 8 = 6 × 8 = 48 cm².",
+          "socraticHint": "A triangle is half of a rectangle with the same base and height. What is half of 12 × 8?",
+          "kenyanCulturalContext": "Kenyan schools decorate sports fields with colourful triangular house pennants during inter-house athletics.",
+          "independentCheck": "A = 0.5 × 12 × 8 = 48 cm²."
+        },
+        {
+          "id": "g7-math-3-3-q04",
+          "subStrandId": "g7-math-3-3",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "A land area of 100 square metres (10 m × 10 m) is called one ______.",
+          "fillBlankAnswers": [
+            "are",
+            "1 are"
+          ],
+          "explanation": "1 are = 100 m² (a 10 m by 10 m square). One hundred ares make 1 hectare (10,000 m²).",
+          "socraticHint": "This three-letter metric land unit appears inside the word 'hectare' (100 of them = 1 hectare).",
+          "kenyanCulturalContext": "Small residential plots and kitchen gardens in Kenya can be expressed in ares (100 m²) before converting to hectares.",
+          "independentCheck": "By metric definition, 1 are = 10 m × 10 m = 100 m²."
+        },
+        {
+          "id": "g7-math-3-3-q05",
+          "subStrandId": "g7-math-3-3",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "Convert an area of 2 m² into square centimetres (cm²).",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "200 cm²",
+              "whyWrong": "You multiplied by 100 (the length conversion) instead of 100 × 100 = 10,000 for area."
+            },
+            {
+              "id": "opt-2",
+              "text": "20,000 cm²"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Since 1 m = 100 cm, 1 m² = 100 cm × 100 cm = 10,000 cm². Therefore, 2 m² = 2 × 10,000 = 20,000 cm².",
+          "socraticHint": "How many 1 cm × 1 cm squares fit inside a 100 cm × 100 cm square? Multiply that by 2.",
+          "kenyanCulturalContext": "When tiling floors or cutting glass panes in Kenya, dimensions given in metres must be converted carefully to cm².",
+          "independentCheck": "1 m² = 10,000 cm²; 2 m² = 2 × 10,000 = 20,000 cm²."
+        },
+        {
+          "id": "g7-math-3-3-q06",
+          "subStrandId": "g7-math-3-3",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A parallelogram-shaped flowerbed in a Nairobi school compound has a base of 15 m, a slant side of 10 m, and a perpendicular height of 8 m. What is its area?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "150 m²",
+              "whyWrong": "You multiplied the base (15 m) by the slant side (10 m) instead of the perpendicular height (8 m)."
+            },
+            {
+              "id": "opt-2",
+              "text": "60 m²",
+              "whyWrong": "You used ½ × base × height (the triangle formula) instead of base × perpendicular height."
+            },
+            {
+              "id": "opt-3",
+              "text": "120 m²"
+            },
+            {
+              "id": "opt-4",
+              "text": "50 m²",
+              "whyWrong": "50 m is the perimeter 2(15 + 10), not the area."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Area of a parallelogram = base × perpendicular height = 15 m × 8 m = 120 m². The 10 m slant side is not used for area.",
+          "socraticHint": "Which height makes a 90° angle with the 15 m base—the 10 m slant edge or the 8 m perpendicular height?",
+          "kenyanCulturalContext": "School environmental clubs in Nairobi design geometric flowerbeds to beautify school compounds.",
+          "independentCheck": "A = b × h_perp = 15 × 8 = 120 m²."
+        },
+        {
+          "id": "g7-math-3-3-q07",
+          "subStrandId": "g7-math-3-3",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "A trapezium-shaped tea plot in Kericho has parallel sides of 30 m and 50 m, with a perpendicular distance of 25 m between them. Calculate its area in square metres.",
+          "numericAnswer": {
+            "value": 1000,
+            "tolerance": 0,
+            "unit": "m²"
+          },
+          "explanation": "Area of a trapezium = ½(a + b) × h = ½(30 + 50) × 25 = ½(80) × 25 = 40 × 25 = 1,000 m².",
+          "socraticHint": "Find the average of the two parallel sides, (30 + 50) ÷ 2, then multiply by the perpendicular height 25 m.",
+          "kenyanCulturalContext": "Tea estates and smallholder plots in Kericho often follow hillside contours, forming trapezium-shaped sections.",
+          "independentCheck": "A = 0.5 × (30 + 50) × 25 = 40 × 25 = 1,000 m²."
+        },
+        {
+          "id": "g7-math-3-3-q08",
+          "subStrandId": "g7-math-3-3",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A goat in Narok is tethered to a peg in an open field with a 7 m rope. Using π = 22/7, what is the maximum circular area of grass the goat can graze?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "154 m²"
+            },
+            {
+              "id": "opt-2",
+              "text": "44 m²",
+              "whyWrong": "44 m is the circumference (2πr) around the circle, not the grazing area (πr²)."
+            },
+            {
+              "id": "opt-3",
+              "text": "616 m²",
+              "whyWrong": "You doubled the radius to 14 m before squaring. The 7 m rope is already the radius."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "The rope length is the radius r = 7 m. Area = πr² = (22/7) × 7 × 7 = 22 × 7 = 154 m².",
+          "socraticHint": "Is the 7 m rope the radius or the diameter of the circle the goat traces? Apply A = πr².",
+          "kenyanCulturalContext": "Pastoralists and smallholders in Narok tether goats with ropes to control grazing on pasture patches.",
+          "independentCheck": "A = (22/7) × 7² = (22/7) × 49 = 22 × 7 = 154 m²."
+        },
+        {
+          "id": "g7-math-3-3-q09",
+          "subStrandId": "g7-math-3-3",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "A rectangular maize farm in Trans Nzoia measures 400 m by 250 m. What is its area in hectares?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "1 ha",
+              "whyWrong": "1 ha is 10,000 m², whereas 400 × 250 = 100,000 m²."
+            },
+            {
+              "id": "opt-2",
+              "text": "100 ha",
+              "whyWrong": "You divided 100,000 m² by 1,000 instead of 10,000."
+            },
+            {
+              "id": "opt-3",
+              "text": "1,000 ha",
+              "whyWrong": "1,000 ares equals 100,000 m², not 1,000 hectares."
+            },
+            {
+              "id": "opt-4",
+              "text": "10 ha"
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "Area in m² = 400 × 250 = 100,000 m². Since 1 ha = 10,000 m², divide by 10,000: 100,000 ÷ 10,000 = 10 ha.",
+          "socraticHint": "First multiply 400 × 250 to get square metres, then divide by 10,000 to convert to hectares.",
+          "kenyanCulturalContext": "Trans Nzoia is Kenya's breadbasket, where large maize farms are measured in hectares to plan fertilizer and seed bags.",
+          "independentCheck": "Area = 400 × 250 = 100,000 m². Hectares = 100,000 / 10,000 = 10 ha."
+        },
+        {
+          "id": "g7-math-3-3-q10",
+          "subStrandId": "g7-math-3-3",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: Doubling the radius of a circle doubles its area.",
+          "correctBoolean": false,
+          "explanation": "False. Because area is πr², replacing r with 2r gives π(2r)² = 4πr², which makes the area four times as large, not double.",
+          "socraticHint": "Test with r = 7 (area 154) and r = 14 (area 616). Is 616 double 154, or four times 154?",
+          "kenyanCulturalContext": "A chapati pan with twice the radius has four times the cooking surface area, not just twice!",
+          "independentCheck": "A₁ = πr²; A₂ = π(2r)² = 4πr² = 4A₁ ≠ 2A₁. Statement is false."
+        },
+        {
+          "id": "g7-math-3-3-q11",
+          "subStrandId": "g7-math-3-3",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A circular dining table top in a Mombasa hotel has a diameter of 140 cm. Using π = 22/7, what is the area of the table top in cm²?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "61,600 cm²",
+              "whyWrong": "You substituted the diameter (140 cm) into πr² instead of first halving it to get the radius (70 cm)."
+            },
+            {
+              "id": "opt-2",
+              "text": "15,400 cm²"
+            },
+            {
+              "id": "opt-3",
+              "text": "440 cm²",
+              "whyWrong": "440 cm is the circumference (πd) around the table edge, not the surface area."
+            },
+            {
+              "id": "opt-4",
+              "text": "7,700 cm²",
+              "whyWrong": "7,700 cm² is the area of a semicircle, not a full circular table top."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "First find the radius: r = 140 ÷ 2 = 70 cm. Then Area = πr² = (22/7) × 70 × 70 = 22 × 10 × 70 = 15,400 cm².",
+          "socraticHint": "You are given the diameter (140 cm). What is the radius before you substitute into πr²?",
+          "kenyanCulturalContext": "Coastal hotels in Mombasa order custom glass tops for circular wooden dining tables using exact area calculations.",
+          "independentCheck": "r = 140 / 2 = 70 cm. A = (22/7) × 70 × 70 = 220 × 70 = 15,400 cm²."
+        },
+        {
+          "id": "g7-math-3-3-q12",
+          "subStrandId": "g7-math-3-3",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "A rectangular classroom floor in Kisii measures 9 m by 6 m. It is to be tiled with square ceramic tiles each of side 30 cm. How many tiles are needed to cover the floor completely?",
+          "numericAnswer": {
+            "value": 600,
+            "tolerance": 0,
+            "unit": "tiles"
+          },
+          "explanation": "Convert floor dimensions to cm: 9 m = 900 cm and 6 m = 600 cm. Floor area = 900 × 600 = 540,000 cm². Area of 1 tile = 30 × 30 = 900 cm². Number of tiles = 540,000 ÷ 900 = 600 tiles.",
+          "socraticHint": "Convert 9 m and 6 m into centimetres first so both the floor and tiles use the same unit, then divide floor area by one tile's area.",
+          "kenyanCulturalContext": "Building contractors in Kisii calculate exact tile counts in boxes before purchasing ceramic tiles at hardware stores.",
+          "independentCheck": "(900 / 30) × (600 / 30) = 30 × 20 = 600 tiles. Also 540,000 / 900 = 600."
+        },
+        {
+          "id": "g7-math-3-3-q13",
+          "subStrandId": "g7-math-3-3",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A rectangular vegetable garden in Kiambu measures 20 m by 14 m. A uniform footpath 2 m wide is constructed all around the outside of the garden. What is the area of the footpath alone?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "72 m²",
+              "whyWrong": "You only added 2 m once to each dimension (22 × 16 - 280 = 72) instead of adding 2 m on BOTH sides (24 × 18)."
+            },
+            {
+              "id": "opt-2",
+              "text": "432 m²",
+              "whyWrong": "432 m² is the total outer area (garden + footpath). You forgot to subtract the 280 m² garden area."
+            },
+            {
+              "id": "opt-3",
+              "text": "152 m²"
+            },
+            {
+              "id": "opt-4",
+              "text": "136 m²",
+              "whyWrong": "You calculated 2(20 × 2 + 14 × 2) = 136 m², forgetting the four 2 m × 2 m corner squares (16 m²)."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Inner garden area = 20 × 14 = 280 m². Outer dimensions include 2 m on each side: length = 20 + 2 + 2 = 24 m, width = 14 + 2 + 2 = 18 m. Outer area = 24 × 18 = 432 m². Footpath area = 432 - 280 = 152 m².",
+          "socraticHint": "Since the 2 m path goes around all four sides, how much does the outer length increase by: 2 m or 4 m?",
+          "kenyanCulturalContext": "Home gardens and school demonstration plots in Kiambu often have gravel footpaths bordered around vegetable beds.",
+          "independentCheck": "Outer = (20 + 4)(14 + 4) = 24 × 18 = 432 m². Inner = 20 × 14 = 280 m². Path = 432 - 280 = 152 m²."
+        },
+        {
+          "id": "g7-math-3-3-q14",
+          "subStrandId": "g7-math-3-3",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "A school hall window in Eldoret consists of a rectangle 140 cm wide and 100 cm tall topped by a semicircle of diameter 140 cm. Using π = 22/7, what is the total area of the window?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "21,700 cm²"
+            },
+            {
+              "id": "opt-2",
+              "text": "29,400 cm²",
+              "whyWrong": "You added the area of a full circle (15,400 cm²) instead of a semicircle (7,700 cm²)."
+            },
+            {
+              "id": "opt-3",
+              "text": "14,220 cm²",
+              "whyWrong": "You added the curved arc length (220 cm) to the rectangle area instead of the semicircle's area."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Rectangle area = 140 × 100 = 14,000 cm². Semicircle radius r = 140 ÷ 2 = 70 cm, so semicircle area = ½ × (22/7) × 70 × 70 = 7,700 cm². Total area = 14,000 + 7,700 = 21,700 cm².",
+          "socraticHint": "Split the composite window into two simple shapes—a rectangle and a semicircle of radius 70 cm—then add their areas.",
+          "kenyanCulturalContext": "Many Kenyan school halls and community churches feature arched windows combining rectangular panes with semicircular tops.",
+          "independentCheck": "Rect = 140 × 100 = 14,000 cm². Semicircle = 0.5 × (22/7) × 70² = 7,700 cm². Sum = 21,700 cm²."
+        },
+        {
+          "id": "g7-math-3-3-q15",
+          "subStrandId": "g7-math-3-3",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A circular flowerbed in Uhuru Park has a radius of 7 m and is surrounded by a uniform paved ring walkway that brings the outer radius to 14 m. Using π = 22/7, what is the area of the paved walkway?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "154 m²",
+              "whyWrong": "You subtracted the radii first (14 - 7 = 7) and computed π × 7² = 154 m². You must compute πR² - πr², not π(R - r)²."
+            },
+            {
+              "id": "opt-2",
+              "text": "616 m²",
+              "whyWrong": "616 m² is the entire outer circle area. You forgot to subtract the 154 m² inner flowerbed."
+            },
+            {
+              "id": "opt-3",
+              "text": "770 m²",
+              "whyWrong": "You added the two circular areas (616 + 154) instead of subtracting the inner area from the outer area."
+            },
+            {
+              "id": "opt-4",
+              "text": "462 m²"
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "Outer circle area = (22/7) × 14 × 14 = 616 m². Inner flowerbed area = (22/7) × 7 × 7 = 154 m². Ring walkway area = 616 - 154 = 462 m².",
+          "socraticHint": "Find the area of the big circle (r = 14 m) and the area of the small circle (r = 7 m) separately, then subtract.",
+          "kenyanCulturalContext": "Public parks like Uhuru Park in Nairobi feature circular flower gardens bordered by paved pedestrian walkways.",
+          "independentCheck": "Outer = (22/7) × 196 = 616 m². Inner = (22/7) × 49 = 154 m². Walkway = 616 - 154 = 462 m²."
+        }
+      ]
+    },
+    {
+      "gradeId": "grade-7",
+      "learningArea": "Mathematics",
+      "strandCode": "3.0",
+      "strandTitle": "Measurements",
+      "subStrandCode": "3.4",
+      "subStrandTitle": "Volume and Capacity",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "KICD Grade 7 Mathematics Curriculum Design (2024), ISBN 978-9914-43-932-8",
+      "lesson": {
+        "title": "Volume of Solids and Capacity Conversions",
+        "conceptIntro": "Volume is the amount of 3D space a solid occupies, while capacity is the amount of liquid a container can hold. Key formulas: Cube = s³; Cuboid = l × w × h; Cylinder = πr²h. Key conversions between volume and capacity: 1 cm³ = 1 ml, 1,000 cm³ = 1 litre, 1 m³ = 1,000 litres, and 1 m³ = 1,000,000 cm³.",
+        "workedExample": "Example: A rectangular water tank is 2 m long, 1.5 m wide, and 1 m high. Find its volume in m³ and capacity in litres.\nStep 1: Volume = l × w × h = 2 × 1.5 × 1 = 3 m³.\nStep 2: Since 1 m³ = 1,000 litres, Capacity = 3 × 1,000 = 3,000 litres.",
+        "kenyanContextNote": "From 500 ml milk packets and 20-litre jerrycans (mitungi) to 10,000-litre cylindrical rainwater tanks at Kenyan schools, connecting volume (cm³ and m³) to capacity (litres) is an essential everyday skill."
+      },
+      "questions": [
+        {
+          "id": "g7-math-3-4-q01",
+          "subStrandId": "g7-math-3-4",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "How many cubic centimetres (cm³) are equal to 1 litre?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "1,000 cm³"
+            },
+            {
+              "id": "opt-2",
+              "text": "100 cm³",
+              "whyWrong": "100 cm³ is only 100 ml (one-tenth of a litre). Remember 1 litre = 1,000 ml = 1,000 cm³."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Since 1 cm³ = 1 ml and 1 litre = 1,000 ml, 1 litre is equal to 1,000 cm³.",
+          "socraticHint": "How many millilitres are in 1 litre? Each millilitre has a volume of exactly 1 cm³.",
+          "kenyanCulturalContext": "A 1-litre packet of fresh Kenyan milk occupies a volume of 1,000 cm³.",
+          "independentCheck": "1 litre = 1,000 ml = 1,000 cm³."
+        },
+        {
+          "id": "g7-math-3-4-q02",
+          "subStrandId": "g7-math-3-4",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: A hollow cube of internal side 10 cm has a volume of 1,000 cm³ and holds exactly 1 litre of water.",
+          "correctBoolean": true,
+          "explanation": "True. Volume of the cube = 10 × 10 × 10 = 1,000 cm³, and 1,000 cm³ = 1 litre.",
+          "socraticHint": "Multiply 10 × 10 × 10 to find the volume in cm³, then convert to litres.",
+          "kenyanCulturalContext": "In Grade 7 practical lessons, learners build a 10 cm × 10 cm × 10 cm manila-paper cube to visualize 1 litre.",
+          "independentCheck": "V = 10³ = 1,000 cm³ = 1 litre. Statement is true."
+        },
+        {
+          "id": "g7-math-3-4-q03",
+          "subStrandId": "g7-math-3-4",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "A rectangular milk carton in a Nairobi supermarket measures 10 cm by 5 cm by 10 cm. What is its volume in cm³?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "25 cm³",
+              "whyWrong": "You added 10 + 5 + 10 = 25 instead of multiplying the three dimensions."
+            },
+            {
+              "id": "opt-2",
+              "text": "500 cm³"
+            },
+            {
+              "id": "opt-3",
+              "text": "250 cm³",
+              "whyWrong": "You multiplied by ½ as if finding the area of a triangle. Cuboid volume is simply l × w × h."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Volume of a cuboid = l × w × h = 10 × 5 × 10 = 500 cm³ (which holds 500 ml or ½ litre).",
+          "socraticHint": "Multiply length × width × height: 10 × 5 × 10.",
+          "kenyanCulturalContext": "Standard half-litre (500 ml) long-life milk cartons sold across Kenya have an internal volume of 500 cm³.",
+          "independentCheck": "V = 10 × 5 × 10 = 500 cm³."
+        },
+        {
+          "id": "g7-math-3-4-q04",
+          "subStrandId": "g7-math-3-4",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "One cubic metre (1 m³) of water is equal to ______ litres.",
+          "fillBlankAnswers": [
+            "1000",
+            "1,000",
+            "one thousand"
+          ],
+          "explanation": "1 m³ = 1,000,000 cm³. Dividing by 1,000 cm³/litre gives 1,000 litres.",
+          "socraticHint": "Water bills from Kenyan water utilities like Nairobi Water charge per cubic metre (m³)—how many litres is each m³?",
+          "kenyanCulturalContext": "Kenyan water meters measure household consumption in cubic metres (units), where 1 unit = 1 m³ = 1,000 litres.",
+          "independentCheck": "1 m³ = (100 cm)³ = 1,000,000 cm³ = 1,000,000 / 1,000 = 1,000 litres."
+        },
+        {
+          "id": "g7-math-3-4-q05",
+          "subStrandId": "g7-math-3-4",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "A juice container has an internal volume of 2,500 cm³. What is its capacity in litres?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "25 litres",
+              "whyWrong": "You divided by 100 instead of 1,000. Remember 1 litre = 1,000 cm³."
+            },
+            {
+              "id": "opt-2",
+              "text": "2.5 litres"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "To convert cm³ to litres, divide by 1,000: 2,500 ÷ 1,000 = 2.5 litres.",
+          "socraticHint": "Since 1,000 cm³ = 1 litre, divide 2,500 by 1,000.",
+          "kenyanCulturalContext": "Family-size passion and mango juice bottles in Kenyan supermarkets are often 2 L or 2.5 L.",
+          "independentCheck": "2,500 / 1,000 = 2.5 litres."
+        },
+        {
+          "id": "g7-math-3-4-q06",
+          "subStrandId": "g7-math-3-4",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A cubic concrete water storage box in Machakos has an internal edge of 2 m. What is its volume in m³ and its capacity in litres?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "6 m³ and 6,000 litres",
+              "whyWrong": "You calculated 2 × 3 = 6 instead of 2 × 2 × 2 = 8."
+            },
+            {
+              "id": "opt-2",
+              "text": "8 m³ and 800 litres",
+              "whyWrong": "8 m³ is correct, but you multiplied by 100 instead of 1,000 to convert m³ to litres."
+            },
+            {
+              "id": "opt-3",
+              "text": "8 m³ and 8,000 litres"
+            },
+            {
+              "id": "opt-4",
+              "text": "4 m³ and 4,000 litres",
+              "whyWrong": "You calculated 2² = 4 (base area) instead of 2³ = 8 (volume)."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Volume of a cube = s³ = 2 × 2 × 2 = 8 m³. Since 1 m³ = 1,000 litres, capacity = 8 × 1,000 = 8,000 litres.",
+          "socraticHint": "Cube the side length (2 × 2 × 2), then multiply the m³ result by 1,000 to get litres.",
+          "kenyanCulturalContext": "Homesteads in Machakos build masonry water tanks to store rainwater harvested during the rainy seasons.",
+          "independentCheck": "V = 2³ = 8 m³; capacity = 8 × 1,000 = 8,000 litres."
+        },
+        {
+          "id": "g7-math-3-4-q07",
+          "subStrandId": "g7-math-3-4",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "A cylindrical tin of cooking oil in a Kisumu shop has a radius of 7 cm and a height of 20 cm. Using π = 22/7, calculate its volume in cm³.",
+          "numericAnswer": {
+            "value": 3080,
+            "tolerance": 0,
+            "unit": "cm³"
+          },
+          "explanation": "Volume of a cylinder = πr²h = (22/7) × 7 × 7 × 20 = 154 × 20 = 3,080 cm³.",
+          "socraticHint": "First find the circular base area πr² = (22/7) × 7 × 7, then multiply by the height 20 cm.",
+          "kenyanCulturalContext": "Cooking fat and oil tins in Kenyan dukas are cylindrical containers whose volume determines how many litres they hold.",
+          "independentCheck": "V = (22/7) × 49 × 20 = 154 × 20 = 3,080 cm³."
+        },
+        {
+          "id": "g7-math-3-4-q08",
+          "subStrandId": "g7-math-3-4",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A rectangular livestock water trough in Kajiado is 200 cm long, 50 cm wide, and 40 cm deep. How many litres of water does it hold when completely full?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "400 litres"
+            },
+            {
+              "id": "opt-2",
+              "text": "4,000 litres",
+              "whyWrong": "You divided 400,000 cm³ by 100 instead of 1,000."
+            },
+            {
+              "id": "opt-3",
+              "text": "40 litres",
+              "whyWrong": "You divided 400,000 cm³ by 10,000 instead of 1,000."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Volume = 200 × 50 × 40 = 400,000 cm³. Divide by 1,000 to convert to litres: 400,000 ÷ 1,000 = 400 litres.",
+          "socraticHint": "Find the volume in cm³ first (200 × 50 × 40), then divide by 1,000 to convert cm³ to litres.",
+          "kenyanCulturalContext": "Ranchers in Kajiado build rectangular concrete troughs so cattle can drink safely at boreholes.",
+          "independentCheck": "V = 200 × 50 × 40 = 400,000 cm³; litres = 400,000 / 1,000 = 400 L."
+        },
+        {
+          "id": "g7-math-3-4-q09",
+          "subStrandId": "g7-math-3-4",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "Convert 0.5 m³ into cubic centimetres (cm³).",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "50 cm³",
+              "whyWrong": "You multiplied by 100 (length conversion) instead of 100³ = 1,000,000."
+            },
+            {
+              "id": "opt-2",
+              "text": "5,000 cm³",
+              "whyWrong": "You multiplied by 10,000 (area conversion m² to cm²) instead of 1,000,000."
+            },
+            {
+              "id": "opt-3",
+              "text": "50,000 cm³",
+              "whyWrong": "Check your zeros: 0.5 × 1,000,000 has five zeros (500,000), not four."
+            },
+            {
+              "id": "opt-4",
+              "text": "500,000 cm³"
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "Since 1 m = 100 cm, 1 m³ = 100 × 100 × 100 = 1,000,000 cm³. Therefore, 0.5 m³ = 0.5 × 1,000,000 = 500,000 cm³.",
+          "socraticHint": "How many cm³ are in 1 m³? Remember 100 × 100 × 100 = 1,000,000. Now take half of that.",
+          "kenyanCulturalContext": "Construction engineers convert sand and concrete volumes between m³ and cm³ when testing block mixes.",
+          "independentCheck": "0.5 × 100³ = 0.5 × 1,000,000 = 500,000 cm³."
+        },
+        {
+          "id": "g7-math-3-4-q10",
+          "subStrandId": "g7-math-3-4",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: A rectangular container with a volume of 3,500 cm³ can hold 35 litres of milk.",
+          "correctBoolean": false,
+          "explanation": "False. Since 1,000 cm³ = 1 litre, 3,500 cm³ = 3,500 ÷ 1,000 = 3.5 litres, not 35 litres.",
+          "socraticHint": "Divide 3,500 by 1,000—where does the decimal point land?",
+          "kenyanCulturalContext": "Dairy cooperatives in central Kenya measure milk cans accurately in litres so farmers are paid fairly.",
+          "independentCheck": "3,500 / 1,000 = 3.5 L ≠ 35 L. Statement is false."
+        },
+        {
+          "id": "g7-math-3-4-q11",
+          "subStrandId": "g7-math-3-4",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A cylindrical plastic water tank at a Nyeri homestead has an internal diameter of 1.4 m and a height of 2 m. Using π = 22/7, how many litres of water does it hold when full?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "12,320 litres",
+              "whyWrong": "You used the diameter (1.4 m) as the radius instead of halving it to 0.7 m."
+            },
+            {
+              "id": "opt-2",
+              "text": "3,080 litres"
+            },
+            {
+              "id": "opt-3",
+              "text": "8,800 litres",
+              "whyWrong": "You used 2πrh (curved surface area = 8.8 m²) instead of πr²h (volume)."
+            },
+            {
+              "id": "opt-4",
+              "text": "308 litres",
+              "whyWrong": "You multiplied 3.08 m³ by 100 instead of 1,000 to convert to litres."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Radius r = 1.4 ÷ 2 = 0.7 m. Volume = πr²h = (22/7) × 0.7 × 0.7 × 2 = 22 × 0.1 × 0.7 × 2 = 3.08 m³. Capacity = 3.08 × 1,000 = 3,080 litres.",
+          "socraticHint": "Halve the diameter 1.4 m to get the radius 0.7 m, compute πr²h in m³, and multiply by 1,000.",
+          "kenyanCulturalContext": "Cylindrical plastic tanks (such as 3,000 L to 10,000 L tanks) are a familiar sight next to homes and schools across Nyeri.",
+          "independentCheck": "r = 0.7 m. V = (22/7) × 0.49 × 2 = 3.08 m³. Litres = 3.08 × 1,000 = 3,080 L."
+        },
+        {
+          "id": "g7-math-3-4-q12",
+          "subStrandId": "g7-math-3-4",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "A rectangular tilapia fish pond in Kakamega is 5 m long and 4 m wide. If 30,000 litres of water are pumped into the empty pond, what will be the depth of the water in metres?",
+          "numericAnswer": {
+            "value": 1.5,
+            "tolerance": 0.01,
+            "unit": "m"
+          },
+          "explanation": "Convert 30,000 litres to m³: 30,000 ÷ 1,000 = 30 m³. Base area = 5 × 4 = 20 m². Depth = Volume ÷ Base area = 30 ÷ 20 = 1.5 m.",
+          "socraticHint": "First convert 30,000 litres into cubic metres, then divide by the pond's base area (5 m × 4 m).",
+          "kenyanCulturalContext": "Smallholder aquaculture farmers in Kakamega manage pond water depth carefully to keep tilapia healthy.",
+          "independentCheck": "30,000 L = 30 m³. Base = 5 × 4 = 20 m². Depth = 30 / 20 = 1.5 m. Check: 5 × 4 × 1.5 = 30 m³ = 30,000 L."
+        },
+        {
+          "id": "g7-math-3-4-q13",
+          "subStrandId": "g7-math-3-4",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A dairy farmer in Kiambu has a cylindrical milk drum of internal radius 35 cm and height 80 cm that is ¾ full of milk. Using π = 22/7, how many 500 ml packets can be filled from this milk?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "616 packets",
+              "whyWrong": "616 packets is for a completely full drum (308,000 ÷ 500). You forgot that the drum is only ¾ full."
+            },
+            {
+              "id": "opt-2",
+              "text": "231 packets",
+              "whyWrong": "231 is the number of litres (1,000 ml each). Since each packet holds 500 ml (half a litre), you get twice as many packets."
+            },
+            {
+              "id": "opt-3",
+              "text": "462 packets"
+            },
+            {
+              "id": "opt-4",
+              "text": "154 packets",
+              "whyWrong": "You calculated ¼ of the drum instead of ¾ of the drum."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Full volume = (22/7) × 35 × 35 × 80 = 22 × 5 × 35 × 80 = 308,000 cm³. Three-quarters full = ¾ × 308,000 = 231,000 cm³ = 231,000 ml. Number of 500 ml packets = 231,000 ÷ 500 = 462 packets.",
+          "socraticHint": "Find the full volume in cm³ (= ml), take ¾ of it, and divide by 500 ml per packet.",
+          "kenyanCulturalContext": "Dairy processors in Kiambu package fresh milk into 500 ml pouches for morning delivery across Nairobi.",
+          "independentCheck": "Full V = (22/7) × 1,225 × 80 = 308,000 cm³. ¾ V = 231,000 ml. Packets = 231,000 / 500 = 462."
+        },
+        {
+          "id": "g7-math-3-4-q14",
+          "subStrandId": "g7-math-3-4",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "How many rectangular bars of soap measuring 10 cm by 6 cm by 4 cm can fit exactly inside a shipping carton measuring 50 cm by 30 cm by 20 cm?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "125 soap bars"
+            },
+            {
+              "id": "opt-2",
+              "text": "15 soap bars",
+              "whyWrong": "You added the counts along each side (5 + 5 + 5 = 15) instead of multiplying them (5 × 5 × 5)."
+            },
+            {
+              "id": "opt-3",
+              "text": "240 soap bars",
+              "whyWrong": "240 cm³ is the volume of one bar of soap, not the number of bars that fit in the carton."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Along each dimension: 50 ÷ 10 = 5, 30 ÷ 6 = 5, and 20 ÷ 4 = 5. Total soap bars = 5 × 5 × 5 = 125. (Check by volume: 30,000 ÷ 240 = 125.)",
+          "socraticHint": "Check how many bars fit along the length, width, and height, then multiply those three counts together.",
+          "kenyanCulturalContext": "Kenyan soap manufacturers pack laundry and bathing bars tightly into standard wholesale cartons for supermarkets.",
+          "independentCheck": "Carton V = 50 × 30 × 20 = 30,000 cm³. Bar V = 10 × 6 × 4 = 240 cm³. Count = 30,000 / 240 = 125."
+        },
+        {
+          "id": "g7-math-3-4-q15",
+          "subStrandId": "g7-math-3-4",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A community water kiosk in Kitui has a cylindrical tank of internal radius 1.4 m and height 2.5 m filled to the brim. Using π = 22/7, how many 20-litre jerrycans can be completely filled from the tank?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "77 jerrycans",
+              "whyWrong": "You multiplied 15.4 m³ by 100 instead of 1,000 when converting to litres."
+            },
+            {
+              "id": "opt-2",
+              "text": "1,540 jerrycans",
+              "whyWrong": "You divided 15,400 litres by 10 litres instead of 20 litres."
+            },
+            {
+              "id": "opt-3",
+              "text": "1,100 jerrycans",
+              "whyWrong": "You used 2πrh = 22 m³ (curved surface area) instead of πr²h = 15.4 m³ (volume)."
+            },
+            {
+              "id": "opt-4",
+              "text": "770 jerrycans"
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "Volume = πr²h = (22/7) × 1.4 × 1.4 × 2.5 = 22 × 0.2 × 1.4 × 2.5 = 15.4 m³. Capacity = 15.4 × 1,000 = 15,400 litres. Number of 20-litre jerrycans = 15,400 ÷ 20 = 770.",
+          "socraticHint": "Calculate the tank volume in m³ using πr²h, convert to litres by multiplying by 1,000, and divide by 20.",
+          "kenyanCulturalContext": "Community water kiosks in Kitui dispense water in standard yellow 20-litre jerrycans (mitungi).",
+          "independentCheck": "V = (22/7) × 1.96 × 2.5 = 6.16 × 2.5 = 15.4 m³ = 15,400 L. Jerrycans = 15,400 / 20 = 770."
+        }
+      ]
+    }
+  ]
+}

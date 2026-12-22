@@ -1,0 +1,1101 @@
+{
+  "batchId": "grade7-math-batch5-geometry-data",
+  "gradeId": "grade-7",
+  "learningArea": "Mathematics",
+  "status": "PENDING_ADMIN_REVIEW",
+  "subStrands": [
+    {
+      "gradeId": "grade-7",
+      "learningArea": "Mathematics",
+      "strandCode": "4.0",
+      "strandTitle": "Geometry",
+      "subStrandCode": "4.1",
+      "subStrandTitle": "Angles",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "KICD Grade 7 Mathematics Curriculum Design (2024), ISBN 978-9914-43-932-8",
+      "lesson": {
+        "title": "Angles on Lines, Parallel Lines, and Polygons",
+        "conceptIntro": "An angle measures the amount of turn between two rays meeting at a vertex. Angles on a straight line add up to 180°, angles around a point add up to 360°, complementary angles add up to 90°, and supplementary angles add up to 180°. When a transversal cuts parallel lines, corresponding angles are equal, alternate interior angles are equal, and co-interior (allied) angles add up to 180°. In polygons, the interior angles of a triangle sum to 180°, a quadrilateral sums to 360°, and any n-sided polygon has an interior angle sum of (n - 2) × 180°, while its exterior angles always sum to 360°.",
+        "workedExample": "Example: Two angles on a straight line are (2x + 10)° and 70°. Find x. Step 1: Angles on a straight line sum to 180°, so (2x + 10) + 70 = 180. Step 2: Simplify to get 2x + 80 = 180. Step 3: Subtract 80 from both sides: 2x = 100. Step 4: Divide by 2: x = 50. Check: (2 × 50 + 10) + 70 = 110 + 70 = 180°.",
+        "kenyanContextNote": "Carpenters in Kisumu and Nakuru use angle properties when framing pitched mabati roofs so rafters meet cleanly at the ridge, while civil engineers designing Nairobi Expressway interchanges and SGR rail crossings rely on parallel-line angle rules."
+      },
+      "questions": [
+        {
+          "id": "g7-math-4-1-q1",
+          "subStrandId": "g7-math-4-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "A roof rafter on a classroom in Embu forms an angle of 58° with the horizontal beam. What type of angle is 58°?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Acute angle"
+            },
+            {
+              "id": "opt-2",
+              "text": "Obtuse angle",
+              "whyWrong": "An obtuse angle is strictly greater than 90° and less than 180°, whereas 58° is less than 90°."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Any angle greater than 0° and less than 90° is an acute angle. Since 0° < 58° < 90°, it is acute.",
+          "socraticHint": "Compare 58° with a right angle (90°). Is it smaller or larger than 90°?",
+          "kenyanCulturalContext": "Classroom mabati roof trusses in Embu use acute angles at the eaves to allow rainwater to drain quickly during the long rains.",
+          "independentCheck": "Check bounds: 0° < 58° < 90° => acute angle. Confirmed opt-1."
+        },
+        {
+          "id": "g7-math-4-1-q2",
+          "subStrandId": "g7-math-4-1",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: Adjacent angles lying on a straight line always add up to 180°.",
+          "correctBoolean": true,
+          "explanation": "A straight angle is half of a full turn (360° ÷ 2 = 180°), so adjacent angles forming a straight line always sum to 180°.",
+          "socraticHint": "How many right angles fit along one side of a straight ruler?",
+          "kenyanCulturalContext": "When marking a straight touchline on a school football pitch in Kakamega, the halfway line meets it to form two 90° angles that add up to 180°.",
+          "independentCheck": "Full turn = 360°. Straight line = half turn = 360° / 2 = 180°. Statement is True."
+        },
+        {
+          "id": "g7-math-4-1-q3",
+          "subStrandId": "g7-math-4-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "Two angles measure 35° and 55°. Because 35° + 55° = 90°, what are these two angles called?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Supplementary angles",
+              "whyWrong": "Supplementary angles add up to 180°, not 90°. Learners often mix up complementary (90°) and supplementary (180°)."
+            },
+            {
+              "id": "opt-2",
+              "text": "Complementary angles"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Two angles whose sum is 90° are complementary angles. Here, 35° + 55° = 90°.",
+          "socraticHint": "Remember 'C' for Complementary comes before 'S' for Supplementary, just as 90° comes before 180°.",
+          "kenyanCulturalContext": "A carpenter in Gikomba cutting a wooden corner brace splits a 90° square corner into two complementary angles of 35° and 55°.",
+          "independentCheck": "35° + 55° = 90°. Definition: sum = 90° => complementary angles. Confirmed opt-2."
+        },
+        {
+          "id": "g7-math-4-1-q4",
+          "subStrandId": "g7-math-4-1",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "Two straight footpaths in a Nyeri tea estate cross each other, forming vertically opposite angles. If one angle is 128°, what is the size of the angle directly opposite it (in degrees)?",
+          "numericAnswer": {
+            "value": 128,
+            "tolerance": 0,
+            "unit": "°"
+          },
+          "explanation": "Vertically opposite angles formed by two intersecting straight lines are always equal, so the opposite angle is also 128°.",
+          "socraticHint": "Do vertically opposite angles add up to 180°, or are they equal to each other?",
+          "kenyanCulturalContext": "Crossing footpaths through Nyeri tea plantations form clean X-shaped intersections where opposite angles are equal.",
+          "independentCheck": "Let opposite angle be y. Adjacent angle = 180° - 128° = 52°. Then y = 180° - 52° = 128°. Confirmed 128."
+        },
+        {
+          "id": "g7-math-4-1-q5",
+          "subStrandId": "g7-math-4-1",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "An angle that measures more than 90° but less than 180° is called an ________ angle.",
+          "fillBlankAnswers": [
+            "obtuse",
+            "obtuse angle"
+          ],
+          "explanation": "Angles between 90° and 180° are called obtuse angles (for example, 110° or 145°).",
+          "socraticHint": "It is wider than a right angle (90°) but has not yet opened into a straight line (180°).",
+          "kenyanCulturalContext": "When opening a classroom window casement wide in Mombasa to let in the coastal breeze, the hinge often rests at an obtuse angle.",
+          "independentCheck": "Angle classification: 0°<θ<90° acute, θ=90° right, 90°<θ<180° obtuse, θ=180° straight, 180°<θ<360° reflex. Confirmed 'obtuse'."
+        },
+        {
+          "id": "g7-math-4-1-q6",
+          "subStrandId": "g7-math-4-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "What is the supplement of an angle measuring 64°?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "26°",
+              "whyWrong": "26° is the complement (90° - 64° = 26°), not the supplement. Supplementary angles sum to 180°."
+            },
+            {
+              "id": "opt-2",
+              "text": "116°"
+            },
+            {
+              "id": "opt-3",
+              "text": "126°",
+              "whyWrong": "126° + 64° = 190°, which exceeds 180° by 10° due to a borrowing error when subtracting."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Supplementary angles add up to 180°. Therefore, the supplement of 64° is 180° - 64° = 116°.",
+          "socraticHint": "Subtract 64° from 180°, not from 90°, and check by adding your answer back to 64°.",
+          "kenyanCulturalContext": "A surveyor along Thika Road measures a road turn of 64° and calculates its straight-line supplement of 116° to align the kerb.",
+          "independentCheck": "180 - 64 = 116. Check: 116 + 64 = 180. Confirmed opt-2."
+        },
+        {
+          "id": "g7-math-4-1-q7",
+          "subStrandId": "g7-math-4-1",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Near Naivasha, a straight access road crosses two parallel Standard Gauge Railway (SGR) tracks as a transversal. One interior angle on the east side of the road is 112°. What is the size of the co-interior (allied) angle on the same east side of the road?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "112°",
+              "whyWrong": "112° would be the corresponding or alternate interior angle, not the co-interior angle. Co-interior angles are supplementary, not equal (unless both are 90°)."
+            },
+            {
+              "id": "opt-2",
+              "text": "68°"
+            },
+            {
+              "id": "opt-3",
+              "text": "78°",
+              "whyWrong": "112° + 78° = 190°, which is 10° too large for co-interior angles."
+            },
+            {
+              "id": "opt-4",
+              "text": "248°",
+              "whyWrong": "248° comes from subtracting 112° from 360° instead of 180°."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Co-interior (allied) angles between parallel lines on the same side of a transversal add up to 180°. Thus, 180° - 112° = 68°.",
+          "socraticHint": "Co-interior angles form a C-shape between parallel lines. What do the two inside angles of a C-shape add up to?",
+          "kenyanCulturalContext": "Railway crossings along the Naivasha SGR corridor are engineered using parallel-line geometry to keep crossing gates aligned safely.",
+          "independentCheck": "Co-interior angles sum to 180°: 180 - 112 = 68. Check: 112 + 68 = 180. Confirmed opt-2."
+        },
+        {
+          "id": "g7-math-4-1-q8",
+          "subStrandId": "g7-math-4-1",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "Four roads meet at a roundabout in Eldoret, forming four angles around the centre point. Three of the angles measure 95°, 110°, and 85°. What is the size of the fourth angle in degrees?",
+          "numericAnswer": {
+            "value": 70,
+            "tolerance": 0,
+            "unit": "°"
+          },
+          "explanation": "Angles at a point sum to 360°. First add the three known angles: 95° + 110° + 85° = 290°. Then subtract from 360°: 360° - 290° = 70°.",
+          "socraticHint": "Find the total of the three given angles first, then subtract that sum from a full turn of 360°.",
+          "kenyanCulturalContext": "Urban planners in Eldoret divide the full 360° around a roundabout among the incoming avenues to manage traffic smoothly.",
+          "independentCheck": "95 + 110 + 85 = 290. Fourth angle = 360 - 290 = 70. Check: 95 + 110 + 85 + 70 = 360. Confirmed 70."
+        },
+        {
+          "id": "g7-math-4-1-q9",
+          "subStrandId": "g7-math-4-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A triangular timber truss for a greenhouse in Meru is an isosceles triangle with a top vertex angle of 40°. What is the size of each of the two equal base angles?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "140°",
+              "whyWrong": "140° is the sum of BOTH base angles together (180° - 40° = 140°); you still need to divide by 2."
+            },
+            {
+              "id": "opt-2",
+              "text": "40°",
+              "whyWrong": "If both base angles were 40°, the triangle's angles would sum to only 40° + 40° + 40° = 120°, not 180°."
+            },
+            {
+              "id": "opt-3",
+              "text": "70°"
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "The interior angles of a triangle add up to 180°. Subtract the vertex angle: 180° - 40° = 140°. Since the two base angles are equal, each measures 140° ÷ 2 = 70°.",
+          "socraticHint": "After subtracting 40° from 180°, how many equal base angles share the remaining degrees?",
+          "kenyanCulturalContext": "Greenhouse builders in Meru rely on symmetric isosceles trusses so that both sides of the roof bear weight evenly.",
+          "independentCheck": "Let each base angle be b. 40 + 2b = 180 => 2b = 140 => b = 70. Check: 40 + 70 + 70 = 180. Confirmed opt-3."
+        },
+        {
+          "id": "g7-math-4-1-q10",
+          "subStrandId": "g7-math-4-1",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: When a transversal crosses two parallel lines, a pair of alternate interior angles always adds up to 180°.",
+          "correctBoolean": false,
+          "explanation": "False. Alternate interior angles (forming a Z-shape) are EQUAL to each other; it is co-interior angles that add up to 180°. Alternate interior angles only sum to 180° in the special case where both are 90°.",
+          "socraticHint": "Sketch a Z-shape between two parallel lines. Do the two inside corners look equal or supplementary?",
+          "kenyanCulturalContext": "Beadwork artisans in Kajiado use Z-pattern zigzags between parallel borders where alternate interior angles stay equal for a neat geometric design.",
+          "independentCheck": "Counterexample: transversal at 50° gives alternate interior angles of 50° and 50°. 50 + 50 = 100° ≠ 180°. Statement is False."
+        },
+        {
+          "id": "g7-math-4-1-q11",
+          "subStrandId": "g7-math-4-1",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "At a coastal makuti shade in Kilifi, one side of a triangular gable is extended to form an exterior angle. The two opposite interior angles of the triangle measure 48° and 67°. What is the size of this exterior angle?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "65°",
+              "whyWrong": "65° is the third interior angle of the triangle (180° - 115°), not the exterior angle."
+            },
+            {
+              "id": "opt-2",
+              "text": "115°"
+            },
+            {
+              "id": "opt-3",
+              "text": "105°",
+              "whyWrong": "48° + 67° = 115°, not 105°; the tens column carry from 8 + 7 = 15 was missed."
+            },
+            {
+              "id": "opt-4",
+              "text": "132°",
+              "whyWrong": "132° is 180° - 48°, which ignores the 67° angle."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "An exterior angle of a triangle equals the sum of the two opposite interior angles: 48° + 67° = 115°.",
+          "socraticHint": "You can either add the two opposite interior angles directly, or find the third interior angle first and subtract it from 180°.",
+          "kenyanCulturalContext": "Makuti thatch builders in Kilifi extend roof rafters past the wall plate, creating exterior overhang angles that shield walls from sun and rain.",
+          "independentCheck": "Third interior angle = 180 - (48 + 67) = 180 - 115 = 65°. Exterior angle = 180 - 65 = 115°. Matches 48 + 67 = 115°. Confirmed opt-2."
+        },
+        {
+          "id": "g7-math-4-1-q12",
+          "subStrandId": "g7-math-4-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "Two adjacent angles on a straight line are given as (3x + 15)° and (2x - 10)°. What is the size of the LARGER angle?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "35°",
+              "whyWrong": "35 is the value of x, not the size of the larger angle. Always substitute x back into the angle expression."
+            },
+            {
+              "id": "opt-2",
+              "text": "60°",
+              "whyWrong": "60° is the smaller angle (2(35) - 10 = 60°), whereas the question asks for the larger angle."
+            },
+            {
+              "id": "opt-3",
+              "text": "120°"
+            },
+            {
+              "id": "opt-4",
+              "text": "66°",
+              "whyWrong": "66° comes from wrongly setting the sum equal to 90° (5x + 5 = 90 => x = 17, 3(17)+15 = 66°) instead of 180°."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Set the sum equal to 180°: (3x + 15) + (2x - 10) = 180 => 5x + 5 = 180 => 5x = 175 => x = 35. The two angles are 3(35) + 15 = 120° and 2(35) - 10 = 60°. The larger angle is 120°.",
+          "socraticHint": "First solve (3x + 15) + (2x - 10) = 180 for x, then evaluate BOTH expressions to see which angle is larger.",
+          "kenyanCulturalContext": "Grade 7 learners in Machakos practice linking algebra and geometry when calculating adjustable solar-panel tilt angles along a flat mounting rail.",
+          "independentCheck": "5x + 5 = 180 => 5x = 175 => x = 35. Angle 1 = 3(35)+15 = 120°. Angle 2 = 2(35)-10 = 60°. Check: 120 + 60 = 180. Larger = 120°. Confirmed opt-3."
+        },
+        {
+          "id": "g7-math-4-1-q13",
+          "subStrandId": "g7-math-4-1",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "A beekeeper in Kitui inspects a regular hexagonal honeycomb cell (6 equal sides and 6 equal interior angles). What is the size of one interior angle of a regular hexagon in degrees?",
+          "numericAnswer": {
+            "value": 120,
+            "tolerance": 0,
+            "unit": "°"
+          },
+          "explanation": "The sum of interior angles of an n-sided polygon is (n - 2) × 180°. For a hexagon (n = 6), the sum is (6 - 2) × 180° = 4 × 180° = 720°. Dividing equally among 6 angles gives 720° ÷ 6 = 120°.",
+          "socraticHint": "Use (n - 2) × 180° with n = 6 to find the total interior angle sum, then divide by 6.",
+          "kenyanCulturalContext": "Kitui is famous for honey production, and bees naturally build regular hexagonal cells with 120° interior angles to store the most honey using the least wax.",
+          "independentCheck": "Exterior angle of regular hexagon = 360° / 6 = 60°. Interior angle = 180° - 60° = 120°. Also ((6-2)×180)/6 = 720/6 = 120°. Confirmed 120."
+        },
+        {
+          "id": "g7-math-4-1-q14",
+          "subStrandId": "g7-math-4-1",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A quadrilateral vegetable plot in Nakuru has four interior angles measuring x°, (x + 20)°, (2x)°, and (2x - 20)°. What is the measure of the LARGEST angle of the plot?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "60°",
+              "whyWrong": "60° is the value of x (the smallest angle), not the largest angle (2x)."
+            },
+            {
+              "id": "opt-2",
+              "text": "120°"
+            },
+            {
+              "id": "opt-3",
+              "text": "100°",
+              "whyWrong": "100° is (2x - 20)° = 2(60) - 20 = 100°, which is the second-largest angle, not the largest (2x = 120°)."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "The interior angles of a quadrilateral sum to 360°. Adding them: x + (x + 20) + 2x + (2x - 20) = 6x = 360°, so x = 60°. The four angles are 60°, 80°, 120°, and 100°. The largest is 120°.",
+          "socraticHint": "Combine all the x terms and constant terms, set the sum equal to 360°, find x, and then calculate all four angles.",
+          "kenyanCulturalContext": "Smallholder farmers in Nakuru often fence irregular four-sided shambas whose corner angles must still total 360°.",
+          "independentCheck": "x + x + 20 + 2x + 2x - 20 = 6x = 360 => x = 60. Angles: 60, 80, 120, 100. Sum = 60+80+120+100 = 360. Max = 120°. Confirmed opt-2."
+        },
+        {
+          "id": "g7-math-4-1-q15",
+          "subStrandId": "g7-math-4-1",
+          "type": "FILL_BLANK",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "A regular polygon paving tile used in a Kisumu courtyard has each exterior angle measuring 45°. How many sides does this polygon have? Write the number.",
+          "fillBlankAnswers": [
+            "8",
+            "8 sides",
+            "eight"
+          ],
+          "explanation": "The exterior angles of any convex polygon sum to 360°. For a regular polygon, the number of sides is n = 360° ÷ 45° = 8 (a regular octagon).",
+          "socraticHint": "All exterior angles of a polygon add up to 360°. Divide 360° by the size of one exterior angle.",
+          "kenyanCulturalContext": "Octagonal cabro paving blocks are popular in Kisumu and Nairobi courtyards because their regular 45° exterior turns interlock neatly.",
+          "independentCheck": "n = 360 / 45 = 8. Check: 8 × 45° = 360°. Confirmed '8'."
+        }
+      ]
+    },
+    {
+      "gradeId": "grade-7",
+      "learningArea": "Mathematics",
+      "strandCode": "4.0",
+      "strandTitle": "Geometry",
+      "subStrandCode": "4.2",
+      "subStrandTitle": "Geometrical Constructions",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "KICD Grade 7 Mathematics Curriculum Design (2024), ISBN 978-9914-43-932-8",
+      "lesson": {
+        "title": "Bisectors, Perpendiculars, Special Angles, and Triangles",
+        "conceptIntro": "Geometrical constructions use a ruler (straightedge) and a pair of compasses—without relying on guesswork—to draw exact figures. You can bisect a line segment with a perpendicular bisector (using a compass radius greater than half the segment's length), bisect any angle into two equal halves, drop a perpendicular from a point to a line, and construct exact angles such as 60° (from an equilateral arc), 30° (bisecting 60°), 120° (two 60° arcs), 90° (perpendicular), and 45° (bisecting 90°). Triangles can be constructed accurately when given three sides (SSS), provided the sum of any two sides exceeds the third side.",
+        "workedExample": "Example: Construct a 30° angle using only a ruler and a pair of compasses. Step 1: Draw a ray AB. Step 2: With centre A and any convenient radius, draw an arc cutting AB at C. Step 3: With the SAME radius and centre C, draw an arc cutting the first arc at D. Drawing AD gives ∠DAB = 60°. Step 4: Bisect ∠DAB by drawing equal intersecting arcs from C and D meeting at E. Ray AE creates ∠EAB = 30°.",
+        "kenyanContextNote": "Kenyan technical drawing students, architects, and juakali metalworkers use compass-and-straightedge constructions to lay out square 90° gate frames, exact 60° bracing, and symmetrical circular arches."
+      },
+      "questions": [
+        {
+          "id": "g7-math-4-2-q1",
+          "subStrandId": "g7-math-4-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "Which mathematical instrument from a geometry set is used to draw accurate arcs and transfer equal lengths during a construction?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Protractor",
+              "whyWrong": "A protractor measures and marks angles in degrees, but it cannot draw compass arcs or transfer equal lengths."
+            },
+            {
+              "id": "opt-2",
+              "text": "Pair of compasses"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "A pair of compasses holds a fixed radius so you can draw circles, intersecting arcs, and equal distances accurately.",
+          "socraticHint": "Which tool in your Oxford geometry set holds a pencil and pivots on a sharp metal point?",
+          "kenyanCulturalContext": "Every Grade 7 learner in Kenya carries a geometry set with a pair of compasses for Mathematics and Pre-Technical Studies constructions.",
+          "independentCheck": "Pair of compasses draws arcs and transfers lengths; protractor measures angles. Confirmed opt-2."
+        },
+        {
+          "id": "g7-math-4-2-q2",
+          "subStrandId": "g7-math-4-2",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: A perpendicular bisector cuts a line segment into two equal halves and meets it at an angle of 90°.",
+          "correctBoolean": true,
+          "explanation": "'Perpendicular' means meeting at 90°, and 'bisector' means dividing into two equal parts.",
+          "socraticHint": "Break the phrase into two words: what does 'perpendicular' mean, and what does 'bisector' mean?",
+          "kenyanCulturalContext": "When setting up a school volleyball net in Bungoma, the centre line acts as a perpendicular bisector of the sidelines.",
+          "independentCheck": "Perpendicular = 90°, bisector = divides into two equal halves. Statement is True."
+        },
+        {
+          "id": "g7-math-4-2-q3",
+          "subStrandId": "g7-math-4-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "Amina wants to divide ∠PQR into two equal smaller angles using a ruler and a pair of compasses. Which construction should she perform?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Angle bisector"
+            },
+            {
+              "id": "opt-2",
+              "text": "Perpendicular bisector",
+              "whyWrong": "A perpendicular bisector divides a line segment into two equal lengths at 90°, not an angle into two equal angles."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "An angle bisector is a ray drawn from the vertex of an angle that splits the angle into two congruent (equal) angles.",
+          "socraticHint": "Are you splitting a line segment or splitting an angle?",
+          "kenyanCulturalContext": "Tailors in Eastleigh bisect corner angles when cutting symmetrical bias strips and collar points on school uniforms.",
+          "independentCheck": "Dividing ∠PQR into two equal angles = angle bisector. Confirmed opt-1."
+        },
+        {
+          "id": "g7-math-4-2-q4",
+          "subStrandId": "g7-math-4-2",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "A carpenter marks a timber plank AB of length 14 cm and constructs its perpendicular bisector, meeting AB at midpoint M. What is the length of AM in cm?",
+          "numericAnswer": {
+            "value": 7,
+            "tolerance": 0,
+            "unit": "cm"
+          },
+          "explanation": "A perpendicular bisector passes through the exact midpoint of AB, dividing 14 cm into two equal segments of 14 ÷ 2 = 7 cm.",
+          "socraticHint": "Bisecting means cutting in half. What is half of 14 cm?",
+          "kenyanCulturalContext": "Furniture makers along Ngong Road bisect timber lengths to place table legs symmetrically.",
+          "independentCheck": "AM = AB / 2 = 14 / 2 = 7 cm. Check: 7 + 7 = 14 cm. Confirmed 7."
+        },
+        {
+          "id": "g7-math-4-2-q5",
+          "subStrandId": "g7-math-4-2",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "To measure the size of a constructed angle in degrees, you align the baseline and centre mark of a ________ with the vertex.",
+          "fillBlankAnswers": [
+            "protractor"
+          ],
+          "explanation": "A protractor is the semicircular (or circular) instrument marked from 0° to 180° used to measure angles in degrees.",
+          "socraticHint": "It is the clear D-shaped plastic tool in your geometry set with degree markings.",
+          "kenyanCulturalContext": "After constructing an angle with compasses in a Nairobi CBC classroom, learners verify their accuracy using a protractor.",
+          "independentCheck": "Instrument for measuring angles in degrees = protractor. Confirmed 'protractor'."
+        },
+        {
+          "id": "g7-math-4-2-q6",
+          "subStrandId": "g7-math-4-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Brian constructs a 60° angle using a ruler and a pair of compasses, and then constructs its angle bisector. What is the size of each of the two resulting angles?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "30°"
+            },
+            {
+              "id": "opt-2",
+              "text": "45°",
+              "whyWrong": "45° is obtained by bisecting a 90° right angle, not a 60° angle."
+            },
+            {
+              "id": "opt-3",
+              "text": "120°",
+              "whyWrong": "120° is double 60° (two consecutive 60° arcs), whereas bisecting divides 60° by 2."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Bisecting an angle divides it into two equal halves: 60° ÷ 2 = 30°.",
+          "socraticHint": "Divide 60° by 2 to find each half after bisecting.",
+          "kenyanCulturalContext": "Solar installers in Turkana often construct 30° pitch diagrams by bisecting a 60° equilateral angle.",
+          "independentCheck": "60° / 2 = 30°. Check: 30° + 30° = 60°. Confirmed opt-1."
+        },
+        {
+          "id": "g7-math-4-2-q7",
+          "subStrandId": "g7-math-4-2",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A technical drawing learner in Thika needs to construct a 120° angle using ONLY a ruler and a pair of compasses. After drawing a ray from O and swinging a semicircle arc cutting the ray at A, what is the next step?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Keep the same radius, mark one arc from A to B (60°), then from B mark a second arc to C on the semicircle and draw ray OC."
+            },
+            {
+              "id": "opt-2",
+              "text": "Keep the same radius, mark one arc from A to B, and bisect ∠AOB.",
+              "whyWrong": "Bisecting the first 60° arc gives a 30° angle, not a 120° angle."
+            },
+            {
+              "id": "opt-3",
+              "text": "Construct a 90° angle and bisect it to add to 90°.",
+              "whyWrong": "90° + 45° = 135°, not 120°."
+            },
+            {
+              "id": "opt-4",
+              "text": "Mark one arc from A to B with the same radius and immediately draw ray OB.",
+              "whyWrong": "One step along the arc with the same radius produces 60°, not 120°."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Each chord equal to the circle's radius subtends a 60° angle at the centre. Stepping the same radius twice along the semicircle arc gives 60° + 60° = 120°.",
+          "socraticHint": "How many 60° steps along the semicircle arc do you need to reach 120°?",
+          "kenyanCulturalContext": "Students at Thika Technical Training Institute master 60° and 120° compass constructions as the foundation for drawing hexagonal bolts and nuts.",
+          "independentCheck": "First arc = 60°. Second consecutive equal-radius arc = 60° + 60° = 120°. Confirmed opt-1."
+        },
+        {
+          "id": "g7-math-4-2-q8",
+          "subStrandId": "g7-math-4-2",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "An obtuse angle measuring 136° is bisected using a ruler and a pair of compasses. What is the size of each resulting angle in degrees?",
+          "numericAnswer": {
+            "value": 68,
+            "tolerance": 0,
+            "unit": "°"
+          },
+          "explanation": "An angle bisector splits 136° into two equal parts: 136° ÷ 2 = 68°.",
+          "socraticHint": "Half of 130° is 65°, and half of 6° is 3°. Add those together.",
+          "kenyanCulturalContext": "When designing a symmetrical arched window frame in Lamu, artisans bisect wide obtuse angles to keep decorative plaster patterns balanced.",
+          "independentCheck": "136 / 2 = 68. Check: 68 + 68 = 136. Confirmed 68."
+        },
+        {
+          "id": "g7-math-4-2-q9",
+          "subStrandId": "g7-math-4-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "To construct the perpendicular bisector of a line segment AB of length 8 cm, which compass radius MUST you choose so that the arcs from A and B intersect above and below AB?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "3 cm",
+              "whyWrong": "3 cm is less than half of 8 cm (4 cm), so the two arcs from A and B will never meet."
+            },
+            {
+              "id": "opt-2",
+              "text": "4 cm",
+              "whyWrong": "4 cm is exactly half of 8 cm, so the arcs would only touch at a single point on AB instead of intersecting above and below the line."
+            },
+            {
+              "id": "opt-3",
+              "text": "5 cm"
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "For arcs drawn from endpoints A and B to intersect at two points (above and below AB), the compass radius must be strictly greater than half the length of AB (more than 4 cm). Thus 5 cm works.",
+          "socraticHint": "Half of 8 cm is 4 cm. What happens if your compass is set to 4 cm or less?",
+          "kenyanCulturalContext": "Grade 7 learners in Kisii verify this rule when laying out perpendicular garden beds using pegs and a piece of sisal twine.",
+          "independentCheck": "AB = 8 cm => AB/2 = 4 cm. Need radius r > 4 cm. Among {3, 4, 5}, only 5 > 4. Confirmed opt-3."
+        },
+        {
+          "id": "g7-math-4-2-q10",
+          "subStrandId": "g7-math-4-2",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: To construct a 45° angle using only a ruler and a pair of compasses, you first construct a 60° angle and then bisect it.",
+          "correctBoolean": false,
+          "explanation": "False. Bisecting a 60° angle gives 30°. To construct a 45° angle, you must first construct a 90° right angle and then bisect it (90° ÷ 2 = 45°).",
+          "socraticHint": "What is 60° divided by 2? Does it equal 45°?",
+          "kenyanCulturalContext": "Picture-frame makers in Nairobi bisect 90° corners to cut exact 45° mitre joints that meet seamlessly.",
+          "independentCheck": "60° / 2 = 30° ≠ 45°. Instead 90° / 2 = 45°. Statement is False."
+        },
+        {
+          "id": "g7-math-4-2-q11",
+          "subStrandId": "g7-math-4-2",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "Wanjiku is constructing triangle ABC with AB = 10 cm, AC = 6 cm, and BC = 8 cm. She has already drawn the base AB = 10 cm using a ruler. How should she locate vertex C accurately?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Draw an arc of radius 6 cm centred at A and an arc of radius 8 cm centred at B; their intersection is C."
+            },
+            {
+              "id": "opt-2",
+              "text": "Draw an arc of radius 10 cm from both A and B; their intersection is C.",
+              "whyWrong": "Using radius 10 cm from both ends would make AC = BC = 10 cm (an equilateral triangle), not 6 cm and 8 cm."
+            },
+            {
+              "id": "opt-3",
+              "text": "Draw a perpendicular bisector of AB and mark C at 6 cm above the midpoint.",
+              "whyWrong": "A point on the perpendicular bisector is always equidistant from A and B, so AC would equal BC, which violates AC = 6 cm and BC = 8 cm."
+            },
+            {
+              "id": "opt-4",
+              "text": "Use a protractor to draw 60° at A and 80° at B.",
+              "whyWrong": "6 cm and 8 cm are side lengths, not angle sizes in degrees."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Every point on the 6 cm arc from A is 6 cm away from A, and every point on the 8 cm arc from B is 8 cm away from B. Where the two arcs intersect, both AC = 6 cm and BC = 8 cm hold true.",
+          "socraticHint": "Which vertex is 6 cm from C, and which vertex is 8 cm from C?",
+          "kenyanCulturalContext": "Land surveyors in Kajiado use this same triangulation principle—intersecting two known distances—to fix corner beacons accurately.",
+          "independentCheck": "Triangle inequality check: 6 + 8 = 14 > 10 (valid, in fact 6²+8²=10² right triangle). Arc(A, 6) ∩ Arc(B, 8) locates C. Confirmed opt-1."
+        },
+        {
+          "id": "g7-math-4-2-q12",
+          "subStrandId": "g7-math-4-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "Which of the following sets of three side lengths CANNOT be constructed into a triangle using a ruler and a pair of compasses?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "5 cm, 6 cm, 7 cm",
+              "whyWrong": "5 + 6 = 11 > 7, so these three lengths easily satisfy the triangle inequality and form a triangle."
+            },
+            {
+              "id": "opt-2",
+              "text": "6 cm, 8 cm, 10 cm",
+              "whyWrong": "6 + 8 = 14 > 10, so these lengths form a valid right-angled triangle."
+            },
+            {
+              "id": "opt-3",
+              "text": "4 cm, 5 cm, 9 cm"
+            },
+            {
+              "id": "opt-4",
+              "text": "7 cm, 7 cm, 10 cm",
+              "whyWrong": "7 + 7 = 14 > 10, so these lengths form a valid isosceles triangle."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "By the Triangle Inequality Theorem, the sum of the two shorter sides must be STRICTLY greater than the longest side. Here, 4 cm + 5 cm = 9 cm (equal to, not greater than, 9 cm), so the two compass arcs just touch flat on the 9 cm base and cannot form a triangle.",
+          "socraticHint": "Add the two shorter sides in each option and check whether the sum is strictly greater than the longest side.",
+          "kenyanCulturalContext": "Welders in Kariobangi check that two diagonal steel struts add up to more than the span they bridge before cutting them for a triangular gate truss.",
+          "independentCheck": "5+6=11>7 (ok); 6+8=14>10 (ok); 4+5=9 (not >9, fails!); 7+7=14>10 (ok). Confirmed opt-3."
+        },
+        {
+          "id": "g7-math-4-2-q13",
+          "subStrandId": "g7-math-4-2",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "Using a ruler and pair of compasses, Kevin constructs ∠AOB = 90° and ray OC inside it so that ∠AOC = 60°. He then bisects the remaining angle ∠COB with ray OD. What is the size of ∠AOD in degrees?",
+          "numericAnswer": {
+            "value": 75,
+            "tolerance": 0,
+            "unit": "°"
+          },
+          "explanation": "First find the remaining angle: ∠COB = 90° - 60° = 30°. Bisecting ∠COB gives ∠COD = 30° ÷ 2 = 15°. Adding this to ∠AOC gives ∠AOD = 60° + 15° = 75°.",
+          "socraticHint": "Find ∠COB first by subtracting 60° from 90°, take half of it, and add that half to 60°.",
+          "kenyanCulturalContext": "This classic 60° + 15° = 75° compass construction is tested in Kenyan junior school assessments to check multi-step geometric reasoning.",
+          "independentCheck": "∠COB = 90 - 60 = 30°. ∠COD = 30 / 2 = 15°. ∠AOD = ∠AOC + ∠COD = 60 + 15 = 75°. Confirmed 75."
+        },
+        {
+          "id": "g7-math-4-2-q14",
+          "subStrandId": "g7-math-4-2",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A borehole P in Machakos lies outside a straight main road AB. Engineers want to construct the shortest straight pipe from P perpendicular to road AB using a compass and straightedge. What is the correct FIRST compass step?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Place the compass point at P and draw an arc wide enough to cut line AB at two distinct points X and Y."
+            },
+            {
+              "id": "opt-2",
+              "text": "Construct the perpendicular bisector of the entire road segment AB.",
+              "whyWrong": "The perpendicular bisector of AB passes through the midpoint of AB, which will generally NOT pass through point P."
+            },
+            {
+              "id": "opt-3",
+              "text": "Place the compass at A and draw an arc passing through P, then copy that arc from B.",
+              "whyWrong": "Copying an arc from A and B does not guarantee a 90° angle at AB unless P already lies on the perpendicular bisector of AB."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "To drop a perpendicular from an external point P to line AB, first swing an arc from P cutting AB at two points X and Y (so PX = PY). Then draw equal intersecting arcs from X and Y on the opposite side of AB to guide the perpendicular line through P.",
+          "socraticHint": "How can you create two points on road AB that are the exact same distance from borehole P?",
+          "kenyanCulturalContext": "Water engineers in Machakos County minimize trenching costs by laying feeder pipes along the perpendicular—the shortest distance—from a borehole to a main road.",
+          "independentCheck": "Arc from P cuts AB at X, Y => PX = PY. Equal arcs from X, Y meet at Q => QX = QY. Line PQ is perpendicular bisector of XY, hence PQ ⊥ AB and passes through P. Confirmed opt-1."
+        },
+        {
+          "id": "g7-math-4-2-q15",
+          "subStrandId": "g7-math-4-2",
+          "type": "FILL_BLANK",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "When you construct an equilateral triangle using a ruler and a pair of compasses, each of its three interior angles automatically measures ________ degrees.",
+          "fillBlankAnswers": [
+            "60",
+            "60°",
+            "60 degrees"
+          ],
+          "explanation": "An equilateral triangle has three equal sides and three equal interior angles. Since the angles of a triangle sum to 180°, each angle measures 180° ÷ 3 = 60°.",
+          "socraticHint": "All three angles of an equilateral triangle are equal, and they add up to 180°.",
+          "kenyanCulturalContext": "Red reflective warning triangles carried by Kenyan motorists on highways are equilateral triangles with three 60° corners.",
+          "independentCheck": "180° / 3 = 60°. Confirmed '60'."
+        }
+      ]
+    },
+    {
+      "gradeId": "grade-7",
+      "learningArea": "Mathematics",
+      "strandCode": "5.0",
+      "strandTitle": "Data Handling",
+      "subStrandCode": "5.1",
+      "subStrandTitle": "Data Handling",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "KICD Grade 7 Mathematics Curriculum Design (2024), ISBN 978-9914-43-932-8",
+      "lesson": {
+        "title": "Organising, Representing, and Interpreting Data",
+        "conceptIntro": "Data handling involves collecting, organising, representing, and interpreting information to make informed decisions. Raw data can be organised in frequency tables using tally marks (bundles of 5) and displayed visually using pictographs, bar graphs (for discrete categories), line graphs (for continuous change over time), and pie charts (where each category's sector angle is (category frequency ÷ total frequency) × 360°). We summarise data using the mean (sum of values ÷ number of values), median (middle value after sorting in order), mode (most frequent value), and range (highest value minus lowest value).",
+        "workedExample": "Example: In a Grade 7 survey of 30 learners, 12 chose football as their favourite sport. Find the pie chart sector angle for football. Step 1: Write the fraction of learners: 12/30 = 2/5. Step 2: Multiply by 360°: (12 ÷ 30) × 360° = 12 × 12° = 144°. Check: 144° ÷ 360° = 0.4 = 12 ÷ 30.",
+        "kenyanContextNote": "From tracking daily milk yields at Kiambu dairy cooperatives and rainfall totals at the Kenya Meteorological Department to comparing harvest bags in Trans Nzoia, data handling powers everyday decisions across Kenya."
+      },
+      "questions": [
+        {
+          "id": "g7-math-5-1-q1",
+          "subStrandId": "g7-math-5-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "In a Grade 7 sports survey of 40 learners in Nakuru, 12 learners chose Football as their favourite sport. What percentage of the class chose Football?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "30%"
+            },
+            {
+              "id": "opt-2",
+              "text": "12%",
+              "whyWrong": "12 is the raw frequency out of 40 learners, not out of 100. To convert to a percentage, calculate (12 ÷ 40) × 100% = 30%."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Percentage = (frequency ÷ total) × 100% = (12 ÷ 40) × 100% = 0.3 × 100% = 30%.",
+          "socraticHint": "Divide 12 by the total class size (40) and multiply by 100%.",
+          "kenyanCulturalContext": "Junior Secondary sports captains in Nakuru convert survey frequencies into percentages when planning school inter-house tournaments.",
+          "independentCheck": "(12 / 40) × 100 = 3/10 × 100 = 30%. Confirmed opt-1."
+        },
+        {
+          "id": "g7-math-5-1-q2",
+          "subStrandId": "g7-math-5-1",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: The sector angles of all categories in a complete pie chart must always add up to 360°.",
+          "correctBoolean": true,
+          "explanation": "A pie chart is a full circle, and a full turn around the centre of a circle measures 360°.",
+          "socraticHint": "How many degrees are in a complete circle?",
+          "kenyanCulturalContext": "County budget summaries in Kenya often use pie charts where sectors for health, education, roads, and agriculture sum to 360°.",
+          "independentCheck": "Full circle = 360°. Sum of all sector angles = 360°. Statement is True."
+        },
+        {
+          "id": "g7-math-5-1-q3",
+          "subStrandId": "g7-math-5-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "A shoe trader at Muthurwa Market wants to know which shoe size sells MOST FREQUENTLY so she can restock it. Which statistical measure should she find?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Median",
+              "whyWrong": "The median is the middle value when data are sorted, not necessarily the most frequently occurring size."
+            },
+            {
+              "id": "opt-2",
+              "text": "Mode"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "The mode is the value that appears most often in a data set, making it ideal for finding the most popular shoe size.",
+          "socraticHint": "Think 'MOde = MOst often'. Which measure picks the most common item?",
+          "kenyanCulturalContext": "Market traders at Muthurwa in Nairobi use the mode of daily sales to decide which sizes of school shoes to stock in bulk.",
+          "independentCheck": "Most frequent value in a data set = mode. Confirmed opt-2."
+        },
+        {
+          "id": "g7-math-5-1-q4",
+          "subStrandId": "g7-math-5-1",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "A dairy farmer in Kiambu records her cow's daily milk production (in litres) over 5 days: 12, 15, 14, 16, and 18. What is the mean daily milk yield in litres?",
+          "numericAnswer": {
+            "value": 15,
+            "tolerance": 0,
+            "unit": "litres"
+          },
+          "explanation": "Add all five values: 12 + 15 + 14 + 16 + 18 = 75 litres. Divide by the number of days (5): 75 ÷ 5 = 15 litres.",
+          "socraticHint": "Find the total litres produced over the 5 days, then divide by 5.",
+          "kenyanCulturalContext": "Kiambu dairy farmers track mean daily yields to monitor cow nutrition and plan deliveries to local milk cooperatives.",
+          "independentCheck": "12 + 15 + 14 + 16 + 18 = 75. Mean = 75 / 5 = 15. Confirmed 15."
+        },
+        {
+          "id": "g7-math-5-1-q5",
+          "subStrandId": "g7-math-5-1",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "The difference between the highest value and the lowest value in a data set is called the ________.",
+          "fillBlankAnswers": [
+            "range"
+          ],
+          "explanation": "Range = Highest value - Lowest value. It measures how spread out the data are.",
+          "socraticHint": "It is a 5-letter word describing the spread from lowest to highest.",
+          "kenyanCulturalContext": "Meteorologists in Nanyuki report the daily temperature range between chilly highland mornings and warm afternoons.",
+          "independentCheck": "Highest value - Lowest value = range. Confirmed 'range'."
+        },
+        {
+          "id": "g7-math-5-1-q6",
+          "subStrandId": "g7-math-5-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Six learners in Kisumu recorded the number of library books they read in a term: 2, 4, 4, 6, 8, 12. What is the MEDIAN number of books read?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "4",
+              "whyWrong": "4 is the mode (most frequent value), not the median. With 6 values, you must average the 3rd and 4th values."
+            },
+            {
+              "id": "opt-2",
+              "text": "5"
+            },
+            {
+              "id": "opt-3",
+              "text": "6",
+              "whyWrong": "6 is the mean (36 ÷ 6 = 6), not the median. Learners often confuse mean and median."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "The data are already sorted: 2, 4, 4, 6, 8, 12. Since there is an even number of values (6), the median is the average of the two middle values (4 and 6): (4 + 6) ÷ 2 = 5.",
+          "socraticHint": "With 6 sorted numbers, there are two middle numbers (the 3rd and 4th). Find the value halfway between them.",
+          "kenyanCulturalContext": "School librarians in Kisumu track reading counts to encourage learners to borrow more storybooks during term time.",
+          "independentCheck": "Sorted: [2, 4, 4, 6, 8, 12]. Middle two: 4 and 6. Median = (4 + 6)/2 = 5. (Mode = 4, Mean = 36/6 = 6). Confirmed opt-2."
+        },
+        {
+          "id": "g7-math-5-1-q7",
+          "subStrandId": "g7-math-5-1",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "In a Grade 7 class of 40 learners in Eldoret, 10 learners walk to school while the rest use buses, bicycles, or boda bodas. What sector angle should represent the learners who walk on a pie chart?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "25°",
+              "whyWrong": "25 is the percentage (10/40 × 100% = 25%), not the angle in degrees. For a pie chart, multiply the fraction by 360°, not 100."
+            },
+            {
+              "id": "opt-2",
+              "text": "45°",
+              "whyWrong": "45° comes from multiplying 10/40 by 180° instead of 360°."
+            },
+            {
+              "id": "opt-3",
+              "text": "90°"
+            },
+            {
+              "id": "opt-4",
+              "text": "100°",
+              "whyWrong": "100° mistakenly multiplies 10 learners by 10 instead of scaling 10/40 to 360°."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "The fraction of learners who walk is 10/40 = 1/4. Multiply by 360°: (1/4) × 360° = 90°.",
+          "socraticHint": "First write 10 out of 40 as a simplified fraction, then multiply that fraction by 360°.",
+          "kenyanCulturalContext": "Class transport surveys in Eldoret help school committees plan safe pedestrian crossings and bicycle racks.",
+          "independentCheck": "(10 / 40) × 360° = (1/4) × 360° = 90°. Confirmed opt-3."
+        },
+        {
+          "id": "g7-math-5-1-q8",
+          "subStrandId": "g7-math-5-1",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "A matatu sacco in Nairobi recorded 150 trips in one day and displayed the schedule on a pie chart. If the morning rush-hour sector measures 72°, how many trips were made during the morning rush hour?",
+          "numericAnswer": {
+            "value": 30,
+            "tolerance": 0,
+            "unit": "trips"
+          },
+          "explanation": "The fraction of trips in the morning rush hour is 72°/360° = 1/5. Multiply by the total 150 trips: (1/5) × 150 = 30 trips.",
+          "socraticHint": "Simplify 72/360 first, then multiply that fraction by 150.",
+          "kenyanCulturalContext": "Nairobi matatu saccos analyse peak-hour trip counts to dispatch more vehicles during the 6:00–9:00 a.m. commute.",
+          "independentCheck": "72 / 360 = 1/5. (1/5) × 150 = 30. Check: (30/150) × 360 = 0.2 × 360 = 72°. Confirmed 30."
+        },
+        {
+          "id": "g7-math-5-1-q9",
+          "subStrandId": "g7-math-5-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Seven athletes in Iten recorded their warm-up lap counts as: 18, 12, 25, 15, 20, 12, 24. What is the MEDIAN of these lap counts?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "15",
+              "whyWrong": "15 is the 4th number in the UNSORTED list. You must arrange the numbers in ascending order before finding the middle value."
+            },
+            {
+              "id": "opt-2",
+              "text": "12",
+              "whyWrong": "12 is the mode (it appears twice), not the median."
+            },
+            {
+              "id": "opt-3",
+              "text": "18"
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "First sort the values in ascending order: 12, 12, 15, 18, 20, 24, 25. With 7 values, the 4th value is the exact middle, which is 18.",
+          "socraticHint": "Arrange all seven numbers from smallest to largest first, then pick the 4th number.",
+          "kenyanCulturalContext": "Iten, the 'Home of Champions' in Elgeyo-Marakwet, is renowned for long-distance runners who carefully log their daily training laps.",
+          "independentCheck": "Sorted: [12, 12, 15, 18, 20, 24, 25]. Position (7+1)/2 = 4th item = 18. Confirmed opt-3."
+        },
+        {
+          "id": "g7-math-5-1-q10",
+          "subStrandId": "g7-math-5-1",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: A bar graph is better than a line graph for showing how the temperature in Kericho changes continuously hour by hour during a day.",
+          "correctBoolean": false,
+          "explanation": "False. A line graph is best for showing continuous trends or changes over time (like hourly temperature), whereas a bar graph is best for comparing separate, discrete categories.",
+          "socraticHint": "Which graph connects consecutive measurements over time to show rising and falling trends?",
+          "kenyanCulturalContext": "Kericho tea estates monitor continuous hourly temperature and rainfall trends using line graphs to forecast leaf growth.",
+          "independentCheck": "Continuous change over time => line graph (not bar graph). Statement is False."
+        },
+        {
+          "id": "g7-math-5-1-q11",
+          "subStrandId": "g7-math-5-1",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "A pictograph shows maize harvested by two farms in Trans Nzoia, where 1 full sack symbol represents 20 bags and a half sack represents 10 bags. Farm A shows 4 and a half symbols, while Farm B shows 3 full symbols. How many MORE bags did Farm A harvest than Farm B?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "30 bags"
+            },
+            {
+              "id": "opt-2",
+              "text": "15 bags",
+              "whyWrong": "15 bags would be correct only if each symbol represented 10 bags instead of 20 bags."
+            },
+            {
+              "id": "opt-3",
+              "text": "90 bags",
+              "whyWrong": "90 bags is Farm A's total harvest, not the difference between Farm A and Farm B."
+            },
+            {
+              "id": "opt-4",
+              "text": "60 bags",
+              "whyWrong": "60 bags is Farm B's total harvest, not the difference."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Farm A harvested 4.5 × 20 = 90 bags. Farm B harvested 3 × 20 = 60 bags. The difference is 90 - 60 = 30 bags.",
+          "socraticHint": "Multiply each farm's symbols by 20 bags, or find the difference in symbols (1.5) and multiply by 20.",
+          "kenyanCulturalContext": "Trans Nzoia is Kenya's breadbasket, and agricultural cooperatives use pictographs to present harvest summaries clearly to farmers.",
+          "independentCheck": "Farm A = 4.5 × 20 = 90. Farm B = 3 × 20 = 60. Difference = 90 - 60 = 30. Also (4.5 - 3) × 20 = 1.5 × 20 = 30. Confirmed opt-1."
+        },
+        {
+          "id": "g7-math-5-1-q12",
+          "subStrandId": "g7-math-5-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A Kisumu junior school football team recorded its goals over 10 matches: 0 goals in 2 matches, 1 goal in 3 matches, 2 goals in 3 matches, and 3 goals in 2 matches. What is the MEAN number of goals scored per match?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "3.75",
+              "whyWrong": "3.75 comes from dividing 15 total goals by 4 goal categories instead of by the 10 total matches played."
+            },
+            {
+              "id": "opt-2",
+              "text": "1.5"
+            },
+            {
+              "id": "opt-3",
+              "text": "2.5",
+              "whyWrong": "2.5 is the average of the frequencies (10 ÷ 4), not the mean goals per match."
+            },
+            {
+              "id": "opt-4",
+              "text": "1.0",
+              "whyWrong": "1.0 ignores the higher-scoring 2-goal and 3-goal matches when averaging."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Calculate total goals using frequency × value: (0 × 2) + (1 × 3) + (2 × 3) + (3 × 2) = 0 + 3 + 6 + 6 = 15 goals. Divide by total matches (2 + 3 + 3 + 2 = 10): 15 ÷ 10 = 1.5 goals per match.",
+          "socraticHint": "Multiply each goal count by its frequency, add those products, and divide by the total number of matches (10).",
+          "kenyanCulturalContext": "School football coaches in Kisumu compute mean goals per match from frequency tables to evaluate attacking strength across a tournament.",
+          "independentCheck": "Σ(f·x) = 0(2) + 1(3) + 2(3) + 3(2) = 15. Σf = 2 + 3 + 3 + 2 = 10. Mean = 15 / 10 = 1.5. Confirmed opt-2."
+        },
+        {
+          "id": "g7-math-5-1-q13",
+          "subStrandId": "g7-math-5-1",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "The mean mass of 6 sacks of potatoes harvested in Nyandarua is 52 kg. Five of the sacks weigh 48 kg, 55 kg, 50 kg, 54 kg, and 49 kg. What is the mass of the sixth sack in kg?",
+          "numericAnswer": {
+            "value": 56,
+            "tolerance": 0,
+            "unit": "kg"
+          },
+          "explanation": "Total mass of all 6 sacks = 6 × 52 = 312 kg. Sum of the 5 known sacks = 48 + 55 + 50 + 54 + 49 = 256 kg. Therefore, the sixth sack weighs 312 - 256 = 56 kg.",
+          "socraticHint": "First find the combined mass of all 6 sacks by multiplying the mean (52) by 6, then subtract the sum of the 5 known sacks.",
+          "kenyanCulturalContext": "Potato farmers in Nyandarua weigh sacks before loading lorries for Wakulima Market in Nairobi to verify fair pricing.",
+          "independentCheck": "Total = 6 × 52 = 312. Known sum = 48+55+50+54+49 = 256. Sixth = 312 - 256 = 56. Check: (256+56)/6 = 312/6 = 52. Confirmed 56."
+        },
+        {
+          "id": "g7-math-5-1-q14",
+          "subStrandId": "g7-math-5-1",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A wholesaler in Mombasa had monthly sales of KSh 72,000 displayed on a pie chart: Rice took 150°, Sugar took 110°, Cooking Oil took 60°, and Flour took the remaining sector. How much money came from Flour sales?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "KSh 12,000",
+              "whyWrong": "KSh 12,000 corresponds to the 60° Cooking Oil sector ((60/360) × 72,000), not the 40° Flour sector."
+            },
+            {
+              "id": "opt-2",
+              "text": "KSh 8,000"
+            },
+            {
+              "id": "opt-3",
+              "text": "KSh 4,000",
+              "whyWrong": "KSh 4,000 is half of the correct value, resulting from dividing 72,000 by 18 instead of 9."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "First find the Flour sector angle: 360° - (150° + 110° + 60°) = 360° - 320° = 40°. Then calculate Flour sales: (40°/360°) × 72,000 = (1/9) × 72,000 = KSh 8,000.",
+          "socraticHint": "Subtract 150° + 110° + 60° from 360° to find Flour's angle, then take that fraction of KSh 72,000.",
+          "kenyanCulturalContext": "Wholesale shopkeepers in Mombasa's Kongowea area review monthly revenue breakdowns to track fast-moving household staples.",
+          "independentCheck": "Flour angle = 360 - 320 = 40°. Fraction = 40/360 = 1/9. Sales = 72000 / 9 = 8000. Check: 150°->30000, 110°->22000, 60°->12000, 40°->8000; sum = 72000. Confirmed opt-2."
+        },
+        {
+          "id": "g7-math-5-1-q15",
+          "subStrandId": "g7-math-5-1",
+          "type": "FILL_BLANK",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "A school environment club in Nairobi planted 180 indigenous seedlings in Karura Forest and drew a pie chart by tree species. Each single seedling is represented by ________ degrees on the pie chart.",
+          "fillBlankAnswers": [
+            "2",
+            "2°",
+            "2 degrees"
+          ],
+          "explanation": "Since 180 seedlings share the full 360° of the pie chart equally, each seedling represents 360° ÷ 180 = 2°.",
+          "socraticHint": "Divide the full circle (360°) by the total number of seedlings (180).",
+          "kenyanCulturalContext": "Kenyan school environmental clubs regularly plant indigenous trees in Karura Forest and report species counts in conservation logs.",
+          "independentCheck": "360° / 180 = 2° per seedling. Check: 180 × 2° = 360°. Confirmed '2'."
+        }
+      ]
+    }
+  ]
+}

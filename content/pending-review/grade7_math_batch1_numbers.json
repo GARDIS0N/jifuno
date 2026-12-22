@@ -1,0 +1,1902 @@
+{
+  "batchId": "grade7-math-batch1-numbers",
+  "gradeId": "grade-7",
+  "learningArea": "Mathematics",
+  "status": "PENDING_ADMIN_REVIEW",
+  "subStrands": [
+    {
+      "gradeId": "grade-7",
+      "learningArea": "Mathematics",
+      "strandCode": "1.0",
+      "strandTitle": "Numbers",
+      "subStrandCode": "1.1",
+      "subStrandTitle": "Whole Numbers",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "KICD Grade 7 Mathematics Curriculum Design (2024), ISBN 978-9914-43-932-8",
+      "lesson": {
+        "title": "Place Value, Operations, and Patterns in Whole Numbers",
+        "conceptIntro": "Whole numbers start from 0 and extend into hundreds of millions. Every digit's value depends on its place (ones, tens, hundreds, thousands, up to hundreds of millions). When solving expressions with more than one operation, follow BODMAS (Brackets, Orders, Division and Multiplication from left to right, Addition and Subtraction from left to right). We also classify whole numbers into even, odd, and prime numbers (numbers with exactly two distinct factors: 1 and themselves).",
+        "workedExample": "Example: Evaluate 40 + 24 ÷ 6 × 3.\nStep 1 (Division & Multiplication left to right): 24 ÷ 6 = 4, then 4 × 3 = 12.\nStep 2 (Addition): 40 + 12 = 52.\nCheck: Never add 40 + 24 first; division and multiplication come before addition.",
+        "kenyanContextNote": "Large whole numbers appear daily in Kenya: county budgets in tens of millions of Kenyan Shillings (KES), national census figures, and maize or tea harvests measured in hundreds of thousands of kilograms."
+      },
+      "questions": [
+        {
+          "id": "g7-math-1-1-q01",
+          "subStrandId": "g7-math-1-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "In the number 47,285,109, what is the place value of the digit 7?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Millions"
+            },
+            {
+              "id": "opt-2",
+              "text": "Hundred thousands",
+              "whyWrong": "The digit 2 is in the hundred thousands place; 7 is one place to the left in the millions place."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Counting from the right: 9 (ones), 0 (tens), 1 (hundreds), 5 (thousands), 8 (ten thousands), 2 (hundred thousands), 7 (millions).",
+          "socraticHint": "Group the digits in threes from the right (47 | 285 | 109). Which group is the 7 in?",
+          "kenyanCulturalContext": "Kenya's population is recorded in tens of millions, making place value up to millions essential for reading national statistics.",
+          "independentCheck": "47,285,109 = 40,000,000 + 7,000,000 + 285,109. The 7 represents 7 × 1,000,000, so its place value is Millions."
+        },
+        {
+          "id": "g7-math-1-1-q02",
+          "subStrandId": "g7-math-1-1",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "Write 'three million, four hundred and five thousand, and twenty' in numerals (digits only or with commas).",
+          "fillBlankAnswers": [
+            "3405020",
+            "3,405,020",
+            "3 405 020"
+          ],
+          "explanation": "Three million = 3,000,000; four hundred and five thousand = 405,000; twenty = 20. Adding them gives 3,405,020.",
+          "socraticHint": "Remember to put zeros as placeholders in the ten thousands, hundreds, and ones places where no non-zero digit is named.",
+          "kenyanCulturalContext": "Writing large amounts accurately in numerals is vital when filling out Kenyan school fee bank slips or SACCO deposit forms.",
+          "independentCheck": "3,000,000 + 405,000 + 20 = 3,405,020. Reading back: 3 million, 405 thousand, 20."
+        },
+        {
+          "id": "g7-math-1-1-q03",
+          "subStrandId": "g7-math-1-1",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: The number 1 is a prime number.",
+          "correctBoolean": false,
+          "explanation": "False. A prime number must have exactly two distinct factors: 1 and itself. The number 1 only has one factor (1), so it is neither prime nor composite.",
+          "socraticHint": "How many different whole numbers can divide 1 without leaving a remainder?",
+          "kenyanCulturalContext": "In Grade 7 CBC Mathematics across Kenyan junior schools, identifying prime numbers starts at 2, the only even prime number.",
+          "independentCheck": "Factors of 1 = {1}, count = 1. Definition of prime requires factor count = 2. Therefore, 1 is not prime (False)."
+        },
+        {
+          "id": "g7-math-1-1-q04",
+          "subStrandId": "g7-math-1-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "What is the total value of the digit 4 in the number 8,405,612?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "40,000",
+              "whyWrong": "40,000 is ten thousands, which is one place value too small; 0 is in the ten thousands place."
+            },
+            {
+              "id": "opt-2",
+              "text": "400,000"
+            },
+            {
+              "id": "opt-3",
+              "text": "4,000,000",
+              "whyWrong": "4,000,000 is millions, which is one place value too large; 8 is in the millions place."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "The digit 4 is in the hundred thousands place. Its total value is 4 × 100,000 = 400,000.",
+          "socraticHint": "Count how many digits stand to the right of 4—each one becomes a zero in the total value.",
+          "kenyanCulturalContext": "Understanding total value prevents costly mistakes when reading M-Pesa transaction limits or county tenders.",
+          "independentCheck": "There are 5 digits after 4 (0, 5, 6, 1, 2). So 4 × 10^5 = 400,000."
+        },
+        {
+          "id": "g7-math-1-1-q05",
+          "subStrandId": "g7-math-1-1",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "Round 648,370 to the nearest ten thousand.",
+          "numericAnswer": {
+            "value": 650000,
+            "tolerance": 0
+          },
+          "explanation": "The ten thousands digit is 4, and the digit immediately to its right (thousands) is 8. Since 8 is 5 or more, round 4 up to 5 and replace the remaining digits with zeros to get 650,000.",
+          "socraticHint": "Look at the thousands digit (8). Does it tell you to round 640,000 up or keep it the same?",
+          "kenyanCulturalContext": "County planners in Nakuru and Kiambu round population estimates to the nearest ten thousand when projecting classroom needs.",
+          "independentCheck": "Distance from 648,370 to 650,000 is 1,630; distance to 640,000 is 8,370. Since 1,630 < 8,370, the nearest ten thousand is 650,000."
+        },
+        {
+          "id": "g7-math-1-1-q06",
+          "subStrandId": "g7-math-1-1",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A Bungoma maize cooperative recorded 405,080 kg of maize in May and 450,080 kg in June. Which month had the larger harvest, and by how many kilograms?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "May had the larger harvest by 45,000 kg",
+              "whyWrong": "You misread 405,080 as larger than 450,080. Compare the ten thousands place: 5 in 450,080 is greater than 0 in 405,080."
+            },
+            {
+              "id": "opt-2",
+              "text": "June had the larger harvest by 45,000 kg"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Comparing 450,080 and 405,080: both have 4 hundred thousands, but June has 5 ten thousands while May has 0 ten thousands. Difference: 450,080 - 405,080 = 45,000 kg.",
+          "socraticHint": "Compare the digits from left to right starting at the hundred thousands place. Where do 405,080 and 450,080 first differ?",
+          "kenyanCulturalContext": "Bungoma and Trans Nzoia are major maize-growing counties where cooperatives track harvests in hundreds of thousands of kilograms.",
+          "independentCheck": "405,080 + 45,000 = 450,080. Therefore June is larger by 45,000 kg."
+        },
+        {
+          "id": "g7-math-1-1-q07",
+          "subStrandId": "g7-math-1-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Evaluate: 24 + 16 ÷ 4 × 2",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "20",
+              "whyWrong": "Adding 24 + 16 first gives 40 ÷ 4 × 2 = 20, which breaks BODMAS because division and multiplication must come before addition."
+            },
+            {
+              "id": "opt-2",
+              "text": "26",
+              "whyWrong": "Multiplying 4 × 2 first gives 16 ÷ 8 = 2 and 24 + 2 = 26. Division and multiplication have equal priority and must be worked left to right."
+            },
+            {
+              "id": "opt-3",
+              "text": "32"
+            },
+            {
+              "id": "opt-4",
+              "text": "80",
+              "whyWrong": "This ignores the division by 4 after adding 24 + 16."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "By BODMAS, perform division and multiplication from left to right first: 16 ÷ 4 = 4, then 4 × 2 = 8. Finally add: 24 + 8 = 32.",
+          "socraticHint": "Between +, ÷, and ×, which two operations should you perform first, and in what order (left to right)?",
+          "kenyanCulturalContext": "Following BODMAS ensures that traders and accountants in Nairobi and Mombasa get the exact same total when calculating multi-item bills.",
+          "independentCheck": "16 / 4 = 4; 4 * 2 = 8; 24 + 8 = 32."
+        },
+        {
+          "id": "g7-math-1-1-q08",
+          "subStrandId": "g7-math-1-1",
+          "type": "FILL_BLANK",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "Find the next number in the sequence: 125, 140, 155, 170, ___",
+          "fillBlankAnswers": [
+            "185"
+          ],
+          "explanation": "Each term increases by 15 (140 - 125 = 15, 155 - 140 = 15, 170 - 155 = 15). Adding 15 to 170 gives 185.",
+          "socraticHint": "Subtract the first number from the second number to discover the constant step added each time.",
+          "kenyanCulturalContext": "Number sequences help Kenyan chama (savings group) treasurers track steady weekly contributions.",
+          "independentCheck": "125 + 15 = 140; 140 + 15 = 155; 155 + 15 = 170; 170 + 15 = 185."
+        },
+        {
+          "id": "g7-math-1-1-q09",
+          "subStrandId": "g7-math-1-1",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: Every even number greater than 2 is a composite number.",
+          "correctBoolean": true,
+          "explanation": "True. Any even number greater than 2 is divisible by 1, 2, and itself, meaning it has at least three distinct factors and is therefore composite.",
+          "socraticHint": "Can an even number larger than 2 be divided evenly by 2 as well as by 1 and itself?",
+          "kenyanCulturalContext": "Classifying numbers into prime and composite helps learners build factor trees quickly in Junior Secondary Mathematics.",
+          "independentCheck": "Let n = 2k with k >= 2. Distinct factors include {1, 2, 2k}, so factor count >= 3. Hence n is composite (True)."
+        },
+        {
+          "id": "g7-math-1-1-q10",
+          "subStrandId": "g7-math-1-1",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "Kisumu County allocated KES 38,649,500 for community borehole projects. What is this budget rounded to the nearest million?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "KES 39,000,000"
+            },
+            {
+              "id": "opt-2",
+              "text": "KES 38,000,000",
+              "whyWrong": "The hundred thousands digit is 6 (which is 5 or more), so you must round up to 39,000,000 rather than down."
+            },
+            {
+              "id": "opt-3",
+              "text": "KES 38,600,000",
+              "whyWrong": "This is rounded to the nearest hundred thousand, not to the nearest million."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "The millions digit is 8 and the hundred thousands digit is 6. Since 6 >= 5, round 38 million up to 39,000,000.",
+          "socraticHint": "Look at the digit right after the millions place (6). Is 6 closer to rounding up or rounding down?",
+          "kenyanCulturalContext": "County assembly reports in Kisumu often summarize infrastructure budgets to the nearest million Kenyan Shillings for public dashboards.",
+          "independentCheck": "39,000,000 - 38,649,500 = 350,500; 38,649,500 - 38,000,000 = 649,500. Since 350,500 < 649,500, nearest million is 39,000,000."
+        },
+        {
+          "id": "g7-math-1-1-q11",
+          "subStrandId": "g7-math-1-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Which of the following lists contains ONLY prime numbers?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "11, 15, 17, 23",
+              "whyWrong": "15 is composite because 15 = 3 × 5."
+            },
+            {
+              "id": "opt-2",
+              "text": "2, 9, 13, 19",
+              "whyWrong": "9 is composite because 9 = 3 × 3 (not all odd numbers are prime)."
+            },
+            {
+              "id": "opt-3",
+              "text": "1, 7, 13, 19",
+              "whyWrong": "1 is not a prime number because it has only one factor."
+            },
+            {
+              "id": "opt-4",
+              "text": "11, 17, 23, 29"
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "Each of 11, 17, 23, and 29 has exactly two factors: 1 and itself. The other lists contain 15 (3×5), 9 (3×3), or 1 (not prime).",
+          "socraticHint": "Check each odd number carefully—can any of them be divided by 3 or 5? Also remember whether 1 counts as prime.",
+          "kenyanCulturalContext": "Recognizing primes up to 100 is a key Grade 7 KICD skill that speeds up finding GCD and LCM.",
+          "independentCheck": "Primes < 30: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29. All four numbers in opt-4 belong to this set."
+        },
+        {
+          "id": "g7-math-1-1-q12",
+          "subStrandId": "g7-math-1-1",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A Nairobi publisher printed 145,200 Mathematics textbooks and 98,850 Science textbooks. All books were packed into cartons of 50 books each, and 3,200 cartons were delivered to Rift Valley schools. How many cartons remained in the warehouse?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "1,680 cartons",
+              "whyWrong": "244,050 ÷ 50 is 4,881, not 4,880—you dropped the final 50 ÷ 50 = 1 carton."
+            },
+            {
+              "id": "opt-2",
+              "text": "1,681 cartons"
+            },
+            {
+              "id": "opt-3",
+              "text": "1,781 cartons",
+              "whyWrong": "Subtracting 3,200 from 4,881 gives 1,681, not 1,781 (error in the hundreds column: 8 - 2 = 6)."
+            },
+            {
+              "id": "opt-4",
+              "text": "8,081 cartons",
+              "whyWrong": "You added the delivered 3,200 cartons instead of subtracting them from the total cartons."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Total books = 145,200 + 98,850 = 244,050. Total cartons = 244,050 ÷ 50 = 4,881. Remaining cartons = 4,881 - 3,200 = 1,681.",
+          "socraticHint": "Find the total number of books first, divide by 50 to get total cartons, then subtract the cartons already delivered.",
+          "kenyanCulturalContext": "Publishers like KLB and Jomo Kenyatta Foundation distribute hundreds of thousands of CBC textbooks to counties across Kenya every term.",
+          "independentCheck": "(1,681 + 3,200) × 50 = 4,881 × 50 = 244,050. Also 145,200 + 98,850 = 244,050. Verified."
+        },
+        {
+          "id": "g7-math-1-1-q13",
+          "subStrandId": "g7-math-1-1",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "Evaluate: 180 - 3 × (14 + 26) ÷ 5 + 12",
+          "numericAnswer": {
+            "value": 168,
+            "tolerance": 0
+          },
+          "explanation": "Step 1 (Brackets): 14 + 26 = 40. Step 2 (Multiplication & Division left to right): 3 × 40 = 120, then 120 ÷ 5 = 24. Step 3 (Subtraction & Addition left to right): 180 - 24 = 156, then 156 + 12 = 168.",
+          "socraticHint": "Start inside the brackets, then handle × and ÷ from left to right, and finally work - and + from left to right (do not add 24 + 12 first!).",
+          "kenyanCulturalContext": "Multi-step BODMAS problems mirror real inventory checks at Kenyan school bookshops and hardware stores.",
+          "independentCheck": "14 + 26 = 40; (3 * 40) / 5 = 120 / 5 = 24; 180 - 24 + 12 = 156 + 12 = 168."
+        },
+        {
+          "id": "g7-math-1-1-q14",
+          "subStrandId": "g7-math-1-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "In the number 594,827,316, what is the difference between the total value of the digit 9 and the total value of the digit 8?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "82,000,000",
+              "whyWrong": "82,000,000 subtracts 8,000,000 instead of 800,000; digit 8 is in the hundred thousands place."
+            },
+            {
+              "id": "opt-2",
+              "text": "89,920,000",
+              "whyWrong": "89,920,000 subtracts 80,000 instead of 800,000."
+            },
+            {
+              "id": "opt-3",
+              "text": "89,200,000"
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Total value of 9 = 90,000,000 (ten millions). Total value of 8 = 800,000 (hundred thousands). Difference = 90,000,000 - 800,000 = 89,200,000.",
+          "socraticHint": "Write out the total value of 9 and the total value of 8 with all their zeros aligned before subtracting.",
+          "kenyanCulturalContext": "Comparing values in tens of millions and hundreds of thousands is common when reading Kenya National Bureau of Statistics (KNBS) reports.",
+          "independentCheck": "89,200,000 + 800,000 = 90,000,000. Confirmed."
+        },
+        {
+          "id": "g7-math-1-1-q15",
+          "subStrandId": "g7-math-1-1",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "A Machakos environmental club planted 120 tree seedlings in Week 1. Each week after that, they planted 35 more seedlings than the previous week. How many seedlings did they plant in Week 6?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "295 seedlings"
+            },
+            {
+              "id": "opt-2",
+              "text": "330 seedlings",
+              "whyWrong": "330 adds 35 six times (Week 7), but from Week 1 to Week 6 there are only 5 weekly increases."
+            },
+            {
+              "id": "opt-3",
+              "text": "260 seedlings",
+              "whyWrong": "260 is the number of seedlings planted in Week 5, one week short of Week 6."
+            },
+            {
+              "id": "opt-4",
+              "text": "315 seedlings",
+              "whyWrong": "Check the addition: 120 + 175 = 295, not 315."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Week 1: 120, Week 2: 155, Week 3: 190, Week 4: 225, Week 5: 260, Week 6: 295. Equivalently, 120 + 5 × 35 = 120 + 175 = 295.",
+          "socraticHint": "How many times is 35 added to go from Week 1 to Week 6?",
+          "kenyanCulturalContext": "Kenyan junior schools actively participate in the national 15 billion tree-planting initiative, tracking weekly seedling targets.",
+          "independentCheck": "Sequence: 120 (W1), 155 (W2), 190 (W3), 225 (W4), 260 (W5), 295 (W6). Also 120 + (6 - 1) × 35 = 295."
+        }
+      ]
+    },
+    {
+      "gradeId": "grade-7",
+      "learningArea": "Mathematics",
+      "strandCode": "1.0",
+      "strandTitle": "Numbers",
+      "subStrandCode": "1.2",
+      "subStrandTitle": "Factors",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "KICD Grade 7 Mathematics Curriculum Design (2024), ISBN 978-9914-43-932-8",
+      "lesson": {
+        "title": "Divisibility Tests, Prime Factorisation, GCD, and LCM",
+        "conceptIntro": "Divisibility tests let us check whether a number divides evenly without doing long division (for example: divisible by 3 if the digit sum is a multiple of 3; by 4 if the last two digits form a multiple of 4; by 6 if divisible by both 2 and 3; by 8 if the last three digits form a multiple of 8; by 11 if the difference of alternating digit sums is 0 or a multiple of 11). Prime factorisation breaks any composite number into prime factors, which we use to find the Greatest Common Divisor (GCD/HCF) and Least Common Multiple (LCM).",
+        "workedExample": "Example: Find the GCD and LCM of 24 and 36.\nPrime factorisation: 24 = 2³ × 3 and 36 = 2² × 3².\nGCD = product of common primes with lowest powers = 2² × 3 = 12.\nLCM = product of all primes with highest powers = 2³ × 3² = 72.\nCheck: 12 × 72 = 864, and 24 × 36 = 864.",
+        "kenyanContextNote": "GCD helps Kenyan carpenters, tailors, and farmers divide planks, cloth, or produce into equal largest groups with no leftovers; LCM helps schedule matatus, school bells, and irrigation cycles that repeat at different intervals."
+      },
+      "questions": [
+        {
+          "id": "g7-math-1-2-q01",
+          "subStrandId": "g7-math-1-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "Which of the following numbers is divisible by 3?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "412",
+              "whyWrong": "The sum of digits is 4 + 1 + 2 = 7, which is not divisible by 3."
+            },
+            {
+              "id": "opt-2",
+              "text": "417"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "A number is divisible by 3 if the sum of its digits is divisible by 3. For 417: 4 + 1 + 7 = 12, and 12 ÷ 3 = 4.",
+          "socraticHint": "Add the digits of each number and see which sum is a multiple of 3.",
+          "kenyanCulturalContext": "Divisibility tests help learners check quickly if crates of sodas or textbooks can be shared equally among 3 streams.",
+          "independentCheck": "417 ÷ 3 = 139 remainder 0. 412 ÷ 3 = 137 remainder 1."
+        },
+        {
+          "id": "g7-math-1-2-q02",
+          "subStrandId": "g7-math-1-2",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "A whole number is divisible by 6 if it is divisible by both 2 and ___.",
+          "fillBlankAnswers": [
+            "3",
+            "three"
+          ],
+          "explanation": "Since 6 = 2 × 3 and 2 and 3 have no common factor other than 1, a number is divisible by 6 if and only if it is divisible by both 2 (even) and 3 (digit sum divisible by 3).",
+          "socraticHint": "Think of the two prime factors that multiply to give 6: 2 × ___ = 6.",
+          "kenyanCulturalContext": "Farmers packing avocados into trays of 6 in Murang'a can quickly check if a batch divides evenly with no leftovers by testing divisibility by 2 and 3.",
+          "independentCheck": "gcd(2, 3) = 1 and 2 × 3 = 6, so 6 | n iff 2 | n and 3 | n."
+        },
+        {
+          "id": "g7-math-1-2-q03",
+          "subStrandId": "g7-math-1-2",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: The number 3,428 is divisible by 4.",
+          "correctBoolean": true,
+          "explanation": "True. A number is divisible by 4 if its last two digits form a number divisible by 4. The last two digits are 28, and 28 ÷ 4 = 7.",
+          "socraticHint": "Check only the last two digits (28). Is 28 a multiple of 4?",
+          "kenyanCulturalContext": "Divisibility by 4 is also used to identify leap years on the Kenyan school calendar (such as 2024 and 2028).",
+          "independentCheck": "3,428 ÷ 4 = 857 with remainder 0. True."
+        },
+        {
+          "id": "g7-math-1-2-q04",
+          "subStrandId": "g7-math-1-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "Express 36 as a product of its prime factors.",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "2 × 2 × 3 × 3"
+            },
+            {
+              "id": "opt-2",
+              "text": "4 × 9",
+              "whyWrong": "Although 4 × 9 = 36, neither 4 nor 9 is a prime number."
+            },
+            {
+              "id": "opt-3",
+              "text": "2 × 3 × 6",
+              "whyWrong": "Although 2 × 3 × 6 = 36, the number 6 is composite (2 × 3), not prime."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "36 = 4 × 9 = (2 × 2) × (3 × 3) = 2 × 2 × 3 × 3. All factors are prime.",
+          "socraticHint": "Keep breaking down any composite factor until every number in the product is prime.",
+          "kenyanCulturalContext": "Prime factor trees are a standard method taught in Kenyan Junior Secondary classrooms for breaking down numbers.",
+          "independentCheck": "2 × 2 × 3 × 3 = 4 × 9 = 36, and both 2 and 3 are prime."
+        },
+        {
+          "id": "g7-math-1-2-q05",
+          "subStrandId": "g7-math-1-2",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "Find the Greatest Common Divisor (GCD) of 18 and 24.",
+          "numericAnswer": {
+            "value": 6,
+            "tolerance": 0
+          },
+          "explanation": "Factors of 18: 1, 2, 3, 6, 9, 18. Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24. The greatest factor common to both is 6.",
+          "socraticHint": "List the factors of 18 and 24, or use prime factorisation: 18 = 2 × 3² and 24 = 2³ × 3.",
+          "kenyanCulturalContext": "If a teacher has 18 blue pens and 24 red pens, the GCD (6) tells the maximum number of identical reward packs possible.",
+          "independentCheck": "18 = 2 × 3², 24 = 2³ × 3. Common prime factors with lowest powers: 2¹ × 3¹ = 6."
+        },
+        {
+          "id": "g7-math-1-2-q06",
+          "subStrandId": "g7-math-1-2",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Two school bells in Eldoret ring every 12 minutes and 18 minutes. If they ring together at 8:00 a.m., when will they next ring together?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "8:36 a.m. (using the LCM of 12 and 18)"
+            },
+            {
+              "id": "opt-2",
+              "text": "8:06 a.m. (using the GCD of 12 and 18)",
+              "whyWrong": "6 is the GCD, which is smaller than both bell intervals—neither bell has even rung once after 6 minutes! Repeated events meeting again require the LCM."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "To find when recurring events happen together again, find the LCM of 12 and 18. Multiples of 12: 12, 24, 36. Multiples of 18: 18, 36. LCM = 36 minutes, so 8:00 a.m. + 36 minutes = 8:36 a.m.",
+          "socraticHint": "Will the next time both bells ring together be shorter than 12 minutes or longer than 18 minutes?",
+          "kenyanCulturalContext": "Kenyan primary and junior school sections sharing one compound often have staggered lesson bells.",
+          "independentCheck": "12 = 2² × 3, 18 = 2 × 3². LCM = 2² × 3² = 36. 8:00 + 0:36 = 8:36 a.m."
+        },
+        {
+          "id": "g7-math-1-2-q07",
+          "subStrandId": "g7-math-1-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Which of the following numbers is divisible by BOTH 6 and 9?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "228",
+              "whyWrong": "228 is divisible by 6 (even and digit sum 12), but 12 is not divisible by 9."
+            },
+            {
+              "id": "opt-2",
+              "text": "243",
+              "whyWrong": "243 is divisible by 9 (digit sum 9), but it is odd so it cannot be divisible by 6."
+            },
+            {
+              "id": "opt-3",
+              "text": "234"
+            },
+            {
+              "id": "opt-4",
+              "text": "236",
+              "whyWrong": "236 is even, but its digit sum is 2 + 3 + 6 = 11, which is divisible by neither 3 nor 9."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "A number divisible by both 6 and 9 must be even (divisible by 2) and have a digit sum divisible by 9. For 234: it is even and 2 + 3 + 4 = 9.",
+          "socraticHint": "Check two things: is the number even, AND is the sum of its digits a multiple of 9?",
+          "kenyanCulturalContext": "Quick divisibility checks help shopkeepers verify if bulk packets of 6 or 9 items match an invoice count.",
+          "independentCheck": "234 ÷ 6 = 39 and 234 ÷ 9 = 26, both exact with remainder 0."
+        },
+        {
+          "id": "g7-math-1-2-q08",
+          "subStrandId": "g7-math-1-2",
+          "type": "FILL_BLANK",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "What is the Least Common Multiple (LCM) of 8 and 12?",
+          "fillBlankAnswers": [
+            "24"
+          ],
+          "explanation": "Multiples of 8: 8, 16, 24, 32. Multiples of 12: 12, 24, 36. The smallest multiple common to both is 24.",
+          "socraticHint": "List the multiples of the larger number (12) until you hit one that 8 divides evenly.",
+          "kenyanCulturalContext": "Finding the LCM of 8 and 12 is also the exact step needed when adding fractions with denominators 8 and 12.",
+          "independentCheck": "8 = 2³, 12 = 2² × 3. LCM = 2³ × 3 = 8 × 3 = 24."
+        },
+        {
+          "id": "g7-math-1-2-q09",
+          "subStrandId": "g7-math-1-2",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: The number 5,192 is divisible by 11.",
+          "correctBoolean": true,
+          "explanation": "True. Using the divisibility test for 11, take the alternating digit sums: (5 + 9) - (1 + 2) = 14 - 3 = 11. Since 11 is divisible by 11, 5,192 is divisible by 11.",
+          "socraticHint": "Add the 1st and 3rd digits, then add the 2nd and 4th digits, and find the difference between those two sums.",
+          "kenyanCulturalContext": "The divisibility test for 11 is specifically included in the KICD Grade 7 syllabus and is used in check-digit systems.",
+          "independentCheck": "5,192 ÷ 11 = 472 exactly (11 × 472 = 4,720 + 472 = 5,192). True."
+        },
+        {
+          "id": "g7-math-1-2-q10",
+          "subStrandId": "g7-math-1-2",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "A Mombasa carpenter has two timber planks measuring 48 cm and 72 cm. He wants to cut both planks into equal pieces of the greatest possible length with no wood wasted. How long should each piece be?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "12 cm",
+              "whyWrong": "12 cm divides both planks evenly, but it is not the greatest possible length."
+            },
+            {
+              "id": "opt-2",
+              "text": "24 cm"
+            },
+            {
+              "id": "opt-3",
+              "text": "144 cm",
+              "whyWrong": "144 cm is the LCM—you cannot cut a 48 cm plank into 144 cm pieces!"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Cutting into equal pieces of greatest length requires the GCD of 48 and 72. 48 = 2⁴ × 3 and 72 = 2³ × 3², so GCD = 2³ × 3 = 24 cm.",
+          "socraticHint": "Should the piece length be smaller than 48 cm (GCD) or larger than 72 cm (LCM)?",
+          "kenyanCulturalContext": "Jua Kali carpenters in Mombasa and Nairobi use GCD thinking to minimize timber off-cuts and save costs.",
+          "independentCheck": "48 ÷ 24 = 2 pieces and 72 ÷ 24 = 3 pieces. Since GCD(2, 3) = 1, 24 cm is the maximum length."
+        },
+        {
+          "id": "g7-math-1-2-q11",
+          "subStrandId": "g7-math-1-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "What is the prime factorisation of 180 in index (power) form?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "2 × 3² × 5",
+              "whyWrong": "2 × 9 × 5 = 90, which is half of 180 (missing one factor of 2)."
+            },
+            {
+              "id": "opt-2",
+              "text": "2² × 3 × 5",
+              "whyWrong": "4 × 3 × 5 = 60, which is missing one factor of 3."
+            },
+            {
+              "id": "opt-3",
+              "text": "2³ × 3 × 5",
+              "whyWrong": "8 × 3 × 5 = 120, not 180."
+            },
+            {
+              "id": "opt-4",
+              "text": "2² × 3² × 5"
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "180 = 18 × 10 = (2 × 3 × 3) × (2 × 5) = 2 × 2 × 3 × 3 × 5 = 2² × 3² × 5.",
+          "socraticHint": "Divide 180 repeatedly by 2, then 3, then 5, and count how many times each prime appears.",
+          "kenyanCulturalContext": "Writing prime factors in index form prepares Grade 7 learners for square roots and algebraic powers.",
+          "independentCheck": "2² × 3² × 5 = 4 × 9 × 5 = 36 × 5 = 180."
+        },
+        {
+          "id": "g7-math-1-2-q12",
+          "subStrandId": "g7-math-1-2",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "Three matatus leave Nyeri bus stage together at 7:00 a.m. They return to depart again every 20 minutes, 30 minutes, and 45 minutes respectively. At what time will all three matatus next depart together?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "9:00 a.m.",
+              "whyWrong": "9:00 a.m. is 120 minutes later, and 120 is not divisible by 45."
+            },
+            {
+              "id": "opt-2",
+              "text": "10:00 a.m."
+            },
+            {
+              "id": "opt-3",
+              "text": "7:05 a.m.",
+              "whyWrong": "5 minutes is the GCD of 20, 30, and 45, not the LCM."
+            },
+            {
+              "id": "opt-4",
+              "text": "10:30 a.m.",
+              "whyWrong": "10:30 a.m. is 210 minutes later, which is not divisible by 20 or 45."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Prime factors: 20 = 2² × 5, 30 = 2 × 3 × 5, 45 = 3² × 5. LCM = 2² × 3² × 5 = 180 minutes = 3 hours. 7:00 a.m. + 3 hours = 10:00 a.m.",
+          "socraticHint": "Find the LCM of 20, 30, and 45 in minutes, then convert those minutes into hours and add to 7:00 a.m.",
+          "kenyanCulturalContext": "Matatu SACCOs operating out of Nyeri, Thika, and Nairobi coordinate departure intervals to keep traffic flowing smoothly.",
+          "independentCheck": "180 ÷ 20 = 9 trips, 180 ÷ 30 = 6 trips, 180 ÷ 45 = 4 trips. GCD(9, 6, 4) = 1, so 180 min (3 h) is the least common time. 7:00 + 3:00 = 10:00 a.m."
+        },
+        {
+          "id": "g7-math-1-2-q13",
+          "subStrandId": "g7-math-1-2",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "What is the smallest single digit k that makes the 5-digit number 43,7k6 divisible by 8?",
+          "numericAnswer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explanation": "A number is divisible by 8 if its last three digits (7k6) are divisible by 8. Testing k = 0 (706), 1 (716), 2 (726) all leave remainders. For k = 3, 736 ÷ 8 = 92 exactly. So k = 3.",
+          "socraticHint": "Only the last three digits (7k6) matter for divisibility by 8. Test k = 0, 1, 2, 3 in order.",
+          "kenyanCulturalContext": "Applying divisibility rules to unknown digits strengthens logical reasoning for Kenyan CBC assessments.",
+          "independentCheck": "43,736 ÷ 8 = 5,467 remainder 0. Smaller values: 706 = 8×88+2, 716 = 8×89+4, 726 = 8×90+6. Thus k = 3 is the smallest."
+        },
+        {
+          "id": "g7-math-1-2-q14",
+          "subStrandId": "g7-math-1-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "The GCD of two whole numbers is 12 and their LCM is 180. If one of the numbers is 36, what is the other number?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "60"
+            },
+            {
+              "id": "opt-2",
+              "text": "48",
+              "whyWrong": "The LCM of 36 and 48 is 144, not 180."
+            },
+            {
+              "id": "opt-3",
+              "text": "72",
+              "whyWrong": "The GCD of 36 and 72 is 36 and their LCM is 72, not 12 and 180."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "For any two numbers, First Number × Second Number = GCD × LCM. So 36 × Second Number = 12 × 180 = 2,160. Second Number = 2,160 ÷ 36 = 60.",
+          "socraticHint": "Use the identity: Product of the two numbers = GCD × LCM.",
+          "kenyanCulturalContext": "This relationship between GCD and LCM is a classic problem-solving tool in Grade 7 Kenyan mathematics.",
+          "independentCheck": "GCD(36, 60) = 12 and LCM(36, 60) = 180. Also 36 × 60 = 2,160 = 12 × 180."
+        },
+        {
+          "id": "g7-math-1-2-q15",
+          "subStrandId": "g7-math-1-2",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "A Nakuru fruit vendor has 84 mangoes, 126 avocados, and 168 oranges. She packs them into identical gift baskets so each basket contains the same number of each fruit with none left over. What is the greatest number of baskets she can make?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "21 baskets",
+              "whyWrong": "21 is a common divisor of 84, 126, and 168, but not the greatest—each basket's contents can still be halved."
+            },
+            {
+              "id": "opt-2",
+              "text": "14 baskets",
+              "whyWrong": "14 divides all three numbers, but you can make more identical baskets."
+            },
+            {
+              "id": "opt-3",
+              "text": "42 baskets"
+            },
+            {
+              "id": "opt-4",
+              "text": "84 baskets",
+              "whyWrong": "126 avocados cannot be divided evenly among 84 baskets."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Prime factorisation: 84 = 2² × 3 × 7, 126 = 2 × 3² × 7, 168 = 2³ × 3 × 7. GCD = 2 × 3 × 7 = 42 baskets.",
+          "socraticHint": "Find the GCD of 84, 126, and 168 to get the largest number of equal baskets.",
+          "kenyanCulturalContext": "Fresh produce markets in Nakuru and Wakulima Market sort mangoes, avocados, and oranges into uniform crates and baskets for buyers.",
+          "independentCheck": "84 ÷ 42 = 2 mangoes, 126 ÷ 42 = 3 avocados, 168 ÷ 42 = 4 oranges. GCD(2, 3, 4) = 1, confirming 42 is maximal."
+        }
+      ]
+    },
+    {
+      "gradeId": "grade-7",
+      "learningArea": "Mathematics",
+      "strandCode": "1.0",
+      "strandTitle": "Numbers",
+      "subStrandCode": "1.3",
+      "subStrandTitle": "Fractions",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "KICD Grade 7 Mathematics Curriculum Design (2024), ISBN 978-9914-43-932-8",
+      "lesson": {
+        "title": "Comparing, Operations, Reciprocals, and Sequences of Fractions",
+        "conceptIntro": "To compare, add, or subtract fractions, first express them with a common denominator (the LCM of the denominators)—never add or subtract denominators directly. To multiply mixed numbers, convert them to improper fractions first. The reciprocal of a fraction a/b is b/a, and to divide by a fraction, multiply by its reciprocal.",
+        "workedExample": "Example: Evaluate 1 1/2 ÷ 3/4.\nStep 1 (Convert to improper fraction): 1 1/2 = 3/2.\nStep 2 (Multiply by reciprocal): 3/2 × 4/3 = 12/6 = 2.\nCheck: Two portions of 3/4 make 3/4 + 3/4 = 6/4 = 1 1/2.",
+        "kenyanContextNote": "Fractions are used every day across Kenya—measuring quarter-kilogram and half-kilogram packets of tea or sugar, dividing land into fractional acres, and tracking portions of water tanks."
+      },
+      "questions": [
+        {
+          "id": "g7-math-1-3-q01",
+          "subStrandId": "g7-math-1-3",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "Which fraction is larger: 5/8 or 3/5?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "5/8"
+            },
+            {
+              "id": "opt-2",
+              "text": "3/5",
+              "whyWrong": "Converting to denominator 40 gives 3/5 = 24/40 and 5/8 = 25/40, so 3/5 is slightly smaller."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Using the common denominator 40: 5/8 = 25/40 and 3/5 = 24/40. Since 25/40 > 24/40, 5/8 is larger.",
+          "socraticHint": "Find the LCM of 8 and 5 (which is 40) and rewrite both fractions with denominator 40.",
+          "kenyanCulturalContext": "Comparing fractions helps shoppers compare packet sizes and farmers compare portions of land planted with different crops.",
+          "independentCheck": "As decimals: 5/8 = 0.625 and 3/5 = 0.600. Since 0.625 > 0.600, 5/8 is larger."
+        },
+        {
+          "id": "g7-math-1-3-q02",
+          "subStrandId": "g7-math-1-3",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "What is the reciprocal of 4/7? (Write as an improper fraction like a/b.)",
+          "fillBlankAnswers": [
+            "7/4",
+            "1 3/4",
+            "1.75"
+          ],
+          "explanation": "To find the reciprocal of a fraction, swap its numerator and denominator. The reciprocal of 4/7 is 7/4.",
+          "socraticHint": "What fraction multiplied by 4/7 gives 1?",
+          "kenyanCulturalContext": "Finding reciprocals is the foundation for dividing fractions in Grade 7 Kenyan Mathematics.",
+          "independentCheck": "(4/7) × (7/4) = 28/28 = 1. Confirmed."
+        },
+        {
+          "id": "g7-math-1-3-q03",
+          "subStrandId": "g7-math-1-3",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: 3/4 + 1/4 = 4/8.",
+          "correctBoolean": false,
+          "explanation": "False. When adding fractions with the same denominator, add only the numerators and keep the denominator: 3/4 + 1/4 = 4/4 = 1 (not 4/8, which equals 1/2).",
+          "socraticHint": "If you add three quarters of an orange and one quarter of an orange, do you get a whole orange or half an orange?",
+          "kenyanCulturalContext": "Adding denominators directly is one of the most common mistakes in Grade 7 fraction work—visualizing quarters of a chapati prevents it.",
+          "independentCheck": "3/4 + 1/4 = (3 + 1)/4 = 4/4 = 1. Meanwhile 4/8 = 1/2 != 1. False."
+        },
+        {
+          "id": "g7-math-1-3-q04",
+          "subStrandId": "g7-math-1-3",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "Add: 2/3 + 1/4",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "3/7",
+              "whyWrong": "You added the numerators (2+1=3) and denominators (3+4=7) directly, which is invalid for fraction addition."
+            },
+            {
+              "id": "opt-2",
+              "text": "11/12"
+            },
+            {
+              "id": "opt-3",
+              "text": "3/12",
+              "whyWrong": "You found the common denominator 12, but forgot to multiply the numerators (2×4=8 and 1×3=3) before adding."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "The LCM of 3 and 4 is 12. Convert both fractions: 2/3 = 8/12 and 1/4 = 3/12. Then 8/12 + 3/12 = 11/12.",
+          "socraticHint": "Rewrite 2/3 and 1/4 with denominator 12 before adding their numerators.",
+          "kenyanCulturalContext": "Combining fractional measurements is common when mixing animal feed rations on Kenyan dairy farms.",
+          "independentCheck": "8/12 + 3/12 = 11/12. As decimals: 0.6667 + 0.25 = 0.9167, and 11/12 = 0.9167."
+        },
+        {
+          "id": "g7-math-1-3-q05",
+          "subStrandId": "g7-math-1-3",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "A Kiambu dairy farmer pours 3/4 litre of milk into each of 12 bottles. How many litres of milk does she use in total?",
+          "numericAnswer": {
+            "value": 9,
+            "tolerance": 0,
+            "unit": "litres"
+          },
+          "explanation": "Total milk = (3/4) × 12 = (3 × 12) / 4 = 36 / 4 = 9 litres.",
+          "socraticHint": "Multiply 3/4 by 12. You can simplify 12 ÷ 4 first, then multiply by 3.",
+          "kenyanCulturalContext": "Kiambu and Murang'a dairy farmers measure milk yields in litres and fractional litres daily for cooperative deliveries.",
+          "independentCheck": "12 ÷ 4 = 3; 3 × 3 = 9 litres. Also 0.75 × 12 = 9."
+        },
+        {
+          "id": "g7-math-1-3-q06",
+          "subStrandId": "g7-math-1-3",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Amina had 5/6 of a loaf of bread. She gave 1/3 of the loaf to her younger brother. What fraction of the loaf did she keep?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "4/3 of the loaf",
+              "whyWrong": "You subtracted numerators (5-1=4) and denominators (6-3=3) directly—4/3 is more than a whole loaf, which is impossible!"
+            },
+            {
+              "id": "opt-2",
+              "text": "1/2 of the loaf"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Convert 1/3 to sixths: 1/3 = 2/6. Subtract: 5/6 - 2/6 = 3/6 = 1/2.",
+          "socraticHint": "Rewrite 1/3 with denominator 6 before subtracting from 5/6, then simplify.",
+          "kenyanCulturalContext": "Sharing bread or mandazi at home is an everyday Kenyan context for subtracting fractions with unlike denominators.",
+          "independentCheck": "1/2 + 1/3 = 3/6 + 2/6 = 5/6. Confirmed."
+        },
+        {
+          "id": "g7-math-1-3-q07",
+          "subStrandId": "g7-math-1-3",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Evaluate: 2/5 ÷ 3/4",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "3/10",
+              "whyWrong": "3/10 is 2/5 × 3/4 = 6/20 = 3/10; you multiplied without taking the reciprocal of the divisor (3/4)."
+            },
+            {
+              "id": "opt-2",
+              "text": "15/8",
+              "whyWrong": "You took the reciprocal of the first fraction (2/5) instead of the second fraction (3/4)."
+            },
+            {
+              "id": "opt-3",
+              "text": "8/15"
+            },
+            {
+              "id": "opt-4",
+              "text": "5/9",
+              "whyWrong": "Adding numerators and denominators (2+3)/(5+4) does not divide fractions."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "To divide by 3/4, multiply by its reciprocal 4/3: (2/5) × (4/3) = (2 × 4) / (5 × 3) = 8/15.",
+          "socraticHint": "Keep the first fraction, change ÷ to ×, and flip the second fraction.",
+          "kenyanCulturalContext": "Mastering 'keep, change, flip' prevents sign and inversion errors in Grade 7 CBC exams.",
+          "independentCheck": "(8/15) × (3/4) = 24/60 = 2/5. Verified."
+        },
+        {
+          "id": "g7-math-1-3-q08",
+          "subStrandId": "g7-math-1-3",
+          "type": "FILL_BLANK",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "Find the next fraction in the sequence: 1/6, 1/3, 1/2, 2/3, ___",
+          "fillBlankAnswers": [
+            "5/6"
+          ],
+          "explanation": "Write every term with denominator 6: 1/6, 2/6, 3/6, 4/6. Each term increases by 1/6, so the next term is 5/6.",
+          "socraticHint": "Convert 1/3, 1/2, and 2/3 into sixths to see the simple pattern.",
+          "kenyanCulturalContext": "Number sequences with fractions are a core KICD Grade 7 learning outcome under Sub-strand 1.3.",
+          "independentCheck": "4/6 + 1/6 = 5/6, which is already in simplest form."
+        },
+        {
+          "id": "g7-math-1-3-q09",
+          "subStrandId": "g7-math-1-3",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: Dividing a positive number by 1/2 always gives a result that is twice as large as the original number.",
+          "correctBoolean": true,
+          "explanation": "True. Dividing by 1/2 is the same as multiplying by its reciprocal, 2/1 = 2. For example, 6 ÷ 1/2 = 6 × 2 = 12.",
+          "socraticHint": "How many half-litres fit inside 6 litres?",
+          "kenyanCulturalContext": "Pouring milk from a 5-litre jerrycan into 1/2-litre packets produces 10 packets—double the number of litres.",
+          "independentCheck": "For any positive x, x ÷ (1/2) = x × (2/1) = 2x. True."
+        },
+        {
+          "id": "g7-math-1-3-q10",
+          "subStrandId": "g7-math-1-3",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "Three neighbouring plots in Meru have 2/3, 5/8, and 3/4 of their area planted with maize. Arrange these fractions in ascending order (smallest to largest).",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "5/8, 2/3, 3/4"
+            },
+            {
+              "id": "opt-2",
+              "text": "2/3, 3/4, 5/8",
+              "whyWrong": "You ordered by numerator (2, 3, 5) without converting to a common denominator."
+            },
+            {
+              "id": "opt-3",
+              "text": "3/4, 2/3, 5/8",
+              "whyWrong": "This is descending order (largest to smallest), not ascending order."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "LCM of 3, 8, and 4 is 24. Convert: 5/8 = 15/24, 2/3 = 16/24, 3/4 = 18/24. Ascending order: 5/8, 2/3, 3/4.",
+          "socraticHint": "Convert all three fractions to denominator 24, then order them from smallest numerator to largest.",
+          "kenyanCulturalContext": "Farmers in Meru and Embu compare fractional land allocations for maize, beans, and miraa or coffee.",
+          "independentCheck": "Decimals: 5/8 = 0.625 < 2/3 = 0.667 < 3/4 = 0.750. Verified."
+        },
+        {
+          "id": "g7-math-1-3-q11",
+          "subStrandId": "g7-math-1-3",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Multiply: 1 2/3 × 2 1/4",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "2 1/6",
+              "whyWrong": "You multiplied whole parts (1×2=2) and fractional parts (2/3 × 1/4 = 1/6) separately, missing the cross-products. Always convert mixed numbers to improper fractions first."
+            },
+            {
+              "id": "opt-2",
+              "text": "3 1/4",
+              "whyWrong": "15/4 equals 3 with remainder 3 (3 3/4), not remainder 1 (3 1/4)."
+            },
+            {
+              "id": "opt-3",
+              "text": "4 1/4",
+              "whyWrong": "Check the improper fractions: 1 2/3 = 5/3 and 2 1/4 = 9/4; their product is 15/4 = 3 3/4, not 17/4."
+            },
+            {
+              "id": "opt-4",
+              "text": "3 3/4"
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "Convert to improper fractions: 1 2/3 = 5/3 and 2 1/4 = 9/4. Multiply: (5/3) × (9/4) = 45/12 = 15/4 = 3 3/4.",
+          "socraticHint": "Turn both mixed numbers into improper fractions before multiplying, and cancel common factors if you can.",
+          "kenyanCulturalContext": "Multiplying mixed numbers arises when finding the area of rectangular vegetable beds measured in metres.",
+          "independentCheck": "(5/3) × (9/4) = (5 × 3)/4 = 15/4 = 3 3/4 = 3.75. Also 1.6667 × 2.25 = 3.75."
+        },
+        {
+          "id": "g7-math-1-3-q12",
+          "subStrandId": "g7-math-1-3",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A Kericho tea farmer has 7 1/2 kg of dried tea leaves and packs them equally into 3/4 kg packets. How many packets does she fill?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "5 5/8 packets",
+              "whyWrong": "You multiplied 7 1/2 × 3/4 instead of dividing 7 1/2 ÷ 3/4."
+            },
+            {
+              "id": "opt-2",
+              "text": "10 packets"
+            },
+            {
+              "id": "opt-3",
+              "text": "9 packets",
+              "whyWrong": "9 × 3/4 = 27/4 = 6 3/4 kg, which leaves 3/4 kg unpacked—enough for one more packet."
+            },
+            {
+              "id": "opt-4",
+              "text": "12 packets",
+              "whyWrong": "12 × 3/4 = 9 kg, which is more tea than the farmer has."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Number of packets = 7 1/2 ÷ 3/4 = (15/2) ÷ (3/4) = (15/2) × (4/3) = 60/6 = 10 packets.",
+          "socraticHint": "Divide the total weight (15/2 kg) by the weight of one packet (3/4 kg) using the reciprocal.",
+          "kenyanCulturalContext": "Kericho and Bomet are Kenya's tea heartlands, where tea is weighed and packed into standard fractional kilogram sizes.",
+          "independentCheck": "10 × (3/4) = 30/4 = 7 1/2 kg. Confirmed."
+        },
+        {
+          "id": "g7-math-1-3-q13",
+          "subStrandId": "g7-math-1-3",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "A water tank in Garissa holds 240 litres when full. If 3/8 of the full tank is used in the morning and 1/6 of the full tank is used in the afternoon, how many litres of water remain?",
+          "numericAnswer": {
+            "value": 110,
+            "tolerance": 0,
+            "unit": "litres"
+          },
+          "explanation": "Morning use = (3/8) × 240 = 90 litres. Afternoon use = (1/6) × 240 = 40 litres. Total used = 130 litres. Remaining = 240 - 130 = 110 litres.",
+          "socraticHint": "Either find the litres used in the morning and afternoon separately, or add 3/8 + 1/6 first and subtract from 1.",
+          "kenyanCulturalContext": "Careful water rationing from storage tanks is an important daily practice in arid and semi-arid Kenyan counties like Garissa.",
+          "independentCheck": "Fraction used = 3/8 + 1/6 = 9/24 + 4/24 = 13/24. Remaining fraction = 11/24. (11/24) × 240 = 11 × 10 = 110 litres."
+        },
+        {
+          "id": "g7-math-1-3-q14",
+          "subStrandId": "g7-math-1-3",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "Evaluate: 3 1/2 - 1 3/4 + 2/3",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "1 1/12",
+              "whyWrong": "You added 1 3/4 + 2/3 first and subtracted the sum from 3 1/2; subtraction and addition must be worked left to right."
+            },
+            {
+              "id": "opt-2",
+              "text": "2 7/12",
+              "whyWrong": "Check the borrowing step: 3 1/2 - 1 3/4 = 1 3/4 (not 1 11/12)."
+            },
+            {
+              "id": "opt-3",
+              "text": "2 5/12"
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Work left to right: 3 1/2 - 1 3/4 = 7/2 - 7/4 = 14/4 - 7/4 = 7/4. Then 7/4 + 2/3 = 21/12 + 8/12 = 29/12 = 2 5/12.",
+          "socraticHint": "Convert all terms to denominator 12 (or work left to right in two steps) and remember not to group the subtraction and addition backwards.",
+          "kenyanCulturalContext": "Combined operations with fractions build fluency for Grade 7 algebra and measurement problems.",
+          "independentCheck": "42/12 - 21/12 + 8/12 = (42 - 21 + 8)/12 = 29/12 = 2 5/12."
+        },
+        {
+          "id": "g7-math-1-3-q15",
+          "subStrandId": "g7-math-1-3",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "Wanjiku spent 2/5 of her pocket money on storybooks and 1/3 of the REMAINDER on matatu fare. What fraction of her original pocket money did she have left?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "2/5"
+            },
+            {
+              "id": "opt-2",
+              "text": "4/15",
+              "whyWrong": "4/15 comes from 1 - 2/5 - 1/3, which treats 1/3 as a fraction of the total instead of a fraction of the remainder."
+            },
+            {
+              "id": "opt-3",
+              "text": "1/5",
+              "whyWrong": "1/5 is the fraction spent on matatu fare (1/3 of 3/5), not the fraction left over."
+            },
+            {
+              "id": "opt-4",
+              "text": "3/5",
+              "whyWrong": "3/5 is what remained after buying storybooks, before paying the matatu fare."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "After spending 2/5, the remainder is 1 - 2/5 = 3/5. Matatu fare = (1/3) × (3/5) = 1/5. Fraction left = 3/5 - 1/5 = 2/5.",
+          "socraticHint": "First find what fraction remains after books, then find 1/3 of that remainder, and subtract.",
+          "kenyanCulturalContext": "Budgeting pocket money for books and matatu fare helps Kenyan junior school learners build practical financial literacy.",
+          "independentCheck": "Suppose pocket money = KES 150. Books = 2/5 × 150 = 60. Remainder = 90. Fare = 1/3 × 90 = 30. Left = 60. 60/150 = 2/5."
+        }
+      ]
+    },
+    {
+      "gradeId": "grade-7",
+      "learningArea": "Mathematics",
+      "strandCode": "1.0",
+      "strandTitle": "Numbers",
+      "subStrandCode": "1.4",
+      "subStrandTitle": "Decimals",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "KICD Grade 7 Mathematics Curriculum Design (2024), ISBN 978-9914-43-932-8",
+      "lesson": {
+        "title": "Place Value, Multiplication, and Division of Decimals",
+        "conceptIntro": "Digits to the right of the decimal point represent tenths (0.1), hundredths (0.01), thousandths (0.001), and ten-thousandths (0.0001). When multiplying decimals, multiply as whole numbers first, then count the total number of decimal places in both factors to place the decimal point in the product. When dividing by a decimal, multiply both the dividend and divisor by 10, 100, or 1000 so the divisor becomes a whole number.",
+        "workedExample": "Example: Evaluate 4.5 ÷ 0.15.\nStep 1 (Make divisor a whole number): Multiply both by 100 → 450 ÷ 15.\nStep 2 (Divide): 450 ÷ 15 = 30.\nCheck: 30 × 0.15 = 4.50 = 4.5.",
+        "kenyanContextNote": "Decimals are everywhere in Kenya—supermarket prices in shillings and cents (KES 184.50), M-Pesa balances, digital weighing scales for sugar and flour, and fuel consumption in litres."
+      },
+      "questions": [
+        {
+          "id": "g7-math-1-4-q01",
+          "subStrandId": "g7-math-1-4",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "In the decimal number 14.365, what is the place value of the digit 6?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Tenths",
+              "whyWrong": "The digit 3 is in the tenths place (first digit after the decimal point); 6 is in the second place after the decimal point."
+            },
+            {
+              "id": "opt-2",
+              "text": "Hundredths"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "After the decimal point, the first place is tenths (3), the second place is hundredths (6), and the third place is thousandths (5).",
+          "socraticHint": "Count the places moving right from the decimal point: tenths, hundredths, thousandths.",
+          "kenyanCulturalContext": "Kenyan cents (e.g., KES 14.36) are written in the tenths and hundredths places.",
+          "independentCheck": "14.365 = 14 + 3/10 + 6/100 + 5/1000. Thus 6 is in the hundredths place."
+        },
+        {
+          "id": "g7-math-1-4-q02",
+          "subStrandId": "g7-math-1-4",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "Write the total value of the digit 8 in 5.208 as a decimal.",
+          "fillBlankAnswers": [
+            "0.008",
+            ".008"
+          ],
+          "explanation": "The digit 8 is in the thousandths place (third digit after the decimal point), so its total value is 8 × 0.001 = 0.008.",
+          "socraticHint": "Replace all other digits with 0 while keeping the decimal point in the same spot.",
+          "kenyanCulturalContext": "Precision to thousandths of a kilogram (grams) is used on electronic scales in Kenyan supermarkets and laboratories.",
+          "independentCheck": "5 + 0.2 + 0.00 + 0.008 = 5.208. Total value of 8 is 0.008."
+        },
+        {
+          "id": "g7-math-1-4-q03",
+          "subStrandId": "g7-math-1-4",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: 0.45 is greater than 0.5 because 45 is greater than 5.",
+          "correctBoolean": false,
+          "explanation": "False. Rewrite 0.5 as 0.50 so both have two decimal places. Comparing tenths: 5 tenths (0.50) is greater than 4 tenths (0.45).",
+          "socraticHint": "Write 0.5 with two decimal places (0.50) and compare it with 0.45.",
+          "kenyanCulturalContext": "Comparing decimals accurately ensures learners do not confuse 0.5 kg (half a kilo) with 0.45 kg when buying produce.",
+          "independentCheck": "0.50 - 0.45 = 0.05 > 0, so 0.5 > 0.45. Statement is False."
+        },
+        {
+          "id": "g7-math-1-4-q04",
+          "subStrandId": "g7-math-1-4",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "Multiply: 0.4 × 0.3",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "0.12"
+            },
+            {
+              "id": "opt-2",
+              "text": "1.2",
+              "whyWrong": "You only counted one decimal place instead of adding the decimal places of both numbers (1 + 1 = 2)."
+            },
+            {
+              "id": "opt-3",
+              "text": "0.012",
+              "whyWrong": "You placed three decimal places instead of two."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Multiply 4 × 3 = 12. Since 0.4 has 1 decimal place and 0.3 has 1 decimal place, the product has 1 + 1 = 2 decimal places: 0.12.",
+          "socraticHint": "Multiply 4 × 3 first, then count the total number of digits after the decimal point in both factors.",
+          "kenyanCulturalContext": "Multiplying tenths by tenths is useful when calculating areas of small tiles or craft paper in metres.",
+          "independentCheck": "(4/10) × (3/10) = 12/100 = 0.12."
+        },
+        {
+          "id": "g7-math-1-4-q05",
+          "subStrandId": "g7-math-1-4",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "Calculate: 3.6 × 5",
+          "numericAnswer": {
+            "value": 18,
+            "tolerance": 0
+          },
+          "explanation": "36 × 5 = 180. Placing 1 decimal place gives 18.0 = 18.",
+          "socraticHint": "Multiply 36 × 5 as whole numbers, then shift the decimal point one place left.",
+          "kenyanCulturalContext": "Buying 5 packets of flour weighing 3.6 kg each (or 5 items priced in decimals) uses decimal-by-whole multiplication.",
+          "independentCheck": "(3 × 5) + (0.6 × 5) = 15 + 3 = 18."
+        },
+        {
+          "id": "g7-math-1-4-q06",
+          "subStrandId": "g7-math-1-4",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A Kisii shopkeeper buys 4.5 kg of sugar at KES 160 per kilogram. How much does she pay in total?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "KES 720"
+            },
+            {
+              "id": "opt-2",
+              "text": "KES 72",
+              "whyWrong": "You shifted the decimal point one place too far left—even 1 kg costs KES 160, so 4.5 kg must cost more than KES 640."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "4 × 160 = 640 and 0.5 × 160 = 80. Total = 640 + 80 = KES 720.",
+          "socraticHint": "Estimate first: 4 × 160 is already 640. Now add half of 160.",
+          "kenyanCulturalContext": "Estimating totals before paying helps Kenyan shoppers and duka owners spot decimal-point errors on receipts.",
+          "independentCheck": "45 × 160 = 7,200; with 1 decimal place → 720.0 = KES 720."
+        },
+        {
+          "id": "g7-math-1-4-q07",
+          "subStrandId": "g7-math-1-4",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Divide: 4.8 ÷ 0.6",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "0.8",
+              "whyWrong": "After multiplying both 4.8 and 0.6 by 10 to get 48 ÷ 6, the answer is the whole number 8—do not put a decimal point back."
+            },
+            {
+              "id": "opt-2",
+              "text": "80",
+              "whyWrong": "You shifted the decimal point in 4.8 two places right instead of one."
+            },
+            {
+              "id": "opt-3",
+              "text": "8"
+            },
+            {
+              "id": "opt-4",
+              "text": "0.08",
+              "whyWrong": "0.08 × 0.6 = 0.048, which is 100 times too small."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Multiply both numbers by 10 to clear the decimal in the divisor: 4.8 ÷ 0.6 = 48 ÷ 6 = 8.",
+          "socraticHint": "Multiply both 4.8 and 0.6 by 10 so you are dividing by a whole number.",
+          "kenyanCulturalContext": "Dividing decimals accurately is essential when finding how many 0.6 m strips can be cut from a 4.8 m ribbon.",
+          "independentCheck": "8 × 0.6 = 4.8. Confirmed."
+        },
+        {
+          "id": "g7-math-1-4-q08",
+          "subStrandId": "g7-math-1-4",
+          "type": "FILL_BLANK",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "Evaluate 12.5 ÷ 5 and write your answer as a decimal.",
+          "fillBlankAnswers": [
+            "2.5"
+          ],
+          "explanation": "5 goes into 12 two times (remainder 2). Bring down the .5 to make 2.5; 2.5 ÷ 5 = 0.5. So 12.5 ÷ 5 = 2.5.",
+          "socraticHint": "Divide 125 by 5 first, then place one decimal place in your answer.",
+          "kenyanCulturalContext": "Sharing a 12.5 kg sack of rice equally among 5 families gives 2.5 kg per family.",
+          "independentCheck": "2.5 × 5 = 12.5. Confirmed."
+        },
+        {
+          "id": "g7-math-1-4-q09",
+          "subStrandId": "g7-math-1-4",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: Multiplying a decimal number by 100 moves its decimal point two places to the right.",
+          "correctBoolean": true,
+          "explanation": "True. Since 100 = 10², multiplying by 100 makes every digit 100 times larger, shifting the decimal point two places to the right (e.g., 3.456 × 100 = 345.6).",
+          "socraticHint": "Try testing the rule on 1.25 × 100. Where does the decimal point end up?",
+          "kenyanCulturalContext": "Converting metres to centimetres (e.g., 1.75 m × 100 = 175 cm) uses this exact decimal-shift rule.",
+          "independentCheck": "Example: 2.345 × 100 = 234.5 (decimal point moved 2 places right). True."
+        },
+        {
+          "id": "g7-math-1-4-q10",
+          "subStrandId": "g7-math-1-4",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "A matatu uses 0.08 litres of diesel per kilometre. How many litres of diesel does it consume on a 35 km trip from Thika to Nairobi?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "0.28 litres",
+              "whyWrong": "8 × 35 = 280, and moving two decimal places left gives 2.80 (not 0.28)."
+            },
+            {
+              "id": "opt-2",
+              "text": "2.8 litres"
+            },
+            {
+              "id": "opt-3",
+              "text": "28 litres",
+              "whyWrong": "28 litres would be 0.8 litres per km, ten times higher than 0.08."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Multiply 8 × 35 = 280. Since 0.08 has 2 decimal places, place the decimal point two places from the right: 2.80 = 2.8 litres.",
+          "socraticHint": "Multiply 8 × 35 first, then count 2 decimal places from the right.",
+          "kenyanCulturalContext": "Matatu drivers on the Thika Superhighway track fuel consumption per kilometre to calculate daily operating costs.",
+          "independentCheck": "0.08 × 35 = (8/100) × 35 = 280/100 = 2.8 litres."
+        },
+        {
+          "id": "g7-math-1-4-q11",
+          "subStrandId": "g7-math-1-4",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Evaluate: 2.35 × 1.4",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "32.9",
+              "whyWrong": "You placed only 2 decimal places instead of 3 (2.35 has 2 decimal places and 1.4 has 1, making 3 total)."
+            },
+            {
+              "id": "opt-2",
+              "text": "0.329",
+              "whyWrong": "You shifted 4 decimal places instead of 3; estimating 2 × 1 = 2 tells you the answer must be around 3."
+            },
+            {
+              "id": "opt-3",
+              "text": "3.19",
+              "whyWrong": "Check the addition in partial products: 2,350 + 940 = 3,290, not 3,190."
+            },
+            {
+              "id": "opt-4",
+              "text": "3.29"
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "235 × 14 = 235 × 10 + 235 × 4 = 2,350 + 940 = 3,290. Total decimal places = 2 + 1 = 3, so 3.290 = 3.29.",
+          "socraticHint": "Multiply 235 × 14 as whole numbers, then count 2 + 1 = 3 decimal places from the right.",
+          "kenyanCulturalContext": "Finding areas of rectangular plots or fabric pieces in metres often requires multiplying two decimals.",
+          "independentCheck": "2.35 × 1 = 2.35; 2.35 × 0.4 = 0.94; 2.35 + 0.94 = 3.29."
+        },
+        {
+          "id": "g7-math-1-4-q12",
+          "subStrandId": "g7-math-1-4",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A tailor in Kisumu has a roll of kitenge fabric measuring 18.75 metres. Each school skirt requires 1.25 metres of fabric. How many skirts can she sew from the roll?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "1.5 skirts",
+              "whyWrong": "You shifted the decimal point in 1.25 by two places but shifted 18.75 by only one place."
+            },
+            {
+              "id": "opt-2",
+              "text": "15 skirts"
+            },
+            {
+              "id": "opt-3",
+              "text": "16 skirts",
+              "whyWrong": "16 × 1.25 = 20.00 metres, which exceeds the 18.75 m roll."
+            },
+            {
+              "id": "opt-4",
+              "text": "14 skirts",
+              "whyWrong": "14 × 1.25 = 17.50 metres, leaving 1.25 m—enough for one more complete skirt."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Multiply both 18.75 and 1.25 by 100 to remove decimals: 1,875 ÷ 125 = 15 skirts.",
+          "socraticHint": "Multiply both 18.75 and 1.25 by 100, then divide 1,875 by 125.",
+          "kenyanCulturalContext": "Tailors in Kisumu, Eldoret, and Nairobi calculate exact uniform yields from fabric rolls to quote fair prices to parents.",
+          "independentCheck": "15 × 1.25 = (15 × 1) + (15 × 0.25) = 15 + 3.75 = 18.75 m. Confirmed."
+        },
+        {
+          "id": "g7-math-1-4-q13",
+          "subStrandId": "g7-math-1-4",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "Evaluate: 0.72 ÷ 0.09 + 1.5 × 4",
+          "numericAnswer": {
+            "value": 14,
+            "tolerance": 0
+          },
+          "explanation": "By BODMAS, evaluate division and multiplication first: 0.72 ÷ 0.09 = 72 ÷ 9 = 8, and 1.5 × 4 = 6. Finally add: 8 + 6 = 14.",
+          "socraticHint": "Solve 0.72 ÷ 0.09 and 1.5 × 4 separately first, then add the two results.",
+          "kenyanCulturalContext": "Combining BODMAS with decimal operations is tested in Kenyan Junior Secondary end-of-term assessments.",
+          "independentCheck": "0.72/0.09 = 8; 1.5 * 4 = 6; 8 + 6 = 14."
+        },
+        {
+          "id": "g7-math-1-4-q14",
+          "subStrandId": "g7-math-1-4",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "A Nakuru petrol station sells petrol at KES 184.50 per litre. If a boda boda rider buys 6.4 litres, how much does he pay?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "KES 1,180.80"
+            },
+            {
+              "id": "opt-2",
+              "text": "KES 1,180.08",
+              "whyWrong": "0.8 is 80 cents (.80), not 8 cents (.08)."
+            },
+            {
+              "id": "opt-3",
+              "text": "KES 1,170.80",
+              "whyWrong": "Check the tens column when adding 1,107.00 + 73.80 = 1,180.80."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "184.5 × 6 = 1,107.0 and 184.5 × 0.4 = 73.8. Adding them gives 1,107.0 + 73.8 = KES 1,180.80.",
+          "socraticHint": "Break 6.4 into 6 + 0.4, multiply KES 184.50 by each part, and add the results.",
+          "kenyanCulturalContext": "Fuel pump prices in Kenya are always quoted to two decimal places (shillings and cents) per litre.",
+          "independentCheck": "1,845 × 64 = 118,080; with 2 decimal places → 1,180.80."
+        },
+        {
+          "id": "g7-math-1-4-q15",
+          "subStrandId": "g7-math-1-4",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "Three friends shared a restaurant bill of KES 1,425.60 equally. If each friend paid using a KES 500 note, how much change did each friend receive?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "KES 25.80",
+              "whyWrong": "When subtracting 475.20 from 500.00, borrowing 1 from 500 leaves 499 - 475 = 24 shillings, not 25."
+            },
+            {
+              "id": "opt-2",
+              "text": "KES 475.20",
+              "whyWrong": "KES 475.20 is each friend's share of the bill, not the change from KES 500."
+            },
+            {
+              "id": "opt-3",
+              "text": "KES 24.80"
+            },
+            {
+              "id": "opt-4",
+              "text": "KES 24.20",
+              "whyWrong": "100 cents minus 20 cents is 80 cents (.80), not 20 cents (.20)."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Each friend's share = 1,425.60 ÷ 3 = KES 475.20. Change from KES 500 = 500.00 - 475.20 = KES 24.80.",
+          "socraticHint": "First divide KES 1,425.60 by 3 to get one person's share, then subtract that share from KES 500.00.",
+          "kenyanCulturalContext": "Splitting bills and verifying change in KES shillings and cents is a daily life skill across Kenya.",
+          "independentCheck": "475.20 + 24.80 = 500.00, and 475.20 × 3 = 1,425.60. Verified."
+        }
+      ]
+    },
+    {
+      "gradeId": "grade-7",
+      "learningArea": "Mathematics",
+      "strandCode": "1.0",
+      "strandTitle": "Numbers",
+      "subStrandCode": "1.5",
+      "subStrandTitle": "Squares and Square Roots",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "KICD Grade 7 Mathematics Curriculum Design (2024), ISBN 978-9914-43-932-8",
+      "lesson": {
+        "title": "Squares and Square Roots of Whole Numbers, Fractions, and Decimals",
+        "conceptIntro": "The square of a number n (written n²) is n × n—never n × 2. For a fraction (a/b)², square both numerator and denominator: a²/b². For a decimal, squaring doubles the number of decimal places (for example, 0.3² = 0.09). The square root (√) reverses squaring: we find √n by prime factorisation (grouping identical prime factors into pairs and taking one from each pair) or by finding the square root of numerator and denominator separately.",
+        "workedExample": "Example: Find √144 and √(9/25).\nFor √144: 144 = 2⁴ × 3² = (2² × 3) × (2² × 3) = 12 × 12, so √144 = 12.\nFor √(9/25): √9 / √25 = 3/5.\nCheck: (3/5) × (3/5) = 9/25.",
+        "kenyanContextNote": "Squares and square roots are essential when measuring square shambas (farm plots), ordering floor tiles for classrooms, and calculating fencing lengths around square compounds."
+      },
+      "questions": [
+        {
+          "id": "g7-math-1-5-q01",
+          "subStrandId": "g7-math-1-5",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "What is the value of 9² (the square of 9)?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "81"
+            },
+            {
+              "id": "opt-2",
+              "text": "18",
+              "whyWrong": "18 is 9 × 2, not 9². Squaring a number means multiplying it by itself (9 × 9), not multiplying by 2."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "9² means 9 × 9 = 81.",
+          "socraticHint": "Does the exponent 2 mean 'multiply by 2' or 'multiply the number by itself'?",
+          "kenyanCulturalContext": "Avoiding the 'multiply by 2' trap is the single most important first habit in Grade 7 squares and square roots.",
+          "independentCheck": "9 × 9 = 81."
+        },
+        {
+          "id": "g7-math-1-5-q02",
+          "subStrandId": "g7-math-1-5",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "What is the square root of 64 (√64)?",
+          "fillBlankAnswers": [
+            "8"
+          ],
+          "explanation": "Since 8 × 8 = 64, the square root of 64 is 8.",
+          "socraticHint": "Which whole number multiplied by itself equals 64?",
+          "kenyanCulturalContext": "A standard chessboard has 64 squares arranged in an 8 by 8 grid.",
+          "independentCheck": "8² = 8 × 8 = 64, so √64 = 8."
+        },
+        {
+          "id": "g7-math-1-5-q03",
+          "subStrandId": "g7-math-1-5",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: The square of 12 is 144.",
+          "correctBoolean": true,
+          "explanation": "True. 12² = 12 × 12 = 144.",
+          "socraticHint": "Calculate 12 × 10 + 12 × 2 to verify 12².",
+          "kenyanCulturalContext": "A gross (12 dozens = 144 items) is used by Kenyan stationery wholesalers when selling chalk boxes and pencils.",
+          "independentCheck": "12 × 12 = 120 + 24 = 144. True."
+        },
+        {
+          "id": "g7-math-1-5-q04",
+          "subStrandId": "g7-math-1-5",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "Find the value of (3/5)².",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "6/10",
+              "whyWrong": "You multiplied both 3 and 5 by 2 instead of squaring them (6/10 is still equal to 3/5!)."
+            },
+            {
+              "id": "opt-2",
+              "text": "9/25"
+            },
+            {
+              "id": "opt-3",
+              "text": "9/5",
+              "whyWrong": "You squared the numerator (3² = 9) but forgot to square the denominator (5² = 25)."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "(3/5)² = (3/5) × (3/5) = (3 × 3) / (5 × 5) = 9/25.",
+          "socraticHint": "Square BOTH the numerator and the denominator.",
+          "kenyanCulturalContext": "Squaring fractions appears when finding the area of square tiles or plots measured in fractional metres.",
+          "independentCheck": "3² = 9 and 5² = 25, giving 9/25. Also 0.6² = 0.36 = 9/25."
+        },
+        {
+          "id": "g7-math-1-5-q05",
+          "subStrandId": "g7-math-1-5",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "A square vegetable garden in Nyandarua has a side length of 13 metres. What is its area in square metres?",
+          "numericAnswer": {
+            "value": 169,
+            "tolerance": 0,
+            "unit": "m²"
+          },
+          "explanation": "Area of a square = side × side = 13 × 13 = 169 m².",
+          "socraticHint": "Multiply the side length (13 m) by itself.",
+          "kenyanCulturalContext": "Farmers in Nyandarua measure cabbage and potato plots in square metres to plan fertilizer and seed spacing.",
+          "independentCheck": "13 × 13 = (13 × 10) + (13 × 3) = 130 + 39 = 169 m²."
+        },
+        {
+          "id": "g7-math-1-5-q06",
+          "subStrandId": "g7-math-1-5",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A square classroom floor in Kakamega has an area of 49 m². What is the length of one side of the classroom?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "24.5 m",
+              "whyWrong": "You divided 49 by 2 instead of finding √49. Check: 24.5 × 24.5 = 600.25 m², not 49 m²!"
+            },
+            {
+              "id": "opt-2",
+              "text": "7 m"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Since Area = side², side = √49 = 7 m.",
+          "socraticHint": "Which number multiplied by itself gives 49?",
+          "kenyanCulturalContext": "Standard CBC classrooms in Kenya are built close to 7 m by 7 m or 7 m by 8 m to comfortably seat learners.",
+          "independentCheck": "7 m × 7 m = 49 m². Confirmed."
+        },
+        {
+          "id": "g7-math-1-5-q07",
+          "subStrandId": "g7-math-1-5",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Evaluate: (0.4)²",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "0.8",
+              "whyWrong": "0.8 is 0.4 × 2; squaring means multiplying 0.4 × 0.4."
+            },
+            {
+              "id": "opt-2",
+              "text": "1.6",
+              "whyWrong": "0.4 × 0.4 has 1 + 1 = 2 decimal places, not 1 decimal place."
+            },
+            {
+              "id": "opt-3",
+              "text": "0.16"
+            },
+            {
+              "id": "opt-4",
+              "text": "0.016",
+              "whyWrong": "0.016 has 3 decimal places, which is one decimal place too many."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "(0.4)² = 0.4 × 0.4. Since 4 × 4 = 16 and there are 1 + 1 = 2 decimal places, the answer is 0.16.",
+          "socraticHint": "Multiply 4 × 4 = 16, then count the total decimal places in 0.4 × 0.4.",
+          "kenyanCulturalContext": "Ceramic floor tiles sold in Kenyan hardware shops often measure 0.4 m × 0.4 m (area 0.16 m²).",
+          "independentCheck": "(4/10)² = 16/100 = 0.16."
+        },
+        {
+          "id": "g7-math-1-5-q08",
+          "subStrandId": "g7-math-1-5",
+          "type": "FILL_BLANK",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "Find the square root of 16/49 (write as a fraction a/b).",
+          "fillBlankAnswers": [
+            "4/7"
+          ],
+          "explanation": "Take the square root of the numerator and denominator separately: √16 / √49 = 4/7.",
+          "socraticHint": "Find √16 for the top number and √49 for the bottom number.",
+          "kenyanCulturalContext": "Taking square roots of fractions is a key KICD Grade 7 skill under Sub-strand 1.5.",
+          "independentCheck": "(4/7)² = 16/49. Confirmed."
+        },
+        {
+          "id": "g7-math-1-5-q09",
+          "subStrandId": "g7-math-1-5",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: √0.09 = 0.3",
+          "correctBoolean": true,
+          "explanation": "True. 0.3 × 0.3 = 0.09 (2 decimal places), so √0.09 = 0.3.",
+          "socraticHint": "Multiply 0.3 × 0.3 and check the number of decimal places.",
+          "kenyanCulturalContext": "Checking decimal square roots by multiplying back prevents decimal-place mistakes.",
+          "independentCheck": "(3/10)² = 9/100 = 0.09 → √0.09 = 3/10 = 0.3. True."
+        },
+        {
+          "id": "g7-math-1-5-q10",
+          "subStrandId": "g7-math-1-5",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "A square nursery bed in Embu has an area of 324 m². Using prime factorisation, find the length of one side of the nursery bed.",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "18 m"
+            },
+            {
+              "id": "opt-2",
+              "text": "16 m",
+              "whyWrong": "16 × 16 = 256 m², which is smaller than 324 m²."
+            },
+            {
+              "id": "opt-3",
+              "text": "22 m",
+              "whyWrong": "22 × 22 = 484 m², which is larger than 324 m²."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Prime factorisation: 324 = 2 × 2 × 3 × 3 × 3 × 3 = 2² × 3⁴. Taking one factor from each pair: √324 = 2 × 3 × 3 = 18 m.",
+          "socraticHint": "Write 324 as a product of prime factors, pair identical primes, and take one from each pair.",
+          "kenyanCulturalContext": "Tree and coffee seedling nurseries in Embu are laid out in neat square beds for easy watering and counting.",
+          "independentCheck": "18 × 18 = (18 × 10) + (18 × 8) = 180 + 144 = 324."
+        },
+        {
+          "id": "g7-math-1-5-q11",
+          "subStrandId": "g7-math-1-5",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Evaluate: √1.44",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "0.12",
+              "whyWrong": "0.12 × 0.12 = 0.0144 (4 decimal places), not 1.44."
+            },
+            {
+              "id": "opt-2",
+              "text": "0.72",
+              "whyWrong": "0.72 is 1.44 ÷ 2, not √1.44."
+            },
+            {
+              "id": "opt-3",
+              "text": "12",
+              "whyWrong": "12 × 12 = 144, not 1.44—you forgot the decimal point."
+            },
+            {
+              "id": "opt-4",
+              "text": "1.2"
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "Write 1.44 as 144/100. Then √(144/100) = 12/10 = 1.2.",
+          "socraticHint": "Convert 1.44 to the fraction 144/100 and take the square root of the top and bottom.",
+          "kenyanCulturalContext": "Converting decimals to fractions over 100 or 10,000 is the safest way to find exact decimal square roots.",
+          "independentCheck": "1.2 × 1.2 = 1.44. Confirmed."
+        },
+        {
+          "id": "g7-math-1-5-q12",
+          "subStrandId": "g7-math-1-5",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "A square shamba in Uasin Gishu has an area of 625 m². The farmer fences all four sides with barbed wire costing KES 120 per metre. What is the total cost of the wire?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "KES 3,000",
+              "whyWrong": "KES 3,000 is the cost of fencing only one side (25 m × 120), not all four sides."
+            },
+            {
+              "id": "opt-2",
+              "text": "KES 12,000"
+            },
+            {
+              "id": "opt-3",
+              "text": "KES 75,000",
+              "whyWrong": "You multiplied the area (625 m²) by KES 120 instead of finding the perimeter first."
+            },
+            {
+              "id": "opt-4",
+              "text": "KES 6,000",
+              "whyWrong": "KES 6,000 covers only two sides (50 m), not the full perimeter of 100 m."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Side length = √625 = 25 m. Perimeter of the square = 4 × 25 = 100 m. Cost of wire = 100 × 120 = KES 12,000.",
+          "socraticHint": "First find one side using √625, then find the perimeter (4 × side), and finally multiply by KES 120.",
+          "kenyanCulturalContext": "Farmers in Uasin Gishu and Trans Nzoia regularly compute perimeter fencing budgets from plot areas.",
+          "independentCheck": "25² = 625; Perimeter = 25 × 4 = 100 m; 100 × 120 = KES 12,000."
+        },
+        {
+          "id": "g7-math-1-5-q13",
+          "subStrandId": "g7-math-1-5",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "Evaluate: √196 + 5² - √81",
+          "numericAnswer": {
+            "value": 30,
+            "tolerance": 0
+          },
+          "explanation": "√196 = 14, 5² = 25, and √81 = 9. Substitute into the expression: 14 + 25 - 9 = 39 - 9 = 30.",
+          "socraticHint": "Evaluate each square and square root first, then add and subtract from left to right.",
+          "kenyanCulturalContext": "Combined expressions with squares and square roots reinforce BODMAS ('Orders' comes before addition and subtraction).",
+          "independentCheck": "14² = 196, 5² = 25, 9² = 81. 14 + 25 - 9 = 30."
+        },
+        {
+          "id": "g7-math-1-5-q14",
+          "subStrandId": "g7-math-1-5",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "Find the square root of the mixed number 2 1/4.",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "1 1/4",
+              "whyWrong": "(1 1/4)² = (5/4)² = 25/16 = 1 9/16, which is not equal to 2 1/4."
+            },
+            {
+              "id": "opt-2",
+              "text": "2 1/2",
+              "whyWrong": "You took the square root of 1/4 only and left the whole number 2 unchanged; always convert mixed numbers to improper fractions first."
+            },
+            {
+              "id": "opt-3",
+              "text": "1 1/2"
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Convert to an improper fraction first: 2 1/4 = 9/4. Take the square root: √(9/4) = √9 / √4 = 3/2 = 1 1/2.",
+          "socraticHint": "Change 2 1/4 into an improper fraction before taking the square root.",
+          "kenyanCulturalContext": "Converting mixed numbers to improper fractions before taking square roots is a key Grade 7 KICD technique.",
+          "independentCheck": "(1 1/2)² = (3/2)² = 9/4 = 2 1/4. Confirmed."
+        },
+        {
+          "id": "g7-math-1-5-q15",
+          "subStrandId": "g7-math-1-5",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "A square school hall floor in Kisumu measures 12 m by 12 m. It is completely covered with square tiles, each having an area of 0.36 m². What is the side length of one tile, and how many tiles are needed?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "0.6 m side, 400 tiles"
+            },
+            {
+              "id": "opt-2",
+              "text": "0.6 m side, 40 tiles",
+              "whyWrong": "144 ÷ 0.36 = 14,400 ÷ 36 = 400 tiles, not 40 tiles (decimal shift error)."
+            },
+            {
+              "id": "opt-3",
+              "text": "0.18 m side, 400 tiles",
+              "whyWrong": "0.18 is 0.36 ÷ 2, not √0.36; the side length of a tile of area 0.36 m² is 0.6 m."
+            },
+            {
+              "id": "opt-4",
+              "text": "0.6 m side, 240 tiles",
+              "whyWrong": "240 is 144 ÷ 0.6 (dividing area by side length instead of dividing hall area by tile area)."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Tile side length = √0.36 = 0.6 m. Hall area = 12 × 12 = 144 m². Number of tiles = 144 ÷ 0.36 = 14,400 ÷ 36 = 400 tiles.",
+          "socraticHint": "Find √0.36 for the tile's side length, then divide the total floor area (12 × 12) by one tile's area (0.36).",
+          "kenyanCulturalContext": "School building committees across Kenya calculate exact tile quantities from floor and tile dimensions to avoid shortages.",
+          "independentCheck": "Along one 12 m wall: 12 ÷ 0.6 = 20 tiles. Total tiles in square grid = 20 × 20 = 400 tiles. 400 × 0.36 = 144 m². Verified."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2301 @@
+{
+  "batchId": "grade4-core-thin-substrands",
+  "gradeId": "grade-4",
+  "learningArea": "Core Subjects (Mathematics, Science & Technology, Kiswahili, Social Studies)",
+  "status": "PENDING_ADMIN_REVIEW",
+  "subStrands": [
+    {
+      "gradeId": "grade-4",
+      "learningArea": "Mathematics",
+      "strandCode": "1.0",
+      "strandTitle": "Numbers",
+      "subStrandCode": "substrand-multiplication",
+      "subStrandTitle": "Multiplication & Rows",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "Grade 4 CBC Legacy Structure (Pending KICD Binary Verification)",
+      "lesson": {
+        "title": "Multiplication Using Equal Rows and Groups",
+        "conceptIntro": "Multiplication is a fast way to add the same number over and over again. When objects are arranged in neat rows with the same number in each row, we call that an array. To find the total, multiply the number of rows by the number of items in each row. Remember: multiplying any number by 1 gives the same number, multiplying by 0 always gives 0, and multiplying by 10 shifts the digits one place to the left (adding a zero at the end).",
+        "workedExample": "Example: Wanjiku plants 6 rows of sukuma wiki seedlings with 8 seedlings in each row. How many seedlings did she plant altogether?\nStep 1: Write as repeated addition: 8 + 8 + 8 + 8 + 8 + 8.\nStep 2: Write as multiplication: 6 × 8 = 48.\nAnswer: Wanjiku planted 48 sukuma wiki seedlings.",
+        "kenyanContextNote": "Across Kenya, farmers plant maize, tea, and sukuma wiki in straight, equal rows so it is easy to weed, water, and count the harvest using multiplication."
+      },
+      "questions": [
+        {
+          "id": "g4-mult-q01",
+          "subStrandId": "substrand-multiplication",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "A farmer in Nyandarua plants 12 rows of cabbage with 6 cabbages in each row. Which multiplication sentence shows the total number of cabbages?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "12 × 6 = 72"
+            },
+            {
+              "id": "opt-2",
+              "text": "12 + 6 = 18",
+              "whyWrong": "12 + 6 adds the number of rows to the number in one row instead of multiplying all 12 equal rows of 6."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "There are 12 equal rows with 6 cabbages in each row, so we multiply: (10 × 6) + (2 × 6) = 60 + 12 = 72 cabbages.",
+          "socraticHint": "If each of the 12 rows has 6 cabbages, split 12 into 10 + 2 and multiply each part by 6.",
+          "kenyanCulturalContext": "Smallholder farmers in Kiambu and Nyandarua plant cabbages in neat rows to make counting and watering easier.",
+          "independentCheck": "12 × 6 = (10 × 6) + (2 × 6) = 60 + 12 = 72. Matches opt-1."
+        },
+        {
+          "id": "g4-mult-q02",
+          "subStrandId": "substrand-multiplication",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: 3 × 7 gives the same answer as 7 × 3.",
+          "correctBoolean": true,
+          "explanation": "True. Changing the order of the numbers in multiplication does not change the product: 3 × 7 = 21 and 7 × 3 = 21.",
+          "socraticHint": "Think of 3 rows of 7 desks compared to 7 rows of 3 desks. Do both have the same total?",
+          "kenyanCulturalContext": "Whether a Grade 4 classroom in Eldoret arranges desks in 3 rows of 7 or 7 rows of 3, the same 21 learners have seats.",
+          "independentCheck": "3 × 7 = 21; 7 × 3 = 21. 21 = 21, so True."
+        },
+        {
+          "id": "g4-mult-q03",
+          "subStrandId": "substrand-multiplication",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "What is 8 × 0?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "8",
+              "whyWrong": "8 is the answer to 8 × 1 or 8 + 0, not 8 × 0. Eight empty baskets hold zero items."
+            },
+            {
+              "id": "opt-2",
+              "text": "0"
+            },
+            {
+              "id": "opt-3",
+              "text": "1",
+              "whyWrong": "Multiplying by 0 never gives 1; having 8 groups with nothing inside gives 0."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Any number multiplied by 0 equals 0. Eight groups of zero items is 0.",
+          "socraticHint": "If you have 8 empty kikapus (baskets) with 0 mangoes in each, how many mangoes do you have?",
+          "kenyanCulturalContext": "At a market stall in Kisumu, 8 empty crates hold 0 tomatoes altogether.",
+          "independentCheck": "0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 = 0. Matches opt-2."
+        },
+        {
+          "id": "g4-mult-q04",
+          "subStrandId": "substrand-multiplication",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "A Grade 4 hall is arranged with 13 rows of desks and 4 desks in each row. How many desks are there in total?",
+          "numericAnswer": {
+            "value": 52,
+            "tolerance": 0,
+            "unit": "desks"
+          },
+          "explanation": "Multiply the number of rows by the desks in each row: 13 × 4 = (10 × 4) + (3 × 4) = 40 + 12 = 52 desks.",
+          "socraticHint": "Break 13 into 10 + 3, multiply each part by 4, and add the two results.",
+          "kenyanCulturalContext": "Kenyan primary school classrooms arrange wooden desks in even rows for group learning.",
+          "independentCheck": "13 × 4 = 40 + 12 = 52."
+        },
+        {
+          "id": "g4-mult-q05",
+          "subStrandId": "substrand-multiplication",
+          "type": "SCENARIO",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "Kamau buys 10 chapatis for his family. Each chapati costs KES 20. How much does he pay altogether?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "KES 30",
+              "whyWrong": "KES 30 comes from adding 10 + 20 instead of multiplying 10 × 20."
+            },
+            {
+              "id": "opt-2",
+              "text": "KES 200"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Each of the 10 chapatis costs KES 20, so 10 × 20 = KES 200.",
+          "socraticHint": "When you multiply 20 by 10, what happens to the digits of 20?",
+          "kenyanCulturalContext": "Chapatis are a favourite Kenyan meal, often bought from a local kibanda or cooked at home for family gatherings.",
+          "independentCheck": "10 × 20 = 200. Matches opt-2."
+        },
+        {
+          "id": "g4-mult-q06",
+          "subStrandId": "substrand-multiplication",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "In a tea farm in Kericho, there are 7 rows of tea bushes with 6 bushes in each row. How many tea bushes are there?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "13",
+              "whyWrong": "13 is 7 + 6. You need to multiply rows by bushes per row, not add them."
+            },
+            {
+              "id": "opt-2",
+              "text": "36",
+              "whyWrong": "36 is 6 × 6. You forgot one full row of 6 tea bushes."
+            },
+            {
+              "id": "opt-3",
+              "text": "42"
+            },
+            {
+              "id": "opt-4",
+              "text": "48",
+              "whyWrong": "48 is 8 × 6, which counts one extra row of 6 bushes."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "7 rows of 6 tea bushes is 7 × 6 = 42 tea bushes.",
+          "socraticHint": "If 6 × 6 = 36, add one more row of 6 to find 7 × 6.",
+          "kenyanCulturalContext": "Kericho and Bomet counties are famous for lush green tea bushes planted in long, even rows.",
+          "independentCheck": "7 × 6 = 42. Check: 36 + 6 = 42. Matches opt-3."
+        },
+        {
+          "id": "g4-mult-q07",
+          "subStrandId": "substrand-multiplication",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Amina packs eggs into 4 trays. Each tray holds 12 eggs. How many eggs does she pack in total?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "48 eggs"
+            },
+            {
+              "id": "opt-2",
+              "text": "42 eggs",
+              "whyWrong": "You multiplied 4 × 10 = 40 but only added 2 instead of multiplying 4 × 2 = 8."
+            },
+            {
+              "id": "opt-3",
+              "text": "16 eggs",
+              "whyWrong": "16 comes from adding 4 + 12 instead of multiplying 4 × 12."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Break 12 into 10 + 2: (4 × 10) + (4 × 2) = 40 + 8 = 48 eggs.",
+          "socraticHint": "Multiply 4 × 10 first, then multiply 4 × 2, and add the two results together.",
+          "kenyanCulturalContext": "Many Kenyan families keep kienyeji chickens and sell eggs in neat trays at the local shopping centre.",
+          "independentCheck": "12 + 12 + 12 + 12 = 48. 4 × 12 = 48. Matches opt-1."
+        },
+        {
+          "id": "g4-mult-q08",
+          "subStrandId": "substrand-multiplication",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "Multiply: 23 × 3 = ?",
+          "numericAnswer": {
+            "value": 69,
+            "tolerance": 0
+          },
+          "explanation": "Multiply ones: 3 × 3 = 9. Multiply tens: 20 × 3 = 60. Add them: 60 + 9 = 69.",
+          "socraticHint": "Split 23 into 20 and 3. Multiply each part by 3, then add.",
+          "kenyanCulturalContext": "Multiplying 2-digit numbers helps shopkeepers calculate the cost of 3 packets of unga quickly.",
+          "independentCheck": "23 + 23 + 23 = 69. 23 × 3 = 69."
+        },
+        {
+          "id": "g4-mult-q09",
+          "subStrandId": "substrand-multiplication",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: 9 rows of 8 chairs is the same as 72 chairs.",
+          "correctBoolean": true,
+          "explanation": "True. 9 × 8 = 72 chairs.",
+          "socraticHint": "You know 10 × 8 = 80. Take away one group of 8 from 80 to find 9 × 8.",
+          "kenyanCulturalContext": "During school prize-giving days in Kenya, chairs are lined up in equal rows under tents for parents.",
+          "independentCheck": "9 × 8 = 72; 80 - 8 = 72. Statement is True."
+        },
+        {
+          "id": "g4-mult-q10",
+          "subStrandId": "substrand-multiplication",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "What is 16 × 3?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "38",
+              "whyWrong": "You got 3 × 6 = 18 and 3 × 10 = 30, but forgot to add the carried 1 ten to 3 tens."
+            },
+            {
+              "id": "opt-2",
+              "text": "48"
+            },
+            {
+              "id": "opt-3",
+              "text": "318",
+              "whyWrong": "318 writes 3 and 18 side by side without regrouping the 1 ten from 18 into the tens place."
+            },
+            {
+              "id": "opt-4",
+              "text": "46",
+              "whyWrong": "3 × 6 is 18 (ending in 8), not 16."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "3 × 6 = 18 (write 8, carry 1 ten). 3 × 1 ten = 3 tens; 3 tens + 1 ten = 4 tens. The product is 48.",
+          "socraticHint": "Split 16 into 10 + 6. What is (3 × 10) + (3 × 6)?",
+          "kenyanCulturalContext": "A matatu carrying 16 passengers per trip makes 3 full trips from Thika to Nairobi, carrying 48 passengers.",
+          "independentCheck": "16 + 16 + 16 = 48. (3 × 10) + (3 × 6) = 30 + 18 = 48. Matches opt-2."
+        },
+        {
+          "id": "g4-mult-q11",
+          "subStrandId": "substrand-multiplication",
+          "type": "FILL_BLANK",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "Fill in the missing factor: 8 × ___ = 56.",
+          "fillBlankAnswers": [
+            "7",
+            "seven"
+          ],
+          "explanation": "7 groups of 8 make 56, because 8 × 7 = 56.",
+          "socraticHint": "Count in eights: 8, 16, 24, 32, 40, 48, 56. How many steps did you take?",
+          "kenyanCulturalContext": "Knowing multiplication facts helps Grade 4 learners share 56 exercise books equally among 8 groups.",
+          "independentCheck": "8 × 7 = 56."
+        },
+        {
+          "id": "g4-mult-q12",
+          "subStrandId": "substrand-multiplication",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "Otieno arranges 24 soda bottles in each crate. His duka receives 4 full crates. How many soda bottles did he receive?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "86 bottles",
+              "whyWrong": "You multiplied 4 × 4 = 16 and 4 × 20 = 80, but forgot to add the carried 1 ten to 80."
+            },
+            {
+              "id": "opt-2",
+              "text": "816 bottles",
+              "whyWrong": "You wrote 8 and 16 next to each other instead of regrouping 1 ten from 16."
+            },
+            {
+              "id": "opt-3",
+              "text": "28 bottles",
+              "whyWrong": "28 is 24 + 4, which adds bottles and crates instead of multiplying."
+            },
+            {
+              "id": "opt-4",
+              "text": "96 bottles"
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "4 × 20 = 80 and 4 × 4 = 16. Adding them gives 80 + 16 = 96 soda bottles.",
+          "socraticHint": "Multiply 4 × 20, then multiply 4 × 4, and add both answers carefully.",
+          "kenyanCulturalContext": "Standard Kenyan soda crates hold 24 glass bottles arranged in a 4 by 6 array.",
+          "independentCheck": "24 × 4 = (20 × 4) + (4 × 4) = 80 + 16 = 96. Matches opt-4."
+        },
+        {
+          "id": "g4-mult-q13",
+          "subStrandId": "substrand-multiplication",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "A school shamba has 6 rows of maize with 15 plants in each row. If 8 plants are eaten by birds, how many maize plants are left?",
+          "numericAnswer": {
+            "value": 82,
+            "tolerance": 0,
+            "unit": "plants"
+          },
+          "explanation": "First find the total planted: 6 × 15 = 90 plants. Then subtract the 8 eaten plants: 90 - 8 = 82 plants left.",
+          "socraticHint": "This is a two-step problem: first multiply 6 × 15 to get the total, then subtract 8.",
+          "kenyanCulturalContext": "Many Kenyan primary schools run 4K Club shambas where learners grow maize and keep track of their crops.",
+          "independentCheck": "6 × 15 = 6 × 10 + 6 × 5 = 60 + 30 = 90. 90 - 8 = 82."
+        },
+        {
+          "id": "g4-mult-q14",
+          "subStrandId": "substrand-multiplication",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "Mama Njeri sells mangoes in piles of 6. On Monday she sells 5 piles, and on Tuesday she sells 4 piles. How many mangoes did she sell in total?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "34 mangoes",
+              "whyWrong": "34 comes from (6 × 5) + 4, which forgot to multiply Tuesday's 4 piles by 6 mangoes each."
+            },
+            {
+              "id": "opt-2",
+              "text": "54 mangoes"
+            },
+            {
+              "id": "opt-3",
+              "text": "48 mangoes",
+              "whyWrong": "48 is 8 × 6, which misses one pile since 5 + 4 = 9 piles."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Total piles = 5 + 4 = 9 piles. Total mangoes = 9 × 6 = 54 mangoes (or 30 + 24 = 54).",
+          "socraticHint": "Add the number of piles sold on both days first, then multiply by 6 mangoes per pile.",
+          "kenyanCulturalContext": "At Kenyan open-air markets like Wakulima or Kongowea, fruits are often sold in neat fungu (piles) of 4, 5, or 6.",
+          "independentCheck": "Monday: 5 × 6 = 30. Tuesday: 4 × 6 = 24. Total: 30 + 24 = 54. Matches opt-2."
+        },
+        {
+          "id": "g4-mult-q15",
+          "subStrandId": "substrand-multiplication",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "A bus from Nairobi to Nakuru has 14 rows of seats with 4 seats in each row. If 50 passengers board the bus, how many empty seats remain?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "6 empty seats"
+            },
+            {
+              "id": "opt-2",
+              "text": "56 empty seats",
+              "whyWrong": "56 is the total number of seats on the bus, not the empty seats remaining after 50 passengers sit."
+            },
+            {
+              "id": "opt-3",
+              "text": "10 empty seats",
+              "whyWrong": "Check 14 × 4 again: 4 × 10 = 40 and 4 × 4 = 16, giving 56 seats, not 60."
+            },
+            {
+              "id": "opt-4",
+              "text": "4 empty seats",
+              "whyWrong": "56 - 50 equals 6, not 4."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Total seats = 14 × 4 = 56 seats. Empty seats = 56 - 50 = 6 empty seats.",
+          "socraticHint": "First multiply 14 × 4 to find all seats on the bus, then subtract the 50 passengers.",
+          "kenyanCulturalContext": "Long-distance Kenyan buses travelling along the Nairobi–Nakuru highway have neat rows of 4 or 5 seats.",
+          "independentCheck": "14 × 4 = 40 + 16 = 56. 56 - 50 = 6. Matches opt-1."
+        }
+      ]
+    },
+    {
+      "gradeId": "grade-4",
+      "learningArea": "Mathematics",
+      "strandCode": "1.0",
+      "strandTitle": "Numbers",
+      "subStrandCode": "substrand-fractions",
+      "subStrandTitle": "Fractions of a Whole",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "Grade 4 CBC Legacy Structure (Pending KICD Binary Verification)",
+      "lesson": {
+        "title": "Understanding Parts of a Whole and Fractions",
+        "conceptIntro": "A fraction shows equal parts of one whole object or a group of objects. A fraction has two numbers: the top number is the numerator (how many parts are taken or shaded), and the bottom number is the denominator (the total number of EQUAL parts in the whole). Remember: the more equal parts you cut a whole into, the smaller each piece becomes (so 1/3 is larger than 1/4).",
+        "workedExample": "Example: A round chapati is cut into 8 equal slices. Baraka eats 3 slices. What fraction of the chapati did Baraka eat?\nStep 1: Count total equal slices (denominator) = 8.\nStep 2: Count slices eaten (numerator) = 3.\nAnswer: Baraka ate 3/8 of the chapati, and 5/8 is left.",
+        "kenyanContextNote": "We use fractions every day in Kenya when sharing a chapati, dividing a sugarcane stalk into equal pieces, or buying a half-kilogram (1/2 kg) or quarter-kilogram (1/4 kg) of sugar at the duka."
+      },
+      "questions": [
+        {
+          "id": "g4-frac-q01",
+          "subStrandId": "substrand-fractions",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "A sugarcane stalk is cut into 8 equal pieces. Akinyi shares 3 pieces with her friends and keeps 5 pieces. What fraction of the whole sugarcane did she share?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "3/8"
+            },
+            {
+              "id": "opt-2",
+              "text": "3/5",
+              "whyWrong": "3/5 compares the 3 shared pieces to the 5 remaining pieces instead of to all 8 equal pieces in the whole stalk."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "3 pieces shared out of 8 total equal pieces is written as 3/8.",
+          "socraticHint": "Put the pieces shared on top and the TOTAL number of equal pieces in the whole stalk on the bottom.",
+          "kenyanCulturalContext": "Sharing fresh sugarcane from Mumias or Kisumu in equal pieces is a classic way to see fractions.",
+          "independentCheck": "Numerator = 3 (shared), denominator = 8 (total equal pieces) -> 3/8. Matches opt-1."
+        },
+        {
+          "id": "g4-frac-q02",
+          "subStrandId": "substrand-fractions",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: To show a true fraction of a whole, all the parts must be equal in size.",
+          "correctBoolean": true,
+          "explanation": "True. Fractions only represent equal-sized parts of a whole. Unequal pieces do not represent equal fractions.",
+          "socraticHint": "If you cut a mango into one huge piece and one tiny piece, is the tiny piece a fair half?",
+          "kenyanCulturalContext": "When sharing a loaf of bread at home in Kenya, everyone expects equal slices for a fair half or quarter.",
+          "independentCheck": "By definition, fractions divide a whole into equal parts. True."
+        },
+        {
+          "id": "g4-frac-q03",
+          "subStrandId": "substrand-fractions",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "In the fraction 3/5, what is the number 5 called?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Numerator",
+              "whyWrong": "The numerator is the top number (3), which tells how many parts are chosen."
+            },
+            {
+              "id": "opt-2",
+              "text": "Denominator"
+            },
+            {
+              "id": "opt-3",
+              "text": "Whole number",
+              "whyWrong": "5 is the bottom part of the fraction showing total equal parts, not a standalone whole number."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "The bottom number of a fraction is the denominator. It tells us the whole is divided into 5 equal parts.",
+          "socraticHint": "Remember 'D for Down': which name starts with D?",
+          "kenyanCulturalContext": "Learning numerator and denominator helps Grade 4 learners read weights like 1/4 kg and 3/4 kg at the duka.",
+          "independentCheck": "In a/b, a is numerator, b is denominator. Here b = 5 -> Denominator. Matches opt-2."
+        },
+        {
+          "id": "g4-frac-q04",
+          "subStrandId": "substrand-fractions",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "A watermelon is cut into 6 equal slices. If 5 slices are shared with visitors, write the fraction shared (for example, 1/2).",
+          "fillBlankAnswers": [
+            "5/6",
+            "five sixths",
+            "5 / 6"
+          ],
+          "explanation": "5 slices shared out of 6 equal slices is written as 5/6.",
+          "socraticHint": "Put the 5 shared slices as the numerator and the 6 total slices as the denominator.",
+          "kenyanCulturalContext": "Watermelons grown in Tana River and Makueni are often sliced into equal wedges for family visitors.",
+          "independentCheck": "5 shared out of 6 total = 5/6."
+        },
+        {
+          "id": "g4-frac-q05",
+          "subStrandId": "substrand-fractions",
+          "type": "SCENARIO",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "Juma has 10 marbles. Half (1/2) of them are blue. How many blue marbles does Juma have?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "2 blue marbles",
+              "whyWrong": "2 is the denominator of 1/2, not half of 10."
+            },
+            {
+              "id": "opt-2",
+              "text": "5 blue marbles"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Half of 10 means dividing 10 into 2 equal groups: 10 ÷ 2 = 5 blue marbles.",
+          "socraticHint": "Share 10 marbles equally into 2 groups. How many are in each group?",
+          "kenyanCulturalContext": "Children across Kenyan estates and villages play bano (marbles) and often divide them equally.",
+          "independentCheck": "10 ÷ 2 = 5. Matches opt-2."
+        },
+        {
+          "id": "g4-frac-q06",
+          "subStrandId": "substrand-fractions",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A rectangular flag is divided into 5 equal strips. 2 strips are shaded green and 3 strips are unshaded. What fraction of the flag is shaded green?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "2/3",
+              "whyWrong": "2/3 compares shaded (2) to unshaded (3) instead of shaded (2) to ALL 5 equal strips."
+            },
+            {
+              "id": "opt-2",
+              "text": "5/2",
+              "whyWrong": "5/2 puts the total parts on top instead of on the bottom."
+            },
+            {
+              "id": "opt-3",
+              "text": "2/5"
+            },
+            {
+              "id": "opt-4",
+              "text": "3/5",
+              "whyWrong": "3/5 is the fraction that is unshaded, not the fraction shaded green."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "There are 2 shaded strips out of 5 total equal strips, so the shaded fraction is 2/5.",
+          "socraticHint": "Always count ALL equal parts (shaded + unshaded) to get the denominator.",
+          "kenyanCulturalContext": "Grade 4 learners draw and colour Kenyan flags and geometric strips during Art and Maths lessons.",
+          "independentCheck": "Shaded = 2; Total = 2 + 3 = 5 -> 2/5. Matches opt-3."
+        },
+        {
+          "id": "g4-frac-q07",
+          "subStrandId": "substrand-fractions",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Two identical mandazis are shared. Wambui gets 1/3 of the first mandazi, and Kiprop gets 1/6 of the second mandazi. Who got the bigger piece?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Wambui (1/3 is bigger than 1/6)"
+            },
+            {
+              "id": "opt-2",
+              "text": "Kiprop (1/6 is bigger because 6 is bigger than 3)",
+              "whyWrong": "Cutting a mandazi into 6 pieces makes each piece smaller than cutting it into only 3 pieces."
+            },
+            {
+              "id": "opt-3",
+              "text": "Both got the exact same size",
+              "whyWrong": "1/3 is twice as large as 1/6, so the pieces are not the same size."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "When a whole is cut into fewer equal pieces, each piece is larger. 1/3 is bigger than 1/6.",
+          "socraticHint": "Imagine sharing one mandazi among 3 friends vs among 6 friends. Which group gets bigger pieces?",
+          "kenyanCulturalContext": "Mandazi is a popular Kenyan tea-time snack often shared among friends at break time.",
+          "independentCheck": "1/3 = 2/6, and 2/6 > 1/6. So Wambui got the bigger piece. Matches opt-1."
+        },
+        {
+          "id": "g4-frac-q08",
+          "subStrandId": "substrand-fractions",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "Mama Fatuma has 12 ripe mangoes. She gives 1/4 of them to her neighbour. How many mangoes did she give away?",
+          "numericAnswer": {
+            "value": 3,
+            "tolerance": 0,
+            "unit": "mangoes"
+          },
+          "explanation": "To find 1/4 of 12, divide 12 into 4 equal groups: 12 ÷ 4 = 3 mangoes.",
+          "socraticHint": "Divide 12 by the denominator 4.",
+          "kenyanCulturalContext": "Sharing fresh harvest mangoes with neighbours reflects the Kenyan spirit of ujirani mwema (good neighbourliness).",
+          "independentCheck": "12 ÷ 4 = 3. Check: 3 × 4 = 12."
+        },
+        {
+          "id": "g4-frac-q09",
+          "subStrandId": "substrand-fractions",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: The fractions 1/2 and 2/4 represent the same amount of a whole.",
+          "correctBoolean": true,
+          "explanation": "True. If you cut each half of a chapati into two equal parts, 1/2 becomes 2/4 — the exact same amount.",
+          "socraticHint": "Picture a chapati cut into 4 quarters. If you eat 2 of those quarters, how much of the whole chapati did you eat?",
+          "kenyanCulturalContext": "Two quarter-kilogram (1/4 kg) packets of sugar weigh the same as one half-kilogram (1/2 kg) packet.",
+          "independentCheck": "2/4 simplifies by dividing numerator and denominator by 2 to 1/2. True."
+        },
+        {
+          "id": "g4-frac-q10",
+          "subStrandId": "substrand-fractions",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "What is 2/7 + 3/7?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "5/14",
+              "whyWrong": "You added the denominators (7 + 7 = 14). When adding like fractions, keep the same denominator 7."
+            },
+            {
+              "id": "opt-2",
+              "text": "5/7"
+            },
+            {
+              "id": "opt-3",
+              "text": "6/7",
+              "whyWrong": "2 + 3 equals 5, not 6."
+            },
+            {
+              "id": "opt-4",
+              "text": "1/7",
+              "whyWrong": "1/7 comes from subtracting 3 - 2 instead of adding 2 + 3."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "When fractions have the same denominator, add only the numerators and keep the denominator: (2 + 3)/7 = 5/7.",
+          "socraticHint": "Think of 2 sevenths plus 3 sevenths — just like 2 shillings plus 3 shillings!",
+          "kenyanCulturalContext": "Adding equal fractions helps learners track how much of a 7-day school week or garden plot is completed.",
+          "independentCheck": "2/7 + 3/7 = (2 + 3)/7 = 5/7. Matches opt-2."
+        },
+        {
+          "id": "g4-frac-q11",
+          "subStrandId": "substrand-fractions",
+          "type": "FILL_BLANK",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "Complete the equivalent fraction: 1/2 = ___/8. (Write only the missing number.)",
+          "fillBlankAnswers": [
+            "4",
+            "four"
+          ],
+          "explanation": "Half of 8 equal parts is 4 parts, so 1/2 = 4/8.",
+          "socraticHint": "What is half of 8?",
+          "kenyanCulturalContext": "If a round ugali or cake is sliced into 8 equal pieces, 4 pieces make exactly half.",
+          "independentCheck": "4/8 = (4 ÷ 4)/(8 ÷ 4) = 1/2."
+        },
+        {
+          "id": "g4-frac-q12",
+          "subStrandId": "substrand-fractions",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A farmer plants maize on 3/8 of his shamba and beans on 2/8 of his shamba. What fraction of the shamba is NOT yet planted?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "5/8",
+              "whyWrong": "5/8 is the fraction that IS planted (3/8 + 2/8), not the unplanted part."
+            },
+            {
+              "id": "opt-2",
+              "text": "5/16",
+              "whyWrong": "Do not add the denominators (8 + 8); the shamba is still divided into 8 equal parts."
+            },
+            {
+              "id": "opt-3",
+              "text": "1/8",
+              "whyWrong": "1/8 is the difference between maize and beans (3/8 - 2/8), not the remaining unplanted shamba."
+            },
+            {
+              "id": "opt-4",
+              "text": "3/8"
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "Planted fraction = 3/8 + 2/8 = 5/8. One whole shamba is 8/8. Unplanted = 8/8 - 5/8 = 3/8.",
+          "socraticHint": "First add the planted fractions (3/8 + 2/8), then subtract from 1 whole (8/8).",
+          "kenyanCulturalContext": "Kenyan farmers often divide their shamba into sections for intercropping maize, beans, and vegetables.",
+          "independentCheck": "3/8 + 2/8 = 5/8; 8/8 - 5/8 = 3/8. Matches opt-4."
+        },
+        {
+          "id": "g4-frac-q13",
+          "subStrandId": "substrand-fractions",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "A crate has 20 oranges. 1/5 of the oranges are used to make juice. How many oranges are left in the crate?",
+          "numericAnswer": {
+            "value": 16,
+            "tolerance": 0,
+            "unit": "oranges"
+          },
+          "explanation": "1/5 of 20 oranges = 20 ÷ 5 = 4 oranges used. Oranges left = 20 - 4 = 16 oranges.",
+          "socraticHint": "First find 1/5 of 20 (divide 20 by 5), then subtract that number from 20.",
+          "kenyanCulturalContext": "Fresh oranges from Makueni and Kwale are sold in crates at markets across Kenya.",
+          "independentCheck": "20 ÷ 5 = 4 used; 20 - 4 = 16 left."
+        },
+        {
+          "id": "g4-frac-q14",
+          "subStrandId": "substrand-fractions",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "Which list puts these fractions in order from SMALLEST to LARGEST?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "1/2, 1/4, 1/8",
+              "whyWrong": "That order goes from largest to smallest; 1/2 is the biggest fraction here."
+            },
+            {
+              "id": "opt-2",
+              "text": "1/8, 1/4, 1/2"
+            },
+            {
+              "id": "opt-3",
+              "text": "1/4, 1/8, 1/2",
+              "whyWrong": "1/8 is smaller than 1/4 because dividing a whole into 8 pieces gives smaller slices than 4 pieces."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "For unit fractions (numerator 1), a larger denominator means a smaller piece. So 1/8 < 1/4 < 1/2.",
+          "socraticHint": "Compare 1/8, 1/4, and 1/2 of the same chapati. Which slice is the tiniest?",
+          "kenyanCulturalContext": "Comparing 1/8, 1/4, and 1/2 helps shoppers know that 1/2 kg of rice is double 1/4 kg.",
+          "independentCheck": "1/8 = 0.125, 1/4 = 0.25, 1/2 = 0.5. Ascending order: 1/8, 1/4, 1/2. Matches opt-2."
+        },
+        {
+          "id": "g4-frac-q15",
+          "subStrandId": "substrand-fractions",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "A water tank in Machakos holds 1 whole tank of rainwater. On Monday the family uses 2/6 of the tank, and on Tuesday they use 1/6. What fraction of the tank is STILL full?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "3/6 (or 1/2)"
+            },
+            {
+              "id": "opt-2",
+              "text": "2/6",
+              "whyWrong": "2/6 is what was used on Monday; 6/6 - 3/6 leaves 3/6."
+            },
+            {
+              "id": "opt-3",
+              "text": "4/6",
+              "whyWrong": "Total used is 2/6 + 1/6 = 3/6, leaving 3/6, not 4/6."
+            },
+            {
+              "id": "opt-4",
+              "text": "1/6",
+              "whyWrong": "1/6 is only what was used on Tuesday."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Total water used = 2/6 + 1/6 = 3/6. Remaining water = 6/6 - 3/6 = 3/6, which is equivalent to 1/2.",
+          "socraticHint": "Add 2/6 and 1/6 to see how much was used, then subtract from 6/6.",
+          "kenyanCulturalContext": "Rainwater harvesting tanks are vital for families in Machakos and Kitui during dry seasons.",
+          "independentCheck": "2/6 + 1/6 = 3/6; 6/6 - 3/6 = 3/6 = 1/2. Matches opt-1."
+        }
+      ]
+    },
+    {
+      "gradeId": "grade-4",
+      "learningArea": "Science & Technology",
+      "strandCode": "1.0",
+      "strandTitle": "Living Things and Their Environment",
+      "subStrandCode": "substrand-germination",
+      "subStrandTitle": "Plant Germination & Conditions",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "Grade 4 CBC Legacy Structure (Pending KICD Binary Verification)",
+      "lesson": {
+        "title": "How Seeds Germinate and What They Need",
+        "conceptIntro": "Germination is the process by which a dry seed starts to grow into a young plant called a seedling. For a healthy seed to germinate, it needs THREE essential conditions: water (moisture), air (oxygen), and warmth (suitable temperature). Inside a bean seed, the cotyledon stores food for the baby plant (embryo). First, the seed absorbs water and swells. Next, the seed coat splits and the young root (radicle) grows downward. Then, the young shoot (plumule) grows upward to form leaves.",
+        "workedExample": "Example: Grade 4 learners place bean seeds on wet cotton wool inside a warm classroom cupboard (in the dark). Will the seeds germinate?\nStep 1: Check water — Yes, wet cotton wool gives moisture.\nStep 2: Check air — Yes, open air reaches the seeds.\nStep 3: Check warmth — Yes, the classroom is warm.\nConclusion: Yes! Seeds do NOT need soil or sunlight just to germinate, though the young seedling will need sunlight and soil later to grow strong.",
+        "kenyanContextNote": "Kenyan farmers plant maize and beans just before the long rains (March–May) or short rains (October–December) so that moist, warm soil helps seeds germinate quickly."
+      },
+      "questions": [
+        {
+          "id": "g4-germ-q01",
+          "subStrandId": "substrand-germination",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "What is germination?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "The process of a seed starting to grow into a young plant"
+            },
+            {
+              "id": "opt-2",
+              "text": "The process of harvesting dry maize from the shamba",
+              "whyWrong": "Harvesting happens when a plant is fully mature, not when a seed begins to sprout."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Germination is when a seed wakes up under the right conditions and begins to grow into a young plant (seedling).",
+          "socraticHint": "Think about what happens to a dry bean seed a few days after you plant it in damp soil.",
+          "kenyanCulturalContext": "Grade 4 learners across Kenya often germinate bean seeds in clear tins with wet cotton wool during Science lessons.",
+          "independentCheck": "Definition of germination: seed sprouting into a seedling. Matches opt-1."
+        },
+        {
+          "id": "g4-germ-q02",
+          "subStrandId": "substrand-germination",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: A dry bean seed stored in a closed, dry sack will germinate without water.",
+          "correctBoolean": false,
+          "explanation": "False. Water is an essential condition for germination. Without water to soften the seed coat and activate growth, dry seeds stay dormant.",
+          "socraticHint": "Why do Kenyan farmers dry maize and beans thoroughly before storing them in granaries?",
+          "kenyanCulturalContext": "Families in Rift Valley and Western Kenya keep harvested beans dry in sacks so they do not sprout or rot before cooking.",
+          "independentCheck": "Water is required for germination; dry seeds cannot germinate. False."
+        },
+        {
+          "id": "g4-germ-q03",
+          "subStrandId": "substrand-germination",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "Which group lists the THREE essential conditions needed for a seed to germinate?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Soil, sunlight, and fertilizer",
+              "whyWrong": "Seeds can germinate on damp cotton wool in the dark without soil, sunlight, or fertilizer."
+            },
+            {
+              "id": "opt-2",
+              "text": "Water, air, and warmth"
+            },
+            {
+              "id": "opt-3",
+              "text": "Water, ice, and darkness",
+              "whyWrong": "Ice is too cold — seeds need warmth, not freezing temperatures, plus air."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Every healthy seed needs water (moisture), air (oxygen), and warmth (suitable temperature) to germinate.",
+          "socraticHint": "Remember the three W-A-W helpers: Water, Air, and Warmth.",
+          "kenyanCulturalContext": "When the rains fall in Kenyan farming regions, the soil provides moisture and warmth while tiny spaces in the soil hold air.",
+          "independentCheck": "Three essential germination conditions = water, air, warmth. Matches opt-2."
+        },
+        {
+          "id": "g4-germ-q04",
+          "subStrandId": "substrand-germination",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "A young plant that has just grown from a germinating seed is called a ___.",
+          "fillBlankAnswers": [
+            "seedling",
+            "a seedling"
+          ],
+          "explanation": "When a seed germinates and develops its first tiny root and shoot, the young plant is called a seedling.",
+          "socraticHint": "The word starts with 'seed-' and ends with '-ling'.",
+          "kenyanCulturalContext": "Tree nurseries in Kenya raise thousands of tree seedlings for planting during national tree-planting days.",
+          "independentCheck": "Young plant grown from a seed = seedling."
+        },
+        {
+          "id": "g4-germ-q05",
+          "subStrandId": "substrand-germination",
+          "type": "SCENARIO",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "Amani puts healthy bean seeds on damp cotton wool in a warm room. After 4 days, what is the FIRST part to grow out of the seed?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "The flowers",
+              "whyWrong": "Flowers only appear much later when the plant is mature."
+            },
+            {
+              "id": "opt-2",
+              "text": "The young root (radicle)"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "The young root (radicle) emerges first and grows downward to anchor the seedling and absorb water.",
+          "socraticHint": "Before the plant grows upward into the air, what part must anchor it and drink water?",
+          "kenyanCulturalContext": "Observing bean seeds on damp cotton wool is a standard Grade 4 CBC practical experiment in Kenyan schools.",
+          "independentCheck": "Radicle (young root) emerges before the shoot (plumule). Matches opt-2."
+        },
+        {
+          "id": "g4-germ-q06",
+          "subStrandId": "substrand-germination",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Which part of a bean seed stores food for the tiny baby plant during germination?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Seed coat (testa)",
+              "whyWrong": "The seed coat protects the inside of the seed; it does not store the main food supply."
+            },
+            {
+              "id": "opt-2",
+              "text": "Radicle",
+              "whyWrong": "The radicle is the baby root that grows downward."
+            },
+            {
+              "id": "opt-3",
+              "text": "Cotyledon"
+            },
+            {
+              "id": "opt-4",
+              "text": "Plumule",
+              "whyWrong": "The plumule is the baby shoot that grows upward into leaves and stem."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "The cotyledons (seed leaves) are the two thick halves of a bean seed that store food until the seedling grows green leaves.",
+          "socraticHint": "When you soak a bean seed and peel off the skin, it splits into two thick food-storing halves. What are they called?",
+          "kenyanCulturalContext": "Kenyan dishes like githeri are nutritious partly because bean cotyledons are packed with stored plant food.",
+          "independentCheck": "Cotyledon = food storage in bean seed. Matches opt-3."
+        },
+        {
+          "id": "g4-germ-q07",
+          "subStrandId": "substrand-germination",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Mutua puts bean seeds on wet cotton wool inside a dark, warm cupboard. His friend says the seeds will NOT germinate because there is no sunlight. Who is right?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "The seeds WILL germinate because they have water, air, and warmth"
+            },
+            {
+              "id": "opt-2",
+              "text": "The seeds will NOT germinate because sunlight is required to split the seed coat",
+              "whyWrong": "Water softens and splits the seed coat; seeds buried underground germinate in the dark all the time."
+            },
+            {
+              "id": "opt-3",
+              "text": "The seeds will NOT germinate because there is no soil",
+              "whyWrong": "Soil is helpful later for minerals and support, but wet cotton wool provides moisture for germination."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Seeds do not need sunlight to germinate because they use food stored in their cotyledons. They only need water, air, and warmth.",
+          "socraticHint": "When a farmer buries a maize seed underground, is there sunlight under the soil?",
+          "kenyanCulturalContext": "Every planting season in Kenya, seeds buried beneath dark soil germinate using stored food before pushing shoots into the light.",
+          "independentCheck": "Conditions met: water (wet cotton), air, warmth. Sunlight not required for germination. Matches opt-1."
+        },
+        {
+          "id": "g4-germ-q08",
+          "subStrandId": "substrand-germination",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "How many essential environmental conditions must be present for a healthy dry seed to germinate?",
+          "numericAnswer": {
+            "value": 3,
+            "tolerance": 0,
+            "unit": "conditions"
+          },
+          "explanation": "There are 3 essential conditions for germination: water (moisture), air (oxygen), and warmth (suitable temperature). Soil and sunlight are not required for germination itself.",
+          "socraticHint": "Think of the essential conditions a seed needs even when sprouting on cotton wool in a dark cupboard.",
+          "kenyanCulturalContext": "Kenyan agricultural extension officers teach farmers to ensure all 3 essential conditions are present when preparing seedbeds.",
+          "independentCheck": "Water (1), air (2), warmth (3) = 3 essential conditions."
+        },
+        {
+          "id": "g4-germ-q09",
+          "subStrandId": "substrand-germination",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: The plumule grows upward to form the shoot (stem and leaves) of the new plant.",
+          "correctBoolean": true,
+          "explanation": "True. In a germinating seed, the radicle grows downward into the root and the plumule grows upward into the shoot.",
+          "socraticHint": "Remember: R for Radicle = Root; P for Plumule = Plant shoot.",
+          "kenyanCulturalContext": "When green maize shoots push through the soil in Trans Nzoia, those young shoots developed from the plumule.",
+          "independentCheck": "Plumule develops into shoot/stem/leaves. True."
+        },
+        {
+          "id": "g4-germ-q10",
+          "subStrandId": "substrand-germination",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Why do bean seeds placed in a jar completely filled with cooled boiled water and sealed with oil on top FAIL to germinate?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "They have no water",
+              "whyWrong": "The seeds are sitting right inside water, so moisture is not missing."
+            },
+            {
+              "id": "opt-2",
+              "text": "They have no air (oxygen)"
+            },
+            {
+              "id": "opt-3",
+              "text": "They have too much sunlight",
+              "whyWrong": "Sunlight does not stop germination in that jar; lack of air does."
+            },
+            {
+              "id": "opt-4",
+              "text": "They have no fertilizer",
+              "whyWrong": "Seeds use stored food in their cotyledons and do not need fertilizer to germinate."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Boiling water drives out dissolved air, and the oil layer stops new air from entering. Without air (oxygen), seeds cannot germinate.",
+          "socraticHint": "Which of the three conditions (water, air, warmth) is blocked by the layer of oil on top of boiled water?",
+          "kenyanCulturalContext": "This classic school experiment also explains why seeds rot in waterlogged Kenyan shambas with poor drainage.",
+          "independentCheck": "Boiled water + oil seal removes/blocks oxygen (air). Matches opt-2."
+        },
+        {
+          "id": "g4-germ-q11",
+          "subStrandId": "substrand-germination",
+          "type": "FILL_BLANK",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "The tough outer covering that protects a bean seed is called the seed ___.",
+          "fillBlankAnswers": [
+            "coat",
+            "testa",
+            "seed coat"
+          ],
+          "explanation": "The seed coat (also called the testa) protects the embryo and stored food inside the seed.",
+          "socraticHint": "Just like a jacket protects you from the cold, what 4-letter word describes the seed's outer covering?",
+          "kenyanCulturalContext": "When soaking red kidney beans (maharagwe) before cooking, you can easily slip off the softened seed coat.",
+          "independentCheck": "Outer protective layer of a seed = seed coat (testa)."
+        },
+        {
+          "id": "g4-germ-q12",
+          "subStrandId": "substrand-germination",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "Naliaka sets up two jars of bean seeds on wet cotton wool. Jar A is kept on a warm classroom shelf. Jar B is placed inside a refrigerator. Only Jar A germinates. Which condition was missing in Jar B?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Water",
+              "whyWrong": "Both jars had wet cotton wool, so Jar B had water."
+            },
+            {
+              "id": "opt-2",
+              "text": "Air",
+              "whyWrong": "There is air inside a refrigerator, so air was not the missing condition."
+            },
+            {
+              "id": "opt-3",
+              "text": "Soil",
+              "whyWrong": "Jar A germinated without soil, proving soil was not the missing factor."
+            },
+            {
+              "id": "opt-4",
+              "text": "Warmth"
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "Both jars had water and air, but the refrigerator was too cold. Jar B lacked warmth (suitable temperature).",
+          "socraticHint": "What is the main difference between a classroom shelf and the inside of a fridge?",
+          "kenyanCulturalContext": "In very cold high-altitude areas near Mount Kenya, seeds take longer to germinate than in warmer valleys.",
+          "independentCheck": "Controlled variable: water (same), air (same). Changed variable: temperature/warmth. Matches opt-4."
+        },
+        {
+          "id": "g4-germ-q13",
+          "subStrandId": "substrand-germination",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A farmer accidentally plants roasted maize seeds instead of raw, dry maize seeds. Even with rain, air, and warmth, nothing grows. Why?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Roasted seeds have no seed coat",
+              "whyWrong": "Even with a seed coat, roasting destroys the living part inside."
+            },
+            {
+              "id": "opt-2",
+              "text": "The soil had too much air",
+              "whyWrong": "Air helps germination rather than stopping it."
+            },
+            {
+              "id": "opt-3",
+              "text": "High heat killed the living embryo inside the seed"
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "A seed must be alive (viable) to germinate. Roasting or boiling kills the tiny living embryo inside the seed.",
+          "socraticHint": "Is a roasted maize grain (mahindi choma) still alive inside?",
+          "kenyanCulturalContext": "Kenyan farmers carefully select healthy, undamaged, unheated seeds (mbegu bora) for planting rather than roasted grains.",
+          "independentCheck": "Heat kills the embryo -> non-viable seed cannot germinate. Matches opt-3."
+        },
+        {
+          "id": "g4-germ-q14",
+          "subStrandId": "substrand-germination",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "Which sequence shows the CORRECT order of events during bean seed germination?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Shoot grows up -> Seed absorbs water -> Root grows down",
+              "whyWrong": "The seed must absorb water first, and the root grows before the shoot."
+            },
+            {
+              "id": "opt-2",
+              "text": "Seed absorbs water and swells -> Seed coat splits -> Radicle grows down -> Plumule grows up"
+            },
+            {
+              "id": "opt-3",
+              "text": "Seed coat splits -> Plumule grows up -> Seed absorbs water -> Radicle grows down",
+              "whyWrong": "The seed cannot split before absorbing water, and the radicle emerges before the plumule."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "First the seed takes in water and swells, then the softened coat splits, next the radicle (root) grows down, and finally the plumule (shoot) grows up.",
+          "socraticHint": "What must happen first to soften a hard, dry bean seed?",
+          "kenyanCulturalContext": "Grade 4 learners record these exact stages in their science observation journals over 7 days.",
+          "independentCheck": "Water absorption -> swelling/splitting -> radicle -> plumule. Matches opt-2."
+        },
+        {
+          "id": "g4-germ-q15",
+          "subStrandId": "substrand-germination",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "After a bean seedling germinates on damp cotton wool in a dark cupboard and grows its first green leaves, what must a learner do so the young plant stays healthy and makes its own food?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Move the seedling into sunlight and plant it in good soil with regular watering"
+            },
+            {
+              "id": "opt-2",
+              "text": "Keep it in the dark cupboard with damp cotton wool since it germinated well there",
+              "whyWrong": "Seeds can germinate in the dark using stored food in the cotyledons, but once green leaves appear the seedling needs sunlight and soil nutrients to make its own food."
+            },
+            {
+              "id": "opt-3",
+              "text": "Move it into bright sunlight on dry cotton wool without watering it so the roots do not rot",
+              "whyWrong": "Sunlight alone is not enough — a growing seedling still needs water and mineral nutrients from soil to make food and survive."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "While seeds do not need sunlight or soil to germinate, once the seedling has green leaves and uses up its cotyledon food, it needs sunlight, water, air, and soil nutrients to grow.",
+          "socraticHint": "Once the baby plant uses up the food stored in the seed, what does it need to make new food?",
+          "kenyanCulturalContext": "Learners transplant their sprouted seedlings from classroom tins into the school garden beds to grow into healthy bean plants.",
+          "independentCheck": "Post-germination growth requires sunlight for photosynthesis, soil nutrients, water, and air. Matches opt-1."
+        }
+      ]
+    },
+    {
+      "gradeId": "grade-4",
+      "learningArea": "Science & Technology",
+      "strandCode": "1.0",
+      "strandTitle": "Living Things and Their Environment",
+      "subStrandCode": "substrand-habitats",
+      "subStrandTitle": "Animal Habitats & Environment",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "Grade 4 CBC Legacy Structure (Pending KICD Binary Verification)",
+      "lesson": {
+        "title": "Where Animals Live: Exploring Kenyan Habitats",
+        "conceptIntro": "A habitat is the natural home or environment where an animal lives and finds food, water, air, and shelter. Kenya has many rich habitats: land (terrestrial) habitats like savannah grasslands, forests, and dry deserts; water (aquatic) habitats like freshwater lakes, rivers, and the salty Indian Ocean; and wetland edges where animals such as frogs live in both water and on land. Animals have special body features (adaptations) that help them survive in their habitat — such as gills and fins for fish, or wide feet and fat-storing humps for camels.",
+        "workedExample": "Example: Why can a tilapia fish live in Lake Victoria, while a camel lives in the dry plains of Turkana?\nStep 1: Tilapia has gills to breathe oxygen dissolved in water and fins to swim — suited to a freshwater habitat.\nStep 2: A camel has wide padded feet for hot sand and a hump that stores fat for long dry journeys — suited to an arid habitat.\nConclusion: Each animal's body is adapted to its natural habitat.",
+        "kenyanContextNote": "Kenya is home to famous habitats including the Maasai Mara grasslands, Kakamega rainforest, Lake Victoria, the Indian Ocean coast, and the dry Chalbi Desert in Marsabit."
+      },
+      "questions": [
+        {
+          "id": "g4-hab-q01",
+          "subStrandId": "substrand-habitats",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "What is an animal's habitat?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "The natural home where an animal lives and gets food, water, and shelter"
+            },
+            {
+              "id": "opt-2",
+              "text": "Only the food that an animal eats in the morning",
+              "whyWrong": "Food is part of what a habitat provides, but a habitat is the entire natural environment where the animal lives."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "A habitat is the natural environment that provides an animal with food, water, air, space, and shelter to survive.",
+          "socraticHint": "Think of a savannah for a zebra or a lake for a tilapia — what do we call their natural home?",
+          "kenyanCulturalContext": "Kenya Wildlife Service (KWS) protects national parks and reserves so wild animals keep safe natural habitats.",
+          "independentCheck": "Definition of habitat = natural home providing survival needs. Matches opt-1."
+        },
+        {
+          "id": "g4-hab-q02",
+          "subStrandId": "substrand-habitats",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: Fish use gills to breathe underwater in lakes, rivers, and oceans.",
+          "correctBoolean": true,
+          "explanation": "True. Fish have gills that take in dissolved oxygen from water, allowing them to live in aquatic habitats.",
+          "socraticHint": "How does a tilapia in Lake Victoria get air while staying under the water?",
+          "kenyanCulturalContext": "Fishermen in Kisumu and Homabay catch tilapia and Nile perch from Lake Victoria, Kenya's largest freshwater habitat.",
+          "independentCheck": "Fish respire underwater using gills. True."
+        },
+        {
+          "id": "g4-hab-q03",
+          "subStrandId": "substrand-habitats",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "Which of these is the NATURAL habitat for a wild lion in Kenya?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "An animal orphanage or fenced zoo enclosure",
+              "whyWrong": "An enclosure is man-made; a natural habitat is the wild environment where the animal naturally lives and hunts."
+            },
+            {
+              "id": "opt-2",
+              "text": "Savannah grassland like the Maasai Mara"
+            },
+            {
+              "id": "opt-3",
+              "text": "A dense tropical rainforest canopy like Kakamega Forest",
+              "whyWrong": "Lions live and hunt in open savannah grasslands and bushlands, not high in dense rainforest tree canopies."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Lions naturally live in open savannah grasslands such as the Maasai Mara, Amboseli, and Tsavo, where they find prey and shade.",
+          "socraticHint": "Where in Kenya do wild lions live freely in nature?",
+          "kenyanCulturalContext": "Nairobi National Park and Maasai Mara are famous Kenyan savannah grassland habitats for lions, zebras, and giraffes.",
+          "independentCheck": "Natural lion habitat = savannah grassland. Matches opt-2."
+        },
+        {
+          "id": "g4-hab-q04",
+          "subStrandId": "substrand-habitats",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "Animals that live in water habitats (such as fish and crabs) are called ___ animals.",
+          "fillBlankAnswers": [
+            "aquatic",
+            "water"
+          ],
+          "explanation": "Animals that live in water habitats like lakes, rivers, and oceans are called aquatic animals.",
+          "socraticHint": "The word starts with 'aq-' and comes from 'aqua', meaning water.",
+          "kenyanCulturalContext": "Kenya has rich aquatic life in Lake Victoria, River Tana, and the Indian Ocean along Mombasa and Malindi.",
+          "independentCheck": "Water-dwelling animals = aquatic animals."
+        },
+        {
+          "id": "g4-hab-q05",
+          "subStrandId": "substrand-habitats",
+          "type": "SCENARIO",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "During a class trip to Kakamega Forest, learners spot Colobus monkeys swinging high in tall leafy trees. What type of habitat is Kakamega Forest?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Desert habitat",
+              "whyWrong": "Deserts are very dry with very few trees, unlike the lush, rainy Kakamega Forest."
+            },
+            {
+              "id": "opt-2",
+              "text": "Forest habitat"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Kakamega Forest is a tropical rainforest habitat filled with tall trees, shade, rain, and forest animals like Colobus monkeys.",
+          "socraticHint": "Look at the tall trees and monkeys — which habitat is covered by dense trees?",
+          "kenyanCulturalContext": "Kakamega Forest in Western Kenya is Kenya's only tropical rainforest and home to rare birds and monkeys.",
+          "independentCheck": "Kakamega Forest is a forest habitat. Matches opt-2."
+        },
+        {
+          "id": "g4-hab-q06",
+          "subStrandId": "substrand-habitats",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "How does a camel's hump help it survive in dry, arid habitats like Turkana and Marsabit?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "It stores liquid drinking water like a jerrican",
+              "whyWrong": "A common misconception! A camel's hump stores fat, not liquid water."
+            },
+            {
+              "id": "opt-2",
+              "text": "It stores fat that gives the camel energy when food is scarce"
+            },
+            {
+              "id": "opt-3",
+              "text": "It holds extra air so the camel can breathe during sandstorms",
+              "whyWrong": "Camels close their nostrils to keep out dust during sandstorms; their hump is a fat store for energy."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "A camel's hump stores fatty tissue that the body breaks down for energy during long journeys across dry areas.",
+          "socraticHint": "Many people guess water, but what energy-rich substance is actually stored inside a camel's hump?",
+          "kenyanCulturalContext": "Pastoralist communities in Turkana, Marsabit, and Garissa rely on camels because they survive harsh dry seasons well.",
+          "independentCheck": "Camel hump stores fat (energy reserve), not liquid water. Matches opt-2."
+        },
+        {
+          "id": "g4-hab-q07",
+          "subStrandId": "substrand-habitats",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Chebet sees a frog swimming in a pond and later hopping on the wet grass beside the pond. Which statement BEST describes the frog's habitat?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Frogs are amphibians that live in both water and on damp land"
+            },
+            {
+              "id": "opt-2",
+              "text": "Frogs are fish that can only survive underwater",
+              "whyWrong": "Frogs are amphibians, not fish, and adult frogs breathe air with lungs and moist skin on land."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Frogs are amphibians: tadpoles live in water, and adult frogs live comfortably both in water and on damp land.",
+          "socraticHint": "Why does a frog have both strong jumping legs for land and webbed feet for water?",
+          "kenyanCulturalContext": "During the rainy season in Kenya, frogs sing near dams, ponds, and wetlands across the country.",
+          "independentCheck": "Frogs are amphibians inhabiting both aquatic and damp terrestrial zones. Matches opt-1."
+        },
+        {
+          "id": "g4-hab-q08",
+          "subStrandId": "substrand-habitats",
+          "type": "FILL_BLANK",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "The salty ocean habitat along Mombasa, Kilifi, and Lamu is part of the ___ Ocean.",
+          "fillBlankAnswers": [
+            "Indian",
+            "Indian Ocean"
+          ],
+          "explanation": "Kenya's coastline borders the Indian Ocean, a marine (saltwater) habitat home to coral reefs, sea turtles, and crabs.",
+          "socraticHint": "Which ocean touches Kenya's eastern coast at Mombasa?",
+          "kenyanCulturalContext": "Watamu and Kisite-Mpunguti Marine National Parks protect sea turtles and colourful fish in the Indian Ocean.",
+          "independentCheck": "Ocean bordering Kenya = Indian Ocean."
+        },
+        {
+          "id": "g4-hab-q09",
+          "subStrandId": "substrand-habitats",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: Lake Victoria and River Tana are freshwater habitats, while the Indian Ocean is a saltwater (marine) habitat.",
+          "correctBoolean": true,
+          "explanation": "True. Inland rivers and lakes like River Tana and Lake Victoria contain fresh water, whereas oceans contain salty water.",
+          "socraticHint": "Have you ever heard that ocean water tastes salty, unlike river water?",
+          "kenyanCulturalContext": "Different fish species live in Kenya's freshwater lakes (like tilapia) compared to the salty Indian Ocean (like tuna and snapper).",
+          "independentCheck": "Lake Victoria & River Tana = freshwater; Indian Ocean = marine/saltwater. True."
+        },
+        {
+          "id": "g4-hab-q10",
+          "subStrandId": "substrand-habitats",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A crocodile spends much of its time in River Tana and Lake Turkana, and also rests on the riverbanks. How does a crocodile breathe?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "With gills like a fish",
+              "whyWrong": "Crocodiles are reptiles, not fish; they do not have gills and must surface to breathe air."
+            },
+            {
+              "id": "opt-2",
+              "text": "With lungs by breathing air at the water surface or on land"
+            },
+            {
+              "id": "opt-3",
+              "text": "Through moist skin underwater like a frog",
+              "whyWrong": "A crocodile has dry, tough scales rather than thin moist amphibian skin, so it breathes air using lungs."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Crocodiles are reptiles with lungs. Even though they swim well in rivers, they must lift their nostrils above water to breathe air.",
+          "socraticHint": "Is a crocodile a fish, an amphibian, or a reptile? Remember how reptiles breathe.",
+          "kenyanCulturalContext": "Nile crocodiles live along Kenya's Mara River, River Tana, and Lake Turkana.",
+          "independentCheck": "Crocodile = reptile -> breathes air with lungs. Matches opt-2."
+        },
+        {
+          "id": "g4-hab-q11",
+          "subStrandId": "substrand-habitats",
+          "type": "FILL_BLANK",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "A special body feature or behaviour that helps an animal survive in its natural habitat (such as a camel's padded feet or a fish's gills) is called an ___.",
+          "fillBlankAnswers": [
+            "adaptation",
+            "adaptations"
+          ],
+          "explanation": "An adaptation is a special body part or behaviour that helps a living thing survive in its specific habitat.",
+          "socraticHint": "This science word comes from the verb 'adapt', meaning to fit well into an environment.",
+          "kenyanCulturalContext": "Kenyan wildlife shows amazing adaptations — from flamingos' filter beaks in Lake Nakuru to giraffes' long necks in Nairobi National Park.",
+          "independentCheck": "Feature helping an animal survive in its habitat = adaptation."
+        },
+        {
+          "id": "g4-hab-q12",
+          "subStrandId": "substrand-habitats",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "People cut down most of the trees in a hillside forest to make charcoal. What is the MOST likely effect on the birds and monkeys living there?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "They will quickly adapt to live underground in burrows until new trees grow back",
+              "whyWrong": "Forest birds and monkeys are adapted to trees and cannot suddenly change into burrowing animals; trees take many years to regrow."
+            },
+            {
+              "id": "opt-2",
+              "text": "Only the monkeys are affected because birds do not depend on forest trees for food or shelter",
+              "whyWrong": "Forest birds also depend directly on trees for nesting, shade, insects, and fruit."
+            },
+            {
+              "id": "opt-3",
+              "text": "They will lose their shelter and food, forcing them to flee or die"
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Destroying a forest habitat removes food, nesting sites, and protection, endangering both the birds and the monkeys that depend on it.",
+          "socraticHint": "If a forest animal's home and food source disappear, can it simply switch to a completely different lifestyle overnight?",
+          "kenyanCulturalContext": "Protecting Kenyan forests like the Mau Forest and Karura Forest saves habitats for wildlife and protects our rivers.",
+          "independentCheck": "Deforestation causes habitat loss -> loss of food/shelter -> displacement or death. Matches opt-3."
+        },
+        {
+          "id": "g4-hab-q13",
+          "subStrandId": "substrand-habitats",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A learner catches a young African catfish (kambale) from a freshwater river and puts it into a bucket of salty Indian Ocean seawater from Mombasa. What will happen and why?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "It will survive normally because all fish can live in any kind of water",
+              "whyWrong": "Freshwater fish and saltwater (marine) fish have different body adaptations; strictly freshwater fish like the African catfish cannot survive in salty ocean water."
+            },
+            {
+              "id": "opt-2",
+              "text": "It will survive as long as the ocean water stays clean and cool",
+              "whyWrong": "Even clean ocean water is far too salty for an African catfish's body to handle."
+            },
+            {
+              "id": "opt-3",
+              "text": "It will die because African catfish are strictly freshwater fish and are not adapted to salty ocean water"
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Each aquatic animal is adapted to its specific water habitat. African catfish (Clarias gariepinus) are strictly freshwater fish and cannot survive in salty Indian Ocean seawater.",
+          "socraticHint": "Can every water animal survive in both fresh river water and very salty ocean water?",
+          "kenyanCulturalContext": "Kenya's inland fish farms in Nyeri, Kakamega, and Kisumu raise African catfish (kambale) in clean freshwater ponds suited to their biology.",
+          "independentCheck": "African catfish (Clarias gariepinus) is a stenohaline freshwater species (FishBase/FAO); full-strength seawater (~35 ppt) exceeds its osmoregulatory capacity and is lethal. Matches opt-3."
+        },
+        {
+          "id": "g4-hab-q14",
+          "subStrandId": "substrand-habitats",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "Which pair correctly matches BOTH the animal and its natural habitat in Kenya?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Coral reef fish -> Chalbi Desert",
+              "whyWrong": "Coral reef fish live in the salty Indian Ocean, not in a dry desert."
+            },
+            {
+              "id": "opt-2",
+              "text": "Lesser flamingo -> Alkaline Rift Valley lakes (like Lake Nakuru and Lake Bogoria)"
+            },
+            {
+              "id": "opt-3",
+              "text": "Camel -> Kakamega tropical rainforest",
+              "whyWrong": "Camels are adapted to hot, dry arid plains like Turkana and Marsabit, not wet rainforests."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Flamingos are adapted to feed on algae in Kenya's alkaline Rift Valley lakes such as Lake Nakuru, Lake Bogoria, and Lake Elementaita.",
+          "socraticHint": "Which famous Kenyan lakes are known for thousands of pink flamingos?",
+          "kenyanCulturalContext": "Lake Nakuru and Lake Bogoria are world-famous Rift Valley habitats visited by tourists and Kenyan school trips.",
+          "independentCheck": "Flamingo -> alkaline Rift Valley lakes (Nakuru/Bogoria). Matches opt-2."
+        },
+        {
+          "id": "g4-hab-q15",
+          "subStrandId": "substrand-habitats",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "Grade 4 learners at a school near Nairobi River notice plastic bottles and polythene bags floating in the water. What is the BEST action they can take to protect this aquatic habitat?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Organize a supervised clean-up, sort the waste into recycling bins, and teach others not to dump litter in rivers"
+            },
+            {
+              "id": "opt-2",
+              "text": "Leave the plastic alone because flowing river water will dissolve it harmlessly in a few days",
+              "whyWrong": "Plastic does not dissolve in river water; it lasts for decades and harms fish, frogs, and water birds."
+            },
+            {
+              "id": "opt-3",
+              "text": "Collect the plastic and burn it in an open pile right beside the riverbank",
+              "whyWrong": "Burning plastic releases toxic smoke and ash that pollutes both the air and the river water."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Removing plastic safely for proper disposal or recycling and educating the community protects aquatic animals without creating air or water pollution.",
+          "socraticHint": "Which choice removes the plastic safely without causing another kind of pollution?",
+          "kenyanCulturalContext": "Kenya banned single-use plastic carrier bags in 2017 to protect rivers, farms, and wildlife habitats.",
+          "independentCheck": "Responsible conservation = proper waste disposal/recycling, supervised clean-ups, and community awareness. Matches opt-1."
+        }
+      ]
+    },
+    {
+      "gradeId": "grade-4",
+      "learningArea": "Kiswahili",
+      "strandCode": "2.0",
+      "strandTitle": "Sarufi",
+      "subStrandCode": "substrand-ngeli",
+      "subStrandTitle": "Ngeli za Nomino",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "Grade 4 CBC Legacy Structure (Pending KICD Binary Verification)",
+      "lesson": {
+        "title": "Kutambua na Kutumia Ngeli za Nomino",
+        "conceptIntro": "Ngeli ni makundi ya nomino (majina ya vitu, watu, wanyama na mimea) katika lugha ya Kiswahili. Kila ngeli ina viambishi vyake vya umoja na wingi katika sentensi. Ngeli muhimu za Gredi ya 4 ni: A-WA (watu na wanyama wote — k.m. mtoto/watoto, kuku/kuku, kiboko/viboko), KI-VI (vitu visivyo hai vinavyoanza na ki-/ch- — k.m. kitabu/vitabu, chakula/vyakula), M-MI (miti, mimea na baadhi ya vitu — k.m. mti/miti, mpira/mipira), LI-YA (k.m. tunda/matunda, gari/magari), na I-ZI (k.m. nyumba/nyumba, meza/meza).",
+        "workedExample": "Mfano: Badilisha sentensi hii iwe katika wingi: 'Kitabu changu kimeanguka.'\nHatua ya 1: Tambua ngeli ya 'kitabu' — ni ngeli ya KI-VI (umoja: ki-, wingi: vi-).\nHatua ya 2: Badilisha nomino, kivumishi na kitenzi: Kitabu -> Vitabu, changu -> vyangu, kimeanguka -> vimeanguka.\nJibu: 'Vitabu vyangu vimeanguka.'",
+        "kenyanContextNote": "Wanafunzi kote nchini Kenya hutumia ngeli za Kiswahili kila siku wanapozungumza shuleni, sokoni, na nyumbani ili kuwasiliana kwa ufasaha."
+      },
+      "questions": [
+        {
+          "id": "g4-ngeli-q01",
+          "subStrandId": "substrand-ngeli",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "Neno 'mtoto' liko katika ngeli gani?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "A-WA"
+            },
+            {
+              "id": "opt-2",
+              "text": "M-MI",
+              "whyWrong": "Ngeli ya M-MI ni ya miti na vitu visivyo hai kama 'mti/miti'; 'mtoto' ni kiumbe hai na wingi wake ni 'watoto' (A-WA)."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Nomino 'mtoto' ni jina la mtu (kiumbe hai). Tunasema 'mtoto anacheza' (umoja) na 'watoto wanacheza' (wingi), hivyo iko katika ngeli ya A-WA.",
+          "socraticHint": "Je, mtoto ni kiumbe hai au mti? Tunasema 'mtoto anasoma' au 'mtoto unasoma'?",
+          "kenyanCulturalContext": "Katika shule za Kenya, wanafunzi huanza kujifunza ngeli ya A-WA kwa kutumia majina ya watu na wanyama wa nyumbani.",
+          "independentCheck": "Mtoto anasoma / Watoto wanasoma -> viambishi a-/wa- -> ngeli ya A-WA. Jibu ni opt-1."
+        },
+        {
+          "id": "g4-ngeli-q02",
+          "subStrandId": "substrand-ngeli",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "Kweli au Si Kweli: Neno 'kitabu' liko katika ngeli ya KI-VI.",
+          "correctBoolean": true,
+          "explanation": "Kweli. 'Kitabu' ni kitu kisicho hai: umoja ni 'kitabu kimepotea' (ki-) na wingi ni 'vitabu vimepotea' (vi-).",
+          "socraticHint": "Jaribu kusema sentensi kwa umoja na wingi: Kitabu ___mepotea / Vitabu ___mepotea.",
+          "kenyanCulturalContext": "Kila mwanafunzi wa Gredi ya 4 Kenya hutumia vitabu vya Kiswahili darasani kila siku.",
+          "independentCheck": "Kitabu ki- / Vitabu vi- -> ngeli ya KI-VI. Kweli (true)."
+        },
+        {
+          "id": "g4-ngeli-q03",
+          "subStrandId": "substrand-ngeli",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "Kamilisha sentensi hii kwa kiambishi sahihi: Mti mrefu ___meanguka.",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "a",
+              "whyWrong": "Kiambishi 'a-' hutumiwa kwa watu na wanyama (ngeli ya A-WA), si kwa miti."
+            },
+            {
+              "id": "opt-2",
+              "text": "u"
+            },
+            {
+              "id": "opt-3",
+              "text": "ki",
+              "whyWrong": "Kiambishi 'ki-' ni cha ngeli ya KI-VI (kama kitabu), si cha mti."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Neno 'mti' liko katika ngeli ya M-MI (U-I). Kwa umoja tunatumia kiambishi 'u-': 'Mti mrefu umeanguka.'",
+          "socraticHint": "Mti ni wa ngeli ya M-MI. Je, tunasema 'mti umeanguka' au 'mti ameanguka'?",
+          "kenyanCulturalContext": "Wanafunzi nchini Kenya hupanda miti shuleni ili kutunza mazingira.",
+          "independentCheck": "Mti (M-MI, umoja) -> kiambishi u- -> 'Mti mrefu umeanguka.' Jibu ni opt-2."
+        },
+        {
+          "id": "g4-ngeli-q04",
+          "subStrandId": "substrand-ngeli",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "Andika wingi wa neno 'kikombe': ___.",
+          "fillBlankAnswers": [
+            "vikombe",
+            "Vikombe"
+          ],
+          "explanation": "Kikombe kiko katika ngeli ya KI-VI, kwa hivyo 'ki-' hubadilika kuwa 'vi-' katika wingi: 'vikombe'.",
+          "socraticHint": "Badilisha silabi ya kwanza 'ki-' iwe 'vi-'.",
+          "kenyanCulturalContext": "Familia za Kenya hupenda kunywa chai ya maziwa kwa vikombe asubuhi.",
+          "independentCheck": "Umoja: kikombe -> Wingi: vikombe (ngeli ya KI-VI)."
+        },
+        {
+          "id": "g4-ngeli-q05",
+          "subStrandId": "substrand-ngeli",
+          "type": "SCENARIO",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "Amina anamsaidia mama yake kubeba matunda kutoka sokoni. Chagua sentensi sahihi ya Kiswahili:",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Matunda hizi zimeiva.",
+              "whyWrong": "'Matunda' ni ya ngeli ya LI-YA (wingi: ya-), si ngeli ya I-ZI (zi-)."
+            },
+            {
+              "id": "opt-2",
+              "text": "Matunda haya yameiva."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Neno 'tunda/matunda' liko katika ngeli ya LI-YA. Kwa wingi tunasema 'Matunda haya yameiva.'",
+          "socraticHint": "Kwa umoja tunasema 'Tunda hili limeiva.' Je, wingi wa 'hili limeiva' ni nini?",
+          "kenyanCulturalContext": "Masoko ya Kenya kama Wakulima na Kongowea huuza matunda matamu kama maembe, machungwa na mananasi.",
+          "independentCheck": "Tunda (LI-) -> Matunda (YA-): 'Matunda haya yameiva.' Jibu ni opt-2."
+        },
+        {
+          "id": "g4-ngeli-q06",
+          "subStrandId": "substrand-ngeli",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Neno 'kiboko' (mnyama mkubwa wa majini) liko katika ngeli gani?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "KI-VI",
+              "whyWrong": "Ingawa neno 'kiboko' linaanza na 'ki-', kiboko ni mnyama (kiumbe hai). Wanyama wote wako katika ngeli ya A-WA!"
+            },
+            {
+              "id": "opt-2",
+              "text": "M-MI",
+              "whyWrong": "Ngeli ya M-MI ni ya miti na baadhi ya vitu visivyo hai, si ya wanyama."
+            },
+            {
+              "id": "opt-3",
+              "text": "A-WA"
+            },
+            {
+              "id": "opt-4",
+              "text": "LI-YA",
+              "whyWrong": "Hatuwezi kusema 'kiboko linaogelea'; tunasema 'kiboko anaogelea' (A-WA)."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Wanyama wote — hata wale ambao majina yao yanaanza na 'ki-' kama kiboko, kipepeo na kifaranga — wako katika ngeli ya A-WA. Tunasema: 'Kiboko anaogelea / Viboko wanaogelea.'",
+          "socraticHint": "Usidanganywe na herufi 'ki-' mwanzoni! Jiulize: je, kiboko ni kiumbe hai?",
+          "kenyanCulturalContext": "Viboko wengi huonekana katika Ziwa Naivasha na Mto Mara nchini Kenya.",
+          "independentCheck": "Kiboko ni mnyama -> ngeli ya A-WA (Kiboko anaogelea / Viboko wanaogelea). Jibu ni opt-3."
+        },
+        {
+          "id": "g4-ngeli-q07",
+          "subStrandId": "substrand-ngeli",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Juma anaandika insha kuhusu chakula cha jioni. Ni sentensi ipi iliyo sahihi katika wingi?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Vyakula vitamu vimepikwa."
+            },
+            {
+              "id": "opt-2",
+              "text": "Chakula vitamu kimepikwa.",
+              "whyWrong": "Hapa 'chakula' na 'kimepikwa' bado viko katika umoja, havikubadilishwa kuwa wingi 'vyakula' na 'vimepikwa'."
+            },
+            {
+              "id": "opt-3",
+              "text": "Machakula matamu yamepikwa.",
+              "whyWrong": "'Chakula' si ya ngeli ya LI-YA; wingi sahihi ni 'vyakula' (ngeli ya KI-VI)."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Nomino 'chakula' iko katika ngeli ya KI-VI (ch- hubadilika kuwa vy- katika wingi): 'Chakula kitamu kimepikwa' -> 'Vyakula vitamu vimepikwa.'",
+          "socraticHint": "Katika ngeli ya KI-VI, maneno yanayoanza na 'ch-' (kama chakula, choo) huanza na nini katika wingi?",
+          "kenyanCulturalContext": "Vyakula vya kiasili nchini Kenya ni kama ugali, githeri, mukimo, pilau na nyama choma.",
+          "independentCheck": "Chakula (KI-VI umoja) -> Vyakula (KI-VI wingi) + vitamu + vimepikwa. Jibu ni opt-1."
+        },
+        {
+          "id": "g4-ngeli-q08",
+          "subStrandId": "substrand-ngeli",
+          "type": "FILL_BLANK",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "Kamilisha sentensi kwa kiambishi sahihi cha ngeli ya M-MI (wingi): Mipira yote ___mepasuka.",
+          "fillBlankAnswers": [
+            "i",
+            "i-"
+          ],
+          "explanation": "Katika ngeli ya M-MI, kiambishi cha umoja ni 'u-' (mpira umepasuka) na kiambishi cha wingi ni 'i-' (mipira imepasuka).",
+          "socraticHint": "Umoja ni 'Mpira umepasuka'. Je, wingi ni 'Mipira ___mepasuka'?",
+          "kenyanCulturalContext": "Wanafunzi wa Kenya hupenda kucheza kandanda kwa mipira uwanjani wakati wa mapumziko.",
+          "independentCheck": "Mpira u- / Mipira i- -> 'Mipira yote imepasuka.' Kiambishi ni 'i'."
+        },
+        {
+          "id": "g4-ngeli-q09",
+          "subStrandId": "substrand-ngeli",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "Kweli au Si Kweli: Katika ngeli ya I-ZI, neno 'nyumba' halibadiliki umbo kati ya umoja na wingi.",
+          "correctBoolean": true,
+          "explanation": "Kweli. Tunasema 'nyumba moja imejengwa' (umoja) na 'nyumba mbili zimejengwa' (wingi). Neno 'nyumba' hubaki vilevile, lakini viambishi (i- / zi-) hubadilika.",
+          "socraticHint": "Je, tunasema 'manyumba' au 'nyumba mbili' katika Kiswahili sanifu?",
+          "kenyanCulturalContext": "Katika miji na vijiji vya Kenya, tunatumia ngeli ya I-ZI kwa maneno mengi kama nyumba, meza, kalamu na nguo.",
+          "independentCheck": "Ngeli ya I-ZI: umoja = nyumba (i-), wingi = nyumba (zi-). Kweli (true)."
+        },
+        {
+          "id": "g4-ngeli-q10",
+          "subStrandId": "substrand-ngeli",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Chagua sentensi sahihi inayotumia neno 'meza' katika WINGI (ngeli ya I-ZI):",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Meza tatu imevunjika.",
+              "whyWrong": "Kiambishi 'i-' ni cha umoja (meza moja); kwa meza tatu tunatumia 'zi-'."
+            },
+            {
+              "id": "opt-2",
+              "text": "Meza tatu zimevunjika."
+            },
+            {
+              "id": "opt-3",
+              "text": "Mameza tatu yamevunjika.",
+              "whyWrong": "Neno 'meza' liko katika ngeli ya I-ZI na halichukui 'ma-' katika wingi."
+            },
+            {
+              "id": "opt-4",
+              "text": "Vimeza tatu vimevunjika.",
+              "whyWrong": "'Meza' si ya ngeli ya KI-VI; wingi wake ni 'meza' na kiambishi ni 'zi-'."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Neno 'meza' liko katika ngeli ya I-ZI. Katika wingi hubaki 'meza' na kitenzi huchukua kiambishi 'zi-': 'Meza tatu zimevunjika.'",
+          "socraticHint": "Kumbuka ngeli ya I-ZI: umoja ni 'i-', wingi ni 'zi-'.",
+          "kenyanCulturalContext": "Madarasani na nyumbani nchini Kenya, meza na madawati hutunzwa vizuri ili zisivunjike.",
+          "independentCheck": "Meza tatu (I-ZI wingi) -> zimevunjika. Jibu ni opt-2."
+        },
+        {
+          "id": "g4-ngeli-q11",
+          "subStrandId": "substrand-ngeli",
+          "type": "FILL_BLANK",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "Andika wingi wa neno 'jino' (ngeli ya LI-YA): ___.",
+          "fillBlankAnswers": [
+            "meno",
+            "Meno"
+          ],
+          "explanation": "Wingi wa 'jino' ni 'meno' (ngeli ya LI-YA): 'Jino langu linauma' -> 'Meno yangu yanauma.'",
+          "socraticHint": "Tunapiga mswaki nini kila asubuhi na usiku?",
+          "kenyanCulturalContext": "Usafi wa meno ni muhimu sana kwa afya ya wanafunzi wote.",
+          "independentCheck": "Umoja: jino (LI-) -> Wingi: meno (YA-)."
+        },
+        {
+          "id": "g4-ngeli-q12",
+          "subStrandId": "substrand-ngeli",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "Mwalimu aliuliza wanafunzi wataje sentensi sahihi kuhusu kipepeo anayeruka bustanini. Ni mwanafunzi yupi aliyepata jibu sahihi?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Kipepeo kizuri kinaruka.",
+              "whyWrong": "Kipepeo ni mdudu (kiumbe hai), hivyo hachukui ngeli ya KI-VI ('ki-'), bali A-WA ('a-')."
+            },
+            {
+              "id": "opt-2",
+              "text": "Kipepeo mzuri unaruka.",
+              "whyWrong": "Kiambishi 'u-' ni cha ngeli ya M-MI, si cha kiumbe hai."
+            },
+            {
+              "id": "opt-3",
+              "text": "Kipepeo zuri linaruka.",
+              "whyWrong": "Kiambishi 'li-' ni cha ngeli ya LI-YA, si cha wanyama au wadudu."
+            },
+            {
+              "id": "opt-4",
+              "text": "Kipepeo mzuri anaruka."
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "Kipepeo ni kiumbe hai (mdudu), kwa hiyo yuko katika ngeli ya A-WA. Tunasema: 'Kipepeo mzuri anaruka' (umoja) na 'Vipepeo wazuri wanaruka' (wingi).",
+          "socraticHint": "Kumbuka kanuni muhimu ya Kiswahili: viumbe hai wote (watu, wanyama, ndege, wadudu) hufuata ngeli ya A-WA!",
+          "kenyanCulturalContext": "Msitu wa Arabuko Sokoke huko Kilifi una vipepeo wa rangi nyingi za kupendeza.",
+          "independentCheck": "Kipepeo = kiumbe hai -> A-WA -> mzuri + anaruka. Jibu ni opt-4."
+        },
+        {
+          "id": "g4-ngeli-q13",
+          "subStrandId": "substrand-ngeli",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "Badilisha sentensi hii kutoka wingi kwenda UMOJA: 'Magari makubwa yamefika mjini.'",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Gari mkubwa amefika mjini.",
+              "whyWrong": "'Gari' si kiumbe hai (A-WA), hivyo hatutumii 'mkubwa' wala 'amefika'."
+            },
+            {
+              "id": "opt-2",
+              "text": "Gari kikubwa kimefika mjini.",
+              "whyWrong": "'Gari' liko katika ngeli ya LI-YA, si ngeli ya KI-VI."
+            },
+            {
+              "id": "opt-3",
+              "text": "Gari kubwa limefika mjini."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Neno 'gari/magari' liko katika ngeli ya LI-YA. Umoja wa 'magari makubwa yamefika' ni 'gari kubwa limefika'.",
+          "socraticHint": "Katika ngeli ya LI-YA, wingi ni 'ya-' (yamefika). Je, umoja wake ni kiambishi kipi?",
+          "kenyanCulturalContext": "Magari na mabasi husafirisha abiria kati ya miji mikubwa ya Kenya kama Nairobi, Kisumu na Mombasa.",
+          "independentCheck": "Wingi: Magari makubwa yamefika -> Umoja: Gari kubwa limefika (LI-YA). Jibu ni opt-3."
+        },
+        {
+          "id": "g4-ngeli-q14",
+          "subStrandId": "substrand-ngeli",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "Ni kundi lipi la nomino ambalo maneno yake YOTE yako katika ngeli ya M-MI?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "mtoto, mwalimu, mkulima",
+              "whyWrong": "Hawa wote ni watu (viumbe hai), kwa hivyo wako katika ngeli ya A-WA (watoto, walimu, wakulima)."
+            },
+            {
+              "id": "opt-2",
+              "text": "mchungwa, mlango, mto"
+            },
+            {
+              "id": "opt-3",
+              "text": "mti, mbuzi, mpira",
+              "whyWrong": "'Mbuzi' ni mnyama (ngeli ya A-WA), si wa ngeli ya M-MI."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Mchungwa (michungwa), mlango (milango), na mto (mito) yote ni ya ngeli ya M-MI (umoja: u-, wingi: i-).",
+          "socraticHint": "Jaribu kuweka kila neno katika wingi. Je, yote yanaanza na 'mi-' katika wingi?",
+          "kenyanCulturalContext": "Nchini Kenya kuna mito mikubwa kama Mto Tana na michungwa mingi katika kaunti ya Makueni.",
+          "independentCheck": "mchungwa->michungwa, mlango->milango, mto->mito (zote M-MI). Jibu ni opt-2."
+        },
+        {
+          "id": "g4-ngeli-q15",
+          "subStrandId": "substrand-ngeli",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": false,
+          "prompt": "Wanjiru anataka kuandika sentensi sahihi kuhusu mifugo ya babu yake shambani: 'Ng'ombe watatu ___nakula nyasi.' Kiambishi kipi kinakamilisha sentensi hii?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "wa"
+            },
+            {
+              "id": "opt-2",
+              "text": "zi",
+              "whyWrong": "Ingawa neno 'ng'ombe' halibadiliki umbo, ng'ombe ni mnyama (ngeli ya A-WA), hivyo tunatumia 'wa-', si 'zi-'."
+            },
+            {
+              "id": "opt-3",
+              "text": "ya",
+              "whyWrong": "Kiambishi 'ya-' ni cha ngeli ya LI-YA (kama matunda), si cha wanyama."
+            },
+            {
+              "id": "opt-4",
+              "text": "vi",
+              "whyWrong": "Kiambishi 'vi-' ni cha ngeli ya KI-VI (vitu visivyo hai)."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Ng'ombe ni mnyama, hivyo yuko katika ngeli ya A-WA. Kwa wingi tunasema: 'Ng'ombe watatu wanakula nyasi.'",
+          "socraticHint": "Ng'ombe ni mnyama hai. Wanyama wote katika wingi huchukua kiambishi kipi?",
+          "kenyanCulturalContext": "Ufugaji wa ng'ombe wa maziwa na nyama ni shughuli muhimu sana ya kiuchumi kote nchini Kenya.",
+          "independentCheck": "Ng'ombe watatu = wanyama (A-WA wingi) -> 'wanakula'. Jibu ni opt-1."
+        }
+      ]
+    },
+    {
+      "gradeId": "grade-4",
+      "learningArea": "Social Studies",
+      "strandCode": "3.0",
+      "strandTitle": "Citizenship and Heritage",
+      "subStrandCode": "substrand-g4-soc-heroes",
+      "subStrandTitle": "Kenyan National Heroes & Shujaa",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "Grade 4 CBC Legacy Structure (Pending KICD Binary Verification)",
+      "lesson": {
+        "title": "Honouring Our Kenyan Heroes and Heroines (Mashujaa)",
+        "conceptIntro": "A hero or heroine (Shujaa in Kiswahili; plural Mashujaa) is a brave, selfless person who makes an outstanding contribution to their community or country. Kenya honours all its heroes and heroines every year on Mashujaa Day (20th October). Our heroes include freedom fighters who fought colonial rule (such as Mekatilili wa Menza, Koitalel arap Samoei, and Dedan Kimathi), founding leaders like Mzee Jomo Kenyatta, environmental champions like Nobel Peace Prize winner Prof. Wangari Maathai, sports legends like Eliud Kipchoge, and everyday community helpers like honest teachers, nurses, and firefighters.",
+        "workedExample": "Example: Why is Prof. Wangari Maathai celebrated as a Kenyan national heroine?\nStep 1: What did she do? She founded the Green Belt Movement and mobilized Kenyans to plant millions of trees.\nStep 2: How did it help Kenya and the world? It protected forests like Karura Forest, empowered women, and earned her the 2004 Nobel Peace Prize — the first African woman to win it.\nConclusion: Her selfless service to the environment and peace makes her a true Kenyan Shujaa.",
+        "kenyanContextNote": "Every 20th October, Kenyans gather at national and county stadiums for Mashujaa Day celebrations to thank past and present heroes who built our nation."
+      },
+      "questions": [
+        {
+          "id": "g4-hero-q01",
+          "subStrandId": "substrand-g4-soc-heroes",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "What is the Kiswahili word for a hero or heroine?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Shujaa"
+            },
+            {
+              "id": "opt-2",
+              "text": "Mgeni",
+              "whyWrong": "'Mgeni' means a visitor or guest, not a hero."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "'Shujaa' means hero or heroine in Kiswahili, and 'Mashujaa' means heroes.",
+          "socraticHint": "Think of the name of the Kenyan national holiday celebrated on 20th October.",
+          "kenyanCulturalContext": "Kenyans celebrate Mashujaa Day to honour all Mashujaa who have served the nation with courage.",
+          "independentCheck": "Kiswahili for hero = Shujaa (plural Mashujaa). Matches opt-1."
+        },
+        {
+          "id": "g4-hero-q02",
+          "subStrandId": "substrand-g4-soc-heroes",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: Mashujaa Day is celebrated in Kenya every year on 20th October.",
+          "correctBoolean": true,
+          "explanation": "True. Kenya celebrates Mashujaa Day every 20th October to honour all national heroes and heroines.",
+          "socraticHint": "Which month in the third term has Mashujaa Day?",
+          "kenyanCulturalContext": "Mashujaa Day is one of Kenya's three major national days, alongside Madaraka Day and Jamhuri Day.",
+          "independentCheck": "Mashujaa Day date = 20th October. True."
+        },
+        {
+          "id": "g4-hero-q03",
+          "subStrandId": "substrand-g4-soc-heroes",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "Which Kenyan national holiday is specially set aside to honour all our national heroes and heroines?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Madaraka Day (1st June)",
+              "whyWrong": "Madaraka Day celebrates the day Kenya gained internal self-rule in 1963."
+            },
+            {
+              "id": "opt-2",
+              "text": "Mashujaa Day (20th October)"
+            },
+            {
+              "id": "opt-3",
+              "text": "Jamhuri Day (12th December)",
+              "whyWrong": "Jamhuri Day celebrates Kenya's independence (1963) and becoming a Republic (1964)."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Mashujaa Day (Heroes' Day), observed on 20th October, honours all Kenyans who have contributed to the struggle for independence and nation-building.",
+          "socraticHint": "Which holiday's name literally means 'Heroes' Day' in Kiswahili?",
+          "kenyanCulturalContext": "Before the 2010 Constitution, 20th October was called Kenyatta Day; it was renamed Mashujaa Day to honour all Kenyan heroes.",
+          "independentCheck": "Holiday honouring all heroes = Mashujaa Day (20th October). Matches opt-2."
+        },
+        {
+          "id": "g4-hero-q04",
+          "subStrandId": "substrand-g4-soc-heroes",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "Mzee Jomo ___ was the first President of the Republic of Kenya.",
+          "fillBlankAnswers": [
+            "Kenyatta",
+            "kenyatta"
+          ],
+          "explanation": "Mzee Jomo Kenyatta led Kenya to independence and became Kenya's first President in 1964.",
+          "socraticHint": "Jomo Kenyatta International Airport (JKIA) in Nairobi is named after him.",
+          "kenyanCulturalContext": "Many roads, schools, and landmarks like Kenyatta International Convention Centre (KICC) honour Kenya's founding President.",
+          "independentCheck": "First President of Kenya = Jomo Kenyatta."
+        },
+        {
+          "id": "g4-hero-q05",
+          "subStrandId": "substrand-g4-soc-heroes",
+          "type": "SCENARIO",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": false,
+          "prompt": "Prof. Wangari Maathai encouraged Kenyans to plant millions of trees and protect Karura Forest. What organization did she start in 1977?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "The Kenya Wildlife Service",
+              "whyWrong": "Kenya Wildlife Service (KWS) is a government wildlife agency; Prof. Wangari Maathai founded the grassroots Green Belt Movement."
+            },
+            {
+              "id": "opt-2",
+              "text": "The Green Belt Movement"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Prof. Wangari Maathai founded the Green Belt Movement in 1977 to plant trees, conserve the environment, and empower communities.",
+          "socraticHint": "Think of the colour of healthy trees and forests!",
+          "kenyanCulturalContext": "Wangari Maathai won the 2004 Nobel Peace Prize — the first African woman ever to receive it — and Wangari Maathai Road in Nairobi honours her.",
+          "independentCheck": "Movement founded by Wangari Maathai = Green Belt Movement. Matches opt-2."
+        },
+        {
+          "id": "g4-hero-q06",
+          "subStrandId": "substrand-g4-soc-heroes",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Who was the brave Giriama heroine from the Kenyan Coast who led her people to resist British colonial rule and unfair taxes?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Prof. Wangari Maathai",
+              "whyWrong": "Prof. Wangari Maathai was an environmentalist and Nobel laureate from Nyeri, not the Giriama colonial resistance leader."
+            },
+            {
+              "id": "opt-2",
+              "text": "Faith Kipyegon",
+              "whyWrong": "Faith Kipyegon is a modern Kenyan Olympic champion runner, not a colonial-era resistance leader."
+            },
+            {
+              "id": "opt-3",
+              "text": "Mekatilili wa Menza"
+            },
+            {
+              "id": "opt-4",
+              "text": "Dedan Kimathi",
+              "whyWrong": "Dedan Kimathi was a male Mau Mau freedom fighter in central Kenya, not a Giriama heroine."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Mekatilili wa Menza was a courageous Giriama woman in Kilifi who mobilized her community against British colonial taxation and forced labour in 1913.",
+          "socraticHint": "Her name starts with 'Meka-' and she is celebrated across Kilifi and all of Kenya.",
+          "kenyanCulturalContext": "Mekatilili wa Menza is remembered every August during the Mekatilili Cultural Festival in Malindi and Kilifi.",
+          "independentCheck": "Giriama heroine who resisted colonial rule = Mekatilili wa Menza. Matches opt-3."
+        },
+        {
+          "id": "g4-hero-q07",
+          "subStrandId": "substrand-g4-soc-heroes",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "During a Social Studies lesson, learners read about a brave Mau Mau leader who fought from the Aberdare forests for Kenya's land and freedom, and has a statue on Kimathi Street in Nairobi. Who is he?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Field Marshal Dedan Kimathi"
+            },
+            {
+              "id": "opt-2",
+              "text": "Koitalel arap Samoei",
+              "whyWrong": "Koitalel arap Samoei was the Nandi leader (Orkoiyot) who resisted the British in the Rift Valley in the 1890s–1905, before Mau Mau."
+            },
+            {
+              "id": "opt-3",
+              "text": "Eliud Kipchoge",
+              "whyWrong": "Eliud Kipchoge is a famous Kenyan marathon runner, not a Mau Mau freedom fighter."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Field Marshal Dedan Kimathi led Mau Mau freedom fighters in the Aberdare and Mount Kenya forests during the 1950s struggle for independence.",
+          "socraticHint": "Look at the clue in the street name: Kimathi Street in Nairobi!",
+          "kenyanCulturalContext": "Dedan Kimathi University of Technology in Nyeri and Kimathi Street in Nairobi are named in his honour.",
+          "independentCheck": "Mau Mau forest leader with Nairobi statue on Kimathi Street = Dedan Kimathi. Matches opt-1."
+        },
+        {
+          "id": "g4-hero-q08",
+          "subStrandId": "substrand-g4-soc-heroes",
+          "type": "FILL_BLANK",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "Prof. Wangari Maathai was the first African woman to win the ___ Peace Prize in 2004.",
+          "fillBlankAnswers": [
+            "Nobel",
+            "nobel"
+          ],
+          "explanation": "In 2004, Prof. Wangari Maathai received the Nobel Peace Prize for her contribution to sustainable development, democracy, and peace.",
+          "socraticHint": "This world-famous international prize starts with the letter 'N'.",
+          "kenyanCulturalContext": "Kenyan schools teach Wangari Maathai's famous 'Hummingbird' story to inspire learners to do the best they can for the environment.",
+          "independentCheck": "2004 award won by Wangari Maathai = Nobel Peace Prize."
+        },
+        {
+          "id": "g4-hero-q09",
+          "subStrandId": "substrand-g4-soc-heroes",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "True or False: Only soldiers and politicians can be called Kenyan heroes.",
+          "correctBoolean": false,
+          "explanation": "False. Heroes also include environmentalists, athletes, teachers, doctors, nurses, farmers, artists, and ordinary citizens who selflessly help others.",
+          "socraticHint": "Think of Prof. Wangari Maathai, Eliud Kipchoge, or a nurse who saves lives — are they soldiers?",
+          "kenyanCulturalContext": "On Mashujaa Day, Kenya honours heroes from sports, medicine, education, environment, and community service.",
+          "independentCheck": "Heroes come from all walks of life, not just soldiers/politicians. False."
+        },
+        {
+          "id": "g4-hero-q10",
+          "subStrandId": "substrand-g4-soc-heroes",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Who was the Nandi leader (Orkoiyot) who led a long resistance against British colonial rule and the building of the railway through Nandi land?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Dedan Kimathi",
+              "whyWrong": "Dedan Kimathi was a Mau Mau leader in the 1950s in central Kenya."
+            },
+            {
+              "id": "opt-2",
+              "text": "Koitalel arap Samoei"
+            },
+            {
+              "id": "opt-3",
+              "text": "Mekatilili wa Menza",
+              "whyWrong": "Mekatilili wa Menza led the Giriama resistance at the Coast."
+            },
+            {
+              "id": "opt-4",
+              "text": "Jomo Kenyatta",
+              "whyWrong": "Jomo Kenyatta led the political independence movement later and became Kenya's first President."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Koitalel arap Samoei was the Nandi spiritual and military leader (Orkoiyot) who resisted British colonial intrusion for over ten years until 1905.",
+          "socraticHint": "There is a museum and a university college in Nandi County named after this Orkoiyot.",
+          "kenyanCulturalContext": "The Koitalel Samoei Mausoleum and Museum in Nandi Hills preserves his memory for Kenyan learners and visitors.",
+          "independentCheck": "Nandi Orkoiyot who resisted British colonial rule = Koitalel arap Samoei. Matches opt-2."
+        },
+        {
+          "id": "g4-hero-q11",
+          "subStrandId": "substrand-g4-soc-heroes",
+          "type": "FILL_BLANK",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": false,
+          "prompt": "Kenyan marathon legend Eliud ___ brought pride to Kenya by winning Olympic gold medals and running a marathon in under two hours.",
+          "fillBlankAnswers": [
+            "Kipchoge",
+            "kipchoge"
+          ],
+          "explanation": "Eliud Kipchoge is a world-famous Kenyan marathon champion who inspires millions with his motto 'No Human Is Limited'.",
+          "socraticHint": "His surname starts with 'Kip-'.",
+          "kenyanCulturalContext": "Iten in Elgeyo-Marakwet County is known worldwide as the 'Home of Champions' where Kenyan athletes train.",
+          "independentCheck": "Kenyan marathon legend = Eliud Kipchoge."
+        },
+        {
+          "id": "g4-hero-q12",
+          "subStrandId": "substrand-g4-soc-heroes",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "During heavy rains, a young Kenyan boda boda rider risks his own safety to help stranded primary school children cross a flooded bridge safely. Can we call him a community shujaa?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "No, because only freedom fighters from colonial history can be called mashujaa",
+              "whyWrong": "Mashujaa include both historical freedom fighters and modern-day citizens who serve and protect their communities."
+            },
+            {
+              "id": "opt-2",
+              "text": "No, because a person must first win a national medal or hold a government office",
+              "whyWrong": "Heroism is defined by brave, selfless service to others, not by holding a title or winning an award."
+            },
+            {
+              "id": "opt-3",
+              "text": "Yes, because he showed courage and selflessness to protect others in his community"
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Heroism is shown through courage, kindness, and selfless service to protect or uplift others in the community — anyone can be a community shujaa.",
+          "socraticHint": "Do you need to be a famous leader or soldier to be a true community hero?",
+          "kenyanCulturalContext": "Everyday Kenyan heroes — from neighbours helping during floods to honest citizens returning lost items — strengthen our nation.",
+          "independentCheck": "Courage + selfless service to others = community shujaa. Matches opt-3."
+        },
+        {
+          "id": "g4-hero-q13",
+          "subStrandId": "substrand-g4-soc-heroes",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "Which pair CORRECTLY matches a Kenyan hero/heroine with their main contribution?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Mekatilili wa Menza -> Won the 2004 Nobel Peace Prize for planting trees",
+              "whyWrong": "That was Prof. Wangari Maathai; Mekatilili wa Menza led the Giriama resistance against colonial rule."
+            },
+            {
+              "id": "opt-2",
+              "text": "Prof. Wangari Maathai -> Led the Nandi resistance against the railway",
+              "whyWrong": "That was Koitalel arap Samoei; Prof. Wangari Maathai founded the Green Belt Movement."
+            },
+            {
+              "id": "opt-3",
+              "text": "Dedan Kimathi -> Led Mau Mau freedom fighters in the struggle for Kenya's independence"
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Dedan Kimathi was a key Mau Mau leader in the independence struggle. Mekatilili wa Menza led Giriama resistance, Koitalel arap Samoei led Nandi resistance, and Wangari Maathai founded the Green Belt Movement.",
+          "socraticHint": "Check each name carefully against what they are famous for in Kenyan history.",
+          "kenyanCulturalContext": "Knowing the unique contributions of heroes from every region of Kenya builds national unity and respect.",
+          "independentCheck": "Dedan Kimathi -> Mau Mau freedom fighter. Matches opt-3."
+        },
+        {
+          "id": "g4-hero-q14",
+          "subStrandId": "substrand-g4-soc-heroes",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "Which of the following is the MOST meaningful way for a Grade 4 learner to honour Kenya's heroes and heroines TODAY?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Memorizing their birth dates for exams without practising values like honesty and service",
+              "whyWrong": "Knowing history is helpful, but truly honouring heroes means living out their values in daily life."
+            },
+            {
+              "id": "opt-2",
+              "text": "Planting trees, respecting all Kenyans, studying hard, and helping those in need"
+            },
+            {
+              "id": "opt-3",
+              "text": "Only attending the Mashujaa Day stadium parade once a year",
+              "whyWrong": "Celebrating on 20th October is good, but living out patriotism and community service every day honours heroes much more deeply."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "We honour our Mashujaa best by living out their values every day — caring for the environment, promoting peace and unity, working hard, and serving others.",
+          "socraticHint": "How can a young citizen carry forward the values of Wangari Maathai and our freedom fighters every day?",
+          "kenyanCulturalContext": "Through CBC values like patriotism, unity, and responsibility, every Kenyan learner can become a young shujaa.",
+          "independentCheck": "Daily positive civic action (tree planting, unity, hard work, service) honours heroes best. Matches opt-2."
+        },
+        {
+          "id": "g4-hero-q15",
+          "subStrandId": "substrand-g4-soc-heroes",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "Why does Kenya preserve monuments, statues, museums, and road names named after national heroes like Dedan Kimathi, Mekatilili wa Menza, and Wangari Maathai?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "To remember their sacrifices and inspire future generations to love and serve Kenya"
+            },
+            {
+              "id": "opt-2",
+              "text": "Because the law requires every Kenyan road to be named after a national politician",
+              "whyWrong": "Roads and monuments can honour environmentalists, freedom fighters, community leaders, or local places — not only politicians."
+            },
+            {
+              "id": "opt-3",
+              "text": "Only to earn ticket money from foreign tourists visiting Nairobi",
+              "whyWrong": "While heritage sites do welcome visitors, their primary purpose is educating Kenyans and preserving national history and pride."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Monuments, museums, and named landmarks keep our heroes' stories alive so young Kenyans learn from their courage and patriotism.",
+          "socraticHint": "What is the main reason a country preserves statues and museums of its heroes?",
+          "kenyanCulturalContext": "Across Kenya — from Uhuru Gardens in Nairobi to Koitalel Samoei Museum in Nandi — heritage sites honour our national story.",
+          "independentCheck": "Purpose of monuments/museums = preserve historical memory and inspire patriotism. Matches opt-1."
+        }
+      ]
+    }
+  ]
+}
