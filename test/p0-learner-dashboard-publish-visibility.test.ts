@@ -177,6 +177,19 @@ async function run() {
     assert.match(src, /onVerifiedMissionsLoaded\?\.\(missions\.length\)/);
   });
 
+  await test('LearningPathView evaluates !grade DB quests view BEFORE filteredSubjects.length === 0 skeleton guard (prevents G1/2/7/8/9 infinite skeleton)', () => {
+    const src = fs.readFileSync(path.resolve('src/components/path/LearningPathView.tsx'), 'utf8');
+    assert.doesNotMatch(src, /if\s*\(\s*isLoading\s*\|\|\s*!grade/);
+    const dbViewIdx = src.indexOf('if (!grade) {');
+    const filteredEmptyIdx = src.indexOf('if (filteredSubjects.length === 0)');
+    assert.ok(dbViewIdx > 0, 'Expected `if (!grade) {` branch in LearningPathView.tsx');
+    assert.ok(filteredEmptyIdx > 0, 'Expected `if (filteredSubjects.length === 0)` guard in LearningPathView.tsx');
+    assert.ok(
+      dbViewIdx < filteredEmptyIdx,
+      'The `!grade` verified DB quests view must run BEFORE `filteredSubjects.length === 0` so Grades 1, 2, 7, 8, and 9 never stick on PathMapSkeleton'
+    );
+  });
+
   await test('DraftGradeBanner hides DRAFT notice when hasLivePublishedMissions is true', () => {
     const src = fs.readFileSync(path.resolve('src/components/student/DraftGradeBanner.tsx'), 'utf8');
     assert.match(src, /hasLivePublishedMissions\?: boolean/);

@@ -345,57 +345,12 @@ export const LearningPathView: React.FC<Props> = ({
       .slice(0, 2);
   }, [learningWorlds, activeSubject]);
 
-  if (isLoading || !grade || filteredSubjects.length === 0) {
+  if (isLoading) {
     return <PathMapSkeleton grade={gradeUI.grade} />;
   }
 
-  // Per-Grade UI Skins (Phase 2)
-  if (!showFullQuestMap) {
-    const commonSkinProps = {
-      student,
-      subjects: filteredSubjects,
-      activeSubject,
-      nextQuest: nextLessonItem ? nextLessonItem.quest : null,
-      onSelectSubject: handleSelectSubject,
-      onStartQuest,
-      language
-    };
-
-    let skinComponent: React.ReactNode = null;
-    if (gradeUI.grade === '3') {
-      skinComponent = <Grade3PlaygroundHome {...commonSkinProps} />;
-    } else if (gradeUI.grade === '4') {
-      skinComponent = <Grade4StoryWorldHome {...commonSkinProps} />;
-    } else if (gradeUI.grade === '5') {
-      skinComponent = <Grade5ArcadeHome {...commonSkinProps} />;
-    } else if (gradeUI.grade === '6') {
-      skinComponent = <Grade6DashboardHome {...commonSkinProps} />;
-    }
-
-    if (skinComponent) {
-      return (
-        <div className="w-full space-y-4">
-          {skinComponent}
-          <div className="max-w-2xl mx-auto px-3 sm:px-0 pt-2 pb-8 text-center">
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                setShowFullQuestMap(true);
-              }}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-card border border-border hover:border-primary/50 text-xs font-bold text-muted-foreground hover:text-foreground transition-all cursor-pointer shadow-xs"
-            >
-              <SparklesIcon size={16} className="inline mr-1" />
-              <span>{language === 'sw' ? 'Tazama Njia Kamili ya Maswali (Mtaala)' : 'Explore Complete Curriculum Quest Map'}</span>
-              <ArrowRightIcon size={16} className="inline" />
-            </button>
-          </div>
-        </div>
-      );
-    }
-  }
-
   // Published verified missions view for Grades 1, 2, 7, 8, and 9 (strictly grade-isolated)
+  // Must run BEFORE static-pack `filteredSubjects.length === 0` check so Grades 1/2/7/8/9 never stick on skeleton.
   if (!grade) {
     const gradeLabel = gradeId.replace('grade-', 'Grade ');
     const visibleMissions =
@@ -404,7 +359,10 @@ export const LearningPathView: React.FC<Props> = ({
         : dbGradeMissions.filter(m => m.subjectKey === selectedDbSubjectKey);
 
     return (
-      <div className="w-full max-w-2xl mx-auto space-y-5 text-left py-2 px-3 sm:px-0">
+      <div
+        data-testid="verified-db-grade-quests"
+        className="w-full max-w-2xl mx-auto space-y-5 text-left py-2 px-3 sm:px-0"
+      >
         <div className="rounded-3xl bg-card border border-line p-5 shadow-md space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -503,6 +461,56 @@ export const LearningPathView: React.FC<Props> = ({
         )}
       </div>
     );
+  }
+
+  if (filteredSubjects.length === 0) {
+    return <PathMapSkeleton grade={gradeUI.grade} />;
+  }
+
+  // Per-Grade UI Skins (Phase 2)
+  if (!showFullQuestMap) {
+    const commonSkinProps = {
+      student,
+      subjects: filteredSubjects,
+      activeSubject,
+      nextQuest: nextLessonItem ? nextLessonItem.quest : null,
+      onSelectSubject: handleSelectSubject,
+      onStartQuest,
+      language
+    };
+
+    let skinComponent: React.ReactNode = null;
+    if (gradeUI.grade === '3') {
+      skinComponent = <Grade3PlaygroundHome {...commonSkinProps} />;
+    } else if (gradeUI.grade === '4') {
+      skinComponent = <Grade4StoryWorldHome {...commonSkinProps} />;
+    } else if (gradeUI.grade === '5') {
+      skinComponent = <Grade5ArcadeHome {...commonSkinProps} />;
+    } else if (gradeUI.grade === '6') {
+      skinComponent = <Grade6DashboardHome {...commonSkinProps} />;
+    }
+
+    if (skinComponent) {
+      return (
+        <div className="w-full space-y-4">
+          {skinComponent}
+          <div className="max-w-2xl mx-auto px-3 sm:px-0 pt-2 pb-8 text-center">
+            <button
+              type="button"
+              onClick={() => {
+                sound.playClick();
+                setShowFullQuestMap(true);
+              }}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-card border border-border hover:border-primary/50 text-xs font-bold text-muted-foreground hover:text-foreground transition-all cursor-pointer shadow-xs"
+            >
+              <SparklesIcon size={16} className="inline mr-1" />
+              <span>{language === 'sw' ? 'Tazama Njia Kamili ya Maswali (Mtaala)' : 'Explore Complete Curriculum Quest Map'}</span>
+              <ArrowRightIcon size={16} className="inline" />
+            </button>
+          </div>
+        </div>
+      );
+    }
   }
 
   return (
