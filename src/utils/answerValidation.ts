@@ -269,18 +269,43 @@ export function evaluateAnswer(rawQ: Question, selectedAnswer: any): boolean {
 
   // 3. Numeric Entry / Currency
   if (q.type === 'NUMBER_ENTRY' || q.type === 'KENYAN_MONEY') {
-    if (typeof q.numericAnswer?.value === 'number') {
-      const tol = q.numericAnswer.tolerance || 0;
-      const num = Number(selectedAnswer);
-      if (!isNaN(num)) {
-        return Math.abs(num - q.numericAnswer.value) <= tol;
+    const parseNumericInput = (val: any): number => {
+      if (typeof val === 'number') return val;
+      const cleaned = String(val ?? '')
+        .trim()
+        .replace(/^(?:kes|ksh)\.?\s*/i, '')
+        .replace(/,/g, '')
+        .replace(/\s+/g, '')
+        .replace(/%$/, '');
+      if (!cleaned || !/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(cleaned)) return NaN;
+      return Number(cleaned);
+    };
+
+    const actualNum = parseNumericInput(selectedAnswer);
+
+    if (typeof q.numericAnswer?.value === 'number' && !isNaN(q.numericAnswer.value)) {
+      const tol = q.numericAnswer.tolerance || 1e-9;
+      if (!isNaN(actualNum)) {
+        return Math.abs(actualNum - q.numericAnswer.value) <= tol;
       }
     }
-    if ((q as any).correctAnswer) {
-      const expectedNum = parseFloat(String((q as any).correctAnswer).replace(/[^\d.-]/g, ''));
-      const actualNum = parseFloat(String(selectedAnswer).replace(/[^\d.-]/g, ''));
+    const fillAnswers = q.fillBlankAnswers || (q as any).fill_blank_answers;
+    if (Array.isArray(fillAnswers) && fillAnswers.length > 0) {
+      const actualRaw = String(selectedAnswer ?? '').trim().toLowerCase();
+      if (fillAnswers.some((a: any) => String(a).trim().toLowerCase() === actualRaw)) {
+        return true;
+      }
+      if (!isNaN(actualNum)) {
+        return fillAnswers.some((a: any) => {
+          const expectedNum = parseNumericInput(a);
+          return !isNaN(expectedNum) && Math.abs(actualNum - expectedNum) <= 1e-9;
+        });
+      }
+    }
+    if ((q as any).correctAnswer !== undefined && (q as any).correctAnswer !== null) {
+      const expectedNum = parseNumericInput((q as any).correctAnswer);
       if (!isNaN(expectedNum) && !isNaN(actualNum)) {
-        return expectedNum === actualNum;
+        return Math.abs(expectedNum - actualNum) <= 1e-9;
       }
     }
     return false;

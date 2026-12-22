@@ -77,6 +77,39 @@ serve(async (req: Request) => {
       const acceptable = question.fill_blank_answers ?? question.fillBlankAnswers ?? [];
       const cleanAns = String(selectedAnswer).trim().toLowerCase();
       isCorrect = acceptable.some((ans: string) => String(ans).trim().toLowerCase() === cleanAns);
+    } else if (type === 'NUMBER_ENTRY' || type === 'KENYAN_MONEY') {
+      const parseNum = (val: unknown): number => {
+        if (typeof val === 'number') return val;
+        const cleaned = String(val ?? '')
+          .trim()
+          .replace(/^(?:kes|ksh)\.?\s*/i, '')
+          .replace(/,/g, '')
+          .replace(/\s+/g, '')
+          .replace(/%$/, '');
+        if (!cleaned || !/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(cleaned)) return NaN;
+        return Number(cleaned);
+      };
+      const actualNum = parseNum(selectedAnswer);
+      const numericMeta = question.numericAnswer ?? question.numeric_answer ?? question.metadata?.numericAnswer;
+      const acceptable = question.fill_blank_answers ?? question.fillBlankAnswers ?? [];
+      if (numericMeta && typeof numericMeta.value === 'number' && !isNaN(actualNum)) {
+        const tol = typeof numericMeta.tolerance === 'number' ? numericMeta.tolerance : 1e-9;
+        isCorrect = Math.abs(actualNum - numericMeta.value) <= tol;
+      } else if (Array.isArray(acceptable) && acceptable.length > 0) {
+        const cleanRaw = String(selectedAnswer ?? '').trim().toLowerCase();
+        isCorrect = acceptable.some((ans: unknown) => {
+          if (String(ans).trim().toLowerCase() === cleanRaw) return true;
+          const expectedNum = parseNum(ans);
+          return !isNaN(actualNum) && !isNaN(expectedNum) && Math.abs(actualNum - expectedNum) <= 1e-9;
+        });
+      }
+    } else if (type === 'ORDERING') {
+      const expectedOrder = question.correct_order_ids ?? question.correctOrderIds ?? [];
+      if (Array.isArray(selectedAnswer) && Array.isArray(expectedOrder) && expectedOrder.length > 0) {
+        isCorrect =
+          selectedAnswer.length === expectedOrder.length &&
+          selectedAnswer.every((id: unknown, idx: number) => String(id) === String(expectedOrder[idx]));
+      }
     }
 
     // Log attempt into attempts table
