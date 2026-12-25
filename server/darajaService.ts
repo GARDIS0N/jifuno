@@ -345,6 +345,7 @@ export class DarajaService {
    */
   public parseCallback(payload: StkCallbackPayload): {
     checkoutRequestId: string;
+    merchantRequestId?: string;
     isSuccessful: boolean;
     resultCode: number;
     resultDesc: string;
@@ -360,6 +361,7 @@ export class DarajaService {
 
     const { stkCallback } = payload.Body;
     const checkoutRequestId = stkCallback.CheckoutRequestID;
+    const merchantRequestId = stkCallback.MerchantRequestID ? String(stkCallback.MerchantRequestID) : undefined;
     const isSuccessful = stkCallback.ResultCode === 0;
 
     const isDuplicate = this.processedCallbacks.has(checkoutRequestId);
@@ -383,6 +385,7 @@ export class DarajaService {
 
     return {
       checkoutRequestId,
+      merchantRequestId,
       isSuccessful,
       resultCode: stkCallback.ResultCode,
       resultDesc: stkCallback.ResultDesc,
