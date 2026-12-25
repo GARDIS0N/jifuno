@@ -107,40 +107,55 @@ function ensureDirectory() {
   }
 }
 
+const GRADE_DESCRIPTIONS: Record<string, string> = {
+  'grade-1': 'Early years literacy, numeracy, environmental activities and playful discovery.',
+  'grade-2': 'Building foundational reading, writing, arithmetic and creative skills.',
+  'grade-3': 'Foundational literacy, numeracy and environmental awareness.',
+  'grade-4': 'Upper primary transition focusing on core CBE competencies and practical inquiry.',
+  'grade-5': 'Intermediate problem-solving, science, technology, agriculture, and languages.',
+  'grade-6': 'Preparation for Junior School assessment with advanced competency mastery.',
+  'grade-7': 'Junior School transition introducing integrated sciences, pre-technical studies and deeper inquiry.',
+  'grade-8': 'Developing analytical thinking, independent study habits and applied CBC competencies.',
+  'grade-9': 'KJSEA readiness with comprehensive Junior School mastery and pathway preparation.'
+};
+
+function mapStageToLevelGroup(stageKey: string): Grade['levelGroup'] {
+  if (stageKey === 'lower_primary') return 'LOWER_PRIMARY';
+  if (stageKey === 'upper_primary') return 'UPPER_PRIMARY';
+  if (stageKey === 'junior_school') return 'JUNIOR_SCHOOL';
+  return stageKey.toUpperCase();
+}
+
+function buildCanonicalGrades(existingGrades: Grade[] = []): Grade[] {
+  const existingById = new Map(existingGrades.map(g => [g.id, g]));
+  const canonical: Grade[] = getActiveGrades().map(cfg => {
+    const existing = existingById.get(cfg.id);
+    if (existing) {
+      return existing;
+    }
+    return {
+      id: cfg.id,
+      code: `G${cfg.gradeNumber}`,
+      name: cfg.label,
+      levelGroup: mapStageToLevelGroup(cfg.stageKey),
+      description: GRADE_DESCRIPTIONS[cfg.id] || `${cfg.label} Kenyan CBC/CBE learning journey.`
+    };
+  });
+
+  const canonicalIds = new Set(canonical.map(g => g.id));
+  for (const extra of existingGrades) {
+    if (!canonicalIds.has(extra.id)) {
+      canonical.push(extra);
+    }
+  }
+  return canonical;
+}
+
 // -------------------------------------------------------------
 // Seed Generator: Authentic Kenyan CBE Curriculum & Game Engine Data
 // -------------------------------------------------------------
 function generateInitialDatabase(): CbeDatabaseSchema {
-  const grades: Grade[] = [
-    {
-      id: 'grade-3',
-      code: 'G3',
-      name: 'Grade 3',
-      levelGroup: 'LOWER_PRIMARY',
-      description: 'Foundational literacy, numeracy and environmental awareness.'
-    },
-    {
-      id: 'grade-4',
-      code: 'G4',
-      name: 'Grade 4',
-      levelGroup: 'UPPER_PRIMARY',
-      description: 'Upper primary transition focusing on core CBE competencies and practical inquiry.'
-    },
-    {
-      id: 'grade-5',
-      code: 'G5',
-      name: 'Grade 5',
-      levelGroup: 'UPPER_PRIMARY',
-      description: 'Intermediate problem-solving, science, technology, agriculture, and languages.'
-    },
-    {
-      id: 'grade-6',
-      code: 'G6',
-      name: 'Grade 6',
-      levelGroup: 'UPPER_PRIMARY',
-      description: 'Preparation for Junior School assessment with advanced competency mastery.'
-    }
-  ];
+  const grades: Grade[] = buildCanonicalGrades();
 
   const learningAreas: LearningArea[] = [
     {
@@ -1639,7 +1654,7 @@ export class CbeDatabase {
 
   // --- Curriculum Hierarchy ---
   public getGrades(): Grade[] {
-    return this.data.grades;
+    return buildCanonicalGrades(this.data.grades);
   }
 
   public getLearningAreas(gradeId?: string): LearningArea[] {
@@ -1657,9 +1672,47 @@ export class CbeDatabase {
     return this.data.subStrands.filter(ss => ss.strandId === strandId);
   }
 
-  public getLessons(subStrandId?: string): Lesson[] {
-    if (!subStrandId) return this.data.lessons;
-    return this.data.lessons.filter(l => l.subStrandId === subStrandId);
+  private normalizeGradeId(gradeId?: string | null): string | undefined {
+    if (!gradeId) return undefined;
+    const cleaned = String(gradeId).trim().toLowerCase().replace('_', '-');
+    if (/^grade-[1-9]\d*$/.test(cleaned)) return cleaned;
+    const match = cleaned.match(/^(?:grade|g)?([1-9]\d*)$/);
+    return match ? `grade-${match[1]}` : cleaned;
+  }
+
+  public resolveGradeIdForSubStrand(subStrandId?: string): string | undefined {
+    if (!subStrandId) return undefined;
+    const ss = this.data.subStrands.find(s => s.id === subStrandId);
+    if (ss) {
+      const strand = this.data.strands.find(st => st.id === ss.strandId);
+      if (strand) {
+        const la = this.data.learningAreas.find(l => l.id === strand.learningAreaId);
+        if (la?.gradeId) return this.normalizeGradeId(la.gradeId);
+      }
+    }
+    const prefixMatch = subStrandId.toLowerCase().match(/(?:^|[-_])g([1-9]\d*)[-_]/);
+    return prefixMatch ? `grade-${prefixMatch[1]}` : undefined;
+  }
+
+  public getLessonGradeId(lesson: Lesson): string | undefined {
+    const explicit = (lesson as Lesson & { gradeId?: string }).gradeId;
+    return this.normalizeGradeId(explicit) || this.resolveGradeIdForSubStrand(lesson.subStrandId);
+  }
+
+  public getMissionGradeId(mission: Mission): string | undefined {
+    const explicit = (mission as Mission & { gradeId?: string }).gradeId;
+    return this.normalizeGradeId(explicit) || this.resolveGradeIdForSubStrand(mission.subStrandId);
+  }
+
+  public getLessons(subStrandId?: string, gradeId?: string): Lesson[] {
+    let lessons = subStrandId
+      ? this.data.lessons.filter(l => l.subStrandId === subStrandId)
+      : this.data.lessons;
+    const targetGrade = this.normalizeGradeId(gradeId);
+    if (targetGrade) {
+      lessons = lessons.filter(l => this.getLessonGradeId(l) === targetGrade);
+    }
+    return lessons;
   }
 
   public getLessonById(lessonId: string): Lesson | undefined {
@@ -1671,9 +1724,15 @@ export class CbeDatabase {
     return this.data.gameWorlds;
   }
 
-  public getMissions(worldId?: string): Mission[] {
-    if (!worldId) return this.data.missions;
-    return this.data.missions.filter(m => m.worldId === worldId);
+  public getMissions(worldId?: string, gradeId?: string): Mission[] {
+    let missions = worldId
+      ? this.data.missions.filter(m => m.worldId === worldId)
+      : this.data.missions;
+    const targetGrade = this.normalizeGradeId(gradeId);
+    if (targetGrade) {
+      missions = missions.filter(m => this.getMissionGradeId(m) === targetGrade);
+    }
+    return missions;
   }
 
   public getMissionById(missionId: string): Mission | undefined {
@@ -1681,10 +1740,27 @@ export class CbeDatabase {
   }
 
   // --- Questions Engine ---
-  public getQuestionsForMission(missionId: string): Question[] {
+  public getQuestionsForMission(missionId: string, expectedGradeId?: string): Question[] {
     const mission = this.getMissionById(missionId);
     if (!mission) return [];
-    return this.data.questions.filter(q => mission.questionIds.includes(q.id));
+
+    const missionGrade = this.getMissionGradeId(mission);
+    const targetGrade = this.normalizeGradeId(expectedGradeId);
+    if (targetGrade && missionGrade && missionGrade !== targetGrade) {
+      return [];
+    }
+    if (targetGrade && !missionGrade) {
+      return [];
+    }
+
+    const effectiveGrade = targetGrade || missionGrade;
+    return this.data.questions.filter(q => {
+      if (!mission.questionIds.includes(q.id)) return false;
+      if (!effectiveGrade) return true;
+      const explicitQGrade = this.normalizeGradeId((q as Question & { gradeId?: string }).gradeId);
+      const inferredQGrade = explicitQGrade || this.resolveGradeIdForSubStrand(q.subStrandId);
+      return !inferredQGrade || inferredQGrade === effectiveGrade;
+    });
   }
 
   public getAllQuestions(): Question[] {

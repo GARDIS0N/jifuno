@@ -286,8 +286,8 @@ console.log('Verification 8: redactPersonalDetails sanitization');
 // 9. Legal Text & Public Pages (No unhandled placeholders)
 console.log('Verification 9: Legal documents and constants integrity');
 {
-  assert.strictEqual(LEGAL_VERSION, '2026-10-22', 'Legal version defined');
-  assert.strictEqual(LAST_UPDATED_DATE, '22 October 2026', 'Last updated date defined');
+  assert.strictEqual(LEGAL_VERSION, '2026-12-20', 'Legal version defined');
+  assert.strictEqual(LAST_UPDATED_DATE, '20 December 2026', 'Last updated date defined');
 
   const contactLine = legalContactLine();
   assert.ok(contactLine.length > 0, 'Single contact line defined');

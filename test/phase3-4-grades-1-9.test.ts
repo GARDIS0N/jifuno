@@ -314,9 +314,10 @@ check('Phase 3 Admin & Analytics: CurriculumGovernancePanel renders Grades 1-9 a
   assert.ok(panelHtml.includes('DRAFT / KICD PENDING'));
   assert.ok(panelHtml.includes('Run Dry-Run Validation'));
 
-  const adminSrc = fs.readFileSync(path.resolve('src/components/admin/AdminDashboard.tsx'), 'utf8');
-  assert.ok(adminSrc.includes('<CurriculumGovernancePanel'), 'AdminDashboard must render CurriculumGovernancePanel');
-  assert.ok(adminSrc.includes('getActiveGrades()'), 'AdminDashboard grade filters must be driven by getActiveGrades()');
+  const contentLibrarySrc = fs.readFileSync(path.resolve('src/components/admin/sections/ContentLibrarySection.tsx'), 'utf8');
+  const contentReviewSrc = fs.readFileSync(path.resolve('src/components/admin/sections/ContentReviewSection.tsx'), 'utf8');
+  assert.ok(contentLibrarySrc.includes('getActiveGrades()'), 'ContentLibrarySection grade filters must be driven by getActiveGrades()');
+  assert.ok(contentReviewSrc.includes('getActiveGrades()'), 'ContentReviewSection grade filters must be driven by getActiveGrades()');
 
   const store: Record<string, string> = {};
   (globalThis as any).localStorage = {

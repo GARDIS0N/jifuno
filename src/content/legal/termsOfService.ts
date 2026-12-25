@@ -2,89 +2,97 @@ import { LAST_UPDATED_DATE, LEGAL_VERSION, legalContactLine } from './constants.
 import { LegalDocument } from './privacyPolicy.js';
 
 export const TERMS_OF_SERVICE: LegalDocument = {
-  title: 'Terms of Service',
-  subtitle: 'Legal agreement for parents, guardians, and educators using Jifuno',
+  title: 'Terms of Use',
+  subtitle: 'Terms governing use of Jifuno by parents, legal guardians, and Grades 1–9 learners in Kenya',
   lastUpdated: LAST_UPDATED_DATE,
   version: LEGAL_VERSION,
   summary: [
-    'Parents and legal guardians enter this agreement on behalf of their primary school children.',
-    'Jifuno offers CBC curriculum practice for Grades 3 to 6 across Kenya.',
-    'Subscriptions are billed in Kenyan Shillings (KES) via Safaricom M-Pesa.',
-    'Payments are non-refundable once a billing cycle begins, but you may cancel anytime with zero cancellation fees.',
-    'Jifuno is an independent educational tool aligned with KICD designs, not an official government entity.',
-    'Parents retain the unilateral right to terminate the account and permanently delete all child data at any time.',
-    'Governed exclusively by the laws of the Republic of Kenya.'
+    'Jifuno is designed for learners in Grades 1 to 9 (Lower Primary, Upper Primary, and Junior School) in Kenya, with accounts authorized by parents or legal guardians.',
+    'Parents and legal guardians enter into these Terms on behalf of learners under 18 and provide explicit consent before saving an account.',
+    'Core learning features include a free tier (3 daily lessons), with optional paid plans billed in Kenyan Shillings (KES) via Safaricom M-Pesa STK Push.',
+    'You may choose not to renew at any time with zero cancellation fees; expired plans return to the free tier without losing earned badges, coins, or learning history.',
+    'Jifuno is an independent educational tool aligned with KICD curriculum designs and is not an official government agency.',
+    'Parents may delete their learner’s account at any time, and Jifuno may suspend accounts that breach acceptable use or security rules.',
+    'Governed by the Laws of the Republic of Kenya.'
   ],
   childSummarySw: [
-    'Wazazi na walezi ndio wanaokubali masharti haya kwa niaba ya watoto wao.',
-    'Jifuno husaidia kuelewa mtaala wa CBC kwa njia ya michezo na changamoto za kirafiki.',
-    'Programu hii ni ya kujitegemea na hufuata miundo ya KICD lakini si mali ya Serikali kuu.',
-    'Unaweza kufuta akaunti yako wakati wowote kupitia sehemu ya wasifu.'
+    'Jifuno inahudumia wanafunzi wa Gredi ya 1 hadi Gredi ya 9 nchini Kenya kwa idhini ya mzazi au mlezi.',
+    'Wazazi na walezi ndio wanaokubali masharti haya kwa niaba ya wanafunzi walio chini ya miaka 18.',
+    'Programu hii ni ya kujitegemea inayofuata miundo ya KICD, lakini si taasisi rasmi ya Serikali.',
+    'Mzazi au mlezi anaweza kufuta akaunti na data ya masomo wakati wowote.'
   ],
   sections: [
     {
       id: 'parties-capacity',
-      title: '1. Contracting Parties & Parental Authority',
+      title: '1. Eligibility, Grades 1–9 Scope & Parental Authority',
       paragraphs: [
-        'These Terms of Service constitute a legally binding agreement between Jifuno Learning Ltd. ("Jifuno", "we", "us") and the parent or legal guardian ("you") entering this agreement on behalf of your dependent child or ward.',
-        'Primary school pupils (under 18 years of age) may use Jifuno only with the affirmative consent and supervision of their parent or legal guardian.',
-        'By completing registration or initiating an M-Pesa subscription, you represent and warrant that you are of legal age in Kenya and possess the legal authority to bind yourself and your child to these Terms.'
+        'These Terms of Use ("Terms") govern access to and use of the Jifuno educational platform operated by Jifuno Learning Ltd. ("Jifuno", "we", "us").',
+        'Jifuno is intended for learners in Grades 1 to 9 in Kenya (Lower Primary Grades 1–3, Upper Primary Grades 4–6, and Junior School Grades 7–9) and their parents or legal guardians ("you").',
+        'Learners under 18 years of age may only create and persist an account with the affirmative confirmation, consent, and supervision of a parent or legal guardian. By confirming that you are a parent or guardian and agreeing during onboarding, or by initiating a paid subscription, you represent that you have legal authority under Kenyan law to agree to these Terms on behalf of the learner.'
       ]
     },
     {
       id: 'educational-nature-kicd',
-      title: '2. Educational Purpose & Independent CBC Alignment Disclaimer',
+      title: '2. Educational Content, Assessments & Independent KICD Disclaimer',
       paragraphs: [
-        'Jifuno is designed to supplement and reinforce primary school competencies across Kenyan CBC learning areas including Mathematics, Science and Technology, Kiswahili, English, and Agriculture.',
-        'Official KICD Disclaimer: Jifuno’s curriculum quests and strands are independently curated to align with public curriculum designs published by the Kenya Institute of Curriculum Development (KICD).',
-        'However, unless expressly stated otherwise in a formal partnership agreement, Jifuno is an independent digital learning tool and is NOT an official agency, branch, or subsidiary of KICD or the Ministry of Education of Kenya, nor does it replace mandatory schooling, official assessments, or teacher instruction.'
+        'Jifuno provides interactive CBC/CBE practice lessons, quizzes, adaptive diagnostics, and progress tracking across Kenyan Grades 1–9 learning areas, including Mathematics, English, Kiswahili, Environmental Activities, Science & Technology, Integrated Science, Social Studies, Agriculture & Nutrition, and Pre-Technical Studies (where published and reviewed for each grade).',
+        'Official KICD Disclaimer: Jifuno’s learning content is independently developed to align with curriculum designs published by the Kenya Institute of Curriculum Development (KICD). Jifuno is an independent educational technology platform and is NOT an official agency, branch, or subsidiary of KICD, KNEC, or the Ministry of Education of Kenya.',
+        'Practice scores, XP, streaks, and diagnostic baselines are formative study aids only. They do not replace formal school attendance, teacher instruction, or official national assessments (such as KPSEA or KJSEA).'
       ]
     },
     {
       id: 'billing-mpesa-plans',
-      title: '3. Subscription Billing, M-Pesa Payments & Refund Policy',
+      title: '3. Subscriptions, M-Pesa Payments & Refunds',
       paragraphs: [
-        'Pricing & Currency: All premium plans (Weekly Sprint, Monthly Champion, Termly Scholar) are denominated and billed strictly in Kenyan Shillings (KES).',
-        'M-Pesa STK Push: Primary payments are processed securely via Safaricom Daraja STK Push. Jifuno never stores or handles your secret 4-digit M-Pesa PIN.',
-        'Payment Finality & Refunds: Because digital access to unlimited curriculum quests, questions, and automated progress reports is granted immediately upon transaction confirmation, subscription fees are non-refundable once the billing period has commenced, except where required by applicable Kenyan consumer protection statutes or in cases of proven unauthorized transaction errors.',
-        'Cancellation: You may choose not to renew at any time. When a subscription expires, your child smoothly transitions to our generous free tier (3 free daily lessons) with zero loss of earned badges, coins, or learning history.'
+        'Free Tier & Optional Paid Plans: Jifuno offers free daily practice (up to 3 daily lessons) alongside optional paid plans (such as Weekly, Monthly, or Termly/Family plans) denominated in Kenyan Shillings (KES). Where a 7-day free trial is offered, trial terms are displayed before activation.',
+        'M-Pesa STK Push: Paid subscriptions are processed through Safaricom Daraja M-Pesa STK Push. Jifuno never collects or stores your M-Pesa PIN.',
+        'Refunds & Billing Errors: Because digital access to unlimited practice and parent analytics begins immediately upon payment confirmation, subscription fees are generally non-refundable once a billing period starts, except where required under Kenyan consumer protection law or in cases of verified duplicate charges or technical billing errors.',
+        'Cancellation & Progress Retention: You may cancel or choose not to renew at any time with zero cancellation fees. When a paid period ends, the learner account transitions to the free tier without deleting earned badges, coins, or learning history.'
       ]
     },
     {
       id: 'acceptable-use',
-      title: '4. Acceptable Use & Child Safety Rules',
+      title: '4. Learner Accounts & Acceptable Use',
       paragraphs: [
-        'To ensure a respectful and safe community for all Kenyan children, you and your child agree not to:'
+        'Parents and guardians are responsible for keeping their Parent PIN confidential and ensuring learner accounts are used safely. Users agree not to:'
       ],
       bullets: [
-        'Introduce harmful, abusive, defamatory, or inappropriate text into any input field or tutor inquiry.',
-        'Attempt to circumvent the adult Parent Gate or bypass subscription restrictions.',
-        'Deploy automated bots, spiders, or scrapers to extract Jifuno question banks or proprietary curriculum designs.',
-        'Engage in unauthorized access, reverse-engineering, or interference with our cloud systems or servers.'
+        'Submit abusive, harmful, defamatory, or inappropriate content in nicknames, problem reports, or tutor prompts.',
+        'Attempt to bypass the Parent Gate, Parent PIN, server-side answer verification, or subscription access controls.',
+        'Use bots, automated scripts, or scrapers to extract questions, lessons, or platform data.',
+        'Attempt unauthorized access, probe security boundaries, or disrupt Jifuno servers or databases.'
+      ]
+    },
+    {
+      id: 'intellectual-property',
+      title: '5. Intellectual Property',
+      paragraphs: [
+        'All Jifuno software, interface designs, original practice questions, explanations, illustrations, mascots, and brand assets are owned by or licensed to Jifuno Learning Ltd. Public Kenyan CBC/CBE curriculum frameworks remain the property of KICD.',
+        'We grant parents, guardians, and authorized Grades 1–9 learners a limited, personal, non-exclusive, non-transferable license to use Jifuno for non-commercial educational purposes. Copying, redistributing, reselling, or commercially republishing Jifuno content without written permission is prohibited.'
       ]
     },
     {
       id: 'parental-termination',
-      title: '5. Account Termination & Right to Delete',
+      title: '6. Account Suspension, Termination & Right to Delete',
       paragraphs: [
-        'You have the unilateral right to terminate your family’s account at any time without penalty.',
-        'Upon requesting data deletion (via Me Profile > Delete My Learning Data or our public portal at /delete-account), all student progress, quiz attempts, and parent contact identifiers are permanently deleted from active production systems within twenty-four (24) hours.'
+        'Parent-Initiated Deletion: You may terminate your family’s account and request permanent deletion of learner data at any time without penalty via Me Profile > Delete My Learning Data or at /delete-account.',
+        'Platform Suspension or Termination: Jifuno may temporarily suspend or terminate accounts that materially breach these Terms, abuse payment or authentication systems, or pose a security risk to other users or platform infrastructure. Where reasonable, we will notify the registered parent or guardian.'
       ]
     },
     {
       id: 'limitation-of-liability',
-      title: '6. Limitation of Liability',
+      title: '7. Disclaimers & Limitation of Liability',
       paragraphs: [
-        'To the maximum extent permitted under Kenyan law, Jifuno shall not be liable for any indirect, incidental, or consequential damages resulting from platform downtime, local mobile network interruptions, or device incompatibilities.',
-        'Our aggregate liability for any direct claim arising under these Terms shall not exceed the total fees paid by you to Jifuno in the three (3) months preceding the claim.'
+        'Jifuno is provided on an "as is" and "as available" basis. While we work to keep educational content accurate and the platform reliable, we cannot guarantee uninterrupted availability or specific examination results.',
+        'To the maximum extent permitted under Kenyan law, Jifuno shall not be liable for indirect, incidental, or consequential damages arising from mobile network outages, device issues, or service interruptions, and aggregate direct liability shall not exceed the total fees paid by you to Jifuno in the three (3) months preceding the claim.'
       ]
     },
     {
       id: 'governing-law',
-      title: '7. Governing Law & Dispute Resolution',
+      title: '8. Changes to These Terms & Governing Law',
       paragraphs: [
-        'These Terms of Service and any contractual or non-contractual disputes arising hereunder shall be governed by and construed in accordance with the Laws of the Republic of Kenya.',
-        'Both parties agree to submit to the exclusive jurisdiction of the competent courts of Kenya, with Nairobi as the primary seat of dispute resolution, following good-faith amicable negotiation.'
+        'We may update these Terms as Jifuno evolves across Grades 1–9. Material updates will be reflected by an updated document version and effective date on this page.',
+        'These Terms of Use and any disputes arising from them are governed by the Laws of the Republic of Kenya, subject to the jurisdiction of the competent courts of Kenya, following good-faith attempts at amicable resolution.'
       ]
     }
   ],

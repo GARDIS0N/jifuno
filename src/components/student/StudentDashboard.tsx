@@ -12,12 +12,13 @@ import { DraftGradeBanner } from './DraftGradeBanner.js';
 import { MeProfileView } from './MeProfileView.js';
 import { AITutorModal } from '../tutor/AITutorModal.js';
 import { parentService, ParentControlsRecord } from '../../services/parentService.js';
+import { retryDynamicImport } from '../../utils/chunkRecovery.js';
 
 const QuestsHubView = React.lazy(() =>
-  import('../quests/QuestsHubView.js').then(m => ({ default: m.QuestsHubView }))
+  retryDynamicImport(() => import('../quests/QuestsHubView.js').then(m => ({ default: m.QuestsHubView })))
 );
 const DukaniShopView = React.lazy(() =>
-  import('../shop/DukaniShopView.js').then(m => ({ default: m.DukaniShopView }))
+  retryDynamicImport(() => import('../shop/DukaniShopView.js').then(m => ({ default: m.DukaniShopView })))
 );
 
 interface Props {
@@ -84,6 +85,11 @@ export const StudentDashboard: React.FC<Props> = ({
   const reducedMotion = useReducedMotionPreference();
   const [currentTab, setCurrentTab] = useState<AppTab>('LEARN');
   const [isTutorOpen, setIsTutorOpen] = useState(false);
+  const [hasLiveVerifiedMissions, setHasLiveVerifiedMissions] = useState(false);
+
+  useEffect(() => {
+    setHasLiveVerifiedMissions(false);
+  }, [student.gradeId]);
 
   // Parent Controls & Daily Minutes state
   const [parentControls, setParentControls] = useState<ParentControlsRecord | null>(null);
@@ -259,13 +265,18 @@ export const StudentDashboard: React.FC<Props> = ({
                 animate={pageTransitionVariants.animate(reducedMotion)}
                 exit={pageTransitionVariants.exit(reducedMotion)}
               >
-                <DraftGradeBanner gradeId={student.gradeId} language={language} />
+                <DraftGradeBanner
+                  gradeId={student.gradeId}
+                  language={language}
+                  hasLivePublishedMissions={hasLiveVerifiedMissions}
+                />
                 <LearningPathView
                   student={student}
                   gradeId={student.gradeId}
                   onStartQuest={onStartMission}
                   language={language}
                   hiddenSubjectIds={parentControls?.hidden_subject_ids || []}
+                  onVerifiedMissionsLoaded={(count) => setHasLiveVerifiedMissions(count > 0)}
                 />
               </motion.div>
             )}

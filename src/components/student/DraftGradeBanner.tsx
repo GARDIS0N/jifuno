@@ -5,22 +5,24 @@ import { getGradeUiTokens } from '../../utils/gradeStyles.js';
 export interface DraftGradeBannerProps {
   gradeId: string;
   language?: 'en' | 'sw';
+  hasLivePublishedMissions?: boolean;
 }
 
 /**
  * Honest learner-facing banner for configured grades whose official KICD
- * curriculum packs are still in DRAFT verification (e.g. Grades 1, 2, 7, 8, 9).
- * Returns null for grades with published banks (Grades 3-6).
+ * curriculum packs are still in DRAFT verification and have no live verified missions yet.
+ * Returns null for grades with published banks (Grades 3-6) or live verified missions.
  */
 export const DraftGradeBanner: React.FC<DraftGradeBannerProps> = ({
   gradeId,
-  language = 'en'
+  language = 'en',
+  hasLivePublishedMissions = false
 }) => {
   const gradeCfg = getGradeById(gradeId);
   if (!gradeCfg) return null;
 
-  // Grades 3-6 currently have published KICD question banks
-  const hasPublishedBank = gradeCfg.gradeNumber >= 3 && gradeCfg.gradeNumber <= 6;
+  // Hide banner when grade has either static Grades 3-6 packs or live verified Supabase missions
+  const hasPublishedBank = (gradeCfg.gradeNumber >= 3 && gradeCfg.gradeNumber <= 6) || hasLivePublishedMissions;
   if (hasPublishedBank) return null;
 
   const stageCfg = getActiveStages().find(s => s.key === gradeCfg.stageKey);

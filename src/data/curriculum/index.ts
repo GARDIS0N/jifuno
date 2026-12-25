@@ -82,11 +82,43 @@ export function getAllGrades(): CurriculumGrade[] {
 }
 
 export function getGrade(gradeId: string): CurriculumGrade | undefined {
+  if (!gradeId) return undefined;
   const comp = getComprehensiveGrade(gradeId);
   if (comp) return comp;
-  const normalized = gradeId.replace('_', '-');
-  const withHyphen = normalized.includes('grade-') ? normalized : normalized.replace('grade', 'grade-');
-  return gradesMap.get(gradeId) || gradesMap.get(normalized) || gradesMap.get(withHyphen) || gradesMap.get('grade-4') || ALL_CURRICULUM_GRADES[1];
+  const normalized = String(gradeId).trim().toLowerCase().replace('_', '-');
+  const withHyphen = normalized.includes('grade-') ? normalized : normalized.replace(/^(?:grade|g)/, 'grade-');
+  return gradesMap.get(gradeId) || gradesMap.get(normalized) || gradesMap.get(withHyphen);
+}
+
+/**
+ * Resolves the authoritative grade ID (e.g. 'grade-3'..'grade-6') owning a quest.
+ * Returns undefined if the quest does not belong to any registered grade.
+ */
+export function getQuestGradeId(questId: string): string | undefined {
+  if (!questId) return undefined;
+  for (const grade of getAllComprehensiveGrades()) {
+    for (const subject of grade.subjects) {
+      for (const strand of subject.strands) {
+        for (const subStrand of strand.subStrands) {
+          if (subStrand.quests.some(q => q.id === questId)) {
+            return grade.id;
+          }
+        }
+      }
+    }
+  }
+  for (const grade of ALL_CURRICULUM_GRADES) {
+    for (const subject of grade.subjects) {
+      for (const strand of subject.strands) {
+        for (const subStrand of strand.subStrands) {
+          if (subStrand.quests.some(q => q.id === questId)) {
+            return grade.id;
+          }
+        }
+      }
+    }
+  }
+  return undefined;
 }
 
 export const getCurriculumGrade = getGrade;
@@ -227,17 +259,28 @@ function matchesSubjectInterest(subjectId: string, subjectTitle: string, interes
   return sId.includes(key) || sTitle.includes(key);
 }
 
-// Spaced repetition & Adaptive: recommend next quest
+// Spaced repetition & Adaptive: recommend next quest strictly within the requested grade
 export function getRecommendedNextQuest(
   gradeId: string,
   completedQuestIds: string[],
   weakStrandIds: string[] = [],
   preferredInterest?: string
-): CurriculumQuest {
+): CurriculumQuest | null {
   const subjects = getSubjectsForGrade(gradeId);
+  if (subjects.length === 0) {
+    return null;
+  }
 
-  // 1. If user has weak strands, find first uncompleted quest in weak strand
+  const gradeStrandIds = new Set<string>();
+  for (const subject of subjects) {
+    for (const strand of subject.strands) {
+      gradeStrandIds.add(strand.id);
+    }
+  }
+
+  // 1. If user has weak strands belonging to THIS grade, find first uncompleted quest
   for (const strandId of weakStrandIds) {
+    if (!gradeStrandIds.has(strandId)) continue;
     const strand = strandsMap.get(strandId);
     if (strand) {
       for (const ss of strand.subStrands) {
@@ -317,8 +360,8 @@ export function getRecommendedNextQuest(
     }
   }
 
-  // 4. Fallback to canonical mission
-  return questsMap.get('mission-01-seedlings') || Array.from(questsMap.values())[0];
+  // 4. Never cross-contaminate with another grade's mission when no quest exists for gradeId
+  return null;
 }
 
 export function getRecommendedNextQuestDetails(
@@ -343,8 +386,8 @@ export function getRecommendedNextQuestDetails(
   return null;
 }
 
-// Rotating daily challenge quest drawn across subjects
-export function getDailyChallengeQuest(gradeId: string, dateString?: string): CurriculumQuest {
+// Rotating daily challenge quest drawn strictly from the learner's grade
+export function getDailyChallengeQuest(gradeId: string, dateString?: string): CurriculumQuest | null {
   const subjects = getSubjectsForGrade(gradeId);
   const allQuestsInGrade: CurriculumQuest[] = [];
 
@@ -357,7 +400,7 @@ export function getDailyChallengeQuest(gradeId: string, dateString?: string): Cu
   });
 
   if (allQuestsInGrade.length === 0) {
-    return Array.from(questsMap.values())[0];
+    return null;
   }
 
   // Hash the date to pick a deterministic quest for the day

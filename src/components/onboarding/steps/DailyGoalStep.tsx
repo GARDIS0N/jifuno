@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { GradeTheme } from '../../../utils/themeManager.js';
 import { GradeStyleSet, getGradeUiTokens } from '../../../utils/gradeStyles.js';
-import { DAILY_GOAL_OPTIONS } from '../../../config/onboardingConfig.js';
+import { getDailyGoalOptionsForGrade } from '../../../config/onboardingConfig.js';
 import { springTransition } from '../../../utils/motion.js';
 import { Grade6WeeklyChart } from '../Grade6WeeklyChart.js';
 import { OptionCard } from '../../ui/OptionCard.js';
@@ -10,6 +10,7 @@ import { ChunkyButton } from '../../ui/ChunkyButton.js';
 
 export interface DailyGoalStepProps {
   gradeNum: GradeTheme;
+  gradeId?: string;
   styles: GradeStyleSet;
   selectedGoal: number;
   language: 'en' | 'sw';
@@ -19,12 +20,15 @@ export interface DailyGoalStepProps {
 
 export const DailyGoalStep: React.FC<DailyGoalStepProps> = ({
   gradeNum,
+  gradeId,
   selectedGoal,
   language,
   onChangeGoal,
   onSelectGoal
 }) => {
+  const effectiveGrade = gradeId || `grade-${gradeNum}`;
   const tokens = getGradeUiTokens(gradeNum);
+  const goalOptions = getDailyGoalOptionsForGrade(effectiveGrade);
 
   return (
     <motion.div
@@ -85,7 +89,7 @@ export const DailyGoalStep: React.FC<DailyGoalStepProps> = ({
           </div>
 
           <div className="grid grid-cols-1 gap-2.5 pt-1">
-            {DAILY_GOAL_OPTIONS.map(g => {
+            {goalOptions.map(g => {
               const isSelected = selectedGoal === g.minutes;
               return (
                 <OptionCard

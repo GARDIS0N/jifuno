@@ -10,6 +10,7 @@ import {
   setOnboardingLearnerName,
   setOnboardingBuddyAccessory,
   setOnboardingInterests,
+  setOnboardingLearningPreference,
   setOnboardingGoal,
   recordPlacementResult,
   recordFirstLessonCompletion,
@@ -19,7 +20,9 @@ import {
 } from '../../services/onboardingStorage.js';
 import {
   ONBOARDING_STEPS_CONFIG,
-  OnboardingStepId
+  OnboardingStepId,
+  resolvePrevOnboardingStep,
+  resolveSkipOnboardingAction
 } from '../../config/onboardingConfig.js';
 import { getQuickCheckQuestionsForGrade } from '../../services/placementQuestions.js';
 import { trackEvent } from '../../services/analytics.js';
@@ -39,7 +42,7 @@ import { WelcomeStep } from './steps/WelcomeStep.js';
 import { GradeStep } from './steps/GradeStep.js';
 import { NameStep } from './steps/NameStep.js';
 import { InterestsStep } from './steps/InterestsStep.js';
-import { LevelCheckStep } from './steps/LevelCheckStep.js';
+import { LevelCheckStep, LevelCheckFeedbackState } from './steps/LevelCheckStep.js';
 import { FirstLessonStep } from './steps/FirstLessonStep.js';
 import { DailyGoalStep } from './steps/DailyGoalStep.js';
 import { SaveProgressStep } from './steps/SaveProgressStep.js';
@@ -51,6 +54,7 @@ import { ParentGate } from '../common/ParentGate.js';
 interface Props {
   onCompleteOnboarding: (user: User, studentProfile: StudentProfile) => void;
   onOpenLogin: () => void;
+  onGradeChange?: (gradeId: string) => void;
   language?: 'en' | 'sw';
   onNavigateLegal?: (doc: 'privacy' | 'terms') => void;
 }
@@ -73,6 +77,7 @@ export { getCorrectOptionId };
 export const OnboardingFlow: React.FC<Props> = ({
   onCompleteOnboarding,
   onOpenLogin,
+  onGradeChange,
   language = 'en',
   onNavigateLegal
 }) => {
@@ -108,6 +113,12 @@ export const OnboardingFlow: React.FC<Props> = ({
   const gradeNum: GradeTheme = normalizeGrade(selectedGradeId);
   const styles = getGradeStyles(gradeNum);
 
+  // Keep <html data-grade> strictly synchronized with the active onboarding grade
+  // whenever OnboardingFlow mounts or resumes after navigating back from /terms, /privacy, or /login.
+  useEffect(() => {
+    applyGradeTheme(selectedGradeId);
+  }, [selectedGradeId]);
+
   // Wipe transition state
   const [wipeState, setWipeState] = useState<{
     active: boolean;
@@ -119,6 +130,11 @@ export const OnboardingFlow: React.FC<Props> = ({
   const [selectedInterests, setSelectedInterestsState] = useState<string[]>(
     persistedState.selectedInterests?.length ? persistedState.selectedInterests : ['math', 'science']
   );
+  const [learningPreference, setLearningPreferenceState] = useState<string | undefined>(() => {
+    const savedGrade = persistedState.guestProgress?.onboardingAnswersGradeId;
+    if (savedGrade && savedGrade !== (persistedState.gradeId || 'grade-3')) return undefined;
+    return persistedState.guestProgress?.learningPreference;
+  });
   const religiousStream: 'CRE' | 'IRE' | 'HRE' =
     persistedState.guestProgress?.religiousStream || persistedState.religiousStream || 'CRE';
   const [selectedGoal, setSelectedGoal] = useState<number>(persistedState.dailyGoalMinutes || 10);
@@ -128,7 +144,9 @@ export const OnboardingFlow: React.FC<Props> = ({
   const [currentQIndex, setCurrentQIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [isAnswerChecked, setIsAnswerChecked] = useState(false);
+  const [isCheckingAnswer, setIsCheckingAnswer] = useState(false);
   const [isOptionCorrect, setIsOptionCorrect] = useState<boolean | null>(null);
+  const [checkedFeedback, setCheckedFeedback] = useState<LevelCheckFeedbackState | null>(null);
   const [placementScore, setPlacementScore] = useState(0);
 
   // Learner name (collected early, child-facing)
@@ -164,14 +182,17 @@ export const OnboardingFlow: React.FC<Props> = ({
     return getRecommendedNextQuest(selectedGradeId, [], [], topInterest);
   }, [selectedGradeId, topInterest]);
 
-  // Load Chapter 3 Quick Check (3 easy Math/English/Kiswahili questions) on grade change
+  // Load Chapter 3 Quick Check (3 grade-calibrated Math/English/Kiswahili questions) on grade change
   useEffect(() => {
     const questions = getQuickCheckQuestionsForGrade(selectedGradeId);
     setPlacementQuestions(questions);
     setCurrentQIndex(0);
     setSelectedOption(null);
     setIsAnswerChecked(false);
+    setIsCheckingAnswer(false);
     setIsOptionCorrect(null);
+    setCheckedFeedback(null);
+    setPlacementScore(0);
   }, [selectedGradeId]);
 
   // Track abandonment on unload if onboarding not completed
@@ -200,11 +221,18 @@ export const OnboardingFlow: React.FC<Props> = ({
   };
 
   const getPrevStepId = (fromStep: OnboardingStepId): OnboardingStepId | null => {
-    const currentIndex = enabledSteps.findIndex(s => s.id === fromStep);
-    if (currentIndex > 0) {
-      return enabledSteps[currentIndex - 1].id;
-    }
-    return null;
+    return resolvePrevOnboardingStep(
+      fromStep,
+      enabledSteps.map(s => s.id)
+    );
+  };
+
+  const resetTransientStepState = () => {
+    setWipeState(null);
+    setParentStepError(null);
+    setParentPin('');
+    setParentPinConfirm('');
+    setParentSubStep('PHONE');
   };
 
   // Step progression helper
@@ -223,8 +251,12 @@ export const OnboardingFlow: React.FC<Props> = ({
   // Step 2: Choose Grade -> Circular Ripple -> Name
   const handleSelectGrade = (gradeId: string, event?: React.MouseEvent) => {
     sound.playClick();
+    if (gradeId !== selectedGradeId) {
+      setLearningPreferenceState(undefined);
+    }
     setSelectedGradeId(gradeId);
     applyGradeTheme(gradeId);
+    onGradeChange?.(gradeId);
     setOnboardingGrade(gradeId);
     trackEvent('grade_selected', { gradeId });
 
@@ -264,6 +296,12 @@ export const OnboardingFlow: React.FC<Props> = ({
     goToStep(getNextStepId('NAME'));
   };
 
+  const handleSelectLearningPreference = (preferenceId: string) => {
+    sound.playClick();
+    setLearningPreferenceState(preferenceId);
+    setOnboardingLearningPreference(preferenceId, selectedGradeId);
+  };
+
   // Step 4: Pick ONE starting subject -> Level Check
   const handleSelectInterest = (id: string) => {
     sound.playClick();
@@ -278,25 +316,76 @@ export const OnboardingFlow: React.FC<Props> = ({
 
   // Step 5: Level Check Quiz
   const handleSelectLevelOption = (optionId: string) => {
-    if (isAnswerChecked) return;
+    if (isAnswerChecked || isCheckingAnswer) return;
     sound.playClick();
     setSelectedOption(optionId);
   };
 
-  const handleCheckLevelAnswer = () => {
-    if (!selectedOption || isAnswerChecked) return;
+  const handleCheckLevelAnswer = async () => {
+    if (!selectedOption || isAnswerChecked || isCheckingAnswer) return;
     const currentQ = placementQuestions[currentQIndex];
     if (!currentQ) return;
 
-    const isCorrect = evaluateAnswer(currentQ, selectedOption);
-    setIsOptionCorrect(isCorrect);
-    setIsAnswerChecked(true);
+    // Dev/Node tests keep local answer keys; production browser bundles strip them
+    // via viteStripAnswerKeysPlugin and grade authoritatively via /api/onboarding/check-answer.
+    if (currentQ.correctOptionId) {
+      const isCorrect = evaluateAnswer(currentQ, selectedOption);
+      const correctOpt = (currentQ.options || []).find(o => o.id === currentQ.correctOptionId);
+      setCheckedFeedback({
+        correctOptionId: currentQ.correctOptionId,
+        correctAnswerText: correctOpt?.text || '',
+        explanation: currentQ.explanation || '',
+        swahiliExplanation: currentQ.swahiliExplanation || currentQ.explanation || ''
+      });
+      setIsOptionCorrect(isCorrect);
+      setIsAnswerChecked(true);
+      if (isCorrect) {
+        sound.playCorrect();
+        setPlacementScore(prev => prev + 1);
+      } else {
+        sound.playIncorrect();
+      }
+      return;
+    }
 
-    if (isCorrect) {
-      sound.playCorrect();
-      setPlacementScore(prev => prev + 1);
-    } else {
+    setIsCheckingAnswer(true);
+    try {
+      const res = await fetch('/api/onboarding/check-answer', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          gradeId: selectedGradeId,
+          questionId: currentQ.id,
+          selectedOptionId: selectedOption
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && typeof data.isCorrect === 'boolean') {
+        setCheckedFeedback({
+          correctOptionId: data.correctOptionId || null,
+          correctAnswerText: data.correctAnswerText || '',
+          explanation: data.explanation || '',
+          swahiliExplanation: data.swahiliExplanation || data.explanation || ''
+        });
+        setIsOptionCorrect(data.isCorrect);
+        setIsAnswerChecked(true);
+        if (data.isCorrect) {
+          sound.playCorrect();
+          setPlacementScore(prev => prev + 1);
+        } else {
+          sound.playIncorrect();
+        }
+      } else {
+        setIsOptionCorrect(false);
+        setIsAnswerChecked(true);
+        sound.playIncorrect();
+      }
+    } catch {
+      setIsOptionCorrect(false);
+      setIsAnswerChecked(true);
       sound.playIncorrect();
+    } finally {
+      setIsCheckingAnswer(false);
     }
   };
 
@@ -307,8 +396,10 @@ export const OnboardingFlow: React.FC<Props> = ({
       setSelectedOption(null);
       setIsAnswerChecked(false);
       setIsOptionCorrect(null);
+      setCheckedFeedback(null);
     } else {
-      finishLevelCheck(placementScore + (isOptionCorrect ? 1 : 0), false);
+      // placementScore was already incremented in handleCheckLevelAnswer when isCorrect was true
+      finishLevelCheck(placementScore, false);
     }
   };
 
@@ -319,13 +410,22 @@ export const OnboardingFlow: React.FC<Props> = ({
       total: placementQuestions.length,
       skipped
     });
-    lessonStartTimeRef.current = Date.now();
-    trackEvent('first_lesson_started', {
-      questId: firstQuest.id,
-      gradeId: selectedGradeId,
-      topInterest
-    });
-    goToStep(getNextStepId('LEVEL_CHECK'));
+    const nextStep = getNextStepId('LEVEL_CHECK');
+    if (nextStep === 'FIRST_LESSON' && !firstQuest) {
+      // Strict grade isolation: when no published lesson exists yet for this grade,
+      // skip FIRST_LESSON cleanly instead of loading another grade's mission.
+      goToStep(getNextStepId('FIRST_LESSON'));
+      return;
+    }
+    if (firstQuest) {
+      lessonStartTimeRef.current = Date.now();
+      trackEvent('first_lesson_started', {
+        questId: firstQuest.id,
+        gradeId: selectedGradeId,
+        topInterest
+      });
+    }
+    goToStep(nextStep);
   };
 
   const handleSkipLevelCheck = () => {
@@ -335,6 +435,7 @@ export const OnboardingFlow: React.FC<Props> = ({
 
   // Step 6: First Lesson Modal Handlers
   const handleFirstLessonCompleted = (result: LearningSessionResult) => {
+    if (!firstQuest) return;
     const duration = Math.round((Date.now() - lessonStartTimeRef.current) / 1000);
     recordFirstLessonCompletion(firstQuest.id, result.xpEarned || 25, result.coinsEarned || 10);
     trackEvent('first_lesson_completed', {
@@ -377,14 +478,43 @@ export const OnboardingFlow: React.FC<Props> = ({
     }
   };
 
-  const handleSkipSaveProgress = () => {
-    sound.playClick();
-    trackEvent('save_progress_skipped');
-    if (!DEMO_MODE_ENABLED) {
-      goToStep('PARENT_STEP');
-    } else {
-      finishOnboardingAsGuest();
+  const handleSkipCurrentStep = () => {
+    const action = resolveSkipOnboardingAction(currentStep, DEMO_MODE_ENABLED);
+    if (action.type === 'LEVEL_CHECK_SKIP') {
+      handleSkipLevelCheck();
+      return;
     }
+    if (action.type === 'FINISH_GUEST') {
+      sound.playClick();
+      trackEvent('save_progress_skipped');
+      finishOnboardingAsGuest();
+      return;
+    }
+    if (action.type === 'GO_TO_STEP' && action.targetStep) {
+      sound.playClick();
+      trackEvent('save_progress_skipped');
+      setStepDirection(-1);
+      resetTransientStepState();
+      goToStep(action.targetStep);
+      return;
+    }
+    if (action.type === 'OPEN_LOGIN') {
+      sound.playClick();
+      trackEvent('save_progress_skipped');
+      resetTransientStepState();
+      onOpenLogin();
+    }
+  };
+
+  const handleSkipSaveProgress = () => {
+    handleSkipCurrentStep();
+  };
+
+  const handleChangeGrade = () => {
+    sound.playClick();
+    setStepDirection(-1);
+    resetTransientStepState();
+    goToStep('GRADE');
   };
 
   // Step 9: Parent Guardian handoff
@@ -463,8 +593,15 @@ export const OnboardingFlow: React.FC<Props> = ({
   });
 
   const handleParentSave = async () => {
-    const cleanPhone = parentPhone.replace(/\s+/g, '');
-    if (!cleanPhone || cleanPhone.length < 9 || parentPin.length < PIN_LENGTH || !learnerName.trim()) {
+    const rawDigits = parentPhone.replace(/\D/g, '');
+    const normalizedPhone =
+      rawDigits.startsWith('254') && rawDigits.length >= 12
+        ? `0${rawDigits.slice(3)}`
+        : /^[17][0-9]{8}$/.test(rawDigits)
+        ? `0${rawDigits}`
+        : rawDigits;
+
+    if (!normalizedPhone || normalizedPhone.length < 9 || parentPin.length < PIN_LENGTH || !learnerName.trim()) {
       setParentSubStep('PHONE');
       setParentStepError(language === 'sw' ? 'Tafadhali kamilisha hatua za awali' : 'Please finish the earlier steps first');
       return;
@@ -474,19 +611,19 @@ export const OnboardingFlow: React.FC<Props> = ({
     setParentStepError(null);
 
     try {
-      setParentContactInfo(cleanPhone, parentPin, learnerName.trim());
-
-      const fakeEmail = `${cleanPhone.replace(/[^0-9]/g, '')}@parent.jifuno.ke`;
+      const parentAccountEmail = `${normalizedPhone}@parent.jifuno.ke`;
       const regRes = await cbeApi.register({
         name: learnerName.trim(),
-        email: fakeEmail,
+        email: parentAccountEmail,
         role: 'STUDENT',
         gradeId: selectedGradeId,
         consentAgreedAt: new Date().toISOString(),
         consentVersion: LEGAL_VERSION,
-        parentPhone: cleanPhone,
+        parentPhone: normalizedPhone,
         parentPin
       }, { strict: true });
+
+      setParentContactInfo(normalizedPhone, parentPin, learnerName.trim());
 
       trackEvent('save_progress_completed', {
         hasPhone: true,
@@ -497,7 +634,7 @@ export const OnboardingFlow: React.FC<Props> = ({
       markOnboardingCompleted();
 
       const baseStudent: StudentProfile = {
-        id: `student-${Date.now()}`,
+        id: regRes.user.studentProfileId || `student-${Date.now()}`,
         userId: regRes.user.id,
         fullName: learnerName.trim(),
         gradeId: selectedGradeId,
@@ -519,7 +656,7 @@ export const OnboardingFlow: React.FC<Props> = ({
       };
 
       const mergedProfile = mergeGuestProgressIntoProfile(baseStudent);
-      if (mergedProfile.completedMissionIds.includes(firstQuest.id)) {
+      if (firstQuest && mergedProfile.completedMissionIds.includes(firstQuest.id)) {
         mergedProfile.badges = Array.from(new Set([...(mergedProfile.badges || []), 'badge-seedling-starter']));
       }
 
@@ -530,12 +667,20 @@ export const OnboardingFlow: React.FC<Props> = ({
     } catch (err: any) {
       console.warn('[ParentSave] Registration failed:', err);
       const msg = String(err?.message || '');
-      const alreadyExists = msg.includes('already exists');
+      const alreadyExists = /already exists/i.test(msg);
+      const rateLimited = /too many|429/i.test(msg);
+      const validationError = /valid parent phone|4 digits|required|consent/i.test(msg);
       setParentStepError(
         alreadyExists
           ? (language === 'sw'
               ? 'Nambari hii tayari ina akaunti. Tafadhali ingia badala yake.'
               : 'This phone number already has an account. Please log in instead.')
+          : rateLimited
+          ? (language === 'sw'
+              ? 'Majaribio mengi sana. Tafadhali subiri dakika moja kisha ujaribu tena.'
+              : 'Too many attempts. Please wait a minute and try again.')
+          : validationError
+          ? msg
           : (language === 'sw'
               ? 'Hatukuweza kuhifadhi sasa. Angalia mtandao wako kisha ujaribu tena.'
               : "We couldn't save right now. Check your connection and try again.")
@@ -586,7 +731,7 @@ export const OnboardingFlow: React.FC<Props> = ({
     };
 
     const merged = mergeGuestProgressIntoProfile(baseStudent);
-    if (merged.completedMissionIds.includes(firstQuest.id)) {
+    if (firstQuest && merged.completedMissionIds.includes(firstQuest.id)) {
       merged.badges = Array.from(new Set([...(merged.badges || []), 'badge-seedling-starter']));
     }
 
@@ -597,6 +742,7 @@ export const OnboardingFlow: React.FC<Props> = ({
   // Back button navigation
   const handleBack = () => {
     sound.playClick();
+    setStepDirection(-1);
     if (currentStep === 'PARENT_STEP' && parentSubStep !== 'PHONE') {
       setParentStepError(null);
       setParentPin('');
@@ -605,6 +751,7 @@ export const OnboardingFlow: React.FC<Props> = ({
       return;
     }
 
+    resetTransientStepState();
     const prev = getPrevStepId(currentStep);
     if (prev) {
       goToStep(prev);
@@ -616,11 +763,12 @@ export const OnboardingFlow: React.FC<Props> = ({
   const maxStepIndex = Math.max(1, enabledSteps.length - 2);
   const progressPercent = Math.min(100, Math.round((Math.max(0, progressIndex) / maxStepIndex) * 100));
 
-  // If in FIRST_LESSON step, render DuolingoLessonModal full screen
-  if (currentStep === 'FIRST_LESSON') {
+  // If in FIRST_LESSON step and this grade has a published quest, render DuolingoLessonModal full screen
+  if (currentStep === 'FIRST_LESSON' && firstQuest) {
     return (
       <FirstLessonStep
         missionId={firstQuest.id}
+        gradeId={selectedGradeId}
         learnerName={learnerName}
         language={activeLang}
         onClose={handleFirstLessonClose}
@@ -663,10 +811,8 @@ export const OnboardingFlow: React.FC<Props> = ({
           grade={gradeNum}
           progressPercent={progressPercent}
           onBack={handleBack}
-          onSkip={() => {
-            if (currentStep === 'LEVEL_CHECK') handleSkipLevelCheck();
-            else if (currentStep === 'SAVE_PROGRESS' || currentStep === 'PARENT_STEP') handleSkipSaveProgress();
-          }}
+          onSkip={handleSkipCurrentStep}
+          onChangeGrade={handleChangeGrade}
           language={activeLang}
         />
 
@@ -712,9 +858,13 @@ export const OnboardingFlow: React.FC<Props> = ({
             {currentStep === 'INTERESTS' && (
               <InterestsStep
                 gradeNum={gradeNum}
+                gradeId={selectedGradeId}
                 styles={styles}
+                buddyAccessory={buddyAccessory}
                 selectedInterests={selectedInterests}
+                learningPreference={learningPreference}
                 language={activeLang}
+                onSelectLearningPreference={handleSelectLearningPreference}
                 onSelectInterest={handleSelectInterest}
               />
             )}
@@ -722,6 +872,7 @@ export const OnboardingFlow: React.FC<Props> = ({
             {currentStep === 'LEVEL_CHECK' && (
               <LevelCheckStep
                 gradeNum={gradeNum}
+                gradeId={selectedGradeId}
                 styles={styles}
                 buddyAccessory={buddyAccessory}
                 language={activeLang}
@@ -729,7 +880,9 @@ export const OnboardingFlow: React.FC<Props> = ({
                 currentQIndex={currentQIndex}
                 selectedOption={selectedOption}
                 isAnswerChecked={isAnswerChecked}
+                isCheckingAnswer={isCheckingAnswer}
                 isOptionCorrect={isOptionCorrect}
+                checkedFeedback={checkedFeedback}
                 onSelectOption={handleSelectLevelOption}
                 onCheckAnswer={handleCheckLevelAnswer}
                 onNextQuestion={handleNextLevelQuestion}
@@ -739,6 +892,7 @@ export const OnboardingFlow: React.FC<Props> = ({
             {currentStep === 'DAILY_GOAL' && (
               <DailyGoalStep
                 gradeNum={gradeNum}
+                gradeId={selectedGradeId}
                 styles={styles}
                 selectedGoal={selectedGoal}
                 language={activeLang}
@@ -784,6 +938,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                   onPinBackspace={handlePinBackspace}
                   onParentSave={handleParentSave}
                   onFinishAsGuest={finishOnboardingAsGuest}
+                  onNavigateLegal={onNavigateLegal}
                 />
               </ParentGate>
             )}
