@@ -1,13 +1,15 @@
 import React from 'react';
 import { LearningSessionResult } from '../../../types/cbe.js';
 import { QuizSkeleton } from '../../common/Skeletons.js';
+import { lazyWithRetry } from '../../../utils/chunkRecovery.js';
 
-const DuolingoLessonModal = React.lazy(() =>
+const DuolingoLessonModal = lazyWithRetry(() =>
   import('../../session/DuolingoLessonModal.js').then(m => ({ default: m.DuolingoLessonModal }))
 );
 
 export interface FirstLessonStepProps {
   missionId: string;
+  gradeId?: string;
   learnerName: string;
   language: 'en' | 'sw';
   onClose: () => void;
@@ -16,6 +18,7 @@ export interface FirstLessonStepProps {
 
 export const FirstLessonStep: React.FC<FirstLessonStepProps> = ({
   missionId,
+  gradeId,
   learnerName,
   language,
   onClose,
@@ -32,6 +35,7 @@ export const FirstLessonStep: React.FC<FirstLessonStepProps> = ({
       <DuolingoLessonModal
         isOpen={true}
         missionId={missionId}
+        gradeId={gradeId}
         studentId="guest-learner"
         studentName={learnerName || 'Learner'}
         initialHearts={5}

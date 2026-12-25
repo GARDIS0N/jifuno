@@ -1,5 +1,5 @@
-export const LEGAL_VERSION = '2026-10-22';
-export const LAST_UPDATED_DATE = '22 October 2026';
+export const LEGAL_VERSION = '2026-12-20';
+export const LAST_UPDATED_DATE = '20 December 2026';
 
 function getEnv(key: string): string | undefined {
   if (typeof process !== 'undefined' && process.env && process.env[key]) {

@@ -43,6 +43,28 @@ export function normalizeGrade(gradeInput: unknown): GradeTheme {
   return DEFAULT_GRADE_THEME;
 }
 
+export interface PreferredGradeSources {
+  persistedProfileGradeId?: string | null;
+  onboardingGradeId?: string | null;
+  storedThemeGrade?: string | null;
+}
+
+/**
+ * Resolves the canonical grade ID (`grade-1`..`grade-9`) that should govern
+ * `<html data-grade>` on startup and route transitions, preventing guest
+ * learners in dark-theme grades (Grades 6–9) from being reset to Grade 3 cream.
+ */
+export function resolvePreferredGradeId(sources: PreferredGradeSources): string {
+  const candidate =
+    sources.persistedProfileGradeId ||
+    sources.onboardingGradeId ||
+    sources.storedThemeGrade;
+  if (!candidate) {
+    return `grade-${DEFAULT_GRADE_THEME}`;
+  }
+  return `grade-${normalizeGrade(candidate)}`;
+}
+
 /**
  * Retrieves the currently active grade theme from the document root or localStorage.
  */

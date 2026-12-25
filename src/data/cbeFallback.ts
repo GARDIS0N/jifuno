@@ -14,6 +14,7 @@ import {
 } from '../types/cbe.js';
 
 import { DEMO_MODE_ENABLED } from '../utils/demoMode.js';
+import { getActiveGrades } from '../config/gradesConfig.js';
 
 export const fallbackUser: User = DEMO_MODE_ENABLED
   ? {
@@ -81,12 +82,30 @@ export const fallbackStudent: StudentProfile = DEMO_MODE_ENABLED
       equippedTitle: 'CBC Explorer'
     };
 
-export const fallbackGrades: Grade[] = [
-  { id: 'grade-3', code: 'G3', name: 'Grade 3', levelGroup: 'LOWER_PRIMARY', description: 'Foundational literacy, numeracy and environmental awareness.' },
-  { id: 'grade-4', code: 'G4', name: 'Grade 4', levelGroup: 'UPPER_PRIMARY', description: 'Upper primary transition focusing on core CBE competencies and practical inquiry.' },
-  { id: 'grade-5', code: 'G5', name: 'Grade 5', levelGroup: 'UPPER_PRIMARY', description: 'Intermediate problem-solving, science, technology, agriculture, and languages.' },
-  { id: 'grade-6', code: 'G6', name: 'Grade 6', levelGroup: 'UPPER_PRIMARY', description: 'Preparation for Junior School assessment with advanced competency mastery.' }
-];
+const FALLBACK_GRADE_DESCRIPTIONS: Record<string, string> = {
+  'grade-1': 'Early years literacy, numeracy, environmental activities and playful discovery.',
+  'grade-2': 'Building foundational reading, writing, arithmetic and creative skills.',
+  'grade-3': 'Foundational literacy, numeracy and environmental awareness.',
+  'grade-4': 'Upper primary transition focusing on core CBE competencies and practical inquiry.',
+  'grade-5': 'Intermediate problem-solving, science, technology, agriculture, and languages.',
+  'grade-6': 'Preparation for Junior School assessment with advanced competency mastery.',
+  'grade-7': 'Junior School transition introducing integrated sciences, pre-technical studies and deeper inquiry.',
+  'grade-8': 'Developing analytical thinking, independent study habits and applied CBC competencies.',
+  'grade-9': 'KJSEA readiness with comprehensive Junior School mastery and pathway preparation.'
+};
+
+export const fallbackGrades: Grade[] = getActiveGrades().map(g => ({
+  id: g.id,
+  code: `G${g.gradeNumber}`,
+  name: g.label,
+  levelGroup:
+    g.stageKey === 'lower_primary'
+      ? 'LOWER_PRIMARY'
+      : g.stageKey === 'upper_primary'
+      ? 'UPPER_PRIMARY'
+      : 'JUNIOR_SCHOOL',
+  description: FALLBACK_GRADE_DESCRIPTIONS[g.id] || `${g.label} Kenyan CBC/CBE learning journey.`
+}));
 
 export const fallbackWorlds: GameWorld[] = [
   {
