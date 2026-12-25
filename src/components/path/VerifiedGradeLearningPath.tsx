@@ -138,7 +138,9 @@ export const VerifiedGradeLearningPath: React.FC<VerifiedGradeLearningPathProps>
           style={{
             backgroundColor: JIFUNO_BRAND_COLORS.warmCream,
             color: '#14532D',
-            borderColor: 'rgba(20,83,45,0.22)',
+            borderTopColor: 'rgba(20,83,45,0.22)',
+            borderLeftColor: 'rgba(20,83,45,0.22)',
+            borderRightColor: 'rgba(20,83,45,0.22)',
             borderBottomColor: JIFUNO_BRAND_COLORS.forestGreen,
             borderRadius: tokens.cardRadius
           }}
