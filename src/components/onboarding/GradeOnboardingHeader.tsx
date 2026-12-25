@@ -11,6 +11,7 @@ interface HeaderProps {
   progressPercent?: number;
   onBack: () => void;
   onSkip: () => void;
+  onChangeGrade?: () => void;
   language?: 'en' | 'sw';
 }
 
@@ -40,6 +41,7 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
   grade,
   onBack,
   onSkip,
+  onChangeGrade,
   language = 'en'
 }) => {
   const stepConfig = ONBOARDING_STEPS_CONFIG.find(s => s.id === currentStep);
@@ -49,6 +51,7 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
   const chapterProgress = Math.min(100, chapterNum * 20);
   const isFinalChapter = chapterNum === 5;
   const showBar = currentStep !== 'WELCOME' && (stepConfig?.showProgressBar ?? true);
+  const showChangeGrade = Boolean(onChangeGrade) && currentStep !== 'WELCOME' && currentStep !== 'GRADE';
 
   const progressLabel =
     grade === '3'
@@ -57,10 +60,13 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
       ? 'Grade 4 Chapter Progress'
       : grade === '5'
       ? 'Grade 5 XP Progress'
-      : 'Grade 6 Assessment Progress';
+      : grade === '6'
+      ? 'Grade 6 Assessment Progress'
+      : `Grade ${grade} Learning Progress`;
 
   return (
-    <header className="flex items-center justify-between gap-3 pt-2 pb-3 w-full">
+    <header className="flex flex-col gap-2 pt-2 pb-3 w-full">
+      <div className="flex items-center justify-between gap-3 w-full">
       {/* Back button */}
       {stepConfig?.allowBack ? (
         <button
@@ -121,6 +127,31 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
         </button>
       ) : (
         <div className="w-12 h-12" />
+      )}
+      </div>
+
+      {showChangeGrade && (
+        <div className="flex justify-center">
+          <button
+            type="button"
+            onClick={onChangeGrade}
+            style={{
+              backgroundColor: tokens.neutralBg,
+              borderColor: tokens.neutralBorder,
+              color: tokens.neutralText
+            }}
+            className="inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-1.5 min-h-[36px] rounded-full border-2 cursor-pointer transition-transform active:translate-y-[1px]"
+            aria-label={
+              language === 'sw'
+                ? `Badili Gredi (Gredi ya ${grade})`
+                : `Change Grade (Grade ${grade})`
+            }
+          >
+            <span>{language === 'sw' ? `Gredi ya ${grade}` : `Grade ${grade}`}</span>
+            <span aria-hidden="true">·</span>
+            <span className="underline">{language === 'sw' ? 'Badili Gredi' : 'Change Grade'}</span>
+          </button>
+        </div>
       )}
     </header>
   );

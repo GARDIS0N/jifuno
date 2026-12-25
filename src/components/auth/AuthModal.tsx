@@ -42,7 +42,9 @@ export const AuthModal: React.FC<Props> = ({
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [gradeId, setGradeId] = useState(grades[1]?.id || 'grade-4');
+  const [gradeId, setGradeId] = useState(
+    grades.find(g => g.id === 'grade-4')?.id || grades[0]?.id || 'grade-4'
+  );
   const [county, setCounty] = useState('Nakuru');
   const [schoolName, setSchoolName] = useState('Simba Primary Academy');
   const [selectedAvatar, setSelectedAvatar] = useState('cheetah');

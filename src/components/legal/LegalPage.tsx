@@ -117,7 +117,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
               : 'text-app-text-muted hover:text-app-text'
           }`}
         >
-          📜 {lang === 'sw' ? 'Masharti ya Huduma' : 'Terms of Service'}
+          📜 {lang === 'sw' ? 'Masharti ya Matumizi' : 'Terms of Use'}
         </button>
 
         <button
@@ -240,31 +240,31 @@ export const LegalPage: React.FC<LegalPageProps> = ({
           /* ========================================================= */
           <>
             {/* Title & Metadata Banner */}
-            <div className="space-y-3 border-b border-emerald-900/40 pb-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">
+            <div className="space-y-3 border-b border-app-line pb-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-app-surface border border-app-line text-app-primary text-xs font-semibold">
                 <span>🛡️</span>
                 <span>Kenyan CBC Learning Safeguards</span>
-                <span className="text-gray-500">•</span>
-                <span className="text-[11px] text-gray-400 font-mono">v{doc.version}</span>
+                <span className="text-app-text-muted">•</span>
+                <span className="text-[11px] text-app-text-muted font-mono">v{doc.version}</span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-app-text tracking-tight">
                 {doc.title}
               </h1>
-              <p className="text-sm sm:text-base text-gray-300 font-medium leading-relaxed">
+              <p className="text-sm sm:text-base text-app-text-muted font-medium leading-relaxed">
                 {doc.subtitle}
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 text-xs text-gray-400 pt-1">
-                <span>Last updated: <strong className="text-gray-200">{doc.lastUpdated}</strong></span>
+              <div className="flex flex-wrap items-center gap-4 text-xs text-app-text-muted pt-1">
+                <span>Effective / Last updated: <strong className="text-app-text">{doc.lastUpdated}</strong></span>
                 <span>•</span>
-                <span>Governing jurisdiction: <strong className="text-emerald-400">Republic of Kenya</strong></span>
+                <span>Governing jurisdiction: <strong className="text-app-primary">Republic of Kenya</strong></span>
               </div>
             </div>
 
             {/* "In Plain Words" Summary Box */}
-            <section className="bg-gradient-to-br from-emerald-950/70 via-slate-900/90 to-slate-950 border-2 border-emerald-500/40 rounded-3xl p-5 sm:p-6 shadow-xl space-y-3">
-              <div className="flex items-center gap-2.5 text-emerald-400 font-bold text-sm uppercase tracking-wide">
+            <section className="bg-app-card border-2 border-app-primary/40 rounded-3xl p-5 sm:p-6 shadow-sm space-y-3">
+              <div className="flex items-center gap-2.5 text-app-primary font-bold text-sm uppercase tracking-wide">
                 <span className="text-lg">✨</span>
                 <span>
                   {lang === 'sw'
@@ -272,9 +272,9 @@ export const LegalPage: React.FC<LegalPageProps> = ({
                     : 'In Plain Words (Summary for Parents & Guardians)'}
                 </span>
               </div>
-              <ul className="space-y-2 text-xs sm:text-sm text-gray-200 leading-relaxed list-disc list-inside">
+              <ul className="space-y-2 text-xs sm:text-sm text-app-text leading-relaxed list-disc list-inside">
                 {(lang === 'sw' && doc.childSummarySw ? doc.childSummarySw : doc.summary).map((point, idx) => (
-                  <li key={idx} className="marker:text-emerald-400">
+                  <li key={idx} className="marker:text-app-primary">
                     {point}
                   </li>
                 ))}
@@ -282,8 +282,8 @@ export const LegalPage: React.FC<LegalPageProps> = ({
             </section>
 
             {/* Table of Contents */}
-            <nav aria-label="Table of Contents" className="bg-slate-900/70 border border-emerald-900/50 rounded-2xl p-4 sm:p-5 space-y-2.5">
-              <h2 className="text-xs font-bold text-gray-300 uppercase tracking-wider">
+            <nav aria-label="Table of Contents" className="bg-app-surface border border-app-line rounded-2xl p-4 sm:p-5 space-y-2.5">
+              <h2 className="text-xs font-bold text-app-text-muted uppercase tracking-wider">
                 Table of Contents
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -292,7 +292,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
                     key={sec.id}
                     type="button"
                     onClick={() => scrollToSection(sec.id)}
-                    className="text-left text-xs text-emerald-400 hover:text-emerald-200 hover:underline py-1 px-2 rounded-lg hover:bg-emerald-950/40 transition-colors cursor-pointer truncate"
+                    className="text-left text-xs text-app-primary hover:underline py-1.5 px-2 rounded-lg hover:bg-app-card transition-colors cursor-pointer truncate min-h-[36px]"
                   >
                     {idx + 1}. {sec.title.replace(/^\d+\.\s*/, '')}
                   </button>
@@ -306,20 +306,20 @@ export const LegalPage: React.FC<LegalPageProps> = ({
                 <article
                   key={section.id}
                   id={section.id}
-                  className="scroll-mt-24 space-y-3 border-b border-slate-900 pb-6 last:border-b-0"
+                  className="scroll-mt-24 space-y-3 border-b border-app-line pb-6 last:border-b-0"
                 >
-                  <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
-                    <span className="text-emerald-400">#</span>
+                  <h2 className="text-lg sm:text-xl font-black text-app-text flex items-center gap-2">
+                    <span className="text-app-primary">#</span>
                     <span>{section.title}</span>
                   </h2>
 
-                  <div className="space-y-2.5 text-xs sm:text-sm text-gray-300 leading-relaxed font-normal">
+                  <div className="space-y-2.5 text-xs sm:text-sm text-app-text-muted leading-relaxed font-normal">
                     {section.paragraphs.map((para, pIdx) => (
                       <p key={pIdx}>{para}</p>
                     ))}
 
                     {section.bullets && (
-                      <ul className="space-y-2 pt-1 pl-4 list-disc marker:text-emerald-400 text-gray-200">
+                      <ul className="space-y-2 pt-1 pl-4 list-disc marker:text-app-primary text-app-text">
                         {section.bullets.map((bullet, bIdx) => (
                           <li key={bIdx} className="leading-relaxed">
                             {bullet}
@@ -335,9 +335,9 @@ export const LegalPage: React.FC<LegalPageProps> = ({
         )}
 
         {/* Contact Us Footer Section */}
-        <section className="bg-slate-900/90 border border-emerald-800/50 rounded-2xl p-5 sm:p-6 text-center space-y-2">
-          <h3 className="text-sm font-bold text-white">Legal Identity & Contact Attribution</h3>
-          <p className="text-xs text-gray-300 leading-relaxed max-w-lg mx-auto">
+        <section className="bg-app-card border border-app-line rounded-2xl p-5 sm:p-6 text-center space-y-2 shadow-sm">
+          <h3 className="text-sm font-bold text-app-text">Legal Identity & Contact Attribution</h3>
+          <p className="text-xs text-app-text-muted leading-relaxed max-w-lg mx-auto">
             {legalContactLine()}
           </p>
           <div className="pt-2">
@@ -347,7 +347,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
                 sound.playClick();
                 onNavigate('app');
               }}
-              className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-all cursor-pointer shadow-md"
+              className="px-4 py-2 rounded-xl bg-app-primary hover:opacity-90 text-white font-bold text-xs transition-all cursor-pointer shadow-md min-h-[40px]"
             >
               Return to Jifuno Learning App ➔
             </button>
@@ -356,12 +356,12 @@ export const LegalPage: React.FC<LegalPageProps> = ({
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-emerald-950 bg-slate-950/90 px-4 py-4 text-center text-xs text-gray-500 space-y-1">
+      <footer className="border-t border-app-line bg-app-surface px-4 py-4 text-center text-xs text-app-text-muted space-y-1">
         <p>
-          🇰🇪 <strong className="text-gray-400">Jifuno</strong> • Kenyan Competency-Based Education (CBE) Learning App
+          🇰🇪 <strong className="text-app-text">Jifuno</strong> • Kenyan CBC/CBE Learning App (Grades 1–9)
         </p>
-        <p className="text-[11px] text-gray-600">
-          Compliant with Kenya Data Protection Act 2019 and KICD curriculum guidelines.
+        <p className="text-[11px] text-app-text-muted">
+          Privacy Policy & Terms of Use (v{doc.version}) • Kenya Data Protection Act, 2019 & KICD Curriculum Scope
         </p>
       </footer>
     </div>

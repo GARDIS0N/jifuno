@@ -334,3 +334,98 @@ export function captureCurrentDeepLink(): string | null {
   const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
   return savePendingReturnTo(current);
 }
+
+const DIRECT_USER_AUTH_PATHS = new Set(['/login', '/signup', '/register']);
+
+/**
+ * Returns true when the browser URL explicitly targets the user authentication route
+ * (`/login`, `/signup`, `/register`), excluding `/admin/login`.
+ */
+export function isDirectAuthRoute(pathname: string, hash = ''): boolean {
+  const cleanPath = (pathname || '/').trim().toLowerCase().replace(/\/+$/, '') || '/';
+  if (cleanPath === '/admin/login' || cleanPath.startsWith('/admin/login/')) return false;
+  if (DIRECT_USER_AUTH_PATHS.has(cleanPath)) return true;
+
+  const cleanHash = (hash || '').trim().toLowerCase().split('?')[0].replace(/\/+$/, '');
+  return cleanHash === '#login' || cleanHash === '#signup' || cleanHash === '#register';
+}
+
+export interface UnauthenticatedRouteInput {
+  pathname: string;
+  search?: string;
+  hash?: string;
+  isReturningUser: boolean;
+  hasPersistedProfile: boolean;
+  hasLegalDoc: boolean;
+  pendingReturnTo?: string | null;
+}
+
+export interface UnauthenticatedRouteDecision {
+  view: 'LOGIN' | 'ONBOARDING' | 'DASHBOARD';
+  sanitizedReturnTo: string | null;
+  normalizeLoginUrl: boolean;
+}
+
+/**
+ * Deterministic route resolution for initial load & initApp() when no active
+ * Supabase session or admin route applies.
+ *
+ * Guarantees:
+ * - Explicit `/login` (or `/signup`, `/register`) ALWAYS renders `LOGIN` for
+ *   unauthenticated visitors even when guest onboarding is incomplete.
+ * - Valid internal `returnTo` destinations (e.g. `/dashboard`) are preserved.
+ * - External/invalid `returnTo` values are stripped (`normalizeLoginUrl: true`)
+ *   to prevent open redirects.
+ * - Returning users with an active persisted profile go to `DASHBOARD` and clean
+ *   `/login` out of the URL.
+ */
+export function resolveUnauthenticatedRoute(
+  input: UnauthenticatedRouteInput
+): UnauthenticatedRouteDecision {
+  if (input.hasLegalDoc) {
+    return { view: 'ONBOARDING', sanitizedReturnTo: null, normalizeLoginUrl: false };
+  }
+
+  const params = new URLSearchParams(input.search || '');
+  const rawReturnToParam = params.get('returnTo');
+  const safeUrlReturnTo = sanitizeReturnTo(rawReturnToParam);
+  const safePendingReturnTo = sanitizeReturnTo(input.pendingReturnTo);
+  const currentUrl = `${input.pathname || '/'}${input.search || ''}${input.hash || ''}`;
+  const safeCurrentDeepLink = sanitizeReturnTo(currentUrl);
+  const directAuth = isDirectAuthRoute(input.pathname, input.hash);
+
+  if (input.isReturningUser && input.hasPersistedProfile) {
+    return {
+      view: 'DASHBOARD',
+      sanitizedReturnTo: safeUrlReturnTo || safePendingReturnTo || safeCurrentDeepLink,
+      normalizeLoginUrl: directAuth
+    };
+  }
+
+  if (directAuth) {
+    return {
+      view: 'LOGIN',
+      sanitizedReturnTo: safeUrlReturnTo || safePendingReturnTo,
+      normalizeLoginUrl: Boolean(rawReturnToParam && !safeUrlReturnTo)
+    };
+  }
+
+  if (input.isReturningUser) {
+    return {
+      view: 'LOGIN',
+      sanitizedReturnTo: safeUrlReturnTo || safeCurrentDeepLink || safePendingReturnTo,
+      normalizeLoginUrl: true
+    };
+  }
+
+  const deepLink = safeUrlReturnTo || safeCurrentDeepLink || safePendingReturnTo;
+  if (deepLink && !deepLink.includes('ref=')) {
+    return {
+      view: 'LOGIN',
+      sanitizedReturnTo: deepLink,
+      normalizeLoginUrl: true
+    };
+  }
+
+  return { view: 'ONBOARDING', sanitizedReturnTo: null, normalizeLoginUrl: false };
+}

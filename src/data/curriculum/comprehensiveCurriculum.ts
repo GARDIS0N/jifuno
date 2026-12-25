@@ -35,8 +35,10 @@ comprehensiveGrades.forEach((g: any) => {
 });
 
 export function getComprehensiveGrade(gradeId: string): CurriculumGrade | undefined {
-  const normalizedId = gradeId.includes('grade-') ? gradeId : `grade-${gradeId.replace('grade', '')}`;
-  return comprehensiveGradesMap.get(normalizedId) || comprehensiveGradesMap.get(gradeId) || comprehensiveGrades[1];
+  if (!gradeId) return undefined;
+  const clean = String(gradeId).trim().toLowerCase().replace('_', '-');
+  const normalizedId = clean.includes('grade-') ? clean : `grade-${clean.replace(/^(?:grade|g)/, '')}`;
+  return comprehensiveGradesMap.get(normalizedId) || comprehensiveGradesMap.get(clean);
 }
 
 export function getAllComprehensiveGrades(): CurriculumGrade[] {

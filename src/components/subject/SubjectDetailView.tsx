@@ -29,12 +29,34 @@ export const SubjectDetailView: React.FC<Props> = ({
 }) => {
   const reducedMotion = useReducedMotionPreference();
   const gradeUI = useGradeUI();
-  const grade = getCurriculumGrade(student.gradeId) || getCurriculumGrade('grade-4')!;
-  const subject: CurriculumSubject = grade.subjects.find((s: CurriculumSubject) => s.id === subjectId) || grade.subjects[0];
+  const grade = getCurriculumGrade(student.gradeId) || null;
+  const subject: CurriculumSubject | undefined = grade
+    ? grade.subjects.find((s: CurriculumSubject) => s.id === subjectId) || grade.subjects[0]
+    : undefined;
 
   const [expandedStrandIds, setExpandedStrandIds] = useState<string[]>([
-    subject.strands[0]?.id || ''
+    subject?.strands[0]?.id || ''
   ]);
+
+  if (!grade || !subject) {
+    return (
+      <div className="max-w-xl mx-auto p-6 bg-card border border-line rounded-3xl text-center space-y-4">
+        <h2 className="text-xl font-black text-foreground">
+          {student.gradeId.replace('grade-', 'Grade ')} lessons are coming soon
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          We are verifying official KICD-aligned lessons for this grade so you only see grade-appropriate questions.
+        </p>
+        <button
+          type="button"
+          onClick={onBack}
+          className="px-4 py-2 rounded-xl bg-primary text-white font-bold cursor-pointer"
+        >
+          Back
+        </button>
+      </div>
+    );
+  }
 
   const toggleStrand = (strandId: string) => {
     sound.playClick();
