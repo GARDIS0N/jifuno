@@ -20,35 +20,42 @@ import { LoginPage } from './components/auth/LoginPage.js';
 import { AdminLoginPage } from './components/auth/AdminLoginPage.js';
 import { OnboardingFlow } from './components/onboarding/OnboardingFlow.js';
 import { LegalPage } from './components/legal/LegalPage.js';
-import { applyGradeTheme, resetGradeTheme } from './utils/themeManager.js';
+import {
+  applyGradeTheme,
+  GRADE_THEME_STORAGE_KEY,
+  resetGradeTheme,
+  resolvePreferredGradeId
+} from './utils/themeManager.js';
 import { getActiveGrades } from './config/gradesConfig.js';
 import { OfflineBanner } from './components/common/OfflineBanner.js';
 import { pageTransitionVariants } from './motion/motionPresets.js';
 import { useReducedMotionPreference } from './utils/motion.js';
 import { ParentFamilyIcon, LockIcon, SparklesIcon, SpeakerIcon, SpeakerMuteIcon, CloseIcon } from './components/common/JifunoIcons.js';
 
-const ParentDashboard = React.lazy(() =>
+import { lazyWithRetry } from './utils/chunkRecovery.js';
+
+const ParentDashboard = lazyWithRetry(() =>
   import('./components/parent/ParentDashboard.js').then(m => ({ default: m.ParentDashboard }))
 );
-const TeacherDashboard = React.lazy(() =>
+const TeacherDashboard = lazyWithRetry(() =>
   import('./components/teacher/TeacherDashboard.js').then(m => ({ default: m.TeacherDashboard }))
 );
-const AdminDashboard = React.lazy(() =>
+const AdminDashboard = lazyWithRetry(() =>
   import('./components/admin/AdminDashboard.js').then(m => ({ default: m.AdminDashboard }))
 );
-const DuolingoLessonModal = React.lazy(() =>
+const DuolingoLessonModal = lazyWithRetry(() =>
   import('./components/session/DuolingoLessonModal.js').then(m => ({ default: m.DuolingoLessonModal }))
 );
-const CharacterGalleryModal = React.lazy(() =>
+const CharacterGalleryModal = lazyWithRetry(() =>
   import('./components/dev/CharacterGalleryModal.js').then(m => ({ default: m.CharacterGalleryModal }))
 );
-const UiComponentShowcase = React.lazy(() =>
+const UiComponentShowcase = lazyWithRetry(() =>
   import('./components/dev/UiComponentShowcase.js').then(m => ({ default: m.UiComponentShowcase }))
 );
-const DevThemesScreen = React.lazy(() =>
+const DevThemesScreen = lazyWithRetry(() =>
   import('./components/dev/DevThemesScreen.js').then(m => ({ default: m.DevThemesScreen }))
 );
-const DevBuddiesScreen = React.lazy(() =>
+const DevBuddiesScreen = lazyWithRetry(() =>
   import('./components/dev/DevBuddiesScreen.js').then(m => ({ default: m.DevBuddiesScreen }))
 );
 
@@ -63,6 +70,7 @@ const DashboardLoadingFallback: React.FC = () => (
   <HomeSkeleton />
 );
 import {
+  getOnboardingState,
   isReturningUser,
   getPersistedUserProfile,
   savePersistedUserProfile,
@@ -75,9 +83,12 @@ import { adminService } from './services/adminService.js';
 import {
   captureCurrentDeepLink,
   consumePendingReturnTo,
+  isDirectAuthRoute,
   parseDeepLinkTarget,
   peekPendingReturnTo,
-  sanitizeReturnTo
+  resolveUnauthenticatedRoute,
+  sanitizeReturnTo,
+  savePendingReturnTo
 } from './utils/appUrl.js';
 
 /**
@@ -203,6 +214,15 @@ const DEFAULT_ADMIN_USER: User = DEMO_MODE_ENABLED
       createdAt: '2026-09-01T08:00:00Z'
     }
   : ({} as User);
+
+export function isVisitingLoginRoute(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return isDirectAuthRoute(window.location.pathname, window.location.hash);
+  } catch {
+    return false;
+  }
+}
 
 export function isVisitingAdminLoginRoute(): boolean {
   if (typeof window === 'undefined') return false;
@@ -340,16 +360,22 @@ export function App() {
       if (DEMO_MODE_ENABLED && sessionStorage.getItem('jifuno_guest_mode') === 'true') {
         return 'DASHBOARD';
       }
-      // Capture any incoming email/deep-link destination before switching to LOGIN / ONBOARDING
-      const incomingDeepLink = captureCurrentDeepLink();
-      if (isReturningUser()) {
-        const persisted = getPersistedUserProfile();
-        if (persisted.user) return 'DASHBOARD';
-        return 'LOGIN';
+      // Public legal pages (/privacy, /terms, /delete-account) do not redirect to LOGIN
+      const legalDoc = getInitialLegalDoc();
+      const persisted = isReturningUser() ? getPersistedUserProfile() : { user: null, studentProfile: null };
+      const decision = resolveUnauthenticatedRoute({
+        pathname: typeof window !== 'undefined' ? window.location.pathname : '/',
+        search: typeof window !== 'undefined' ? window.location.search : '',
+        hash: typeof window !== 'undefined' ? window.location.hash : '',
+        isReturningUser: isReturningUser(),
+        hasPersistedProfile: Boolean(persisted.user),
+        hasLegalDoc: Boolean(legalDoc),
+        pendingReturnTo: peekPendingReturnTo()
+      });
+      if (decision.sanitizedReturnTo) {
+        savePendingReturnTo(decision.sanitizedReturnTo);
       }
-      if (incomingDeepLink && !incomingDeepLink.includes('ref=')) {
-        return 'LOGIN';
-      }
+      return decision.view;
     } catch {}
     // First-time visitor: Duolingo onboarding flow (Value first, commitment second, account last)
     return 'ONBOARDING';
@@ -391,17 +417,26 @@ export function App() {
 
   const [grades, setGrades] = useState<Grade[]>(DEFAULT_GRADES);
   const [selectedGradeId, setSelectedGradeId] = useState<string>(() => {
-    if (isReturningUser()) {
-      const persisted = getPersistedUserProfile();
-      return persisted.studentProfile?.gradeId || 'grade-3';
+    try {
+      const persisted = isReturningUser() ? getPersistedUserProfile() : { user: null, studentProfile: null };
+      const onboarding = getOnboardingState();
+      const storedThemeGrade =
+        typeof localStorage !== 'undefined' ? localStorage.getItem(GRADE_THEME_STORAGE_KEY) : null;
+      return resolvePreferredGradeId({
+        persistedProfileGradeId: persisted.studentProfile?.gradeId,
+        onboardingGradeId: onboarding?.gradeId,
+        storedThemeGrade
+      });
+    } catch {
+      return 'grade-3';
     }
-    return 'grade-3';
   });
 
   useEffect(() => {
     applyGradeTheme(selectedGradeId);
   }, [selectedGradeId]);
-  const [loading, setLoading] = useState(false);
+  // Starts true so no screen flashes before initApp has decided where to send the visitor
+  const [loading, setLoading] = useState(true);
 
   // Sound mute state
   const [isMuted, setIsMuted] = useState(false);
@@ -436,6 +471,11 @@ export function App() {
   // Legal Document Route (/privacy, /terms, /delete-account)
   const [legalDoc, setLegalDoc] = useState<'privacy' | 'terms' | 'delete-account' | null>(() => getInitialLegalDoc());
 
+  const currentUserRef = React.useRef<User | null>(currentUser);
+  useEffect(() => {
+    currentUserRef.current = currentUser;
+  }, [currentUser]);
+
   /**
    * Restores a validated `returnTo` URL (or in-place deep link) after authentication
    * and opens the specific lesson/report/billing view instead of dropping on generic home.
@@ -444,7 +484,16 @@ export function App() {
     if (typeof window === 'undefined') return;
     const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     const target = consumePendingReturnTo() || sanitizeReturnTo(currentUrl);
-    if (!target) return;
+    if (!target) {
+      if (isVisitingLoginRoute()) {
+        try {
+          window.history.replaceState({}, '', '/');
+        } catch {
+          // ignore history errors
+        }
+      }
+      return;
+    }
 
     const parsed = parseDeepLinkTarget(target);
     try {
@@ -478,6 +527,17 @@ export function App() {
       }
     }
     setCurrentView(adminRoute ? 'ADMIN_LOGIN' : 'LOGIN');
+  };
+
+  const openLoginFromApp = () => {
+    if (typeof window !== 'undefined' && !isVisitingLoginRoute()) {
+      try {
+        window.history.pushState({}, '', '/login');
+      } catch {
+        // ignore history errors
+      }
+    }
+    setCurrentView('LOGIN');
   };
 
   useEffect(() => {
@@ -524,6 +584,21 @@ export function App() {
         });
       } else if (!isVisitingAdminRoute()) {
         setAdminAccessDenied(false);
+        const preferredGrade = resolvePreferredGradeId({
+          persistedProfileGradeId: isReturningUser() ? getPersistedUserProfile().studentProfile?.gradeId : null,
+          onboardingGradeId: getOnboardingState()?.gradeId,
+          storedThemeGrade:
+            typeof localStorage !== 'undefined' ? localStorage.getItem(GRADE_THEME_STORAGE_KEY) : null
+        });
+        setSelectedGradeId(preferredGrade);
+        applyGradeTheme(preferredGrade);
+        if (!getInitialLegalDoc() && !currentUserRef.current) {
+          if (isVisitingLoginRoute()) {
+            setCurrentView('LOGIN');
+          } else {
+            setCurrentView('ONBOARDING');
+          }
+        }
       }
     };
     window.addEventListener('popstate', handlePopState);
@@ -537,6 +612,14 @@ export function App() {
   const navigateToLegal = (target: 'privacy' | 'terms' | 'delete-account' | 'app') => {
     if (target === 'app') {
       setLegalDoc(null);
+      const preferredGrade = resolvePreferredGradeId({
+        persistedProfileGradeId: isReturningUser() ? getPersistedUserProfile().studentProfile?.gradeId : null,
+        onboardingGradeId: getOnboardingState()?.gradeId,
+        storedThemeGrade:
+          typeof localStorage !== 'undefined' ? localStorage.getItem(GRADE_THEME_STORAGE_KEY) : null
+      });
+      setSelectedGradeId(preferredGrade);
+      applyGradeTheme(preferredGrade);
       if (['/privacy', '/terms', '/delete-account'].includes(window.location.pathname) || window.location.hash === '#delete-account') {
         window.history.pushState({}, '', '/');
       }
@@ -668,12 +751,13 @@ export function App() {
       if (isOtpResetInProgress()) {
         await cancelPasswordReset();
       }
-      const [gRes, session] = await Promise.all([
-        cbeApi.getGrades(),
-        isSupabaseConfigured() ? getSession() : Promise.resolve(null)
-      ]);
+      // Refresh grades in the background. DEFAULT_GRADES is already on screen, so a slow
+      // or sleeping server must never hold up startup.
+      void cbeApi.getGrades().then(gRes => {
+        if (gRes.grades?.length) setGrades(gRes.grades);
+      });
 
-      setGrades(gRes.grades);
+      const session = isSupabaseConfigured() ? await getSession() : null;
 
       // Password Recovery Session Guard (must run BEFORE role overrides or normal session redirect)
       if (isPasswordRecoveryFlow() || isVisitingAdminPasswordRecoveryRoute()) {
@@ -817,37 +901,61 @@ export function App() {
         return;
       }
 
-      // Check if user is returning who previously completed onboarding or has stored profile
-      const pendingDeepLink = captureCurrentDeepLink() || peekPendingReturnTo();
-      if (isReturningUser()) {
-        const persisted = getPersistedUserProfile();
-        if (persisted.user) {
-          setCurrentUser(persisted.user);
-          if (persisted.studentProfile) {
-            const hearts = getPersistedHearts(persisted.studentProfile.hearts ?? 5);
-            const fullStudent = { ...persisted.studentProfile, hearts };
-            setStudentProfile(fullStudent);
-            setSelectedGradeId(fullStudent.gradeId);
-          }
-          applyPostAuthDestination(persisted.user);
-          setCurrentView('DASHBOARD');
-          return;
-        }
-
-        // Returning user without active local profile -> show LOGIN preserving returnTo
-        setCurrentUser(null);
-        setStudentProfile(null);
-        setIsGuestMode(false);
-        redirectToLoginPreservingReturnTo(false);
+      // Public legal routes (/privacy, /terms, /delete-account) keep their clean URL without redirecting to /login
+      const initialLegal = getInitialLegalDoc();
+      if (initialLegal) {
         return;
       }
 
-      // Logged-out visitor opening a specific deep link (e.g. from email) -> send to LOGIN with returnTo
-      if (pendingDeepLink && !pendingDeepLink.includes('ref=')) {
+      const persisted = isReturningUser() ? getPersistedUserProfile() : { user: null, studentProfile: null };
+      const decision = resolveUnauthenticatedRoute({
+        pathname: typeof window !== 'undefined' ? window.location.pathname : '/',
+        search: typeof window !== 'undefined' ? window.location.search : '',
+        hash: typeof window !== 'undefined' ? window.location.hash : '',
+        isReturningUser: isReturningUser(),
+        hasPersistedProfile: Boolean(persisted.user),
+        hasLegalDoc: false,
+        pendingReturnTo: peekPendingReturnTo()
+      });
+
+      if (decision.sanitizedReturnTo) {
+        savePendingReturnTo(decision.sanitizedReturnTo);
+      }
+
+      if (decision.view === 'DASHBOARD' && persisted.user) {
+        setCurrentUser(persisted.user);
+        if (persisted.studentProfile) {
+          const hearts = getPersistedHearts(persisted.studentProfile.hearts ?? 5);
+          const fullStudent = { ...persisted.studentProfile, hearts };
+          setStudentProfile(fullStudent);
+          setSelectedGradeId(fullStudent.gradeId);
+        }
+        applyPostAuthDestination(persisted.user);
+        setCurrentView('DASHBOARD');
+        return;
+      }
+
+      if (decision.view === 'LOGIN') {
         setCurrentUser(null);
         setStudentProfile(null);
         setIsGuestMode(false);
-        redirectToLoginPreservingReturnTo(false);
+        if (decision.normalizeLoginUrl) {
+          if (isVisitingLoginRoute() && typeof window !== 'undefined') {
+            try {
+              const nextUrl = decision.sanitizedReturnTo
+                ? `/login?returnTo=${encodeURIComponent(decision.sanitizedReturnTo)}`
+                : '/login';
+              window.history.replaceState({}, '', nextUrl);
+            } catch {
+              // ignore history errors
+            }
+            setCurrentView('LOGIN');
+          } else {
+            redirectToLoginPreservingReturnTo(false);
+          }
+        } else {
+          setCurrentView('LOGIN');
+        }
         return;
       }
 
@@ -1166,7 +1274,8 @@ export function App() {
         <div className="flex-1">
           <OnboardingFlow
             onCompleteOnboarding={handleCompleteOnboarding}
-            onOpenLogin={() => setCurrentView('LOGIN')}
+            onOpenLogin={openLoginFromApp}
+            onGradeChange={(gradeId) => setSelectedGradeId(gradeId)}
             language={uiLanguage}
             onNavigateLegal={(doc) => navigateToLegal(doc)}
           />
@@ -1286,6 +1395,13 @@ export function App() {
                 setSelectedGradeId(demoProfile.gradeId);
                 setCurrentView('DASHBOARD');
               } else {
+                if (typeof window !== 'undefined' && isVisitingLoginRoute()) {
+                  try {
+                    window.history.pushState({}, '', '/');
+                  } catch {
+                    // ignore history errors
+                  }
+                }
                 setCurrentView('ONBOARDING');
               }
             }}
@@ -1335,6 +1451,7 @@ export function App() {
             <DuolingoLessonModal
               isOpen={Boolean(activeMissionId)}
               missionId={activeMissionId}
+              gradeId={studentProfile.gradeId}
               studentId={studentProfile.id}
               studentName={studentProfile.fullName}
               initialHearts={studentProfile.hearts ?? 5}
@@ -1402,7 +1519,7 @@ export function App() {
   return (
     <div className="min-h-screen bg-app-bg text-app-text flex flex-col font-sans selection:bg-app-primary selection:text-white">
       {/* Top Main Navigation Bar */}
-      <header className="sticky top-0 z-40 bg-app-card border-b border-app-line px-4 md:px-8 py-3.5 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 bg-app-card border-b border-app-line px-3 sm:px-4 md:px-8 py-2.5 sm:py-3.5 flex flex-wrap items-center justify-between gap-2 sm:gap-4 max-w-full overflow-x-hidden">
         {/* Brand */}
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-app-primary flex items-center justify-center text-2xl shadow-lg text-white">
@@ -1444,7 +1561,7 @@ export function App() {
         )}
 
         {/* Right Controls */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2.5 min-w-0 max-w-full">
           {/* Sound Toggle */}
           <button
             type="button"
@@ -1527,17 +1644,17 @@ export function App() {
               )}
             </div>
           ) : (
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 min-w-0 max-w-full">
               {/* Quick Persona Switcher in Header (Demo Only) */}
               {DEMO_MODE_ENABLED && (
-                <div className="flex items-center gap-1 bg-app-surface border border-app-line p-1 rounded-2xl text-xs">
+                <div className="flex flex-wrap items-center gap-1 bg-app-surface border border-app-line p-1 rounded-2xl text-[11px] sm:text-xs max-w-full">
                   <button
                     type="button"
                     onClick={() => {
                       sound.playClick();
                       setCurrentUser(DEFAULT_PARENT_USER);
                     }}
-                    className={`px-2.5 py-1 rounded-xl font-bold transition-all cursor-pointer ${
+                    className={`px-2 sm:px-2.5 py-1 rounded-xl font-bold transition-all cursor-pointer ${
                       currentUser?.role === 'PARENT' ? 'bg-app-primary text-white font-black' : 'text-app-text-muted hover:text-app-text'
                     }`}
                   >
@@ -1549,7 +1666,7 @@ export function App() {
                       sound.playClick();
                       setCurrentUser(DEFAULT_ADMIN_USER);
                     }}
-                    className={`px-2.5 py-1 rounded-xl font-bold transition-all cursor-pointer ${
+                    className={`px-2 sm:px-2.5 py-1 rounded-xl font-bold transition-all cursor-pointer ${
                       currentUser?.role === 'ADMIN' ? 'bg-app-primary text-white font-black' : 'text-app-text-muted hover:text-app-text'
                     }`}
                   >
@@ -1562,7 +1679,7 @@ export function App() {
                       setCurrentUser(DEFAULT_STUDENT_USER);
                       if (!studentProfile) setStudentProfile(DEFAULT_STUDENT_PROFILE);
                     }}
-                    className="px-2.5 py-1 rounded-xl font-bold text-app-text-muted hover:text-app-text transition-all cursor-pointer"
+                    className="px-2 sm:px-2.5 py-1 rounded-xl font-bold text-app-text-muted hover:text-app-text transition-all cursor-pointer"
                   >
                     <SparklesIcon size={14} className="mr-1 inline text-slate-300" /> Learner
                   </button>
@@ -1644,6 +1761,7 @@ export function App() {
           <DuolingoLessonModal
             isOpen={Boolean(activeMissionId)}
             missionId={activeMissionId}
+            gradeId={studentProfile.gradeId}
             studentId={studentProfile.id}
             studentName={studentProfile.fullName}
             initialHearts={studentProfile.hearts ?? 5}

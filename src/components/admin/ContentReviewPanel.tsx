@@ -249,30 +249,30 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
   return (
     <div className="space-y-5 text-left" data-testid="content-review-panel">
       {/* Header + Role Badge */}
-      <div className="bg-app-card border border-app-line rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-base font-black text-app-text">Content Review &amp; Approval</h2>
-            <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-app-primary/15 text-app-primary">
+            <h2 className="text-base font-black text-slate-900 dark:text-slate-100">Content Review &amp; Approval</h2>
+            <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">
               Admin Governance
             </span>
           </div>
-          <p className="text-xs text-app-text-muted mt-0.5">
+          <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
             AI-generated lessons and practice questions require explicit Jifuno Admin approval and separate publication before reaching learners.
           </p>
         </div>
         {actor && (
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="px-2.5 py-1 rounded-lg bg-app-surface border border-app-line font-bold text-app-text">
+            <span className="px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 font-bold text-slate-900 dark:text-slate-100">
               Role: {actor.role}
             </span>
             {actor.role === 'read_only_admin' && (
-              <span className="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold">
+              <span className="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 font-bold">
                 Read-Only Mode
               </span>
             )}
             {actor.role === 'content_admin' && (
-              <span className="px-2.5 py-1 rounded-lg bg-app-surface border border-app-line text-app-text-muted font-semibold">
+              <span className="px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 font-semibold">
                 Publish Auth: {actor.canPublishContent ? 'Granted' : 'Super Admin Only'}
               </span>
             )}
@@ -293,16 +293,16 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
       {overview && (
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
           {[
-            { label: 'Total Generated', value: overview.totalGenerated, tone: 'text-app-text' },
-            { label: 'Pending Review', value: overview.pendingAdminReview, tone: 'text-amber-600' },
-            { label: 'Approved', value: overview.approvedCount, tone: 'text-emerald-600' },
-            { label: 'Rejected', value: overview.rejectedCount, tone: 'text-rose-600' },
-            { label: 'Revisions', value: overview.revisionRequired, tone: 'text-orange-600' },
-            { label: 'Published', value: overview.publishedCount, tone: 'text-sky-600' },
-            { label: 'Unverified Topics', value: overview.unverifiedTopicsCount, tone: 'text-purple-600' }
+            { label: 'Total Generated', value: overview.totalGenerated, tone: 'text-slate-900 dark:text-slate-100' },
+            { label: 'Pending Review', value: overview.pendingAdminReview, tone: 'text-amber-700 dark:text-amber-400' },
+            { label: 'Approved', value: overview.approvedCount, tone: 'text-emerald-700 dark:text-emerald-400' },
+            { label: 'Rejected', value: overview.rejectedCount, tone: 'text-rose-700 dark:text-rose-400' },
+            { label: 'Revisions', value: overview.revisionRequired, tone: 'text-orange-700 dark:text-orange-400' },
+            { label: 'Published', value: overview.publishedCount, tone: 'text-sky-700 dark:text-sky-400' },
+            { label: 'Unverified Topics', value: overview.unverifiedTopicsCount, tone: 'text-purple-700 dark:text-purple-400' }
           ].map(card => (
-            <div key={card.label} className="bg-app-card border border-app-line rounded-xl p-3">
-              <div className="text-[10px] font-bold uppercase tracking-wide text-app-text-muted">{card.label}</div>
+            <div key={card.label} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+              <div className="text-[10px] font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400">{card.label}</div>
               <div className={`text-xl font-black mt-1 ${card.tone}`}>{card.value}</div>
             </div>
           ))}
@@ -310,34 +310,34 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
       )}
 
       {/* B. 10-Facet Filter Bar + Bulk Approval Bar */}
-      <div className="bg-app-card border border-app-line rounded-2xl p-3 space-y-2.5">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-3 space-y-2.5">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2">
-          <select aria-label="Filter by grade" value={gradeFilter} onChange={e => setGradeFilter(e.target.value)} className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text">
+          <select aria-label="Filter by grade" value={gradeFilter} onChange={e => setGradeFilter(e.target.value)} className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-900 dark:text-slate-100">
             <option value="ALL">1. All Grades</option>
             {(overview?.facets.grades || []).map(g => <option key={g} value={g}>{g}</option>)}
           </select>
-          <select aria-label="Filter by learning area" value={areaFilter} onChange={e => setAreaFilter(e.target.value)} className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text">
+          <select aria-label="Filter by learning area" value={areaFilter} onChange={e => setAreaFilter(e.target.value)} className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-900 dark:text-slate-100">
             <option value="ALL">2. All Learning Areas</option>
             {(overview?.facets.learningAreas || []).map(a => <option key={a} value={a}>{a}</option>)}
           </select>
-          <select aria-label="Filter by strand" value={strandFilter} onChange={e => setStrandFilter(e.target.value)} className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text">
+          <select aria-label="Filter by strand" value={strandFilter} onChange={e => setStrandFilter(e.target.value)} className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-900 dark:text-slate-100">
             <option value="ALL">3. All Strands</option>
             {(overview?.facets.strands || []).map(s => <option key={s} value={s}>{s}</option>)}
           </select>
-          <select aria-label="Filter by sub-strand" value={subStrandFilter} onChange={e => setSubStrandFilter(e.target.value)} className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text">
+          <select aria-label="Filter by sub-strand" value={subStrandFilter} onChange={e => setSubStrandFilter(e.target.value)} className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-900 dark:text-slate-100">
             <option value="ALL">4. All Sub-Strands</option>
             {(overview?.facets.subStrands || []).map(ss => <option key={ss} value={ss}>{ss}</option>)}
           </select>
-          <select aria-label="Filter by lesson or topic" value={topicFilter} onChange={e => setTopicFilter(e.target.value)} className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text">
+          <select aria-label="Filter by lesson or topic" value={topicFilter} onChange={e => setTopicFilter(e.target.value)} className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-900 dark:text-slate-100">
             <option value="ALL">5. All Topics / Lessons</option>
             {topicOptions.map(t => <option key={t} value={t}>{t}</option>)}
           </select>
-          <select aria-label="Filter by item type" value={typeFilter} onChange={e => setTypeFilter(e.target.value)} className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text">
+          <select aria-label="Filter by item type" value={typeFilter} onChange={e => setTypeFilter(e.target.value)} className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-900 dark:text-slate-100">
             <option value="ALL">6. Lessons &amp; Questions</option>
             <option value="LESSON">Lessons Only</option>
             <option value="QUESTION">Questions Only</option>
           </select>
-          <select aria-label="Filter by difficulty" value={difficultyFilter} onChange={e => setDifficultyFilter(e.target.value)} className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text">
+          <select aria-label="Filter by difficulty" value={difficultyFilter} onChange={e => setDifficultyFilter(e.target.value)} className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-900 dark:text-slate-100">
             <option value="ALL">7. All Difficulties</option>
             <option value="CORE">CORE (Lessons)</option>
             <option value="EASY">EASY</option>
@@ -345,17 +345,17 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
             <option value="HARD">HARD</option>
             <option value="CHALLENGING">CHALLENGING</option>
           </select>
-          <select aria-label="Filter by curriculum verification" value={scopeFilter} onChange={e => setScopeFilter(e.target.value)} className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text">
+          <select aria-label="Filter by curriculum verification" value={scopeFilter} onChange={e => setScopeFilter(e.target.value)} className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-900 dark:text-slate-100">
             <option value="ALL">8. All Verification Statuses</option>
             <option value="CROSS_REFERENCED_SCOPE">Cross-Referenced Scope</option>
             <option value="UNVERIFIED">UNVERIFIED</option>
           </select>
-          <select aria-label="Filter by QA check status" value={qaFilter} onChange={e => setQaFilter(e.target.value)} className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text">
+          <select aria-label="Filter by QA check status" value={qaFilter} onChange={e => setQaFilter(e.target.value)} className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-900 dark:text-slate-100">
             <option value="ALL">9. All QA Check Statuses</option>
             <option value="PASS">QA Passed</option>
             <option value="FAIL">QA Failed</option>
           </select>
-          <select aria-label="Filter by approval status" value={statusFilter} onChange={e => setStatusFilter(e.target.value)} className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text">
+          <select aria-label="Filter by approval status" value={statusFilter} onChange={e => setStatusFilter(e.target.value)} className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-900 dark:text-slate-100">
             <option value="ALL">10. All Approval Statuses</option>
             <option value="DRAFT">DRAFT</option>
             <option value="PENDING_ADMIN_REVIEW">PENDING_ADMIN_REVIEW</option>
@@ -370,20 +370,20 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Search id, topic, text..."
-            className="col-span-2 bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs text-app-text"
+            className="col-span-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-slate-100"
           />
         </div>
         {canReview && (
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-app-line text-xs">
-            <span className="text-app-text-muted">
-              Selected for bulk review: <strong className="text-app-text">{selectedIds.length}</strong> item(s)
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200 dark:border-slate-700 text-xs">
+            <span className="text-slate-600 dark:text-slate-400">
+              Selected for bulk review: <strong className="text-slate-900 dark:text-slate-100">{selectedIds.length}</strong> item(s)
             </span>
             <div className="flex gap-2">
               {selectedIds.length > 0 && (
                 <button
                   type="button"
                   onClick={() => setSelectedIds([])}
-                  className="px-2.5 py-1 rounded-lg bg-app-surface border border-app-line text-app-text font-semibold cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 font-semibold cursor-pointer"
                 >
                   Clear Selection
                 </button>
@@ -404,13 +404,13 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
       {/* Main Split View: Queue List + Inspector */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Left Queue */}
-        <div className="lg:col-span-4 bg-app-card border border-app-line rounded-2xl p-3 space-y-2 max-h-[680px] overflow-y-auto">
-          <div className="flex items-center justify-between text-xs font-bold text-app-text-muted px-1">
+        <div className="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-3 space-y-2 max-h-[680px] overflow-y-auto">
+          <div className="flex items-center justify-between text-xs font-bold text-slate-600 dark:text-slate-400 px-1">
             <span>Queue ({filteredItems.length})</span>
             {loading && <span>Loading...</span>}
           </div>
           {filteredItems.length === 0 && !loading && (
-            <div className="text-xs text-app-text-muted p-4 text-center">No content items match your filters.</div>
+            <div className="text-xs text-slate-600 dark:text-slate-400 p-4 text-center">No content items match your filters.</div>
           )}
           {filteredItems.map(item => {
             const active = item.id === selectedId;
@@ -420,8 +420,8 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
                 key={item.id}
                 className={`w-full text-left p-3 rounded-xl border transition-all flex items-start gap-2 ${
                   active
-                    ? 'border-app-primary bg-app-primary/10'
-                    : 'border-app-line bg-app-surface hover:border-app-primary/50'
+                    ? 'border-emerald-600 dark:border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40'
+                    : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-emerald-500/60 dark:hover:border-emerald-400/50'
                 }`}
               >
                 {canReview && (
@@ -439,17 +439,17 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
                   className="flex-1 text-left cursor-pointer"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-black uppercase text-app-text-muted">
+                    <span className="text-[10px] font-black uppercase text-slate-600 dark:text-slate-400">
                       {item.itemType} · v{item.currentVersion} · {item.difficulty}
                     </span>
                     <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${STATUS_BADGE[item.status]}`}>
                       {item.status}
                     </span>
                   </div>
-                  <div className="text-xs font-bold text-app-text mt-1 line-clamp-2">
+                  <div className="text-xs font-bold text-slate-900 dark:text-slate-100 mt-1 line-clamp-2">
                     {item.itemType === 'LESSON' ? item.content.title : item.content.prompt}
                   </div>
-                  <div className="flex items-center justify-between text-[10px] text-app-text-muted mt-1.5">
+                  <div className="flex items-center justify-between text-[10px] text-slate-600 dark:text-slate-400 mt-1.5">
                     <span>{item.gradeId} · {item.strand}</span>
                     <span className={item.scopeStatus === 'UNVERIFIED' ? 'text-purple-600 font-bold' : ''}>
                       {item.scopeStatus}
@@ -462,32 +462,32 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
         </div>
 
         {/* Right Detail Inspector */}
-        <div className="lg:col-span-8 bg-app-card border border-app-line rounded-2xl p-4 space-y-4">
+        <div className="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-4">
           {!detail ? (
-            <div className="text-xs text-app-text-muted p-8 text-center">
+            <div className="text-xs text-slate-600 dark:text-slate-400 p-8 text-center">
               Select a lesson or practice question from the queue to inspect and review.
             </div>
           ) : (
             <>
               {/* Top Metadata + Action Buttons */}
-              <div className="flex flex-col gap-3 border-b border-app-line pb-3">
+              <div className="flex flex-col gap-3 border-b border-slate-200 dark:border-slate-700 pb-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-xs font-mono font-bold text-app-text">{detail.item.id}</span>
+                      <span className="text-xs font-mono font-bold text-slate-900 dark:text-slate-100">{detail.item.id}</span>
                       <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${STATUS_BADGE[detail.item.status]}`}>
                         {detail.item.status}
                       </span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-app-surface border border-app-line text-app-text-muted">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400">
                         v{detail.item.currentVersion}
                       </span>
                       {detail.item.publishedVersionId && (
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-100 text-sky-900">
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950/60 text-sky-900 dark:text-sky-300">
                           Pub: {detail.item.publishedVersionId}
                         </span>
                       )}
                     </div>
-                    <div className="text-xs text-app-text-muted mt-1">
+                    <div className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                       {detail.item.gradeId} · {detail.item.learningArea} · {detail.item.strand} · {detail.item.subStrand}
                     </div>
                   </div>
@@ -500,7 +500,7 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
                       type="button"
                       disabled={busy}
                       onClick={openEditor}
-                      className="px-3 py-1.5 rounded-lg text-xs font-bold bg-app-surface border border-app-line text-app-text hover:bg-app-card cursor-pointer disabled:opacity-50"
+                      className="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 hover:bg-white dark:bg-slate-900 cursor-pointer disabled:opacity-50"
                     >
                       Edit Content
                     </button>
@@ -572,7 +572,7 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
               </div>
 
               {/* Inspector Sub-Tabs */}
-              <div className="flex gap-1.5 border-b border-app-line pb-2">
+              <div className="flex gap-1.5 border-b border-slate-200 dark:border-slate-700 pb-2">
                 {(['PREVIEW', 'QUALITY', 'VERSIONS', 'AUDIT'] as const).map(tab => (
                   <button
                     key={tab}
@@ -580,8 +580,8 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
                     onClick={() => setDetailTab(tab)}
                     className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer ${
                       detailTab === tab
-                        ? 'bg-app-primary text-white'
-                        : 'bg-app-surface text-app-text-muted hover:text-app-text'
+                        ? 'bg-emerald-800 dark:bg-emerald-700 text-white'
+                        : 'bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:text-slate-100'
                     }`}
                   >
                     {tab === 'PREVIEW' && 'Content Preview'}
@@ -598,27 +598,27 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
                   {detail.item.itemType === 'LESSON' ? (
                     <>
                       <div>
-                        <div className="font-black text-app-text text-sm">{detail.item.content.title}</div>
+                        <div className="font-black text-slate-900 dark:text-slate-100 text-sm">{detail.item.content.title}</div>
                       </div>
                       {detail.item.content.learning_objectives && detail.item.content.learning_objectives.length > 0 && (
-                        <div className="bg-app-surface border border-app-line rounded-xl p-3">
-                          <div className="font-bold text-app-text mb-1">Learning Objectives</div>
-                          <ul className="list-disc pl-4 space-y-1 text-app-text-muted">
+                        <div className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+                          <div className="font-bold text-slate-900 dark:text-slate-100 mb-1">Learning Objectives</div>
+                          <ul className="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-400">
                             {detail.item.content.learning_objectives.map((obj, idx) => (
                               <li key={idx}>{obj}</li>
                             ))}
                           </ul>
                         </div>
                       )}
-                      <div className="bg-app-surface border border-app-line rounded-xl p-3 space-y-1">
-                        <div className="font-bold text-app-text">Lesson Explanation</div>
-                        <p className="text-app-text leading-relaxed">{detail.item.content.explanation}</p>
+                      <div className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 space-y-1">
+                        <div className="font-bold text-slate-900 dark:text-slate-100">Lesson Explanation</div>
+                        <p className="text-slate-900 dark:text-slate-100 leading-relaxed">{detail.item.content.explanation}</p>
                       </div>
                       {detail.item.content.worked_example && (
-                        <div className="bg-app-surface border border-app-line rounded-xl p-3 space-y-2">
-                          <div className="font-bold text-app-text">Worked Example</div>
-                          <p className="font-semibold text-app-text">{detail.item.content.worked_example.problem}</p>
-                          <ol className="list-decimal pl-4 space-y-1 text-app-text-muted">
+                        <div className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 space-y-2">
+                          <div className="font-bold text-slate-900 dark:text-slate-100">Worked Example</div>
+                          <p className="font-semibold text-slate-900 dark:text-slate-100">{detail.item.content.worked_example.problem}</p>
+                          <ol className="list-decimal pl-4 space-y-1 text-slate-600 dark:text-slate-400">
                             {detail.item.content.worked_example.steps.map((s, i) => (
                               <li key={i}>{s}</li>
                             ))}
@@ -631,14 +631,14 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
                     </>
                   ) : (
                     <>
-                      <div className="bg-app-surface border border-app-line rounded-xl p-3 space-y-2">
+                      <div className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 space-y-2">
                         <div className="flex items-center justify-between">
-                          <span className="font-bold text-app-text">Practice Question</span>
-                          <span className="text-[10px] font-black px-2 py-0.5 rounded bg-app-card border border-app-line">
+                          <span className="font-bold text-slate-900 dark:text-slate-100">Practice Question</span>
+                          <span className="text-[10px] font-black px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
                             Difficulty: {detail.item.difficulty}
                           </span>
                         </div>
-                        <p className="text-sm font-bold text-app-text">{detail.item.content.prompt}</p>
+                        <p className="text-sm font-bold text-slate-900 dark:text-slate-100">{detail.item.content.prompt}</p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                           {Object.entries(detail.item.content.options || {}).map(([key, val]) => {
                             const isCorrect = key === detail.item.content.correct_option;
@@ -648,7 +648,7 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
                                 className={`px-3 py-2 rounded-lg border font-semibold ${
                                   isCorrect
                                     ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200'
-                                    : 'border-app-line bg-app-card text-app-text'
+                                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100'
                                 }`}
                               >
                                 <span className="font-black mr-1.5">{key}:</span>
@@ -658,24 +658,24 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
                           })}
                         </div>
                       </div>
-                      <div className="bg-app-surface border border-app-line rounded-xl p-3 space-y-1">
-                        <div className="font-bold text-app-text">Answer Explanation</div>
-                        <p className="text-app-text">{detail.item.content.answer_explanation}</p>
+                      <div className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 space-y-1">
+                        <div className="font-bold text-slate-900 dark:text-slate-100">Answer Explanation</div>
+                        <p className="text-slate-900 dark:text-slate-100">{detail.item.content.answer_explanation}</p>
                       </div>
                     </>
                   )}
 
                   {/* Curriculum Scope References */}
-                  <div className="bg-app-surface border border-app-line rounded-xl p-3 space-y-1">
-                    <div className="font-bold text-app-text">Curriculum Scope References</div>
-                    <div className="text-app-text-muted">
-                      Topic: <strong className="text-app-text">{detail.item.topicTitle}</strong> ({detail.item.topicId}) · Status:{' '}
+                  <div className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 space-y-1">
+                    <div className="font-bold text-slate-900 dark:text-slate-100">Curriculum Scope References</div>
+                    <div className="text-slate-600 dark:text-slate-400">
+                      Topic: <strong className="text-slate-900 dark:text-slate-100">{detail.item.topicTitle}</strong> ({detail.item.topicId}) · Status:{' '}
                       <strong className={detail.item.scopeStatus === 'UNVERIFIED' ? 'text-purple-600' : 'text-emerald-600'}>
                         {detail.item.scopeStatus}
                       </strong>
                     </div>
                     {detail.item.scopeSourceUrls.length > 0 && (
-                      <div className="text-[11px] text-app-text-muted break-all">
+                      <div className="text-[11px] text-slate-600 dark:text-slate-400 break-all">
                         Scope URLs (topic names only): {detail.item.scopeSourceUrls.join(' | ')}
                       </div>
                     )}
@@ -687,45 +687,45 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
               {detailTab === 'QUALITY' && (
                 <div className="space-y-4 text-xs">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <div className="bg-app-surface border border-app-line rounded-xl p-3">
-                      <div className="font-bold text-app-text">Mathematics Verification</div>
-                      <div className="text-app-text-muted mt-1">
+                    <div className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+                      <div className="font-bold text-slate-900 dark:text-slate-100">Mathematics Verification</div>
+                      <div className="text-slate-600 dark:text-slate-400 mt-1">
                         {detail.item.qualityChecks.math_status || 'N/A'}
                         {detail.item.qualityChecks.recomputed_answer ? ` (Recomputed: ${detail.item.qualityChecks.recomputed_answer})` : ''}
                       </div>
                     </div>
-                    <div className="bg-app-surface border border-app-line rounded-xl p-3">
-                      <div className="font-bold text-app-text">Distractor Check</div>
-                      <div className="text-app-text-muted mt-1">{detail.item.qualityChecks.distractor_note || 'N/A'}</div>
+                    <div className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+                      <div className="font-bold text-slate-900 dark:text-slate-100">Distractor Check</div>
+                      <div className="text-slate-600 dark:text-slate-400 mt-1">{detail.item.qualityChecks.distractor_note || 'N/A'}</div>
                     </div>
-                    <div className="bg-app-surface border border-app-line rounded-xl p-3">
-                      <div className="font-bold text-app-text">Reading Level / Question Clarity</div>
-                      <div className="text-app-text-muted mt-1">
+                    <div className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+                      <div className="font-bold text-slate-900 dark:text-slate-100">Reading Level / Question Clarity</div>
+                      <div className="text-slate-600 dark:text-slate-400 mt-1">
                         {detail.item.itemType === 'LESSON'
                           ? `FKGL: ${detail.item.qualityChecks.fkgl ?? 'N/A'} (${detail.item.qualityChecks.reading_level_note})`
                           : `Max sentence: ${detail.item.qualityChecks.max_sentence_words ?? 'N/A'} words (${detail.item.qualityChecks.clarity_note})`}
                       </div>
                     </div>
-                    <div className="bg-app-surface border border-app-line rounded-xl p-3">
-                      <div className="font-bold text-app-text">Duplicate &amp; Kenyan Context</div>
-                      <div className="text-app-text-muted mt-1">
+                    <div className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
+                      <div className="font-bold text-slate-900 dark:text-slate-100">Duplicate &amp; Kenyan Context</div>
+                      <div className="text-slate-600 dark:text-slate-400 mt-1">
                         Duplicates: {detail.item.qualityChecks.duplicate_ok ? 'PASS' : 'FAIL'} · Kenyan Context:{' '}
                         {detail.item.qualityChecks.kenyan_context_ok ? 'PASS' : 'FAIL'}
                       </div>
                     </div>
-                    <div className="bg-app-surface border border-app-line rounded-xl p-3 sm:col-span-2">
-                      <div className="font-bold text-app-text">Similarity Check &amp; Limitations</div>
-                      <div className="text-app-text-muted mt-1">
+                    <div className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 sm:col-span-2">
+                      <div className="font-bold text-slate-900 dark:text-slate-100">Similarity Check &amp; Limitations</div>
+                      <div className="text-slate-600 dark:text-slate-400 mt-1">
                         Score: {detail.item.qualityChecks.similarity_score} · Sources Compared:{' '}
                         {detail.item.qualityChecks.similarity_sources_compared.join(', ') || 'None'}
                       </div>
-                      <div className="text-[11px] text-app-text-muted mt-1">
+                      <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-1">
                         {detail.item.qualityChecks.similarity_note}
                       </div>
                     </div>
-                    <div className="bg-app-surface border border-app-line rounded-xl p-3 sm:col-span-2">
-                      <div className="font-bold text-app-text">Template Variety &amp; Scope Verification</div>
-                      <div className="text-app-text-muted mt-1">
+                    <div className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 sm:col-span-2">
+                      <div className="font-bold text-slate-900 dark:text-slate-100">Template Variety &amp; Scope Verification</div>
+                      <div className="text-slate-600 dark:text-slate-400 mt-1">
                         Max Stem Share:{' '}
                         {detail.item.qualityChecks.template_variety_share != null
                           ? `${Math.round(detail.item.qualityChecks.template_variety_share * 100)}%`
@@ -737,9 +737,9 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
                   </div>
 
                   {/* Provenance Record */}
-                  <div className="bg-app-surface border border-app-line rounded-xl p-3 space-y-1">
-                    <div className="font-bold text-app-text">AI Generation Provenance</div>
-                    <div className="grid grid-cols-2 gap-1.5 text-[11px] text-app-text-muted">
+                  <div className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 space-y-1">
+                    <div className="font-bold text-slate-900 dark:text-slate-100">AI Generation Provenance</div>
+                    <div className="grid grid-cols-2 gap-1.5 text-[11px] text-slate-600 dark:text-slate-400">
                       <div><strong>source_ids:</strong> {detail.item.provenance.source_ids.join(', ') || 'None'}</div>
                       <div><strong>scope_use_only:</strong> {String(detail.item.provenance.scope_use_only)}</div>
                       <div><strong>licence:</strong> {detail.item.provenance.licence}</div>
@@ -757,15 +757,15 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
               {detailTab === 'VERSIONS' && (
                 <div className="space-y-2.5 text-xs">
                   {detail.versions.slice().reverse().map(v => (
-                    <div key={v.versionNumber} className="bg-app-surface border border-app-line rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div key={v.versionNumber} className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div>
-                        <div className="font-bold text-app-text">
+                        <div className="font-bold text-slate-900 dark:text-slate-100">
                           Version v{v.versionNumber}{' '}
-                          <span className="text-[10px] font-semibold text-app-text-muted">
+                          <span className="text-[10px] font-semibold text-slate-600 dark:text-slate-400">
                             ({v.statusAtSnapshot} · {v.wasApproved ? 'Approved Snapshot' : 'Unapproved'})
                           </span>
                         </div>
-                        <div className="text-[11px] text-app-text-muted mt-0.5">
+                        <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
                           By {v.createdBy} · {new Date(v.createdAt).toLocaleString()}
                           {v.revisionFeedback ? ` · Feedback: "${v.revisionFeedback}"` : ''}
                         </div>
@@ -792,20 +792,20 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
               {detailTab === 'AUDIT' && (
                 <div className="space-y-2 text-xs max-h-[380px] overflow-y-auto">
                   {detail.auditLogs.map(log => (
-                    <div key={log.id} className="bg-app-surface border border-app-line rounded-xl p-2.5">
+                    <div key={log.id} className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-black text-app-text">
+                        <span className="font-black text-slate-900 dark:text-slate-100">
                           {log.action} (v{log.versionNumber})
                         </span>
-                        <span className="text-[10px] text-app-text-muted">
+                        <span className="text-[10px] text-slate-600 dark:text-slate-400">
                           {new Date(log.timestamp).toLocaleString()}
                         </span>
                       </div>
-                      <div className="text-[11px] text-app-text-muted mt-0.5">
+                      <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
                         Admin: <strong>{log.adminId}</strong> ({log.adminRole}) · {log.previousStatus || 'NONE'} →{' '}
                         <strong>{log.newStatus}</strong>
                       </div>
-                      {log.reason && <div className="text-[11px] text-app-text mt-1">Reason: {log.reason}</div>}
+                      {log.reason && <div className="text-[11px] text-slate-900 dark:text-slate-100 mt-1">Reason: {log.reason}</div>}
                     </div>
                   ))}
                 </div>
@@ -820,15 +820,15 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <form
             onSubmit={handleReasonSubmit}
-            className="bg-app-card border border-app-line rounded-2xl p-5 w-full max-w-md space-y-3 shadow-xl"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 w-full max-w-md space-y-3 shadow-xl"
           >
-            <h3 className="text-sm font-black text-app-text">
+            <h3 className="text-sm font-black text-slate-900 dark:text-slate-100">
               {reasonModal.mode === 'REJECT' && 'Reject Content Item'}
               {reasonModal.mode === 'REVISION' && 'Request AI Revision'}
               {reasonModal.mode === 'UNPUBLISH' && 'Unpublish Content Item'}
               {reasonModal.mode === 'ROLLBACK' && `Rollback to Version v${reasonModal.targetVersion}`}
             </h3>
-            <p className="text-xs text-app-text-muted">
+            <p className="text-xs text-slate-600 dark:text-slate-400">
               A clear reason or feedback is required and recorded in the immutable admin audit log.
             </p>
             <textarea
@@ -841,20 +841,20 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
                   ? 'Describe what the content generator should revise...'
                   : 'Enter required governance reason...'
               }
-              className="w-full bg-app-surface border border-app-line rounded-xl p-2.5 text-xs text-app-text"
+              className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs text-slate-900 dark:text-slate-100"
             />
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setReasonModal(null)}
-                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-app-surface border border-app-line text-app-text cursor-pointer"
+                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={busy || !reasonText.trim()}
-                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-app-primary text-white cursor-pointer disabled:opacity-50"
+                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-800 dark:bg-emerald-700 text-white cursor-pointer disabled:opacity-50"
               >
                 {busy ? 'Submitting...' : 'Confirm'}
               </button>
@@ -868,74 +868,74 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <form
             onSubmit={handleSaveEdit}
-            className="bg-app-card border border-app-line rounded-2xl p-5 w-full max-w-lg space-y-3 shadow-xl max-h-[85vh] overflow-y-auto"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 w-full max-w-lg space-y-3 shadow-xl max-h-[85vh] overflow-y-auto"
           >
-            <h3 className="text-sm font-black text-app-text">Edit Content Before Approval ({detail.item.id})</h3>
+            <h3 className="text-sm font-black text-slate-900 dark:text-slate-100">Edit Content Before Approval ({detail.item.id})</h3>
             {detail.item.itemType === 'LESSON' ? (
               <>
-                <label className="block text-xs font-bold text-app-text">
+                <label className="block text-xs font-bold text-slate-900 dark:text-slate-100">
                   Lesson Title
                   <input
                     type="text"
                     value={editDraft.title || ''}
                     onChange={e => setEditDraft(d => ({ ...d, title: e.target.value }))}
-                    className="mt-1 w-full bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-normal"
+                    className="mt-1 w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-normal text-slate-900 dark:text-slate-100"
                   />
                 </label>
-                <label className="block text-xs font-bold text-app-text">
+                <label className="block text-xs font-bold text-slate-900 dark:text-slate-100">
                   Lesson Explanation
                   <textarea
                     rows={5}
                     value={editDraft.explanation || ''}
                     onChange={e => setEditDraft(d => ({ ...d, explanation: e.target.value }))}
-                    className="mt-1 w-full bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-normal"
+                    className="mt-1 w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-normal text-slate-900 dark:text-slate-100"
                   />
                 </label>
               </>
             ) : (
               <>
-                <label className="block text-xs font-bold text-app-text">
+                <label className="block text-xs font-bold text-slate-900 dark:text-slate-100">
                   Question Prompt
                   <textarea
                     rows={3}
                     value={editDraft.prompt || ''}
                     onChange={e => setEditDraft(d => ({ ...d, prompt: e.target.value }))}
-                    className="mt-1 w-full bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-normal"
+                    className="mt-1 w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-normal text-slate-900 dark:text-slate-100"
                   />
                 </label>
-                <label className="block text-xs font-bold text-app-text">
+                <label className="block text-xs font-bold text-slate-900 dark:text-slate-100">
                   Answer Explanation
                   <textarea
                     rows={3}
                     value={editDraft.answer_explanation || ''}
                     onChange={e => setEditDraft(d => ({ ...d, answer_explanation: e.target.value }))}
-                    className="mt-1 w-full bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-normal"
+                    className="mt-1 w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-normal text-slate-900 dark:text-slate-100"
                   />
                 </label>
               </>
             )}
-            <label className="block text-xs font-bold text-app-text">
+            <label className="block text-xs font-bold text-slate-900 dark:text-slate-100">
               Edit Summary (logged in audit trail)
               <input
                 type="text"
                 value={editReason}
                 onChange={e => setEditReason(e.target.value)}
                 placeholder="e.g. Clarified wording for Grade 7 learners"
-                className="mt-1 w-full bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-normal"
+                className="mt-1 w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-normal text-slate-900 dark:text-slate-100"
               />
             </label>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setIsEditing(false)}
-                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-app-surface border border-app-line text-app-text cursor-pointer"
+                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={busy}
-                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-app-primary text-white cursor-pointer disabled:opacity-50"
+                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-800 dark:bg-emerald-700 text-white cursor-pointer disabled:opacity-50"
               >
                 {busy ? 'Saving...' : 'Save New Version & Re-Check'}
               </button>
@@ -946,10 +946,10 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
       {/* Explicit Bulk Approval Confirmation Modal */}
       {showBulkConfirm && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-app-card border border-app-line rounded-2xl p-5 w-full max-w-md space-y-3 shadow-xl">
-            <h3 className="text-sm font-black text-app-text">Confirm Bulk Approval</h3>
-            <p className="text-xs text-app-text-muted">
-              You are about to approve <strong className="text-app-text">{selectedIds.length}</strong> selected item(s).
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 w-full max-w-md space-y-3 shadow-xl">
+            <h3 className="text-sm font-black text-slate-900 dark:text-slate-100">Confirm Bulk Approval</h3>
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              You are about to approve <strong className="text-slate-900 dark:text-slate-100">{selectedIds.length}</strong> selected item(s).
               Items that failed automated QA or are not in <code>PENDING_ADMIN_REVIEW</code> will be skipped automatically.
               Nothing will be published — publication remains a separate admin action.
             </p>
@@ -957,7 +957,7 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
               <button
                 type="button"
                 onClick={() => setShowBulkConfirm(false)}
-                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-app-surface border border-app-line text-app-text cursor-pointer"
+                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 cursor-pointer"
               >
                 Cancel
               </button>
