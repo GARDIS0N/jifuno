@@ -19,6 +19,7 @@ import { ChunkyButton } from '../ui/ChunkyButton.js';
 import { LessonProgressBar } from '../ui/LessonProgressBar.js';
 import { Buddy } from '../mascot/Buddy.js';
 import { PracticeHubView } from '../practice/PracticeHubView.js';
+import { getApprovedRewardAsset } from '../../config/visualUniverseManifest.js';
 
 export interface QuestsHubViewProps {
   student: StudentProfile;
@@ -177,10 +178,26 @@ export const QuestsHubView: React.FC<QuestsHubViewProps> = ({
                 backgroundColor: tokens.primary,
                 color: tokens.primaryText
               }}
-              className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 border-2 border-b-[4px]"
+              className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 border-2 border-b-[4px] overflow-hidden"
               aria-hidden="true"
             >
-              {allQuestsComplete ? <Gift className="w-7 h-7" /> : <Lock className="w-6 h-6" />}
+              {allQuestsComplete ? (
+                (() => {
+                  const chestAsset = getApprovedRewardAsset('treasure_chest', gradeUI.grade);
+                  return chestAsset ? (
+                    <img
+                      src={chestAsset.path}
+                      alt=""
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <Gift className="w-7 h-7" />
+                  );
+                })()
+              ) : (
+                <Lock className="w-6 h-6" />
+              )}
             </motion.div>
             <div>
               <h3 className="font-black text-base">

@@ -6,6 +6,8 @@ import { StudentProfile } from '../../types/cbe.js';
 import { isFeatureUnlocked, getFeatureLockReason } from '../../config/progressiveUnlock.js';
 import { useGradeUI } from '../../utils/themeManager.js';
 import { getGradeUiTokens } from '../../utils/gradeStyles.js';
+import { getGradeWorld } from '../../config/gradeWorlds.js';
+import { Kasuku } from '../mascot/Kasuku.js';
 
 export type AppTab = 'LEARN' | 'PRACTICE' | 'SHOP' | 'ME';
 
@@ -43,6 +45,7 @@ export const AppNavigation: React.FC<Props> = ({
   const [lockedNotice, setLockedNotice] = useState<string | null>(null);
   const gradeUI = useGradeUI();
   const tokens = getGradeUiTokens(gradeUI.grade);
+  const gradeWorld = getGradeWorld(gradeUI.grade);
 
   const handleTabClick = (tab: AppTab) => {
     sound.playClick();
@@ -135,6 +138,25 @@ export const AppNavigation: React.FC<Props> = ({
         </div>
 
         <div className="space-y-3 pt-4 border-t border-border">
+          {/* Active Grade World Indicator */}
+          <div
+            style={{
+              background: gradeWorld.heroGradient,
+              color: gradeWorld.heroTextColor
+            }}
+            className="rounded-2xl p-3 flex items-center gap-3 shadow-xs border border-white/15"
+          >
+            <Kasuku mood="happy" grade={gradeUI.grade} size={40} />
+            <div className="min-w-0">
+              <div className="text-[10px] font-black uppercase tracking-wider opacity-85">
+                Grade {gradeWorld.gradeNumber} World
+              </div>
+              <div className="text-xs font-black truncate">
+                {language === 'sw' ? gradeWorld.worldNameSw : gradeWorld.worldName}
+              </div>
+            </div>
+          </div>
+
           {onToggleMute && (
             <button
               type="button"
@@ -157,7 +179,7 @@ export const AppNavigation: React.FC<Props> = ({
           )}
 
           <div className="px-2 text-[10px] text-muted-foreground font-semibold leading-tight">
-            Kenya CBC Grades 3–6 • KICD Aligned
+            Kenya CBC Grades 1–9 • KICD Aligned
           </div>
         </div>
       </aside>

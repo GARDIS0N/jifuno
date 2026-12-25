@@ -176,6 +176,7 @@ export const JifunoMascot: React.FC<JifunoMascotProps> = ({
       {resolvedMascot === 'kasuku' ? (
         <Kasuku
           mood={mapMascotStateToKasukuMood(state)}
+          grade={grade}
           size={size}
           speechText={speechText}
         />

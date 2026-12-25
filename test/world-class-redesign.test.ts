@@ -48,7 +48,10 @@ check('JifunoMascot renders all 7 expressive states for both Kasuku and grade bu
     const kasukuHtml = renderToStaticMarkup(
       React.createElement(JifunoMascot, { mascot: 'kasuku', grade: '3', state, size: 64 })
     );
-    assert.ok(kasukuHtml.includes('<svg'), `Kasuku should render SVG in ${state} state`);
+    assert.ok(
+      kasukuHtml.includes('<img') || kasukuHtml.includes('<svg'),
+      `Kasuku should render approved Visual Universe artwork or SVG in ${state} state`
+    );
     assert.ok(kasukuHtml.includes(`data-mascot-state="${state}"`), `Kasuku should expose state=${state}`);
 
     const buddyHtml = renderToStaticMarkup(

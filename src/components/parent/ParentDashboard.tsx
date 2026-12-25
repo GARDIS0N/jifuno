@@ -24,6 +24,8 @@ import {
 import { getSavedLanguage, saveLanguage } from '../../utils/i18n.js';
 import { computeLearnerAchievements } from '../../utils/learningWorlds.js';
 import { getActiveStages, getGradeById } from '../../config/gradesConfig.js';
+import { getGradeWorld } from '../../config/gradeWorlds.js';
+import { Kasuku } from '../mascot/Kasuku.js';
 import {
   getNextConfiguredGradeId,
   generateJuniorSchoolCompletionReport,
@@ -130,6 +132,7 @@ export const ParentDashboard: React.FC = () => {
   }, []);
 
   const activeChild = children[selectedChildIdx];
+  const activeChildWorld = activeChild ? getGradeWorld(activeChild.student.gradeId) : null;
 
   useEffect(() => {
     if (activeChild?.student?.id) {
@@ -431,12 +434,19 @@ export const ParentDashboard: React.FC = () => {
       {/* 1. HOME TAB: Big Number Cards (Under 10 Seconds) */}
       {activeTab === 'HOME' && activeChild && (
         <div className="space-y-4">
-          <div className="bg-app-surface p-4 rounded-2xl border border-app-line flex items-center justify-between">
-            <div>
-              <span className="text-[10px] font-black uppercase text-app-primary tracking-wider">Learner Overview</span>
-              <h2 className="text-base font-black text-app-text">{activeChild.student.fullName} ({activeChild.student.gradeId.replace('grade-', 'Grade ')})</h2>
+          <div className="bg-app-surface p-4 rounded-2xl border border-app-line flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <Kasuku mood="happy" grade={activeChild.student.gradeId} size={46} />
+              <div className="min-w-0">
+                <span className="text-[10px] font-black uppercase text-app-primary tracking-wider">
+                  Learner Overview{activeChildWorld ? ` · ${activeChildWorld.worldName}` : ''}
+                </span>
+                <h2 className="text-base font-black text-app-text truncate">
+                  {activeChild.student.fullName} (Grade {activeChildWorld?.gradeNumber || activeChild.student.gradeId.replace('grade-', '')})
+                </h2>
+              </div>
             </div>
-            <span className="text-2xl">{getAvatar(activeChild.student.avatar).emoji}</span>
+            <span className="text-2xl shrink-0">{getAvatar(activeChild.student.avatar).emoji}</span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">

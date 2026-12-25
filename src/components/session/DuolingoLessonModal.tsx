@@ -13,6 +13,8 @@ import { triggerGradeCelebration } from '../../motion/motionPresets.js';
 import { useReducedMotionPreference } from '../../utils/motion.js';
 import { Buddy, BuddyAccessory, BUDDY_META, getBuddyForGrade } from '../mascot/Buddy.js';
 import { JifunoMascot } from '../mascot/JifunoMascot.js';
+import { Kasuku } from '../mascot/Kasuku.js';
+import { getApprovedRewardAsset } from '../../config/visualUniverseManifest.js';
 import { StorybookScene } from '../illustrations/StorybookScenes.js';
 import { getOnboardingState } from '../../services/onboardingStorage.js';
 import {
@@ -548,13 +550,27 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                 transition={{ duration: 0.45 }}
                 className="flex flex-col items-center justify-center gap-2"
               >
-                <Buddy
-                  character={buddyId}
-                  emotion="celebrating"
-                  size="lg"
-                  accessory={buddyAccessory}
-                  ariaLabel={`${buddyMeta.name} celebrating`}
-                />
+                <div className="flex items-center justify-center gap-3">
+                  <Kasuku
+                    mood="celebrating"
+                    grade={gradeUI.grade}
+                    size={96}
+                  />
+                  {(() => {
+                    const rewardKey = earnedStars >= 3 ? 'gold_star' : earnedStars === 2 ? 'silver_star' : 'bronze_star';
+                    const rewardAsset = getApprovedRewardAsset(rewardKey, gradeUI.grade);
+                    return rewardAsset ? (
+                      <img
+                        src={rewardAsset.path}
+                        alt={rewardAsset.alt}
+                        className="w-16 h-16 rounded-2xl object-cover shadow-md border-2 border-[#FACC15]"
+                        onError={e => {
+                          (e.currentTarget as HTMLImageElement).style.display = 'none';
+                        }}
+                      />
+                    ) : null;
+                  })()}
+                </div>
                 <span
                   className="px-3.5 py-1 rounded-full text-xs font-extrabold border-2"
                   style={{
@@ -1199,8 +1215,8 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               exit={{ scale: 0.9, opacity: 0 }}
               className="bg-slate-900 border-2 border-amber-500 rounded-3xl p-6 max-w-sm w-full text-center space-y-4 shadow-2xl"
             >
-              <div className="w-18 h-18 mx-auto rounded-3xl bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center text-4xl shadow-lg">
-                <HeartIcon state="full" size={48} />
+              <div className="flex items-center justify-center">
+                <Kasuku mood="encouraging" grade={gradeUI.grade} size={78} />
               </div>
               <div>
                 <h3 className="text-xl font-black text-white">
