@@ -48038,6 +48038,15 @@ var tutorChatLimiter = createRateLimiter({
 	max: 20,
 	message: "Pole! You are sending messages too quickly. Please take a moment to read Mwalimu Rafiki's guidance."
 });
+/**
+* Payment status polling limiter: 30 requests per minute per authenticated user / IP
+* Preserves legitimate STK Push status polling (every 2-3s) while throttling checkout ID enumeration.
+*/
+var paymentStatusRateLimiter = createRateLimiter({
+	windowMs: 6e4,
+	max: 30,
+	message: "Too many payment status checks. Please wait a moment before polling again."
+});
 // server/alertWebhook.ts
 var alertCooldowns = /* @__PURE__ */ new Map();
 var COOLDOWN_MS = 9e5;
@@ -48270,6 +48279,7 @@ var DarajaService = class {
 		if (!payload?.Body?.stkCallback) throw new Error("Invalid Daraja callback payload structure");
 		const { stkCallback } = payload.Body;
 		const checkoutRequestId = stkCallback.CheckoutRequestID;
+		const merchantRequestId = stkCallback.MerchantRequestID ? String(stkCallback.MerchantRequestID) : void 0;
 		const isSuccessful = stkCallback.ResultCode === 0;
 		const isDuplicate = this.processedCallbacks.has(checkoutRequestId);
 		if (!isDuplicate && isSuccessful) this.processedCallbacks.add(checkoutRequestId);
@@ -48285,6 +48295,7 @@ var DarajaService = class {
 		}
 		return {
 			checkoutRequestId,
+			merchantRequestId,
 			isSuccessful,
 			resultCode: stkCallback.ResultCode,
 			resultDesc: stkCallback.ResultDesc,
@@ -55648,13 +55659,20 @@ apiRouter.post("/payments/mpesa/stkpush", authRateLimiter, async (req, res) => {
 		return res.status(400).json({ error: "We could not start the M-Pesa payment. Please try again in a moment." });
 	}
 });
+var inFlightMpesaCallbacks = /* @__PURE__ */ new Set();
+function sanitizeTokenFromMessage(msg) {
+	return msg.replace(/([?&]token=)[^&\s]+/gi, "$1[REDACTED]");
+}
 apiRouter.post("/payments/mpesa/callback", async (req, res) => {
+	let lockCheckoutId = null;
 	try {
-		const isProduction = process.env.NODE_ENV === "production" || process.env.MPESA_ENV === "production";
+		const requiresCallbackSecret = process.env.NODE_ENV === "production" || process.env.NODE_ENV === "staging" || process.env.MPESA_ENV === "production" || process.env.MPESA_ENV === "staging" || process.env.VERCEL_ENV === "preview" || process.env.REQUIRE_MPESA_CALLBACK_SECRET === "true";
 		const secret = process.env.MPESA_CALLBACK_SECRET || "";
-		const providedToken = req.query.token || "";
-		if (isProduction && !secret) {
-			console.error("[Daraja Callback Error]: MPESA_CALLBACK_SECRET not configured in production. Rejecting callback.");
+		const headerToken = typeof req.headers["x-mpesa-callback-token"] === "string" ? req.headers["x-mpesa-callback-token"] : "";
+		const queryToken = typeof req.query.token === "string" ? req.query.token : "";
+		const providedToken = headerToken || queryToken;
+		if (requiresCallbackSecret && !secret) {
+			console.error("[Daraja Callback Error]: MPESA_CALLBACK_SECRET not configured. Rejecting callback.");
 			return res.status(403).json({
 				ResultCode: 1,
 				ResultDesc: "Forbidden: Missing callback secret configuration"
@@ -55673,6 +55691,16 @@ apiRouter.post("/payments/mpesa/callback", async (req, res) => {
 		}
 		const callbackData = req.body;
 		const parsed = darajaService.parseCallback(callbackData);
+		if (!parsed.checkoutRequestId) return res.status(400).json({
+			ResultCode: 1,
+			ResultDesc: "Invalid callback payload"
+		});
+		if (inFlightMpesaCallbacks.has(parsed.checkoutRequestId)) return res.json({
+			ResultCode: 0,
+			ResultDesc: "Accepted (In-Flight Duplicate)"
+		});
+		inFlightMpesaCallbacks.add(parsed.checkoutRequestId);
+		lockCheckoutId = parsed.checkoutRequestId;
 		const tx = await loadPaymentTransaction(parsed.checkoutRequestId);
 		if (!tx) {
 			if (parsed.isSuccessful) sendSystemAlert({
@@ -55686,21 +55714,44 @@ apiRouter.post("/payments/mpesa/callback", async (req, res) => {
 				ResultDesc: "Accepted (Unmatched Transaction)"
 			});
 		}
+		if (tx.merchantRequestId && parsed.merchantRequestId && tx.merchantRequestId !== parsed.merchantRequestId) {
+			sendSystemAlert({
+				level: "ERROR",
+				title: "M-Pesa MerchantRequestID Mismatch",
+				message: `Transaction ${tx.id} rejected callback due to MerchantRequestID mismatch.`,
+				dedupeKey: `merchant-mismatch-${tx.id}`
+			});
+			return res.status(403).json({
+				ResultCode: 1,
+				ResultDesc: "Rejected (MerchantRequestID Mismatch)"
+			});
+		}
 		if (tx.status === "SUCCESS" || tx.status === "FAILED") return res.json({
 			ResultCode: 0,
 			ResultDesc: "Accepted (Already Settled)"
 		});
 		if (parsed.isSuccessful) {
-			if (parsed.amount !== void 0 && Math.round(parsed.amount) !== Math.round(tx.amountKes)) {
+			if (!parsed.mpesaReceiptNumber) {
 				await cbeDb.updatePaymentTransactionDurable(tx.id, {
 					status: "FAILED",
-					failureReason: `Amount mismatch: expected KES ${tx.amountKes}, received KES ${parsed.amount}`,
+					failureReason: "Missing M-Pesa receipt number on success callback",
+					rawCallback: callbackData
+				});
+				return res.json({
+					ResultCode: 0,
+					ResultDesc: "Rejected (Missing Receipt)"
+				});
+			}
+			if (parsed.amount === void 0 || !Number.isFinite(parsed.amount) || Math.round(parsed.amount) !== Math.round(tx.amountKes)) {
+				await cbeDb.updatePaymentTransactionDurable(tx.id, {
+					status: "FAILED",
+					failureReason: `Amount mismatch: expected KES ${tx.amountKes}, received KES ${parsed.amount ?? "MISSING"}`,
 					rawCallback: callbackData
 				});
 				sendSystemAlert({
 					level: "ERROR",
 					title: "Payment Amount Mismatch",
-					message: `Transaction ${tx.id} expected KES ${tx.amountKes} but received KES ${parsed.amount}. Subscription was NOT activated.`,
+					message: `Transaction ${tx.id} expected KES ${tx.amountKes} but received KES ${parsed.amount ?? "MISSING"}. Subscription was NOT activated.`,
 					dedupeKey: `mismatch-${tx.id}`
 				});
 				return res.json({
@@ -55708,6 +55759,15 @@ apiRouter.post("/payments/mpesa/callback", async (req, res) => {
 					ResultDesc: "Rejected (Amount Mismatch)"
 				});
 			}
+			if (parsed.phoneNumber && tx.phoneNumber && /^\+?\d{9,15}$/.test(parsed.phoneNumber.trim())) try {
+				const normalizedCbPhone = darajaService.normalizePhoneNumber(parsed.phoneNumber);
+				if (normalizedCbPhone !== tx.phoneNumber) sendSystemAlert({
+					level: "WARN",
+					title: "M-Pesa Phone Number Mismatch",
+					message: `Transaction ${tx.id} callback phone suffix ***${normalizedCbPhone.slice(-4)} differs from initiated suffix ***${tx.phoneNumber.slice(-4)}.`,
+					dedupeKey: `phone-mismatch-${tx.id}`
+				});
+			} catch {}
 			if (tx.studentId || isDemoAuthEnabled()) {
 				const { persisted } = await cbeDb.activateSubscriptionDurable({
 					userId: tx.userId,
@@ -55754,16 +55814,25 @@ apiRouter.post("/payments/mpesa/callback", async (req, res) => {
 			ResultDesc: "Accepted"
 		});
 	} catch (err) {
-		console.error("[Daraja Callback Error]:", err);
+		console.error("[Daraja Callback Error]:", sanitizeTokenFromMessage(String(err?.message || "Internal error")));
 		return res.status(200).json({
 			ResultCode: 0,
 			ResultDesc: "Accepted with error"
 		});
+	} finally {
+		if (lockCheckoutId) inFlightMpesaCallbacks.delete(lockCheckoutId);
 	}
 });
-apiRouter.get("/payments/status/:checkoutRequestId", async (req, res) => {
-	const tx = await loadPaymentTransaction(paramStr(req.params.checkoutRequestId));
-	if (!tx) return res.status(404).json({ error: "Transaction not found" });
+apiRouter.get("/payments/status/:checkoutRequestId", paymentStatusRateLimiter, async (req, res) => {
+	res.setHeader("Cache-Control", "no-store");
+	const user = req.user;
+	if (!user) return res.status(401).json({ error: "Authentication required" });
+	const checkoutRequestId = paramStr(req.params.checkoutRequestId).trim();
+	if (!checkoutRequestId || checkoutRequestId.length > 128) return res.status(404).json({ error: "Transaction not found" });
+	const tx = await loadPaymentTransaction(checkoutRequestId);
+	const isOwner = Boolean(tx && tx.userId === user.id);
+	const isAuthorizedAdmin = user.role === "ADMIN";
+	if (!tx || !isOwner && !isAuthorizedAdmin) return res.status(404).json({ error: "Transaction not found" });
 	let sub = tx.status === "SUCCESS" ? cbeDb.getSubscriptionForUser(tx.userId) : null;
 	if (tx.status === "SUCCESS" && !sub && isPostgresPersistenceActive()) {
 		const stored = await fetchSubscriptionFromPostgres(tx.userId);
@@ -55775,7 +55844,13 @@ apiRouter.get("/payments/status/:checkoutRequestId", async (req, res) => {
 		amountKes: tx.amountKes,
 		mpesaReceiptNumber: tx.mpesaReceiptNumber,
 		failureReason: tx.failureReason,
-		subscription: sub
+		subscription: sub ? {
+			id: sub.id,
+			planId: sub.planId,
+			status: sub.status,
+			expiryDate: sub.expiryDate,
+			studentIds: sub.studentIds
+		} : null
 	});
 });
 apiRouter.get("/payments/history", (req, res) => {
