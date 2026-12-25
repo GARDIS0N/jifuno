@@ -104,8 +104,11 @@ await (async () => {
   const usersRes = await adminService.listUsers();
   assert.deepStrictEqual(usersRes.users, [], 'adminService.listUsers() must return empty array when DEMO_MODE_ENABLED is false');
 
-  const adminDashSrc = fs.readFileSync('src/components/admin/AdminDashboard.tsx', 'utf8');
-  assert.ok(adminDashSrc.includes('No users yet'), "AdminDashboard.tsx must show 'No users yet' when user list is empty");
+  const learnersSectionSrc = fs.readFileSync('src/components/admin/sections/LearnersFamiliesSection.tsx', 'utf8');
+  assert.ok(
+    learnersSectionSrc.includes('No accounts found') || learnersSectionSrc.includes('No users yet'),
+    "LearnersFamiliesSection.tsx must show an honest empty state when user list is empty"
+  );
 
   const distDir = path.resolve('dist');
   if (!fs.existsSync(distDir) || !fs.existsSync(path.join(distDir, 'index.html'))) {

@@ -52,7 +52,7 @@ export const SubjectHub: React.FC<Props> = ({
   }, [searchQuery]);
 
   const grade = useMemo(() => {
-    return getCurriculumGrade(gradeId) || getCurriculumGrade('grade-4')!;
+    return getCurriculumGrade(gradeId) || null;
   }, [gradeId]);
 
   const isG3 = gradeId === 'grade-3' || grade?.id === 'grade-3';
@@ -62,9 +62,9 @@ export const SubjectHub: React.FC<Props> = ({
 
   // Search results if query active
   const searchResults = useMemo(() => {
-    if (!debouncedQuery.trim()) return [];
+    if (!debouncedQuery.trim() || !grade) return [];
     return searchCurriculumTopics(debouncedQuery, grade.id);
-  }, [debouncedQuery, grade.id]);
+  }, [debouncedQuery, grade]);
 
   // Calculate subject progress stats
   const subjectStats = useMemo(() => {
@@ -103,8 +103,9 @@ export const SubjectHub: React.FC<Props> = ({
 
   // Recommended quest from adaptive layer
   const recommendedQuest = useMemo(() => {
+    if (!grade) return null;
     return getRecommendedNextQuestDetails(grade.id, student.completedMissionIds || []);
-  }, [grade.id, student.completedMissionIds]);
+  }, [grade, student.completedMissionIds]);
 
   // Filtered subjects
   const filteredSubjects = useMemo(() => {
@@ -218,7 +219,7 @@ export const SubjectHub: React.FC<Props> = ({
                   : 'text-gray-400 hover:text-white rounded-xl'
               }`}
             >
-              All Subjects ({grade.subjects.length})
+              All Subjects ({grade?.subjects.length ?? 0})
             </button>
             <button
               type="button"
@@ -324,7 +325,7 @@ export const SubjectHub: React.FC<Props> = ({
             isG6 ? 'border-[#D6D6E2] text-[#4B3FC4] font-extrabold' : isG5 ? 'border-[#0D0D0D] text-[#5A48D8] font-black uppercase' : isG3 ? 'border-[#E2CFAE] text-[#5B3FD9]' : isG4 ? 'border-[#DCC9AC] text-[#4F35C2]' : 'border-emerald-900/60 text-emerald-300'
           }`}>
             <span>Search Results for "{searchQuery}" ({searchResults.length} matches)</span>
-            <span className={isG6 ? 'text-[#4B4B63]' : isG5 || isG3 || isG4 ? 'text-[#444444]' : 'text-gray-400'}>Curriculum Grade: {grade.name.en}</span>
+            <span className={isG6 ? 'text-[#4B4B63]' : isG5 || isG3 || isG4 ? 'text-[#444444]' : 'text-gray-400'}>Curriculum Grade: {grade?.name.en || gradeId.replace('grade-', 'Grade ')}</span>
           </div>
 
           {searchResults.length === 0 ? (

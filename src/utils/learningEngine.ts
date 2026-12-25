@@ -232,7 +232,23 @@ export function recommendNextLesson(params: {
   strandMasteries?: Record<string, StrandMastery>;
 }): RecommendedLessonResult {
   const gradeKey = params.gradeId || 'grade-4';
-  const grade = getCurriculumGrade(gradeKey) || getCurriculumGrade('grade-4')!;
+  const grade = getCurriculumGrade(gradeKey);
+  if (!grade) {
+    return {
+      questId: '',
+      questTitle: { en: 'Coming Soon', sw: 'Inakuja Hivi Karibuni' },
+      subjectId: '',
+      subjectTitle: { en: 'Curriculum Coming Soon', sw: 'Mtaala Unakuja' },
+      strandId: '',
+      strandTitle: { en: '', sw: '' },
+      subStrandId: '',
+      reason: 'NEXT_IN_CURRICULUM_ORDER',
+      characterName: 'Rafiki',
+      characterAvatar: 'owl',
+      xpReward: 0,
+      coinReward: 0
+    };
+  }
   const completed = new Set(params.completedLessonIds || []);
 
   const subjects = grade.subjects || [];

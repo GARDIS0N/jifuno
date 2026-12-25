@@ -170,8 +170,9 @@ async function main() {
 
   await runTest('6. Admin Control UI wires CurriculumFactoryDashboard, 10 filters, and explicit bulk confirmation modal', () => {
     const adminDash = fs.readFileSync(path.resolve(process.cwd(), 'src/components/admin/AdminDashboard.tsx'), 'utf-8');
-    assert.ok(adminDash.includes('CURRICULUM_FACTORY'));
-    assert.ok(adminDash.includes('CurriculumFactoryDashboard'));
+    assert.ok(adminDash.includes('ContentReviewSection'));
+    const reviewSection = fs.readFileSync(path.resolve(process.cwd(), 'src/components/admin/sections/ContentReviewSection.tsx'), 'utf-8');
+    assert.ok(reviewSection.includes('ContentReviewPanel'));
 
     const reviewPanel = fs.readFileSync(path.resolve(process.cwd(), 'src/components/admin/ContentReviewPanel.tsx'), 'utf-8');
     assert.ok(reviewPanel.includes('Confirm Bulk Approval'));

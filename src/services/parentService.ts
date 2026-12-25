@@ -103,6 +103,16 @@ export interface ParentServiceError {
   message: string;
 }
 
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * Returns true only for canonical UUID strings (authenticated Supabase learner/parent IDs).
+ * Excludes local guest IDs (e.g. `student-1797879844704`) from UUID-typed Postgres queries.
+ */
+export function isValidUuid(id?: string | null): boolean {
+  return typeof id === 'string' && UUID_REGEX.test(id.trim());
+}
+
 function handleSupabaseError(err: any): ParentServiceError {
   if (err?.code === '42501' || err?.message?.includes('42501') || err?.message?.toLowerCase().includes('permission denied')) {
     return { isAccessDenied: true, message: "You don't have access to this family record." };
@@ -374,7 +384,7 @@ export class ParentService {
    * Fetches parent controls for a specific learner from parent_controls.
    */
   public async getParentControls(learnerId: string): Promise<{ controls: ParentControlsRecord; error?: ParentServiceError }> {
-    if (isSupabaseConfigured() && supabase) {
+    if (isSupabaseConfigured() && supabase && isValidUuid(learnerId)) {
       try {
         const { data, error } = await supabase
           .from('parent_controls')
@@ -435,7 +445,7 @@ export class ParentService {
       localStorage.setItem(`jifuno_parent_controls_${controls.learner_id}`, JSON.stringify(controls));
     } catch {}
 
-    if (isSupabaseConfigured() && supabase) {
+    if (isSupabaseConfigured() && supabase && isValidUuid(controls.learner_id)) {
       try {
         const { data: userAuth } = await supabase.auth.getUser();
         const payload = {
@@ -469,7 +479,7 @@ export class ParentService {
    * Fetches family rewards from parent_rewards table.
    */
   public async getRewards(learnerId: string): Promise<{ rewards: ParentRewardRecord[]; error?: ParentServiceError }> {
-    if (isSupabaseConfigured() && supabase) {
+    if (isSupabaseConfigured() && supabase && isValidUuid(learnerId)) {
       try {
         const { data, error } = await supabase
           .from('parent_rewards')
@@ -534,7 +544,7 @@ export class ParentService {
       created_at: new Date().toISOString()
     };
 
-    if (isSupabaseConfigured() && supabase) {
+    if (isSupabaseConfigured() && supabase && isValidUuid(reward.learner_id)) {
       try {
         const { data, error } = await supabase
           .from('parent_rewards')
@@ -796,14 +806,18 @@ export class ParentService {
 
   /**
    * Gets today's learning minutes for child enforcement.
+   * Skips Supabase RPC for non-UUID guest sessions and invokes the 0-arg Postgres RPC
+   * `public.get_my_today_minutes()` for authenticated UUID learners.
    */
   public async getMyTodayMinutes(learnerId?: string): Promise<number> {
-    if (isSupabaseConfigured() && supabase) {
+    const canQueryRpc = !learnerId || isValidUuid(learnerId);
+    if (isSupabaseConfigured() && supabase && canQueryRpc) {
       try {
-        const { data, error } = await supabase.rpc('get_my_today_minutes', {
-          p_learner_id: learnerId || null
-        });
-        if (!error && typeof data === 'number') return data;
+        const { data: sessionData } = await supabase.auth.getSession();
+        if (sessionData?.session?.user) {
+          const { data, error } = await supabase.rpc('get_my_today_minutes');
+          if (!error && typeof data === 'number') return data;
+        }
       } catch {}
     }
 

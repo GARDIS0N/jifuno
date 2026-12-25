@@ -465,11 +465,24 @@ async function runTestSuite() {
       adminServiceSource.includes('/api/jobs/ai-question-generation'),
     'adminService attaches Supabase Bearer auth headers to admin AI and job endpoints'
   );
+  const contentLibrarySource = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/admin/sections/ContentLibrarySection.tsx'),
+    'utf8'
+  );
+  const learnersSectionSource = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/admin/sections/LearnersFamiliesSection.tsx'),
+    'utf8'
+  );
+  const auditLogSectionSource = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/admin/sections/AuditLogSection.tsx'),
+    'utf8'
+  );
   check(
-    adminDashboardSource.includes('isQuestionModalOpen') &&
-      adminDashboardSource.includes('selectedUserDetail') &&
-      adminDashboardSource.includes('downloadCsvFile'),
-    'AdminDashboard includes Question Create/Edit modal, User Profile modal, and CSV export functionality'
+    contentLibrarySource.includes('AdminDrawer') &&
+      contentLibrarySource.includes('setEditing') &&
+      learnersSectionSource.includes('selectedUser') &&
+      auditLogSectionSource.includes('exportCsv'),
+    'Redesigned Admin sections include Question Create/Edit drawer, Learner Profile drawer, and CSV export'
   );
 
   console.log('\n===================================================================');

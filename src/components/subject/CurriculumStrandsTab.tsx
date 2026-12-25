@@ -52,12 +52,13 @@ export const CurriculumStrandsTab: React.FC<Props> = ({
   const [subjectFilter, setSubjectFilter] = useState<string>('ALL');
 
   const grade = useMemo(() => {
-    return getCurriculumGrade(gradeId) || getCurriculumGrade('grade-4')!;
+    return getCurriculumGrade(gradeId) || null;
   }, [gradeId]);
 
   // Compute mastery per strand using CBC 4-level rubric
   const strandsMasteryList = useMemo(() => {
     const list: StrandMastery[] = [];
+    if (!grade) return list;
 
     grade.subjects.forEach((subject: CurriculumSubject) => {
       subject.strands.forEach((strand: CurriculumStrand) => {
@@ -134,8 +135,9 @@ export const CurriculumStrandsTab: React.FC<Props> = ({
 
   // Recommended next quest
   const recommended = useMemo(() => {
+    if (!grade) return null;
     return getRecommendedNextQuest(grade.id, student.completedMissionIds || []);
-  }, [grade.id, student.completedMissionIds]);
+  }, [grade, student.completedMissionIds]);
 
   // Filtered list
   const filteredStrands = useMemo(() => {
@@ -155,7 +157,7 @@ export const CurriculumStrandsTab: React.FC<Props> = ({
             <div className="flex items-center gap-2">
               <span className="text-xl">🇰🇪</span>
               <h3 className="text-lg font-black text-white">
-                Kenya CBC Competency Rubric ({grade.name.en})
+                Kenya CBC Competency Rubric ({grade?.name.en || gradeId.replace('grade-', 'Grade ')})
               </h3>
             </div>
             <p className="text-xs text-emerald-300">
@@ -300,7 +302,7 @@ export const CurriculumStrandsTab: React.FC<Props> = ({
           className="bg-slate-950 border border-emerald-900/80 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-400 cursor-pointer"
         >
           <option value="ALL">All CBC Subjects</option>
-          {grade.subjects.map((s: CurriculumSubject) => (
+          {(grade?.subjects || []).map((s: CurriculumSubject) => (
             <option key={s.id} value={s.title.en}>
               {s.title.en}
             </option>
