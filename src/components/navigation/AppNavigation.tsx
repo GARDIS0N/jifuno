@@ -44,8 +44,9 @@ export const AppNavigation: React.FC<Props> = ({
 }) => {
   const [lockedNotice, setLockedNotice] = useState<string | null>(null);
   const gradeUI = useGradeUI();
-  const tokens = getGradeUiTokens(gradeUI.grade);
-  const gradeWorld = getGradeWorld(gradeUI.grade);
+  const activeGrade = student?.gradeId || gradeUI.grade;
+  const tokens = getGradeUiTokens(activeGrade);
+  const gradeWorld = getGradeWorld(activeGrade);
 
   const handleTabClick = (tab: AppTab) => {
     sound.playClick();
@@ -146,7 +147,7 @@ export const AppNavigation: React.FC<Props> = ({
             }}
             className="rounded-2xl p-3 flex items-center gap-3 shadow-xs border border-white/15"
           >
-            <Kasuku mood="happy" grade={gradeUI.grade} size={40} />
+            <Kasuku mood="happy" grade={activeGrade} size={40} />
             <div className="min-w-0">
               <div className="text-[10px] font-black uppercase tracking-wider opacity-85">
                 Grade {gradeWorld.gradeNumber} World
