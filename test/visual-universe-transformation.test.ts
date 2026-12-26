@@ -104,7 +104,7 @@ test('All approved local Visual Universe WebP assets exist on disk and are optim
     ...Object.values(APPROVED_VISUAL_ASSETS.grade1.subjects).filter(Boolean),
     ...Object.values(APPROVED_VISUAL_ASSETS.grade1.rewards).filter(Boolean)
   ];
-  assert.equal(allEntries.length, 14, 'Expected 14 approved local WebP assets on disk');
+  assert.equal(allEntries.length, 23, 'Expected all 23 approved local WebP assets on disk');
 
   for (const entry of allEntries) {
     assert.equal(entry.status, 'APPROVED');
