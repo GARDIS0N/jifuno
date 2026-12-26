@@ -150,9 +150,65 @@ export const APPROVED_VISUAL_ASSETS = {
         status: 'APPROVED' as const,
         grade: '1' as const,
         category: 'subject' as const
+      },
+      religious_education: {
+        id: 'G1_SUB_07',
+        path: '/assets/visual-universe/subjects/grade-1/religious_education.webp',
+        alt: 'Religious Education subject emblem',
+        status: 'APPROVED' as const,
+        grade: '1' as const,
+        category: 'subject' as const
+      },
+      general: {
+        id: 'G1_SUB_08',
+        path: '/assets/visual-universe/subjects/grade-1/general.webp',
+        alt: 'General Learning subject emblem',
+        status: 'APPROVED' as const,
+        grade: '1' as const,
+        category: 'subject' as const
       }
-    } as Partial<Record<SubjectAssetKey, VisualAssetEntry>>,
+    } as Record<SubjectAssetKey, VisualAssetEntry>,
     rewards: {
+      bronze_star: {
+        id: 'G1_RWD_01',
+        path: '/assets/visual-universe/rewards/grade-1/bronze_star.webp',
+        alt: 'Bronze Star reward',
+        status: 'APPROVED' as const,
+        grade: '1' as const,
+        category: 'reward' as const
+      },
+      silver_star: {
+        id: 'G1_RWD_02',
+        path: '/assets/visual-universe/rewards/grade-1/silver_star.webp',
+        alt: 'Silver Star reward',
+        status: 'APPROVED' as const,
+        grade: '1' as const,
+        category: 'reward' as const
+      },
+      gold_star: {
+        id: 'G1_RWD_03',
+        path: '/assets/visual-universe/rewards/grade-1/gold_star.webp',
+        alt: 'Gold Star reward',
+        status: 'APPROVED' as const,
+        grade: '1' as const,
+        category: 'reward' as const
+      },
+      achievement_medal: {
+        id: 'G1_RWD_04',
+        path: '/assets/visual-universe/rewards/grade-1/achievement_medal.webp',
+        alt: 'Achievement Medal reward',
+        status: 'APPROVED' as const,
+        grade: '1' as const,
+        category: 'reward' as const
+      },
+      small_trophy: {
+        id: 'G1_RWD_05',
+        path: '/assets/visual-universe/rewards/grade-1/small_trophy.webp',
+        alt: 'Small Trophy reward',
+        status: 'APPROVED' as const,
+        grade: '1' as const,
+        category: 'reward' as const
+      },
       treasure_chest: {
         id: 'G1_RWD_06',
         path: '/assets/visual-universe/rewards/grade-1/treasure_chest.webp',
@@ -160,8 +216,24 @@ export const APPROVED_VISUAL_ASSETS = {
         status: 'APPROVED' as const,
         grade: '1' as const,
         category: 'reward' as const
+      },
+      mastery_badge: {
+        id: 'G1_RWD_07',
+        path: '/assets/visual-universe/rewards/grade-1/mastery_badge.webp',
+        alt: 'Mastery Badge reward',
+        status: 'APPROVED' as const,
+        grade: '1' as const,
+        category: 'reward' as const
+      },
+      completion_crown: {
+        id: 'G1_RWD_08',
+        path: '/assets/visual-universe/rewards/grade-1/completion_crown.webp',
+        alt: 'Completion Crown reward',
+        status: 'APPROVED' as const,
+        grade: '1' as const,
+        category: 'reward' as const
       }
-    } as Partial<Record<RewardAssetKey, VisualAssetEntry>>
+    } as Record<RewardAssetKey, VisualAssetEntry>
   }
 } as const;
 
