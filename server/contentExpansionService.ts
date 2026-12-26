@@ -393,3 +393,92 @@ export const AUDITED_BASELINE_GRADE_ROWS: GradeCoverageInputRow[] = [
 export function getAuditedExpansionCoverage(): ContentExpansionCoveragePayload {
   return computeContentExpansionCoverage(AUDITED_BASELINE_GRADE_ROWS);
 }
+
+/**
+ * Fetches live Grades 1–9 content expansion coverage directly from Supabase when
+ * a service-role client is available, falling back cleanly to the audited baseline
+ * in offline/test environments. Never exposes credentials or mutates data.
+ */
+export async function getLiveContentExpansionCoverage(
+  supabaseClient: any | null | undefined
+): Promise<ContentExpansionCoveragePayload & { source: 'live_supabase' | 'audited_baseline' }> {
+  if (!supabaseClient) {
+    return { ...getAuditedExpansionCoverage(), source: 'audited_baseline' };
+  }
+
+  try {
+    const [lessonsRes, questionsRes] = await Promise.all([
+      supabaseClient
+        .from('lessons')
+        .select('grade_id, sub_strand_id, content_status, verification_status')
+        .limit(5000),
+      supabaseClient
+        .from('questions')
+        .select('grade_id, sub_strand_id, content_status, verification_status')
+        .limit(20000)
+    ]);
+
+    if (lessonsRes.error || questionsRes.error) {
+      return { ...getAuditedExpansionCoverage(), source: 'audited_baseline' };
+    }
+
+    const lessons = (lessonsRes.data || []) as Array<{
+      grade_id: string;
+      sub_strand_id?: string | null;
+      content_status: string;
+      verification_status: string;
+    }>;
+    const questions = (questionsRes.data || []) as Array<{
+      grade_id: string;
+      sub_strand_id?: string | null;
+      content_status: string;
+      verification_status: string;
+    }>;
+
+    const liveRows: GradeCoverageInputRow[] = AUDITED_BASELINE_GRADE_ROWS.map(base => {
+      const gradeLessons = lessons.filter(l => l.grade_id === base.gradeId);
+      const gradeQuestions = questions.filter(q => q.grade_id === base.gradeId);
+
+      const lessonSubStrands = new Set(
+        gradeLessons.map(l => l.sub_strand_id).filter(Boolean)
+      );
+      const verifiedQSubStrands = new Set(
+        gradeQuestions
+          .filter(q => q.content_status === 'PUBLISHED' && q.verification_status === 'VERIFIED')
+          .map(q => q.sub_strand_id)
+          .filter(Boolean)
+      );
+
+      const publishedVerifiedLessons = gradeLessons.filter(
+        l => l.content_status === 'PUBLISHED' && l.verification_status === 'VERIFIED'
+      ).length;
+      const draftOrReviewLessons = gradeLessons.filter(
+        l => l.content_status === 'DRAFT' || l.content_status === 'REVIEW'
+      ).length;
+
+      const publishedVerifiedQuestions = gradeQuestions.filter(
+        q => q.content_status === 'PUBLISHED' && q.verification_status === 'VERIFIED'
+      ).length;
+      const draftOrReviewQuestions = gradeQuestions.filter(
+        q => q.content_status === 'DRAFT' || q.content_status === 'REVIEW'
+      ).length;
+
+      return {
+        ...base,
+        subStrandsWithLessons: lessonSubStrands.size,
+        subStrandsWithVerifiedQuestions: verifiedQSubStrands.size,
+        publishedVerifiedLessons,
+        draftOrReviewLessons,
+        publishedVerifiedQuestions,
+        draftOrReviewQuestions
+      };
+    });
+
+    return {
+      ...computeContentExpansionCoverage(liveRows),
+      source: 'live_supabase'
+    };
+  } catch {
+    return { ...getAuditedExpansionCoverage(), source: 'audited_baseline' };
+  }
+}
