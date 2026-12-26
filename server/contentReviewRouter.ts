@@ -188,26 +188,64 @@ export function createContentReviewRouter(service: ContentReviewService = conten
   });
 
   // POST /api/admin/content-review/items/:id/approve
-  router.post('/items/:id/approve', (req: Request, res: Response) => {
+  router.post('/items/:id/approve', async (req: Request, res: Response) => {
     const actor = requireContentReviewCapability(req, res, 'REVIEW');
     if (!actor) return;
+    await service.hydrateFromSupabase(supabaseServer);
     const id = strParam(req.params.id);
     const { note } = req.body || {};
     const result = service.approveItem(id, actor, note);
     if (!result.ok) {
       return res.status(result.statusCode).json({ error: result.error });
     }
+    if (result.data && isSupabaseConfigured() && supabaseServer) {
+      const nowIso = new Date().toISOString();
+      if (result.data.itemType === 'QUESTION') {
+        await supabaseServer
+          .from('questions')
+          .update({ verification_status: 'VERIFIED', review_status: 'APPROVED', updated_at: nowIso })
+          .eq('id', id);
+      } else if (result.data.itemType === 'LESSON') {
+        await supabaseServer
+          .from('lessons')
+          .update({ verification_status: 'VERIFIED', updated_at: nowIso })
+          .eq('id', id);
+      }
+    }
     return res.json({ success: true, item: result.data });
   });
 
   // POST /api/admin/content-review/bulk-approve (requires explicit admin confirmation)
-  router.post('/bulk-approve', (req: Request, res: Response) => {
+  router.post('/bulk-approve', async (req: Request, res: Response) => {
     const actor = requireContentReviewCapability(req, res, 'REVIEW');
     if (!actor) return;
+    await service.hydrateFromSupabase(supabaseServer);
     const { itemIds, confirmBulkApproval, note } = req.body || {};
     const result = service.bulkApproveItems(itemIds, actor, confirmBulkApproval === true, note);
     if (!result.ok) {
       return res.status(result.statusCode).json({ error: result.error });
+    }
+    if (result.data && result.data.approvedIds.length > 0 && isSupabaseConfigured() && supabaseServer) {
+      const nowIso = new Date().toISOString();
+      const approvedQuestionIds: string[] = [];
+      const approvedLessonIds: string[] = [];
+      for (const id of result.data.approvedIds) {
+        const detail = service.getItemDetail(id);
+        if (detail?.item.itemType === 'LESSON') approvedLessonIds.push(id);
+        else approvedQuestionIds.push(id);
+      }
+      if (approvedQuestionIds.length > 0) {
+        await supabaseServer
+          .from('questions')
+          .update({ verification_status: 'VERIFIED', review_status: 'APPROVED', updated_at: nowIso })
+          .in('id', approvedQuestionIds);
+      }
+      if (approvedLessonIds.length > 0) {
+        await supabaseServer
+          .from('lessons')
+          .update({ verification_status: 'VERIFIED', updated_at: nowIso })
+          .in('id', approvedLessonIds);
+      }
     }
     return res.json({ success: true, ...result.data });
   });

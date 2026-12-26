@@ -51513,7 +51513,7 @@ var ContentReviewService = class {
 		try {
 			const [lessonsRes, draftQuestionsRes, pubCountRes] = await Promise.all([
 				client.from("lessons").select("id, grade_id, learning_area, strand, sub_strand, sub_strand_id, title, main_explanation, summary, key_concepts, examples, source_reference, content_status, verification_status, created_at, updated_at").order("updated_at", { ascending: false }).limit(500),
-				client.from("questions").select("id, grade_id, sub_strand_id, type, prompt, options, correct_option_id, explanation, difficulty, source_reference, content_status, verification_status, created_at, updated_at").in("content_status", ["DRAFT", "REVIEW"]).order("updated_at", { ascending: false }).limit(1e3),
+				client.from("questions").select("id, grade_id, sub_strand_id, type, prompt, options, correct_option_id, explanation, difficulty, source_reference, content_status, verification_status, review_status, created_at, updated_at").in("content_status", ["DRAFT", "REVIEW"]).order("updated_at", { ascending: false }).limit(1e3),
 				client.from("questions").select("id", {
 					count: "exact",
 					head: true
@@ -51525,7 +51525,8 @@ var ContentReviewService = class {
 			if (!lessonsRes.error && Array.isArray(lessonsRes.data)) for (const row of lessonsRes.data) {
 				if (!row?.id || this.items.has(row.id)) continue;
 				const isPub = row.content_status === "PUBLISHED" && row.verification_status === "VERIFIED";
-				const status = isPub ? "PUBLISHED" : "PENDING_ADMIN_REVIEW";
+				const isApproved = !isPub && row.verification_status === "VERIFIED";
+				const status = isPub ? "PUBLISHED" : isApproved ? "APPROVED" : "PENDING_ADMIN_REVIEW";
 				const expl = String(row.main_explanation || row.summary || "");
 				const item = {
 					id: row.id,
@@ -51585,7 +51586,7 @@ var ContentReviewService = class {
 				}
 				const subId = String(row.sub_strand_id || "general");
 				const inferredArea = /math/i.test(subId) ? "Mathematics" : /kisw/i.test(subId) ? "Kiswahili" : /eng/i.test(subId) ? "English" : /sci/i.test(subId) ? "Science & Technology" : /env/i.test(subId) ? "Environmental Activities" : /agri/i.test(subId) ? "Agriculture & Nutrition" : /cre|ire|hre/i.test(subId) ? "Religious Education" : /pre-tech/i.test(subId) ? "Pre-Technical Studies" : /soc/i.test(subId) ? "Social Studies" : /crea|art/i.test(subId) ? "Creative Arts & Sports" : "General";
-				const status = "PENDING_ADMIN_REVIEW";
+				const status = row.verification_status === "VERIFIED" || String(row.review_status || "").toUpperCase() === "APPROVED" ? "APPROVED" : "PENDING_ADMIN_REVIEW";
 				const expl = String(row.explanation || "");
 				const item = {
 					id: row.id,
@@ -53443,24 +53444,54 @@ function createContentReviewRouter(service = contentReviewService) {
 			item: result.data
 		});
 	});
-	router.post("/items/:id/approve", (req, res) => {
+	router.post("/items/:id/approve", async (req, res) => {
 		const actor = requireContentReviewCapability(req, res, "REVIEW");
 		if (!actor) return;
+		await service.hydrateFromSupabase(supabaseServer);
 		const id = strParam$1(req.params.id);
 		const { note } = req.body || {};
 		const result = service.approveItem(id, actor, note);
 		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		if (result.data && isSupabaseConfigured() && supabaseServer) {
+			const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+			if (result.data.itemType === "QUESTION") await supabaseServer.from("questions").update({
+				verification_status: "VERIFIED",
+				review_status: "APPROVED",
+				updated_at: nowIso
+			}).eq("id", id);
+			else if (result.data.itemType === "LESSON") await supabaseServer.from("lessons").update({
+				verification_status: "VERIFIED",
+				updated_at: nowIso
+			}).eq("id", id);
+		}
 		return res.json({
 			success: true,
 			item: result.data
 		});
 	});
-	router.post("/bulk-approve", (req, res) => {
+	router.post("/bulk-approve", async (req, res) => {
 		const actor = requireContentReviewCapability(req, res, "REVIEW");
 		if (!actor) return;
+		await service.hydrateFromSupabase(supabaseServer);
 		const { itemIds, confirmBulkApproval, note } = req.body || {};
 		const result = service.bulkApproveItems(itemIds, actor, confirmBulkApproval === true, note);
 		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		if (result.data && result.data.approvedIds.length > 0 && isSupabaseConfigured() && supabaseServer) {
+			const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+			const approvedQuestionIds = [];
+			const approvedLessonIds = [];
+			for (const id of result.data.approvedIds) if (service.getItemDetail(id)?.item.itemType === "LESSON") approvedLessonIds.push(id);
+			else approvedQuestionIds.push(id);
+			if (approvedQuestionIds.length > 0) await supabaseServer.from("questions").update({
+				verification_status: "VERIFIED",
+				review_status: "APPROVED",
+				updated_at: nowIso
+			}).in("id", approvedQuestionIds);
+			if (approvedLessonIds.length > 0) await supabaseServer.from("lessons").update({
+				verification_status: "VERIFIED",
+				updated_at: nowIso
+			}).in("id", approvedLessonIds);
+		}
 		return res.json({
 			success: true,
 			...result.data
