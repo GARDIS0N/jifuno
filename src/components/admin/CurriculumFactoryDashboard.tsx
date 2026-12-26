@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { adminService } from '../../services/adminService.js';
+import { supabase } from '../../services/supabaseClient.js';
 
 export interface CurriculumFactoryDashboardProps {
   adminRole?: string | null;
@@ -32,6 +33,7 @@ export const CurriculumFactoryDashboard: React.FC<CurriculumFactoryDashboardProp
   const [subTab, setSubTab] = useState<'OVERVIEW' | 'EXPLORER' | 'JOBS' | 'ACQUISITION'>('OVERVIEW');
   const [gradeFilter, setGradeFilter] = useState('ALL');
   const [dashboard, setDashboard] = useState<any | null>(null);
+  const [expansionCoverage, setExpansionCoverage] = useState<any | null>(null);
   const [acqQueue, setAcqQueue] = useState<any | null>(null);
   const [jobs, setJobs] = useState<any[]>([]);
   const [costLedger, setCostLedger] = useState<{ entries: any[]; summary?: any }>({ entries: [] });
@@ -76,6 +78,18 @@ export const CurriculumFactoryDashboard: React.FC<CurriculumFactoryDashboardProp
     if (!qRes.error) setAcqQueue(qRes.data);
     if (!jobsRes.error) setJobs(jobsRes.jobs);
     if (!ledgerRes.error) setCostLedger({ entries: ledgerRes.entries, summary: ledgerRes.summary });
+    try {
+      const sess = await supabase?.auth.getSession();
+      const token = sess?.data?.session?.access_token;
+      const expRes = await fetch('/api/admin/content-expansion/coverage', {
+        headers: token ? { Authorization: `Bearer ${token}` } : {}
+      });
+      if (expRes.ok) {
+        setExpansionCoverage(await expRes.json());
+      }
+    } catch {
+      // non-fatal
+    }
     setLoading(false);
   }, [gradeFilter]);
 
@@ -248,6 +262,73 @@ export const CurriculumFactoryDashboard: React.FC<CurriculumFactoryDashboardProp
       )}
 
       {/* TAB 1: OVERVIEW & COMPLETENESS */}
+      {subTab === 'OVERVIEW' && expansionCoverage && (
+        <div
+          data-testid="content-expansion-coverage-matrix"
+          className="bg-app-card border border-app-line rounded-2xl p-4 space-y-3"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-sm font-black text-app-text">
+                Grades 1–9 Content Expansion Targets &amp; Gap Matrix
+              </h3>
+              <p className="text-[11px] text-app-text-muted">
+                Targets: {expansionCoverage.targets?.lessonsPerGrade ?? 150} lessons &amp;{' '}
+                {expansionCoverage.targets?.questionsPerGrade ?? 1500} verified questions per grade. Drafts never inflate published metrics.
+              </p>
+            </div>
+            <span className="text-[11px] font-black px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+              {expansionCoverage.totals?.emptyLessonSubStrands ?? 0} / {expansionCoverage.totals?.subStrands ?? 578} Sub-Strands Need Lessons
+            </span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr className="border-b border-app-line text-[10px] uppercase text-app-text-muted">
+                  <th className="py-1.5 pr-3">Grade</th>
+                  <th className="py-1.5 pr-3">Sub-Strands</th>
+                  <th className="py-1.5 pr-3">Empty Lessons</th>
+                  <th className="py-1.5 pr-3">Pub / Draft Lessons</th>
+                  <th className="py-1.5 pr-3">Verified / Review Qs</th>
+                  <th className="py-1.5">Priority</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(expansionCoverage.grades || [])
+                  .filter((g: any) => gradeFilter === 'ALL' || g.gradeId === gradeFilter)
+                  .map((g: any) => (
+                    <tr key={g.gradeId} className="border-b border-app-line/60">
+                      <td className="py-1.5 pr-3 font-black text-app-text">Grade {g.gradeNumber}</td>
+                      <td className="py-1.5 pr-3 tabular-nums">{g.subStrands}</td>
+                      <td className="py-1.5 pr-3 tabular-nums font-bold text-amber-700">{g.emptyLessonSubStrands}</td>
+                      <td className="py-1.5 pr-3 tabular-nums">
+                        <span className="font-black text-emerald-700">{g.publishedVerifiedLessons}</span>
+                        <span className="text-app-text-muted"> / {g.draftOrReviewLessons} draft</span>
+                      </td>
+                      <td className="py-1.5 pr-3 tabular-nums">
+                        <span className="font-black text-emerald-700">{g.publishedVerifiedQuestions}</span>
+                        <span className="text-app-text-muted"> / {g.draftOrReviewQuestions} queue</span>
+                      </td>
+                      <td className="py-1.5">
+                        <span
+                          className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
+                            g.priority === 'P0_CRITICAL'
+                              ? 'bg-rose-100 text-rose-900'
+                              : g.priority === 'P1_HIGH'
+                              ? 'bg-amber-100 text-amber-900'
+                              : 'bg-emerald-100 text-emerald-900'
+                          }`}
+                        >
+                          {g.priority}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
       {subTab === 'OVERVIEW' && ov && (
         <div className="space-y-4">
           {/* Verified Completion Progress Banner */}

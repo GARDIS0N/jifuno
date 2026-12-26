@@ -63,6 +63,7 @@ import { sendDailyQuizPolls } from '../bot/dailyQuiz.js';
 import { createContentReviewRouter } from './contentReviewRouter.js';
 import { createGenerationOrchestratorRouter } from './generationOrchestratorRouter.js';
 import { learnerPublishedContentService } from './learnerPublishedContentService.js';
+import { getAuditedExpansionCoverage } from './contentExpansionService.js';
 
 // Internal errors are logged for operators and never echoed to callers. A raw message can carry
 // database, provider or file-system details that ordinary users should not see.
@@ -92,6 +93,16 @@ apiRouter.use(authMiddleware);
 apiRouter.use('/admin/content-review', createContentReviewRouter());
 // Phase C: Production-Grade Curriculum Generation Orchestrator routes (admin-only)
 apiRouter.use('/admin/generation-jobs', createGenerationOrchestratorRouter());
+
+// Comprehensive Content Expansion Programme — Grade 1-9 coverage matrix & target progress (admin-only)
+apiRouter.get('/admin/content-expansion/coverage', (req: Request, res: Response) => {
+  if (!requireRoleOrDemo(req, res, ['ADMIN'])) return;
+  try {
+    return res.json(getAuditedExpansionCoverage());
+  } catch (err) {
+    return sendServerError(res, err, 'Failed to load content expansion coverage report.');
+  }
+});
 
 // Request-scoped user resolution helper (prevents cross-user state leaks in concurrent requests)
 function resolveRequestUser(req: Request): User | null {
