@@ -140,5 +140,6 @@ test('ContentReviewPanel exposes Select All & Select All Questions controls pair
     'utf8'
   );
   assert.ok(routerSrc.includes("router.post('/bulk-approve', async"));
-  assert.ok(routerSrc.includes("verification_status: 'VERIFIED', review_status: 'APPROVED'"));
+  assert.ok(routerSrc.includes("verification_status: 'VERIFIED'"));
+  assert.ok(!routerSrc.includes("review_status: 'APPROVED'"), 'Must not reference Staging-only review_status column in Prod router');
 });

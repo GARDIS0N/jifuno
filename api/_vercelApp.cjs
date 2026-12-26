@@ -51513,7 +51513,7 @@ var ContentReviewService = class {
 		try {
 			const [lessonsRes, draftQuestionsRes, pubCountRes] = await Promise.all([
 				client.from("lessons").select("id, grade_id, learning_area, strand, sub_strand, sub_strand_id, title, main_explanation, summary, key_concepts, examples, source_reference, content_status, verification_status, created_at, updated_at").order("updated_at", { ascending: false }).limit(500),
-				client.from("questions").select("id, grade_id, sub_strand_id, type, prompt, options, correct_option_id, explanation, difficulty, source_reference, content_status, verification_status, review_status, created_at, updated_at").in("content_status", ["DRAFT", "REVIEW"]).order("updated_at", { ascending: false }).limit(1e3),
+				client.from("questions").select("id, grade_id, sub_strand_id, type, prompt, options, correct_option_id, explanation, difficulty, source_reference, content_status, verification_status, created_at, updated_at").in("content_status", ["DRAFT", "REVIEW"]).order("updated_at", { ascending: false }).limit(1e3),
 				client.from("questions").select("id", {
 					count: "exact",
 					head: true
@@ -51586,7 +51586,7 @@ var ContentReviewService = class {
 				}
 				const subId = String(row.sub_strand_id || "general");
 				const inferredArea = /math/i.test(subId) ? "Mathematics" : /kisw/i.test(subId) ? "Kiswahili" : /eng/i.test(subId) ? "English" : /sci/i.test(subId) ? "Science & Technology" : /env/i.test(subId) ? "Environmental Activities" : /agri/i.test(subId) ? "Agriculture & Nutrition" : /cre|ire|hre/i.test(subId) ? "Religious Education" : /pre-tech/i.test(subId) ? "Pre-Technical Studies" : /soc/i.test(subId) ? "Social Studies" : /crea|art/i.test(subId) ? "Creative Arts & Sports" : "General";
-				const status = row.verification_status === "VERIFIED" || String(row.review_status || "").toUpperCase() === "APPROVED" ? "APPROVED" : "PENDING_ADMIN_REVIEW";
+				const status = row.verification_status === "VERIFIED" ? "APPROVED" : "PENDING_ADMIN_REVIEW";
 				const expl = String(row.explanation || "");
 				const item = {
 					id: row.id,
@@ -53456,7 +53456,6 @@ function createContentReviewRouter(service = contentReviewService) {
 			const nowIso = (/* @__PURE__ */ new Date()).toISOString();
 			if (result.data.itemType === "QUESTION") await supabaseServer.from("questions").update({
 				verification_status: "VERIFIED",
-				review_status: "APPROVED",
 				updated_at: nowIso
 			}).eq("id", id);
 			else if (result.data.itemType === "LESSON") await supabaseServer.from("lessons").update({
@@ -53484,7 +53483,6 @@ function createContentReviewRouter(service = contentReviewService) {
 			else approvedQuestionIds.push(id);
 			if (approvedQuestionIds.length > 0) await supabaseServer.from("questions").update({
 				verification_status: "VERIFIED",
-				review_status: "APPROVED",
 				updated_at: nowIso
 			}).in("id", approvedQuestionIds);
 			if (approvedLessonIds.length > 0) await supabaseServer.from("lessons").update({

@@ -203,7 +203,7 @@ export function createContentReviewRouter(service: ContentReviewService = conten
       if (result.data.itemType === 'QUESTION') {
         await supabaseServer
           .from('questions')
-          .update({ verification_status: 'VERIFIED', review_status: 'APPROVED', updated_at: nowIso })
+          .update({ verification_status: 'VERIFIED', updated_at: nowIso })
           .eq('id', id);
       } else if (result.data.itemType === 'LESSON') {
         await supabaseServer
@@ -237,7 +237,7 @@ export function createContentReviewRouter(service: ContentReviewService = conten
       if (approvedQuestionIds.length > 0) {
         await supabaseServer
           .from('questions')
-          .update({ verification_status: 'VERIFIED', review_status: 'APPROVED', updated_at: nowIso })
+          .update({ verification_status: 'VERIFIED', updated_at: nowIso })
           .in('id', approvedQuestionIds);
       }
       if (approvedLessonIds.length > 0) {

@@ -588,7 +588,7 @@ export class ContentReviewService {
           .limit(500),
         client
           .from('questions')
-          .select('id, grade_id, sub_strand_id, type, prompt, options, correct_option_id, explanation, difficulty, source_reference, content_status, verification_status, review_status, created_at, updated_at')
+          .select('id, grade_id, sub_strand_id, type, prompt, options, correct_option_id, explanation, difficulty, source_reference, content_status, verification_status, created_at, updated_at')
           .in('content_status', ['DRAFT', 'REVIEW'])
           .order('updated_at', { ascending: false })
           .limit(1000),
@@ -698,9 +698,7 @@ export class ContentReviewService {
             ? 'Creative Arts & Sports'
             : 'General';
 
-          const isApproved =
-            row.verification_status === 'VERIFIED' ||
-            String((row as any).review_status || '').toUpperCase() === 'APPROVED';
+          const isApproved = row.verification_status === 'VERIFIED';
           const status: ContentReviewStatus = isApproved ? 'APPROVED' : 'PENDING_ADMIN_REVIEW';
           const expl = String(row.explanation || '');
           const item: ContentReviewItem = {
