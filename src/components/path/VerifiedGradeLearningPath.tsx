@@ -13,6 +13,7 @@ import {
 import { useReducedMotionPreference, springTransition } from '../../utils/motion.js';
 import { sound } from '../../utils/soundEffects.js';
 import { LearnerDashboardHero } from './LearnerDashboardHero.js';
+import { LearningExperiencesHub } from './LearningExperiencesHub.js';
 import { PathNode, PathNodeState } from './PathNode.js';
 import { Kasuku } from '../mascot/Kasuku.js';
 import { ChunkyButton } from '../ui/ChunkyButton.js';
@@ -197,6 +198,17 @@ export const VerifiedGradeLearningPath: React.FC<VerifiedGradeLearningPathProps>
             </span>
           </ChunkyButton>
         </motion.div>
+      )}
+
+      {/* 2b. Learning Experiences & Revision Discovery Hub (Reading Library, Math Lab, Science Lab, Revision) */}
+      {!loading && subjects.length > 0 && (
+        <LearningExperiencesHub
+          gradeNum={gradeNum}
+          subjects={subjects}
+          selectedSubjectKey={selectedSubjectKey}
+          onSelectSubjectKey={onSelectSubjectKey}
+          language={language}
+        />
       )}
 
       {/* 3. Subject Filter & View Switcher */}
