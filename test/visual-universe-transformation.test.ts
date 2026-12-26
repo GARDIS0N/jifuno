@@ -76,6 +76,22 @@ test('Subject asset key normalizer handles Kenyan CBC English & Kiswahili subjec
   assert.equal(normalizeSubjectAssetKey('Christian Religious Education'), 'religious_education');
   assert.equal(normalizeSubjectAssetKey('Integrated Science'), 'science');
   assert.equal(normalizeSubjectAssetKey('Creative Arts & Sports'), 'creative_arts');
+  assert.equal(normalizeSubjectAssetKey('creative Creative Arts & Sports'), 'creative_arts');
+});
+
+test('VerifiedGradeLearningPath uses high-contrast subject filter pills across dark and light themes', () => {
+  const src = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/path/VerifiedGradeLearningPath.tsx'),
+    'utf8'
+  );
+  assert.ok(
+    src.includes('bg-[#F8FAFC] text-[#14532D]'),
+    'Unselected subject pills must use high-contrast light surface + forest-green text on all grade themes'
+  );
+  assert.ok(
+    src.includes('`${subj.key} ${subj.name}`'),
+    'Subject emblem lookup must pass both subj.key and subj.name so Creative Arts & Sports matches'
+  );
 });
 
 test('All approved local Visual Universe WebP assets exist on disk and are optimized for mobile', () => {

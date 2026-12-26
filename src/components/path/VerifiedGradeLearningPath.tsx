@@ -218,7 +218,7 @@ export const VerifiedGradeLearningPath: React.FC<VerifiedGradeLearningPathProps>
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-surface border border-line">
+          <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#F1F5F9] border border-[#CBD5E1]">
             <button
               type="button"
               onClick={() => {
@@ -226,7 +226,7 @@ export const VerifiedGradeLearningPath: React.FC<VerifiedGradeLearningPathProps>
                 setViewMode('path');
               }}
               className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer transition-all ${
-                viewMode === 'path' ? 'bg-[#14532D] text-[#FFFDF2] shadow-xs' : 'text-foreground'
+                viewMode === 'path' ? 'bg-[#14532D] text-[#FFFDF2] shadow-xs' : 'text-[#14532D] hover:bg-white/80'
               }`}
             >
               <MapIcon className="w-3.5 h-3.5" aria-hidden="true" />
@@ -239,7 +239,7 @@ export const VerifiedGradeLearningPath: React.FC<VerifiedGradeLearningPathProps>
                 setViewMode('grid');
               }}
               className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer transition-all ${
-                viewMode === 'grid' ? 'bg-[#14532D] text-[#FFFDF2] shadow-xs' : 'text-foreground'
+                viewMode === 'grid' ? 'bg-[#14532D] text-[#FFFDF2] shadow-xs' : 'text-[#14532D] hover:bg-white/80'
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" aria-hidden="true" />
@@ -259,7 +259,7 @@ export const VerifiedGradeLearningPath: React.FC<VerifiedGradeLearningPathProps>
               className={`shrink-0 px-3.5 py-2 rounded-full text-xs font-extrabold border-2 transition-all cursor-pointer ${
                 selectedSubjectKey === 'all'
                   ? 'bg-[#14532D] text-[#FFFDF2] border-[#14532D]'
-                  : 'bg-surface text-foreground border-line hover:border-[#14532D]/50'
+                  : 'bg-[#F8FAFC] text-[#14532D] border-[#CBD5E1] hover:border-[#14532D]/60'
               }`}
             >
               {language === 'sw' ? 'Masomo Yote' : 'All Subjects'}
@@ -267,7 +267,7 @@ export const VerifiedGradeLearningPath: React.FC<VerifiedGradeLearningPathProps>
             {subjects.map(subj => {
               const isSelected = selectedSubjectKey === subj.key;
               const isKiswahili = subj.key.toLowerCase().includes('kisw') || subj.name.toLowerCase().includes('kiswahili');
-              const approvedIcon = getApprovedSubjectIcon(gradeNum, subj.key || subj.name);
+              const approvedIcon = getApprovedSubjectIcon(gradeNum, `${subj.key} ${subj.name}`);
               return (
                 <button
                   key={subj.key}
@@ -286,7 +286,7 @@ export const VerifiedGradeLearningPath: React.FC<VerifiedGradeLearningPathProps>
                       ? isKiswahili
                         ? ''
                         : 'bg-[#14532D] text-[#FFFDF2] border-[#14532D]'
-                      : 'bg-surface text-foreground border-line hover:border-[#14532D]/50'
+                      : 'bg-[#F8FAFC] text-[#14532D] border-[#CBD5E1] hover:border-[#14532D]/60'
                   }`}
                 >
                   {approvedIcon && (
