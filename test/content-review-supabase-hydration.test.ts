@@ -1,0 +1,124 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { ContentReviewService } from '../server/contentReviewService.js';
+
+test('ContentReviewService.hydrateFromSupabase populates overview and items from live Supabase lessons & questions', async () => {
+  const service = new ContentReviewService({ autoSeedFromDisk: false });
+
+  const mockSupabase = {
+    from(table: string) {
+      if (table === 'lessons') {
+        return {
+          select() {
+            return {
+              order() {
+                return {
+                  async limit() {
+                    return {
+                      error: null,
+                      data: [
+                        {
+                          id: 'lesson-b07-g1-creative-01',
+                          grade_id: 'grade-1',
+                          learning_area: 'Creative Activities',
+                          strand: 'Movement and Physical Play',
+                          sub_strand: 'Locomotor Skills and Balance',
+                          sub_strand_id: 'substrand-creative-g1-movement-games-01',
+                          title: 'Moving Safely: Hopping, Skipping and Balancing',
+                          main_explanation: 'Locomotor skills are movements that carry your body safely from one spot to another.',
+                          summary: 'Hopping and skipping build strong balance.',
+                          source_reference: 'KICD CBC Grade 1',
+                          content_status: 'DRAFT',
+                          verification_status: 'UNVERIFIED',
+                          created_at: '2026-12-26T00:00:00Z',
+                          updated_at: '2026-12-26T00:00:00Z'
+                        }
+                      ]
+                    };
+                  }
+                };
+              }
+            };
+          }
+        };
+      }
+      // questions table: supports both DRAFT/REVIEW fetch and exact PUBLISHED+VERIFIED head count
+      return {
+        select(_cols: string, opts?: { count?: string; head?: boolean }) {
+          if (opts?.head) {
+            return {
+              eq() {
+                return {
+                  async eq() {
+                    return { error: null, count: 4562, data: null };
+                  }
+                };
+              }
+            };
+          }
+          return {
+            in() {
+              return {
+                order() {
+                  return {
+                    async limit() {
+                      return {
+                        error: null,
+                        data: [
+                          {
+                            id: 'q-b08-g9-eng-01',
+                            grade_id: 'grade-9',
+                            sub_strand_id: 'substrand-english-g9-grammar-01',
+                            type: 'MULTIPLE_CHOICE',
+                            prompt: 'Transform using Unless.',
+                            options: [
+                              { id: 'a', text: 'Unless you revise, you will struggle.' },
+                              { id: 'b', text: 'Unless you do not revise, you will struggle.' }
+                            ],
+                            correct_option_id: 'a',
+                            explanation: 'Unless means if not, so remove do not.',
+                            difficulty: 'HARD',
+                            source_reference: 'KICD CBC Grade 9',
+                            content_status: 'REVIEW',
+                            verification_status: 'UNVERIFIED',
+                            created_at: '2026-12-26T00:00:00Z',
+                            updated_at: '2026-12-26T00:00:00Z'
+                          }
+                        ]
+                      };
+                    }
+                  };
+                }
+              };
+            }
+          };
+        }
+      };
+    }
+  };
+
+  const res = await service.hydrateFromSupabase(mockSupabase, true);
+  assert.equal(res.hydratedLessons, 1);
+  assert.equal(res.hydratedQuestions, 1);
+  assert.equal(res.publishedVerifiedQuestions, 4562);
+
+  const overview = service.getOverview();
+  assert.equal(overview.pendingAdminReview, 2);
+  assert.equal(overview.publishedCount, 4562);
+  assert.equal(overview.totalGenerated, 4564);
+  assert.ok(overview.facets.grades.includes('grade-1'));
+  assert.ok(overview.facets.grades.includes('grade-9'));
+
+  const items = service.listItems({ status: 'PENDING_ADMIN_REVIEW' });
+  assert.equal(items.length, 2);
+  assert.ok(items.some(i => i.id === 'lesson-b07-g1-creative-01' && i.itemType === 'LESSON'));
+  assert.ok(items.some(i => i.id === 'q-b08-g9-eng-01' && i.itemType === 'QUESTION'));
+});
+
+test('ContentReviewService.hydrateFromSupabase is a safe no-op when Supabase client is unavailable', async () => {
+  const service = new ContentReviewService({ autoSeedFromDisk: false });
+  const res = await service.hydrateFromSupabase(null);
+  assert.equal(res.hydratedLessons, 0);
+  assert.equal(res.hydratedQuestions, 0);
+  assert.equal(service.getOverview().totalGenerated, 0);
+});

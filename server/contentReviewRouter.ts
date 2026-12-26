@@ -75,9 +75,10 @@ export function createContentReviewRouter(service: ContentReviewService = conten
   const router = express.Router();
 
   // GET /api/admin/content-review/overview
-  router.get('/overview', (req: Request, res: Response) => {
+  router.get('/overview', async (req: Request, res: Response) => {
     const actor = requireContentReviewCapability(req, res, 'VIEW');
     if (!actor) return;
+    await service.hydrateFromSupabase(supabaseServer);
     return res.json({
       actor,
       overview: service.getOverview()
@@ -85,9 +86,10 @@ export function createContentReviewRouter(service: ContentReviewService = conten
   });
 
   // GET /api/admin/content-review/items
-  router.get('/items', (req: Request, res: Response) => {
+  router.get('/items', async (req: Request, res: Response) => {
     const actor = requireContentReviewCapability(req, res, 'VIEW');
     if (!actor) return;
+    await service.hydrateFromSupabase(supabaseServer);
     const items = service.listItems({
       gradeId: strParam(req.query.gradeId) || undefined,
       learningArea: strParam(req.query.learningArea) || undefined,
@@ -102,9 +104,10 @@ export function createContentReviewRouter(service: ContentReviewService = conten
   });
 
   // GET /api/admin/content-review/items/:id
-  router.get('/items/:id', (req: Request, res: Response) => {
+  router.get('/items/:id', async (req: Request, res: Response) => {
     const actor = requireContentReviewCapability(req, res, 'VIEW');
     if (!actor) return;
+    await service.hydrateFromSupabase(supabaseServer);
     const id = strParam(req.params.id);
     const detail = service.getItemDetail(id);
     if (!detail) {
