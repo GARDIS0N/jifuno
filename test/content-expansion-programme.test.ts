@@ -7,6 +7,7 @@ import {
   ComprehensiveLessonDraft,
   computeContentExpansionCoverage,
   getAuditedExpansionCoverage,
+  getLiveContentExpansionCoverage,
   validateComprehensiveLesson
 } from '../server/contentExpansionService.js';
 
@@ -139,4 +140,48 @@ test('Learner discovery hub and admin coverage route are wired safely', () => {
   );
   assert.ok(apiSrc.includes("'/admin/content-expansion/coverage'"));
   assert.ok(apiSrc.includes("requireRoleOrDemo(req, res, ['ADMIN'])"));
+});
+
+test('getLiveContentExpansionCoverage aggregates live Supabase rows and falls back cleanly when offline', async () => {
+  const offline = await getLiveContentExpansionCoverage(null);
+  assert.equal(offline.source, 'audited_baseline');
+  assert.equal(offline.grades.length, 9);
+
+  const mockSupabase = {
+    from(table: string) {
+      return {
+        select() {
+          return {
+            async limit() {
+              if (table === 'lessons') {
+                return {
+                  error: null,
+                  data: [
+                    { grade_id: 'grade-1', sub_strand_id: 'ss-1', content_status: 'DRAFT', verification_status: 'UNVERIFIED' },
+                    { grade_id: 'grade-1', sub_strand_id: 'ss-2', content_status: 'PUBLISHED', verification_status: 'VERIFIED' }
+                  ]
+                };
+              }
+              return {
+                error: null,
+                data: [
+                  { grade_id: 'grade-1', sub_strand_id: 'ss-1', content_status: 'PUBLISHED', verification_status: 'VERIFIED' },
+                  { grade_id: 'grade-1', sub_strand_id: 'ss-2', content_status: 'REVIEW', verification_status: 'UNVERIFIED' }
+                ]
+              };
+            }
+          };
+        }
+      };
+    }
+  };
+
+  const live = await getLiveContentExpansionCoverage(mockSupabase);
+  assert.equal(live.source, 'live_supabase');
+  const g1 = live.grades.find(g => g.gradeId === 'grade-1')!;
+  assert.equal(g1.publishedVerifiedLessons, 1);
+  assert.equal(g1.draftOrReviewLessons, 1);
+  assert.equal(g1.publishedVerifiedQuestions, 1);
+  assert.equal(g1.draftOrReviewQuestions, 1);
+  assert.equal(g1.subStrandsWithLessons, 2);
 });

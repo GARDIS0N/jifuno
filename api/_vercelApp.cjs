@@ -53773,6 +53773,53 @@ var AUDITED_BASELINE_GRADE_ROWS = [
 function getAuditedExpansionCoverage() {
 	return computeContentExpansionCoverage(AUDITED_BASELINE_GRADE_ROWS);
 }
+/**
+* Fetches live Grades 1–9 content expansion coverage directly from Supabase when
+* a service-role client is available, falling back cleanly to the audited baseline
+* in offline/test environments. Never exposes credentials or mutates data.
+*/
+async function getLiveContentExpansionCoverage(supabaseClient) {
+	if (!supabaseClient) return {
+		...getAuditedExpansionCoverage(),
+		source: "audited_baseline"
+	};
+	try {
+		const [lessonsRes, questionsRes] = await Promise.all([supabaseClient.from("lessons").select("grade_id, sub_strand_id, content_status, verification_status").limit(5e3), supabaseClient.from("questions").select("grade_id, sub_strand_id, content_status, verification_status").limit(2e4)]);
+		if (lessonsRes.error || questionsRes.error) return {
+			...getAuditedExpansionCoverage(),
+			source: "audited_baseline"
+		};
+		const lessons = lessonsRes.data || [];
+		const questions = questionsRes.data || [];
+		return {
+			...computeContentExpansionCoverage(AUDITED_BASELINE_GRADE_ROWS.map((base) => {
+				const gradeLessons = lessons.filter((l) => l.grade_id === base.gradeId);
+				const gradeQuestions = questions.filter((q) => q.grade_id === base.gradeId);
+				const lessonSubStrands = new Set(gradeLessons.map((l) => l.sub_strand_id).filter(Boolean));
+				const verifiedQSubStrands = new Set(gradeQuestions.filter((q) => q.content_status === "PUBLISHED" && q.verification_status === "VERIFIED").map((q) => q.sub_strand_id).filter(Boolean));
+				const publishedVerifiedLessons = gradeLessons.filter((l) => l.content_status === "PUBLISHED" && l.verification_status === "VERIFIED").length;
+				const draftOrReviewLessons = gradeLessons.filter((l) => l.content_status === "DRAFT" || l.content_status === "REVIEW").length;
+				const publishedVerifiedQuestions = gradeQuestions.filter((q) => q.content_status === "PUBLISHED" && q.verification_status === "VERIFIED").length;
+				const draftOrReviewQuestions = gradeQuestions.filter((q) => q.content_status === "DRAFT" || q.content_status === "REVIEW").length;
+				return {
+					...base,
+					subStrandsWithLessons: lessonSubStrands.size,
+					subStrandsWithVerifiedQuestions: verifiedQSubStrands.size,
+					publishedVerifiedLessons,
+					draftOrReviewLessons,
+					publishedVerifiedQuestions,
+					draftOrReviewQuestions
+				};
+			})),
+			source: "live_supabase"
+		};
+	} catch {
+		return {
+			...getAuditedExpansionCoverage(),
+			source: "audited_baseline"
+		};
+	}
+}
 // server/apiRouter.ts
 function sendServerError(res, err, fallback = "Something went wrong. Please try again.") {
 	console.error("[api] request failed:", err);
@@ -53790,10 +53837,11 @@ apiRouter.use(generalApiLimiter);
 apiRouter.use(authMiddleware);
 apiRouter.use("/admin/content-review", createContentReviewRouter());
 apiRouter.use("/admin/generation-jobs", createGenerationOrchestratorRouter());
-apiRouter.get("/admin/content-expansion/coverage", (req, res) => {
+apiRouter.get("/admin/content-expansion/coverage", async (req, res) => {
 	if (!requireRoleOrDemo(req, res, ["ADMIN"])) return;
 	try {
-		return res.json(getAuditedExpansionCoverage());
+		const payload = await getLiveContentExpansionCoverage(supabaseServer);
+		return res.json(payload);
 	} catch (err) {
 		return sendServerError(res, err, "Failed to load content expansion coverage report.");
 	}
