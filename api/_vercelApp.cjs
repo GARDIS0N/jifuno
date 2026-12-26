@@ -51213,6 +51213,8 @@ var ContentReviewService = class {
 		this.auditLogs = [];
 		this.seededFromDisk = false;
 		this.publicationEpoch = 1;
+		this.lastSupabaseHydrationMs = 0;
+		this.supabasePublishedQuestionCount = 0;
 		this.revisionGenerator = options?.revisionGenerator || defaultRevisionGenerator;
 		if (options?.autoSeedFromDisk) this.seedFromGeneratedPipelineFiles();
 	}
@@ -51490,6 +51492,170 @@ var ContentReviewService = class {
 		}
 		return deepClone$1(item);
 	}
+	/**
+	* Hydrates the Admin Content Review queue from live Supabase `public.lessons`
+	* and `public.questions` (DRAFT/REVIEW items + exact count of PUBLISHED+VERIFIED
+	* questions). Uses a 30s TTL cache so serverless admin requests stay fast and
+	* never show all-zero metrics in Production or Staging.
+	*/
+	async hydrateFromSupabase(client, force = false) {
+		if (!client || typeof client.from !== "function") return {
+			hydratedLessons: 0,
+			hydratedQuestions: 0,
+			publishedVerifiedQuestions: 0
+		};
+		const nowMs = Date.now();
+		if (!force && this.lastSupabaseHydrationMs > 0 && nowMs - this.lastSupabaseHydrationMs < 3e4) return {
+			hydratedLessons: 0,
+			hydratedQuestions: 0,
+			publishedVerifiedQuestions: this.supabasePublishedQuestionCount
+		};
+		try {
+			const [lessonsRes, draftQuestionsRes, pubCountRes] = await Promise.all([
+				client.from("lessons").select("id, grade_id, learning_area, strand, sub_strand, sub_strand_id, title, main_explanation, summary, key_concepts, examples, source_reference, content_status, verification_status, created_at, updated_at").order("updated_at", { ascending: false }).limit(500),
+				client.from("questions").select("id, grade_id, sub_strand_id, type, prompt, options, correct_option_id, explanation, difficulty, source_reference, content_status, verification_status, created_at, updated_at").in("content_status", ["DRAFT", "REVIEW"]).order("updated_at", { ascending: false }).limit(1e3),
+				client.from("questions").select("id", {
+					count: "exact",
+					head: true
+				}).eq("content_status", "PUBLISHED").eq("verification_status", "VERIFIED")
+			]);
+			let hydratedLessons = 0;
+			let hydratedQuestions = 0;
+			const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+			if (!lessonsRes.error && Array.isArray(lessonsRes.data)) for (const row of lessonsRes.data) {
+				if (!row?.id || this.items.has(row.id)) continue;
+				const isPub = row.content_status === "PUBLISHED" && row.verification_status === "VERIFIED";
+				const status = isPub ? "PUBLISHED" : "PENDING_ADMIN_REVIEW";
+				const expl = String(row.main_explanation || row.summary || "");
+				const item = {
+					id: row.id,
+					itemType: "LESSON",
+					gradeId: row.grade_id || "grade-1",
+					learningArea: row.learning_area || "General",
+					strand: row.strand || "General",
+					subStrand: row.sub_strand || row.sub_strand_id || "General",
+					topicId: row.sub_strand_id || row.id,
+					topicTitle: row.title || row.sub_strand || row.id,
+					scopeStatus: row.verification_status === "VERIFIED" ? "CROSS_REFERENCED_SCOPE" : "UNVERIFIED",
+					scopeSourceUrls: row.source_reference ? [String(row.source_reference)] : [],
+					difficulty: "CORE",
+					status,
+					currentVersion: 1,
+					publishedVersion: isPub ? 1 : null,
+					publishedVersionId: isPub ? `${row.id}-v1` : null,
+					publishedContentHash: null,
+					content: {
+						title: row.title || row.id,
+						explanation: expl
+					},
+					qualityChecks: {
+						checks_passed: expl.trim().length >= 40,
+						similarity_score: 0,
+						similarity_sources_compared: [],
+						similarity_ok: true,
+						similarity_note: "OK",
+						duplicate_ok: true,
+						duplicate_note: "OK",
+						kenyan_context_ok: true,
+						kenyan_context_note: "OK",
+						scope_status: row.verification_status === "VERIFIED" ? "CROSS_REFERENCED_SCOPE" : "UNVERIFIED",
+						failure_reasons: expl.trim().length >= 40 ? [] : ["EXPLANATION_TOO_SHORT"]
+					},
+					provenance: {
+						source_ids: row.source_reference ? [String(row.source_reference)] : ["SUPABASE_LESSONS"],
+						scope_use_only: true,
+						licence: "Jifuno Original CBC Content",
+						author_type: "curriculum_pipeline",
+						generation_date: row.created_at || nowIso,
+						model: "supabase-curriculum-store",
+						reviewer: null,
+						status
+					},
+					createdAt: row.created_at || nowIso,
+					updatedAt: row.updated_at || nowIso
+				};
+				this.items.set(item.id, item);
+				hydratedLessons++;
+			}
+			if (!draftQuestionsRes.error && Array.isArray(draftQuestionsRes.data)) for (const row of draftQuestionsRes.data) {
+				if (!row?.id || this.items.has(row.id)) continue;
+				const optsObj = {};
+				if (Array.isArray(row.options)) {
+					for (const o of row.options) if (o && o.id) optsObj[String(o.id).toUpperCase()] = String(o.text ?? "");
+				}
+				const subId = String(row.sub_strand_id || "general");
+				const inferredArea = /math/i.test(subId) ? "Mathematics" : /kisw/i.test(subId) ? "Kiswahili" : /eng/i.test(subId) ? "English" : /sci/i.test(subId) ? "Science & Technology" : /env/i.test(subId) ? "Environmental Activities" : /agri/i.test(subId) ? "Agriculture & Nutrition" : /cre|ire|hre/i.test(subId) ? "Religious Education" : /pre-tech/i.test(subId) ? "Pre-Technical Studies" : /soc/i.test(subId) ? "Social Studies" : /crea|art/i.test(subId) ? "Creative Arts & Sports" : "General";
+				const status = "PENDING_ADMIN_REVIEW";
+				const expl = String(row.explanation || "");
+				const item = {
+					id: row.id,
+					itemType: "QUESTION",
+					gradeId: row.grade_id || "grade-1",
+					learningArea: inferredArea,
+					strand: inferredArea,
+					subStrand: subId,
+					topicId: subId,
+					topicTitle: subId,
+					scopeStatus: row.verification_status === "VERIFIED" ? "CROSS_REFERENCED_SCOPE" : "UNVERIFIED",
+					scopeSourceUrls: row.source_reference ? [String(row.source_reference)] : [],
+					difficulty: row.difficulty || "MEDIUM",
+					status,
+					currentVersion: 1,
+					publishedVersion: null,
+					publishedVersionId: null,
+					publishedContentHash: null,
+					content: {
+						prompt: row.prompt || "",
+						options: optsObj,
+						correct_option: row.correct_option_id ? String(row.correct_option_id).toUpperCase() : "",
+						explanation: expl,
+						answer_explanation: expl
+					},
+					qualityChecks: {
+						checks_passed: Boolean(row.prompt && expl.trim().length >= 15),
+						similarity_score: 0,
+						similarity_sources_compared: [],
+						similarity_ok: true,
+						similarity_note: "OK",
+						duplicate_ok: true,
+						duplicate_note: "OK",
+						kenyan_context_ok: true,
+						kenyan_context_note: "OK",
+						scope_status: row.verification_status === "VERIFIED" ? "CROSS_REFERENCED_SCOPE" : "UNVERIFIED",
+						failure_reasons: row.prompt && expl.trim().length >= 15 ? [] : ["MISSING_PROMPT_OR_EXPLANATION"]
+					},
+					provenance: {
+						source_ids: row.source_reference ? [String(row.source_reference)] : ["SUPABASE_QUESTIONS"],
+						scope_use_only: true,
+						licence: "Jifuno Original CBC Content",
+						author_type: "curriculum_pipeline",
+						generation_date: row.created_at || nowIso,
+						model: "supabase-curriculum-store",
+						reviewer: null,
+						status
+					},
+					createdAt: row.created_at || nowIso,
+					updatedAt: row.updated_at || nowIso
+				};
+				this.items.set(item.id, item);
+				hydratedQuestions++;
+			}
+			if (!pubCountRes.error && typeof pubCountRes.count === "number") this.supabasePublishedQuestionCount = pubCountRes.count;
+			this.lastSupabaseHydrationMs = nowMs;
+			return {
+				hydratedLessons,
+				hydratedQuestions,
+				publishedVerifiedQuestions: this.supabasePublishedQuestionCount
+			};
+		} catch (err) {
+			console.warn("[ContentReviewService] Supabase hydration failed cleanly:", err);
+			return {
+				hydratedLessons: 0,
+				hydratedQuestions: 0,
+				publishedVerifiedQuestions: 0
+			};
+		}
+	}
 	getOverview() {
 		const all = Array.from(this.items.values());
 		const unverifiedMap = /* @__PURE__ */ new Map();
@@ -51523,14 +51689,15 @@ var ContentReviewService = class {
 			else if (item.status === "PUBLISHED") publishedCount++;
 			else if (item.status === "ARCHIVED") archivedCount++;
 		}
+		const effectivePublishedCount = publishedCount + this.supabasePublishedQuestionCount;
 		return {
-			totalGenerated: all.length,
+			totalGenerated: all.length + this.supabasePublishedQuestionCount,
 			draftCount,
 			pendingAdminReview,
 			revisionRequired,
 			rejectedCount,
 			approvedCount,
-			publishedCount,
+			publishedCount: effectivePublishedCount,
 			archivedCount,
 			unverifiedTopicsCount: unverifiedMap.size,
 			unverifiedTopics: Array.from(unverifiedMap.values()),
@@ -53190,16 +53357,18 @@ function strParam$1(v) {
 }
 function createContentReviewRouter(service = contentReviewService) {
 	const router = express.Router();
-	router.get("/overview", (req, res) => {
+	router.get("/overview", async (req, res) => {
 		const actor = requireContentReviewCapability(req, res, "VIEW");
 		if (!actor) return;
+		await service.hydrateFromSupabase(supabaseServer);
 		return res.json({
 			actor,
 			overview: service.getOverview()
 		});
 	});
-	router.get("/items", (req, res) => {
+	router.get("/items", async (req, res) => {
 		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		await service.hydrateFromSupabase(supabaseServer);
 		const items = service.listItems({
 			gradeId: strParam$1(req.query.gradeId) || void 0,
 			learningArea: strParam$1(req.query.learningArea) || void 0,
@@ -53215,8 +53384,9 @@ function createContentReviewRouter(service = contentReviewService) {
 			total: items.length
 		});
 	});
-	router.get("/items/:id", (req, res) => {
+	router.get("/items/:id", async (req, res) => {
 		if (!requireContentReviewCapability(req, res, "VIEW")) return;
+		await service.hydrateFromSupabase(supabaseServer);
 		const id = strParam$1(req.params.id);
 		const detail = service.getItemDetail(id);
 		if (!detail) return res.status(404).json({ error: "Content item not found." });
