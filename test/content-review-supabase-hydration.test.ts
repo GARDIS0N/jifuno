@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { test } from 'node:test';
 import { ContentReviewService } from '../server/contentReviewService.js';
 
@@ -121,4 +123,22 @@ test('ContentReviewService.hydrateFromSupabase is a safe no-op when Supabase cli
   assert.equal(res.hydratedLessons, 0);
   assert.equal(res.hydratedQuestions, 0);
   assert.equal(service.getOverview().totalGenerated, 0);
+});
+
+test('ContentReviewPanel exposes Select All & Select All Questions controls paired with Bulk Approve', () => {
+  const panelSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/admin/ContentReviewPanel.tsx'),
+    'utf8'
+  );
+  assert.ok(panelSrc.includes('aria-label="Select all eligible items"'));
+  assert.ok(panelSrc.includes('Select All Questions'));
+  assert.ok(panelSrc.includes('Bulk Approve Selected'));
+  assert.ok(panelSrc.includes('setShowBulkConfirm(true)'));
+
+  const routerSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'server/contentReviewRouter.ts'),
+    'utf8'
+  );
+  assert.ok(routerSrc.includes("router.post('/bulk-approve', async"));
+  assert.ok(routerSrc.includes("verification_status: 'VERIFIED', review_status: 'APPROVED'"));
 });

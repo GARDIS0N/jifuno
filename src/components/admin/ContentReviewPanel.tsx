@@ -140,6 +140,34 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
     setSelectedIds(prev => (prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]));
   };
 
+  const eligibleFilteredIds = filteredItems
+    .filter(item => item.status === 'PENDING_ADMIN_REVIEW' && item.qualityChecks.checks_passed)
+    .map(item => item.id);
+
+  const eligibleQuestionIds = filteredItems
+    .filter(
+      item =>
+        item.itemType === 'QUESTION' &&
+        item.status === 'PENDING_ADMIN_REVIEW' &&
+        item.qualityChecks.checks_passed
+    )
+    .map(item => item.id);
+
+  const allEligibleSelected =
+    eligibleFilteredIds.length > 0 && eligibleFilteredIds.every(id => selectedIds.includes(id));
+
+  const toggleSelectAllEligible = () => {
+    if (allEligibleSelected) {
+      setSelectedIds(prev => prev.filter(id => !eligibleFilteredIds.includes(id)));
+    } else {
+      setSelectedIds(Array.from(new Set([...selectedIds, ...eligibleFilteredIds])));
+    }
+  };
+
+  const selectAllEligibleQuestions = () => {
+    setSelectedIds(Array.from(new Set([...selectedIds, ...eligibleQuestionIds])));
+  };
+
   const handleBulkApproveConfirm = async () => {
     if (selectedIds.length === 0) return;
     setBusy(true);
@@ -375,9 +403,31 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
         </div>
         {canReview && (
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200 dark:border-slate-700 text-xs">
-            <span className="text-slate-600 dark:text-slate-400">
-              Selected for bulk review: <strong className="text-slate-900 dark:text-slate-100">{selectedIds.length}</strong> item(s)
-            </span>
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="inline-flex items-center gap-1.5 font-bold text-slate-900 dark:text-slate-100 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  aria-label="Select all eligible items"
+                  checked={allEligibleSelected}
+                  disabled={eligibleFilteredIds.length === 0}
+                  onChange={toggleSelectAllEligible}
+                  className="cursor-pointer"
+                />
+                <span>Select All ({eligibleFilteredIds.length})</span>
+              </label>
+              {eligibleQuestionIds.length > 0 && eligibleQuestionIds.length !== eligibleFilteredIds.length && (
+                <button
+                  type="button"
+                  onClick={selectAllEligibleQuestions}
+                  className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-200 font-semibold cursor-pointer hover:border-emerald-500"
+                >
+                  Select All Questions ({eligibleQuestionIds.length})
+                </button>
+              )}
+              <span className="text-slate-600 dark:text-slate-400">
+                Selected: <strong className="text-slate-900 dark:text-slate-100">{selectedIds.length}</strong>
+              </span>
+            </div>
             <div className="flex gap-2">
               {selectedIds.length > 0 && (
                 <button
