@@ -4,9 +4,10 @@ import { Check, Gift, Lock, Play, Star } from 'lucide-react';
 import { GradeTheme } from '../../utils/themeManager.js';
 import { getGradeUiTokens } from '../../utils/gradeStyles.js';
 import { useReducedMotionPreference } from '../../utils/motion.js';
-import { Buddy, BuddyAccessory, BUDDY_META, getBuddyForGrade } from '../mascot/Buddy.js';
+import { BuddyAccessory } from '../mascot/Buddy.js';
+import { Kasuku } from '../mascot/Kasuku.js';
 
-export type PathNodeState = 'completed' | 'current' | 'locked' | 'bonus_chest';
+export type PathNodeState = 'completed' | 'mastered' | 'current' | 'available' | 'locked' | 'bonus_chest';
 
 export interface PathNodeProps {
   title: string;
@@ -50,30 +51,41 @@ export const PathNode: React.FC<PathNodeProps> = ({
   const tokens = getGradeUiTokens(grade);
   const isLocked = state === 'locked';
   const isCurrent = state === 'current';
-  const isCompleted = state === 'completed';
+  const isAvailable = state === 'available';
+  const isCompleted = state === 'completed' || state === 'mastered';
+  const isMastered = state === 'mastered';
   const isBonusChest = state === 'bonus_chest';
-
-  const buddyId = getBuddyForGrade(grade);
-  const buddyMeta = BUDDY_META[buddyId];
 
   const bg = isLocked
     ? tokens.disabledBg
+    : isMastered
+    ? '#FACC15'
     : isCompleted
     ? tokens.successBg
     : isBonusChest
     ? tokens.accent1
+    : isAvailable
+    ? accentBg || '#0D9488'
     : accentBg || tokens.primary;
 
   const edge = isLocked
     ? tokens.disabledBorder
+    : isMastered
+    ? '#CA8A04'
     : isCompleted
     ? tokens.successEdge
+    : isAvailable
+    ? accentEdge || '#0F766E'
     : accentEdge || tokens.primaryEdge;
 
   const text = isLocked
     ? tokens.disabledText
+    : isMastered
+    ? '#14532D'
     : isCompleted
     ? tokens.successText
+    : isAvailable
+    ? accentText || '#FFFFFF'
     : accentText || tokens.primaryText;
 
   return (
@@ -170,15 +182,13 @@ export const PathNode: React.FC<PathNodeProps> = ({
           )}
         </button>
 
-        {/* Companion Buddy standing beside the current node saying Ready? */}
+        {/* Companion Kasuku standing beside the current node saying Ready? */}
         {isCurrent && showBuddy && (
           <div className="hidden sm:flex items-center gap-1.5 absolute left-[92px] top-1 pointer-events-none">
-            <Buddy
-              character={buddyId}
-              emotion="happy"
-              size="sm"
-              accessory={buddyAccessory}
-              ariaLabel={`${buddyMeta.name} ready next to lesson`}
+            <Kasuku
+              mood="excited"
+              grade={grade}
+              size={46}
             />
             <span
               style={{

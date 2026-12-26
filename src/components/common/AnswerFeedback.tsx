@@ -3,8 +3,8 @@ import { motion } from 'motion/react';
 import { GradeTheme } from '../../utils/themeManager.js';
 import { getGradeUiTokens } from '../../utils/gradeStyles.js';
 import { CheckIcon, CloseIcon } from './JifunoIcons.js';
-import { BuddyAccessory, BUDDY_META, getBuddyForGrade } from '../mascot/Buddy.js';
-import { JifunoMascot } from '../mascot/JifunoMascot.js';
+import { BuddyAccessory } from '../mascot/Buddy.js';
+import { Kasuku } from '../mascot/Kasuku.js';
 
 export interface AnswerFeedbackProps {
   isCorrect: boolean;
@@ -59,8 +59,6 @@ export const AnswerFeedback: React.FC<AnswerFeedbackProps> = ({
 }) => {
   const isSw = language === 'sw';
   const tokens = getGradeUiTokens(gradeNum);
-  const buddyId = getBuddyForGrade(gradeNum);
-  const buddyMeta = BUDDY_META[buddyId];
 
   const titleText = isCorrect
     ? isSw
@@ -79,8 +77,8 @@ export const AnswerFeedback: React.FC<AnswerFeedbackProps> = ({
     (isCorrect
       ? rotatingPraise
       : isSw
-      ? `${buddyMeta.name} anasema: Kumbuka dokezo na jaribu tena.`
-      : `${buddyMeta.name} says: Think about the clue and try again!`);
+      ? 'Kasuku anasema: Kumbuka dokezo na jaribu tena.'
+      : 'Kasuku says: Think about the clue and try again!');
 
   const isCard = variant === 'card';
   const containerBg = isCard ? (isCorrect ? tokens.correctBg : tokens.wrongBg) : 'transparent';
@@ -174,16 +172,13 @@ export const AnswerFeedback: React.FC<AnswerFeedbackProps> = ({
           </div>
         </div>
 
-        {/* Grade Buddy Reaction (Celebrating on correct, Encouraging on wrong) */}
+        {/* Kasuku Mascot Reaction (Celebrating on correct, Encouraging on wrong) */}
         {showMascot && (
           <div className="shrink-0 flex items-center justify-center" data-testid="answer-feedback-mascot">
-            <JifunoMascot
-              mascot={buddyId}
+            <Kasuku
+              mood={isCorrect ? 'celebrating' : 'encouraging'}
               grade={gradeNum}
-              state={isCorrect ? 'celebrating' : 'encouraging'}
               size={58}
-              accessory={buddyAccessory}
-              ariaLabel={`${buddyMeta.name} ${isCorrect ? 'celebrating' : 'encouraging you'}`}
             />
           </div>
         )}

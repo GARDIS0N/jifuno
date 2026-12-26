@@ -17,6 +17,12 @@ html[data-grade="3"] {
   --grade-id: "3";
   --theme-name: "Savannah Sunrise";
 
+  /* Official Jifuno Visual Universe Brand Tokens */
+  --brand-forest-green: #14532D;
+  --brand-sunshine-yellow: #FACC15;
+  --brand-warm-cream: #FFFDF2;
+  --brand-kiswahili-teal: #0D9488;
+
   /* Neutral App Scale (for Admin, Parent, Login, Legal) */
   --app-bg: #F8F9FC;
   --app-surface: #F1F4F9;

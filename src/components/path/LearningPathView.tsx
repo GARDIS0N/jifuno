@@ -27,6 +27,7 @@ import { JifunoMascot } from '../mascot/JifunoMascot.js';
 import { ChunkyButton } from '../ui/ChunkyButton.js';
 import { WorldCard } from '../ui/WorldCard.js';
 import { LearnerDashboardHero } from './LearnerDashboardHero.js';
+import { VerifiedGradeLearningPath } from './VerifiedGradeLearningPath.js';
 import { mapSubjectToLearningWorld } from '../../utils/learningWorlds.js';
 import { Grade3PlaygroundHome } from './skins/Grade3PlaygroundHome.js';
 import { Grade4StoryWorldHome } from './skins/Grade4StoryWorldHome.js';
@@ -352,114 +353,19 @@ export const LearningPathView: React.FC<Props> = ({
   // Published verified missions view for Grades 1, 2, 7, 8, and 9 (strictly grade-isolated)
   // Must run BEFORE static-pack `filteredSubjects.length === 0` check so Grades 1/2/7/8/9 never stick on skeleton.
   if (!grade) {
-    const gradeLabel = gradeId.replace('grade-', 'Grade ');
-    const visibleMissions =
-      selectedDbSubjectKey === 'all'
-        ? dbGradeMissions
-        : dbGradeMissions.filter(m => m.subjectKey === selectedDbSubjectKey);
-
     return (
-      <div
-        data-testid="verified-db-grade-quests"
-        className="w-full max-w-2xl mx-auto space-y-5 text-left py-2 px-3 sm:px-0"
-      >
-        <div className="rounded-3xl bg-card border border-line p-5 shadow-md space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase bg-primary/15 text-primary">
-                {language === 'sw' ? `${gradeLabel} · Maswali Yaliyothibitishwa` : `${gradeLabel} · Verified CBC Practice`}
-              </span>
-              <h2 className="text-xl font-black text-foreground mt-1">
-                {language === 'sw' ? `Masomo ya ${gradeLabel}` : `${gradeLabel} Learning Quests`}
-              </h2>
-            </div>
-            <span className="text-xs font-extrabold text-muted-foreground">
-              {dbGradeMissions.reduce((sum, m) => sum + m.questionCount, 0)}{' '}
-              {language === 'sw' ? 'maswali' : 'questions'}
-            </span>
-          </div>
-
-          {dbGradeSubjects.length > 0 && (
-            <div className="flex items-center gap-2 overflow-x-auto pb-1">
-              <button
-                type="button"
-                onClick={() => setSelectedDbSubjectKey('all')}
-                className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold border transition-all cursor-pointer ${
-                  selectedDbSubjectKey === 'all'
-                    ? 'bg-primary text-white border-primary'
-                    : 'bg-surface text-foreground border-line'
-                }`}
-              >
-                {language === 'sw' ? 'Masomo Yote' : 'All Subjects'}
-              </button>
-              {dbGradeSubjects.map((subj) => (
-                <button
-                  key={subj.key}
-                  type="button"
-                  onClick={() => setSelectedDbSubjectKey(subj.key)}
-                  className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold border transition-all cursor-pointer ${
-                    selectedDbSubjectKey === subj.key
-                      ? 'bg-primary text-white border-primary'
-                      : 'bg-surface text-foreground border-line'
-                  }`}
-                >
-                  {language === 'sw' ? subj.swahiliName : subj.name} ({subj.missionCount})
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {dbGradeLoading ? (
-          <div className="rounded-3xl bg-card border border-line p-8 text-center text-sm font-bold text-muted-foreground">
-            {language === 'sw' ? `Inapakia masomo ya ${gradeLabel}...` : `Loading verified ${gradeLabel} quests...`}
-          </div>
-        ) : visibleMissions.length === 0 ? (
-          <div className="rounded-3xl bg-card border border-line p-8 text-center space-y-2">
-            <h3 className="text-base font-black text-foreground">
-              {language === 'sw' ? `Masomo ya ${gradeLabel} yanakuja hivi karibuni` : `${gradeLabel} quests are coming soon`}
-            </h3>
-            <p className="text-xs font-semibold text-muted-foreground">
-              {language === 'sw'
-                ? 'Hakuna maswali ya gredi nyingine yatakayoonyeshwa hapa. Maswali yaliyothibitishwa ya gredi yako yataonekana punde tu yakichapishwa.'
-                : 'No questions from other grades will be substituted. Verified questions for your grade will appear here as soon as they are published.'}
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-8">
-            {visibleMissions.map((m) => {
-              const isDone = Boolean(student.completedMissionIds?.includes(m.id));
-              return (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => {
-                    sound.playClick();
-                    onStartQuest(m.id);
-                  }}
-                  className="text-left rounded-2xl bg-card border-2 border-line hover:border-primary p-4 shadow-sm transition-all cursor-pointer flex flex-col justify-between gap-2"
-                >
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-extrabold uppercase tracking-wide text-primary">
-                        {m.subjectName}
-                      </span>
-                      {isDone && (
-                        <span className="text-[11px] font-black text-emerald-600">✓ Done</span>
-                      )}
-                    </div>
-                    <h3 className="text-sm font-black text-foreground leading-snug">{m.title}</h3>
-                  </div>
-                  <div className="flex items-center justify-between text-[11px] font-bold text-muted-foreground pt-1 border-t border-line/60">
-                    <span>{m.questionCount} questions</span>
-                    <span className="text-primary font-extrabold">Play →</span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        )}
-      </div>
+      <VerifiedGradeLearningPath
+        student={student}
+        gradeId={gradeId}
+        subjects={dbGradeSubjects}
+        missions={dbGradeMissions}
+        loading={dbGradeLoading}
+        selectedSubjectKey={selectedDbSubjectKey}
+        onSelectSubjectKey={setSelectedDbSubjectKey}
+        onStartQuest={onStartQuest}
+        dailyGoalMinutes={dailyGoalMinutes}
+        language={language}
+      />
     );
   }
 

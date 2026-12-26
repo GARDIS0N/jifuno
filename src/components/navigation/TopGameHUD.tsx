@@ -7,6 +7,7 @@ import { JifunoLogo } from '../common/JifunoLogo.js';
 import { HeartIcon, FlameIcon, ParentFamilyIcon } from '../common/JifunoIcons.js';
 import { StatChip, ChunkyButton } from '../ui/index.js';
 import { Buddy, BUDDY_META, getBuddyForGrade } from '../mascot/Buddy.js';
+import { Kasuku } from '../mascot/Kasuku.js';
 import { getOnboardingState } from '../../services/onboardingStorage.js';
 import { isStreakAtRiskNairobi } from '../../services/rewardsEngine.js';
 
@@ -108,12 +109,10 @@ export const TopGameHUD: React.FC<Props> = ({
                 aria-label={`${buddyMeta.name} profile`}
                 title={student.fullName}
               >
-                <Buddy
-                  character={buddyId}
-                  emotion="happy"
-                  size="sm"
-                  accessory={buddyAccessory}
-                  ariaLabel={`${buddyMeta.name} avatar`}
+                <Kasuku
+                  mood="happy"
+                  grade={gradeUI.grade}
+                  size={36}
                 />
               </button>
             )}
@@ -140,17 +139,15 @@ export const TopGameHUD: React.FC<Props> = ({
       {/* Sleepy Buddy evening gentle prompt when daily Nairobi streak is at risk */}
       {isStreakAtRiskNairobi(student.lastActiveDate) && (
         <div className="bg-surface border-b border-border px-3 py-2 flex items-center justify-center gap-2.5 text-xs font-bold text-foreground">
-          <Buddy
-            character={buddyId}
-            emotion="sleepy"
-            size="sm"
-            accessory={buddyAccessory}
-            ariaLabel={`${buddyMeta.name} reminding about daily streak`}
+          <Kasuku
+            mood="sleeping"
+            grade={gradeUI.grade}
+            size={36}
           />
           <span>
             {language === 'sw'
-              ? `${buddyMeta.name} anasema: Soma somo 1 fupi leo kulinda mfululizo wako!`
-              : `${buddyMeta.name} says: Complete 1 quick lesson tonight to keep your streak warm!`}
+              ? 'Kasuku anasema: Soma somo 1 fupi leo kulinda mfululizo wako!'
+              : 'Kasuku says: Complete 1 quick lesson tonight to keep your streak warm!'}
           </span>
         </div>
       )}
