@@ -275,6 +275,24 @@ export function isVisitingAdminRoute(): boolean {
   return isVisitingAdminLoginRoute() || isVisitingAdminDashboardRoute();
 }
 
+/**
+ * Admin Dashboard renders ONLY on explicit `/admin` routes in production
+ * so an authenticated admin visiting `https://www.jifuno.com/` still sees
+ * the public/learner app without having to sign out.
+ */
+export function shouldRenderAdminDashboard(
+  role: UserRole | undefined,
+  pathname: string,
+  hash: string = '',
+  demoEnabled: boolean = DEMO_MODE_ENABLED
+): boolean {
+  if (role !== 'ADMIN') return false;
+  if (demoEnabled) return true;
+  const p = (pathname || '').toLowerCase();
+  const h = (hash || '').toLowerCase();
+  return p === '/admin' || p.startsWith('/admin/') || h === '#admin';
+}
+
 export function getInitialRoleOverride(demoEnabled: boolean = DEMO_MODE_ENABLED): UserRole | null {
   if (typeof window === 'undefined' || !demoEnabled) return null;
   try {
@@ -308,6 +326,7 @@ const DEFAULT_GRADES: Grade[] = getActiveGrades().map(g => ({
 export function App() {
   const reducedMotion = useReducedMotionPreference();
   const [adminAccessDenied, setAdminAccessDenied] = useState<boolean>(false);
+  const [routeTick, setRouteTick] = useState<number>(0);
 
   const [isGuestMode, setIsGuestMode] = useState<boolean>(() => {
     try {
@@ -542,6 +561,7 @@ export function App() {
 
   useEffect(() => {
     const handlePopState = () => {
+      setRouteTick(t => t + 1);
       setLegalDoc(getInitialLegalDoc());
       if (isVisitingAdminLoginRoute()) {
         if (isPasswordRecoveryFlow()) {
@@ -1413,13 +1433,60 @@ export function App() {
   }
 
   const currentGrade = grades.find(g => g.id === selectedGradeId) || grades[0] || grades[1];
+  const isAdminOnNonAdminRoute =
+    currentUser?.role === 'ADMIN' &&
+    !shouldRenderAdminDashboard(
+      currentUser.role,
+      typeof window !== 'undefined' ? window.location.pathname : '/',
+      typeof window !== 'undefined' ? window.location.hash : ''
+    );
 
   // 3. Dedicated Learner View: Full-Screen Pure Game HUD + Path / Practice / Shop / Profile (Zero header duplication)
-  if (currentUser?.role === 'STUDENT' && studentProfile) {
+  // Also rendered when a signed-in ADMIN visits `/` (non-/admin) so `jifuno.com` shows the learner experience.
+  if ((currentUser?.role === 'STUDENT' && studentProfile) || isAdminOnNonAdminRoute) {
+    const activeLearnerProfile: StudentProfile =
+      studentProfile || {
+        id: `guest-${currentUser?.id || 'admin-preview'}`,
+        userId: currentUser?.id || 'admin-preview',
+        fullName: currentUser?.name || 'Learner',
+        gradeId: selectedGradeId || 'grade-1',
+        schoolName: 'Jifuno Academy',
+        county: 'Nairobi',
+        avatar: currentUser?.avatar || 'lion',
+        level: 1,
+        xp: 0,
+        coins: 10,
+        hearts: 5,
+        maxHearts: 5,
+        streakDays: 1,
+        lastActiveDate: new Date().toISOString().slice(0, 10),
+        streakFrozen: false,
+        unlockedWorldIds: [],
+        completedMissionIds: [],
+        badges: [],
+        equippedTitle: 'Explorer'
+      };
     return (
-      <div className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-primary selection:text-white">
+      <div className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-primary selection:text-white" data-route-tick={routeTick}>
+        {isAdminOnNonAdminRoute && (
+          <div className="bg-[#14532D] text-[#FFFDF2] px-3 sm:px-6 py-1.5 flex items-center justify-between text-xs font-bold z-50">
+            <span>Signed in as Admin · Previewing Learner App (/)</span>
+            <button
+              type="button"
+              onClick={() => {
+                if (typeof window !== 'undefined') {
+                  window.history.pushState({}, '', '/admin');
+                }
+                setRouteTick(t => t + 1);
+              }}
+              className="px-3 py-1 rounded-lg bg-[#FACC15] text-[#14532D] font-black cursor-pointer hover:brightness-95"
+            >
+              Open Admin Panel →
+            </button>
+          </div>
+        )}
         <StudentDashboard
-          student={studentProfile}
+          student={activeLearnerProfile}
           currentUser={currentUser}
           grades={grades}
           onStartMission={(mId) => {
@@ -1687,6 +1754,21 @@ export function App() {
               )}
 
               {/* Log Out / Exit Button */}
+              {currentUser?.role === 'ADMIN' && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (typeof window !== 'undefined') {
+                      window.history.pushState({}, '', '/');
+                    }
+                    setRouteTick(t => t + 1);
+                  }}
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-app-surface border border-app-line hover:border-app-primary text-app-text font-bold text-xs cursor-pointer shadow-sm transition-all"
+                  title="View Learner App at /"
+                >
+                  <span>Learner App</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={handleLogout}
