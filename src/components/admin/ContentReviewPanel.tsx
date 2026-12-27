@@ -49,9 +49,10 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
   const [qaFilter, setQaFilter] = useState<string>('ALL');
   const [search, setSearch] = useState('');
 
-  // Bulk selection + explicit confirmation modal
+  // Bulk selection + explicit confirmation modals
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [showBulkConfirm, setShowBulkConfirm] = useState(false);
+  const [showBulkPublishConfirm, setShowBulkPublishConfirm] = useState(false);
 
   // Action modals / forms
   const [loading, setLoading] = useState(true);
@@ -144,6 +145,15 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
     .filter(item => item.status === 'PENDING_ADMIN_REVIEW' && item.qualityChecks.checks_passed)
     .map(item => item.id);
 
+  const eligibleLessonIds = filteredItems
+    .filter(
+      item =>
+        item.itemType === 'LESSON' &&
+        item.status === 'PENDING_ADMIN_REVIEW' &&
+        item.qualityChecks.checks_passed
+    )
+    .map(item => item.id);
+
   const eligibleQuestionIds = filteredItems
     .filter(
       item =>
@@ -152,6 +162,12 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
         item.qualityChecks.checks_passed
     )
     .map(item => item.id);
+
+  const approvedFilteredIds = filteredItems
+    .filter(item => item.status === 'APPROVED')
+    .map(item => item.id);
+
+  const selectedApprovedIds = selectedIds.filter(id => approvedFilteredIds.includes(id));
 
   const allEligibleSelected =
     eligibleFilteredIds.length > 0 && eligibleFilteredIds.every(id => selectedIds.includes(id));
@@ -164,8 +180,16 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
     }
   };
 
+  const selectAllEligibleLessons = () => {
+    setSelectedIds(Array.from(new Set([...selectedIds, ...eligibleLessonIds])));
+  };
+
   const selectAllEligibleQuestions = () => {
     setSelectedIds(Array.from(new Set([...selectedIds, ...eligibleQuestionIds])));
+  };
+
+  const selectAllApprovedForPublish = () => {
+    setSelectedIds(Array.from(new Set([...selectedIds, ...approvedFilteredIds])));
   };
 
   const handleBulkApproveConfirm = async () => {
@@ -181,6 +205,25 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
       setSelectedIds([]);
       onToast?.(
         `Bulk approved ${res.approvedIds.length} item(s).${res.blocked.length > 0 ? ` ${res.blocked.length} blocked by QA/status.` : ''}`
+      );
+      await loadAll();
+      if (selectedId) await loadDetail(selectedId);
+    }
+  };
+
+  const handleBulkPublishConfirm = async () => {
+    if (selectedApprovedIds.length === 0) return;
+    setBusy(true);
+    setErrorMsg(null);
+    const res = await adminService.bulkPublishContentReviewItems(selectedApprovedIds, true);
+    setBusy(false);
+    setShowBulkPublishConfirm(false);
+    if (res.error) {
+      setErrorMsg(res.error.message);
+    } else {
+      setSelectedIds([]);
+      onToast?.(
+        `Bulk published ${res.publishedIds.length} approved item(s).${res.blocked.length > 0 ? ` ${res.blocked.length} skipped/blocked.` : ''}`
       );
       await loadAll();
       if (selectedId) await loadDetail(selectedId);
@@ -415,6 +458,15 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
                 />
                 <span>Select All ({eligibleFilteredIds.length})</span>
               </label>
+              {eligibleLessonIds.length > 0 && eligibleLessonIds.length !== eligibleFilteredIds.length && (
+                <button
+                  type="button"
+                  onClick={selectAllEligibleLessons}
+                  className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-200 font-semibold cursor-pointer hover:border-emerald-500"
+                >
+                  Select All Lessons ({eligibleLessonIds.length})
+                </button>
+              )}
               {eligibleQuestionIds.length > 0 && eligibleQuestionIds.length !== eligibleFilteredIds.length && (
                 <button
                   type="button"
@@ -424,11 +476,20 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
                   Select All Questions ({eligibleQuestionIds.length})
                 </button>
               )}
+              {canPublish && approvedFilteredIds.length > 0 && (
+                <button
+                  type="button"
+                  onClick={selectAllApprovedForPublish}
+                  className="px-2 py-0.5 rounded-md bg-sky-50 dark:bg-sky-900/30 border border-sky-300 dark:border-sky-700 text-sky-800 dark:text-sky-200 font-semibold cursor-pointer hover:border-sky-500"
+                >
+                  Select All Approved ({approvedFilteredIds.length})
+                </button>
+              )}
               <span className="text-slate-600 dark:text-slate-400">
                 Selected: <strong className="text-slate-900 dark:text-slate-100">{selectedIds.length}</strong>
               </span>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               {selectedIds.length > 0 && (
                 <button
                   type="button"
@@ -446,6 +507,16 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
               >
                 Bulk Approve Selected ({selectedIds.length})
               </button>
+              {canPublish && approvedFilteredIds.length > 0 && (
+                <button
+                  type="button"
+                  disabled={busy || selectedApprovedIds.length === 0}
+                  onClick={() => setShowBulkPublishConfirm(true)}
+                  className="px-3 py-1 rounded-lg bg-sky-600 text-white font-bold hover:bg-sky-700 cursor-pointer disabled:opacity-40"
+                >
+                  Bulk Publish Approved ({selectedApprovedIds.length})
+                </button>
+              )}
             </div>
           </div>
         )}
@@ -1018,6 +1089,35 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
                 className="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer disabled:opacity-50"
               >
                 {busy ? 'Approving...' : 'Confirm Bulk Approve'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Explicit Bulk Publish Confirmation Modal (APPROVED items only) */}
+      {showBulkPublishConfirm && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 w-full max-w-md space-y-3 shadow-xl">
+            <h3 className="text-sm font-black text-slate-900 dark:text-slate-100">Confirm Bulk Publish</h3>
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              You are about to publish <strong className="text-slate-900 dark:text-slate-100">{selectedApprovedIds.length}</strong> already-approved item(s) to learners.
+              Unapproved or unverified items are automatically blocked by governance safeguards.
+            </p>
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setShowBulkPublishConfirm(false)}
+                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={handleBulkPublishConfirm}
+                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white hover:bg-sky-700 cursor-pointer disabled:opacity-50"
+              >
+                {busy ? 'Publishing...' : 'Confirm Bulk Publish'}
               </button>
             </div>
           </div>

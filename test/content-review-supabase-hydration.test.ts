@@ -131,15 +131,94 @@ test('ContentReviewPanel exposes Select All & Select All Questions controls pair
     'utf8'
   );
   assert.ok(panelSrc.includes('aria-label="Select all eligible items"'));
+  assert.ok(panelSrc.includes('Select All Lessons'));
   assert.ok(panelSrc.includes('Select All Questions'));
+  assert.ok(panelSrc.includes('Select All Approved'));
   assert.ok(panelSrc.includes('Bulk Approve Selected'));
+  assert.ok(panelSrc.includes('Bulk Publish Approved'));
   assert.ok(panelSrc.includes('setShowBulkConfirm(true)'));
+  assert.ok(panelSrc.includes('setShowBulkPublishConfirm(true)'));
 
   const routerSrc = fs.readFileSync(
     path.resolve(process.cwd(), 'server/contentReviewRouter.ts'),
     'utf8'
   );
   assert.ok(routerSrc.includes("router.post('/bulk-approve', async"));
+  assert.ok(routerSrc.includes("router.post('/bulk-publish', async"));
   assert.ok(routerSrc.includes("verification_status: 'VERIFIED'"));
   assert.ok(!routerSrc.includes("review_status: 'APPROVED'"), 'Must not reference Staging-only review_status column in Prod router');
+});
+
+test('ContentReviewService.bulkPublishItems requires explicit confirmation and only publishes APPROVED items', async () => {
+  const service = new ContentReviewService({ autoSeedFromDisk: false });
+  const mockSupabase = {
+    from(table: string) {
+      if (table === 'lessons') {
+        return {
+          select() {
+            return {
+              order() {
+                return {
+                  limit: async () => ({
+                    error: null,
+                    data: [
+                      {
+                        id: 'lesson-bulk-pub-01',
+                        grade_id: 'grade-7',
+                        learning_area: 'Integrated Science',
+                        strand: 'Scientific Investigation',
+                        sub_strand: 'Laboratory Safety',
+                        sub_strand_id: 'substrand-int-sci-g7-scientific-investigation-01',
+                        title: 'Lab Safety',
+                        main_explanation: 'Detailed explanation of lab safety rules and hazard symbols in Kenyan Junior School laboratories.',
+                        summary: 'Always follow lab safety rules.',
+                        key_concepts: [{ term: 'Corrosive', definition: 'Burns skin' }],
+                        examples: [{ problem: 'Spill', steps: ['Report'], answer: 'Tell teacher' }],
+                        source_reference: 'KICD CBC Grade 7',
+                        content_status: 'DRAFT',
+                        verification_status: 'UNVERIFIED',
+                        created_at: '2026-12-27T00:00:00Z',
+                        updated_at: '2026-12-27T00:00:00Z'
+                      }
+                    ]
+                  })
+                };
+              }
+            };
+          }
+        };
+      }
+      return {
+        select(_cols: string, opts?: any) {
+          if (opts?.head) {
+            return { eq() { return { eq: async () => ({ count: 0, error: null }) }; } };
+          }
+          return { in() { return { order() { return { limit: async () => ({ error: null, data: [] }) }; } }; } };
+        }
+      };
+    }
+  };
+
+  await service.hydrateFromSupabase(mockSupabase, true);
+  const admin = { adminId: 'admin-gardison', role: 'super_admin' as const };
+
+  // Must reject without explicit confirmation
+  const noConfirm = service.bulkPublishItems(['lesson-bulk-pub-01'], admin, false);
+  assert.equal(noConfirm.ok, false);
+
+  // Must block unapproved PENDING_ADMIN_REVIEW items
+  const blockedPending = service.bulkPublishItems(['lesson-bulk-pub-01'], admin, true);
+  assert.equal(blockedPending.ok, true);
+  assert.equal(blockedPending.data?.publishedIds.length, 0);
+  assert.equal(blockedPending.data?.blocked.length, 1);
+
+  // Approve first, then bulk-publish succeeds
+  const approved = service.bulkApproveItems(['lesson-bulk-pub-01'], admin, true);
+  assert.equal(approved.ok, true);
+  assert.deepEqual(approved.data?.approvedIds, ['lesson-bulk-pub-01']);
+
+  const published = service.bulkPublishItems(['lesson-bulk-pub-01'], admin, true);
+  assert.equal(published.ok, true);
+  assert.deepEqual(published.data?.publishedIds, ['lesson-bulk-pub-01']);
+  assert.equal(service.getItemDetail('lesson-bulk-pub-01')?.item.status, 'PUBLISHED');
 });

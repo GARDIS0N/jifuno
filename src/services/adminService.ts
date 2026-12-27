@@ -1991,6 +1991,33 @@ export class AdminService {
     return this.postContentReviewAction(`/items/${encodeURIComponent(id)}/publish`);
   }
 
+  public async bulkPublishContentReviewItems(
+    itemIds: string[],
+    confirmBulkPublish: boolean
+  ): Promise<{ publishedIds: string[]; blocked: Array<{ id: string; reason: string }>; error?: AdminServiceError }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch('/api/admin/content-review/bulk-publish', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ itemIds, confirmBulkPublish })
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.status === 401 || res.status === 403) {
+        return { publishedIds: [], blocked: [], error: { isAccessDenied: true, message: json.error || "You don't have access" } };
+      }
+      if (!res.ok) {
+        return { publishedIds: [], blocked: [], error: { isAccessDenied: false, message: json.error || 'Bulk publish failed.' } };
+      }
+      return {
+        publishedIds: Array.isArray(json.publishedIds) ? json.publishedIds : [],
+        blocked: Array.isArray(json.blocked) ? json.blocked : []
+      };
+    } catch (err: any) {
+      return { publishedIds: [], blocked: [], error: { isAccessDenied: false, message: err?.message || 'Bulk publish failed.' } };
+    }
+  }
+
   public unpublishContentReviewItem(id: string, reason: string) {
     return this.postContentReviewAction(`/items/${encodeURIComponent(id)}/unpublish`, { reason });
   }
