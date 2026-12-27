@@ -1,0 +1,37 @@
+{
+  "batch_id": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+  "brand_palette": {
+    "forest_green": "#14532D",
+    "yellow": "#FACC15",
+    "cream": "#FFFDF2"
+  },
+  "mascot": "Kasuku (friendly Kenyan parrot learning companion)",
+  "assets": [
+    {
+      "asset_id": "VIS-G9-CAS-001",
+      "lesson_id": "JIF-G9-CAS-1.1-L01",
+      "title": "3 Pillars of Careers in Creative Arts & Sports",
+      "format": "Clean 3-column infographic (16:9)",
+      "description": "Forest-green and cream card displaying Visual Arts, Performing Arts, and Sports icons with both performer and behind-the-scenes Kenyan career examples.",
+      "accessibility_alt": "Three-column career map showing Visual Arts, Performing Arts, and Sports roles in Kenya."
+    },
+    {
+      "asset_id": "VIS-G9-CAS-002",
+      "lesson_id": "JIF-G9-CAS-1.2-L01",
+      "title": "Play Storyboard Elements & Clean Fitness Icons",
+      "format": "Split educational card (16:9)",
+      "description": "Left side labels Plot, Character, Theme, Dialogue, Setting, Conflict; right side illustrates Strength, Endurance, Flexibility, and Agility with a Clean Sport badge.",
+      "accessibility_alt": "Two-panel card pairing the six elements of a play with four physical fitness components and a clean sport symbol."
+    },
+    {
+      "asset_id": "VIS-G9-CAS-003",
+      "lesson_id": "JIF-G9-CAS-1.2-L02",
+      "title": "Grand Stave, Dotted Minim & F Major Scale",
+      "format": "Vector music theory sheet (16:9)",
+      "description": "Crisp treble and bass staves joined by a brace highlighting Middle C, a dotted minim + crotchet = 4 beats bar, and the ascending F major scale with B♭ highlighted in yellow.",
+      "accessibility_alt": "Diagram showing the grand stave bridged by Middle C, 4/4 beat math for a dotted minim, and the F major scale with B flat."
+    }
+  ],
+  "content_status": "DRAFT",
+  "verification_status": "UNVERIFIED"
+}

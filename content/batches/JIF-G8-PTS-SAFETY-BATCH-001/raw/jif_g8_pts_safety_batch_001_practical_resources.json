@@ -1,0 +1,28 @@
+{
+  "batch_id": "JIF-G8-PTS-SAFETY-BATCH-001",
+  "grade_id": "grade-8",
+  "learning_area": "Pre-Technical Studies",
+  "strand": "1.0 Foundations of Pre-Technical Studies",
+  "sub_strand": "1.1 Fire and Data Safety",
+  "activity_title": "Workshop Fire Safety Audit & Device Password Hygiene Lab",
+  "objective": "Identify fire hazards in a school space, rehearse calm evacuation routes, and apply layered data protection checks on shared devices.",
+  "low_cost_materials": [
+    "Manila paper and marker pens for hazard posters and evacuation maps",
+    "Clipboards or exercise books for safety audit checklists",
+    "Cardboard tube or empty plastic bottle as a mock PASS extinguisher prop",
+    "School lab computer or tablet (supervised) for checking antivirus/backup status"
+  ],
+  "safety_notes": [
+    "Never ignite real fires, handle live electrical faults, or touch exposed wires during class activities.",
+    "Do not type or share real personal passwords aloud when demonstrating password strength.",
+    "Any mock extinguisher drill must use an empty prop or adult-supervised training unit."
+  ],
+  "assessment_rubric_levels": [
+    "Exceeds Expectations: Identifies 4+ fire hazards and 4+ data security controls accurately and assists peers.",
+    "Meets Expectations: Identifies 3 fire hazards, recalls PASS steps in order, and applies 3 data security controls.",
+    "Approaching Expectations: Recalls 2 fire prevention rules and 2 data controls with minimal guidance.",
+    "Below Expectations: Identifies 1 rule/control with significant adult assistance."
+  ],
+  "content_status": "DRAFT",
+  "verification_status": "UNVERIFIED"
+}

@@ -1,0 +1,714 @@
+{
+  "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+  "gradeId": "grade-9",
+  "learningArea": "Creative Arts and Sports",
+  "strand": "1.0 Foundations of Creative Arts and Sports",
+  "subStrands": [
+    "1.1 Careers in Creative Arts and Sports",
+    "1.2 Components of Creative Arts and Sports"
+  ],
+  "validatedAt": "2026-12-27T13:05:25.235Z",
+  "stagingProjectRef": "hmbpethyexejjvvizqpo",
+  "checksums": {
+    "jif_g9_cas_foundations_batch_001_import_manifest.json": "3e8eff80aa084b615ded2c1f9c2780bc99a724539319eef6009df8b2c216e640",
+    "jif_g9_cas_foundations_batch_001_lessons.json": "cafbb09fa0c77a6e57472e4628d36f2d008eff3f6bcc8188f647ad226047b74d",
+    "jif_g9_cas_foundations_batch_001_practical_resources.json": "f5f58fa7f534363fb4ea02b81f32f3d99b4dcc66aaf6072977c3e6c21a735580",
+    "jif_g9_cas_foundations_batch_001_questions.json": "b5e540650d5f3b5dea85f817a2d631c5be0837dd58566c587d892c3d143d389c",
+    "jif_g9_cas_foundations_batch_001_validation_report.json": "6539140ae36d7c5088a5adff57c4d0dd8fac3d550caef783a0ec1bc48e53de44",
+    "jif_g9_cas_foundations_batch_001_visual_asset_brief.json": "2ec01e3b7a28a97f701ec3e2f85ba574d5faca5722d16a5d1275a84d51043ad7"
+  },
+  "totals": {
+    "lessonsTotal": 3,
+    "lessonsEligibleForStaging": 3,
+    "lessonsFailed": 0,
+    "questionsTotal": 15,
+    "questionsPedagogicallyValid": 15,
+    "questionsEligibleForStaging": 0,
+    "questionsBlockedMapping": 15,
+    "questionsFailedContent": 0,
+    "practicalResourcesValid": 0,
+    "visualBriefsValid": 3,
+    "blockers": 15,
+    "errors": 0,
+    "warnings": 3,
+    "normalizations": 34
+  },
+  "normalizations": [
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q01",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q01",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-9|Creative Arts and Sports|1.1 Careers in Creative Arts and Sports\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q02",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q02",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-9|Creative Arts and Sports|1.1 Careers in Creative Arts and Sports\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q03",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q03",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q04",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q04",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q05",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q05",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q06",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q06",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q07",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "SCENARIO"
+      },
+      "normalizedValue": {
+        "type": "SCENARIO"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q07",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-9|Creative Arts and Sports|1.1 Careers in Creative Arts and Sports\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q08",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "SCENARIO"
+      },
+      "normalizedValue": {
+        "type": "SCENARIO"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q08",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q09",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "SCENARIO"
+      },
+      "normalizedValue": {
+        "type": "SCENARIO"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q09",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q10",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "FILL_BLANK"
+      },
+      "normalizedValue": {
+        "type": "FILL_BLANK"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q10",
+      "recordType": "QUESTION",
+      "field": "fill_blank_answers",
+      "originalValue": [
+        "dialogue",
+        "Dialogue"
+      ],
+      "normalizedValue": [
+        "dialogue",
+        "Dialogue"
+      ],
+      "reason": "Map acceptable_answers -> fill_blank_answers.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q10",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q11",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "FILL_BLANK"
+      },
+      "normalizedValue": {
+        "type": "FILL_BLANK"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q11",
+      "recordType": "QUESTION",
+      "field": "fill_blank_answers",
+      "originalValue": [
+        "flat",
+        "Flat",
+        "♭"
+      ],
+      "normalizedValue": [
+        "flat",
+        "Flat",
+        "♭"
+      ],
+      "reason": "Map acceptable_answers -> fill_blank_answers.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q11",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q12",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "TRUE_FALSE"
+      },
+      "normalizedValue": {
+        "type": "TRUE_FALSE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q12",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-9|Creative Arts and Sports|1.1 Careers in Creative Arts and Sports\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q13",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "TRUE_FALSE"
+      },
+      "normalizedValue": {
+        "type": "TRUE_FALSE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q13",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q14",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MATCHING"
+      },
+      "normalizedValue": {
+        "type": "MATCHING"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q14",
+      "recordType": "QUESTION",
+      "field": "matching_pairs",
+      "originalValue": [
+        {
+          "left": "Graphic designer",
+          "right": "Visual Arts"
+        },
+        {
+          "left": "Choreographer",
+          "right": "Performing Arts"
+        },
+        {
+          "left": "Sports referee",
+          "right": "Sports officiating"
+        },
+        {
+          "left": "Scriptwriter",
+          "right": "Drama and film storytelling"
+        }
+      ],
+      "normalizedValue": [
+        {
+          "id": "pair-1",
+          "leftId": "l1",
+          "leftText": "Graphic designer",
+          "rightId": "r1",
+          "rightText": "Visual Arts"
+        },
+        {
+          "id": "pair-2",
+          "leftId": "l2",
+          "leftText": "Choreographer",
+          "rightId": "r2",
+          "rightText": "Performing Arts"
+        },
+        {
+          "id": "pair-3",
+          "leftId": "l3",
+          "leftText": "Sports referee",
+          "rightId": "r3",
+          "rightText": "Sports officiating"
+        },
+        {
+          "id": "pair-4",
+          "leftId": "l4",
+          "leftText": "Scriptwriter",
+          "rightId": "r4",
+          "rightText": "Drama and film storytelling"
+        }
+      ],
+      "reason": "Map pairs -> camelCase matching_pairs for DB trigger.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q14",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-9|Creative Arts and Sports|1.1 Careers in Creative Arts and Sports\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q15",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "ORDERING"
+      },
+      "normalizedValue": {
+        "type": "ORDERING"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q15",
+      "recordType": "QUESTION",
+      "field": "options",
+      "originalValue": [
+        {
+          "id": "n_cdef",
+          "text": "C – D – E – F"
+        },
+        {
+          "id": "n_f",
+          "text": "F (starting tonic)"
+        },
+        {
+          "id": "n_ab",
+          "text": "A – B♭"
+        },
+        {
+          "id": "n_g",
+          "text": "G"
+        }
+      ],
+      "normalizedValue": [
+        {
+          "id": "n_cdef",
+          "text": "C – D – E – F"
+        },
+        {
+          "id": "n_f",
+          "text": "F (starting tonic)"
+        },
+        {
+          "id": "n_ab",
+          "text": "A – B♭"
+        },
+        {
+          "id": "n_g",
+          "text": "G"
+        }
+      ],
+      "reason": "Map ORDERING items -> options.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q15",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    }
+  ],
+  "issues": [
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-1.1-L01",
+      "recordType": "LESSON",
+      "field": "sub_strand_id",
+      "severity": "WARNING",
+      "code": "STAGING_SUB_STRAND_UNMAPPED",
+      "message": "No verified Staging sub_strand_id exists for \"grade-9|Creative Arts and Sports|1.1 Careers in Creative Arts and Sports\". Preserved NULL (public.lessons.sub_strand_id is nullable).",
+      "recommendedAction": "Approve Staging hierarchy migration for this KICD 2024 strand/sub-strand, then backfill sub_strand_id."
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-1.2-L01",
+      "recordType": "LESSON",
+      "field": "sub_strand_id",
+      "severity": "WARNING",
+      "code": "STAGING_SUB_STRAND_UNMAPPED",
+      "message": "No verified Staging sub_strand_id exists for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\". Preserved NULL (public.lessons.sub_strand_id is nullable).",
+      "recommendedAction": "Approve Staging hierarchy migration for this KICD 2024 strand/sub-strand, then backfill sub_strand_id."
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-1.2-L02",
+      "recordType": "LESSON",
+      "field": "sub_strand_id",
+      "severity": "WARNING",
+      "code": "STAGING_SUB_STRAND_UNMAPPED",
+      "message": "No verified Staging sub_strand_id exists for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\". Preserved NULL (public.lessons.sub_strand_id is nullable).",
+      "recommendedAction": "Approve Staging hierarchy migration for this KICD 2024 strand/sub-strand, then backfill sub_strand_id."
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q01",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-9|Creative Arts and Sports|1.1 Careers in Creative Arts and Sports\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q02",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-9|Creative Arts and Sports|1.1 Careers in Creative Arts and Sports\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q03",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q04",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q05",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q06",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q07",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-9|Creative Arts and Sports|1.1 Careers in Creative Arts and Sports\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q08",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q09",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q10",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q11",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q12",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-9|Creative Arts and Sports|1.1 Careers in Creative Arts and Sports\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q13",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q14",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-9|Creative Arts and Sports|1.1 Careers in Creative Arts and Sports\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "recordId": "JIF-G9-CAS-Q15",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-9|Creative Arts and Sports|1.2 Components of Creative Arts and Sports\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-12-27T13:05:25.129Z",
+  "repository": "GARDIS0N/jifuno",
+  "branch": "feat/batch-001-validation-and-supabase-lessons-api",
+  "staging": {
+    "project_name": "jifuno-staging",
+    "project_ref": "hmbpethyexejjvvizqpo",
+    "region": "eu-west-1",
+    "status": "ACTIVE_HEALTHY",
+    "host": "db.hmbpethyexejjvvizqpo.supabase.co",
+    "counts_after_wave1": {
+      "grades": 9,
+      "learning_areas": 72,
+      "grade_learning_areas": 72,
+      "strands": 250,
+      "sub_strands": 578,
+      "lessons_total": 104,
+      "v2_lessons_imported": 14,
+      "v2_lessons_skipped_collision": 1,
+      "questions_total": 4887,
+      "v2_questions_imported": 15,
+      "v2_questions_quarantined_mapping": 60
+    },
+    "rls_enabled": [
+      "lessons",
+      "questions",
+      "curriculum_import_batches",
+      "strands",
+      "sub_strands"
+    ]
+  },
+  "production_readonly_baseline": {
+    "project_ref": "gvddvgscydjzpqffwxrn",
+    "modified": false,
+    "v2_lessons_in_prod": 0,
+    "v2_questions_in_prod": 0,
+    "prod_lessons_published": 0,
+    "prod_questions_published_verified": 4582,
+    "prod_questions_published_unverified_legacy_g3_6": 8726
+  },
+  "api_architecture": {
+    "lessons_endpoint": "GET /api/curriculum/lessons & GET /api/curriculum/lesson/:id wired in server/apiRouter.ts to query Supabase public.lessons WHERE content_status=PUBLISHED AND verification_status=VERIFIED (merged cleanly with grandfathered G3-6 static fallback).",
+    "questions_endpoint": "GET /api/curriculum/published-questions queries Supabase public.questions WHERE content_status=PUBLISHED AND verification_status=VERIFIED and strips answer keys.",
+    "admin_review": "ContentReviewService.hydrateFromSupabase(supabaseServer) hydrates live Staging/Prod lessons & questions for /admin Content Review."
+  }
+}

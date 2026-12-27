@@ -1,0 +1,49 @@
+{
+  "wave": "WAVE-1",
+  "completed_at": "2026-12-27T13:05:25.129Z",
+  "staging_project_ref": "hmbpethyexejjvvizqpo",
+  "production_modified": false,
+  "programme_totals": {
+    "v1_provisional": {
+      "batches": 6,
+      "lessons_generated": 54,
+      "questions_generated": 540,
+      "open_ended_held_back": 122
+    },
+    "v2_expansion": {
+      "batches": 5,
+      "lessons_generated": 15,
+      "lessons_validated": 15,
+      "lessons_imported_staging": 14,
+      "lessons_skipped_collision": 1,
+      "questions_generated": 75,
+      "questions_pedagogically_validated": 75,
+      "questions_imported_staging": 15,
+      "questions_quarantined_missing_hierarchy": 60,
+      "human_reviewed": 0,
+      "verified": 0,
+      "published": 0
+    }
+  },
+  "reports_generated": [
+    "reports/wave-1/WAVE_1_EXECUTIVE_SUMMARY.md",
+    "reports/wave-1/environment_discovery.md",
+    "reports/wave-1/environment_discovery.json",
+    "reports/wave-1/staging_schema_audit.md",
+    "reports/wave-1/staging_migration_report.md",
+    "reports/wave-1/curriculum_uuid_mapping_report.md",
+    "reports/wave-1/curriculum_uuid_mapping_report.json",
+    "reports/wave-1/kicd_curriculum_verification_report.md",
+    "reports/wave-1/kicd_curriculum_verification_report.json",
+    "reports/wave-1/legacy_LIB001_remediation_report.md",
+    "reports/wave-1/legacy_LIB001_remediation_report.json",
+    "reports/wave-1/content_validation_summary.md",
+    "reports/wave-1/content_import_report.md",
+    "reports/wave-1/learner_api_audit.md",
+    "reports/wave-1/admin_review_workflow_audit.md",
+    "reports/wave-1/learner_experience_qa.md",
+    "reports/wave-1/security_test_report.md",
+    "reports/wave-1/remaining_blockers.md",
+    "reports/wave-1/wave_1_completion_manifest.json"
+  ]
+}

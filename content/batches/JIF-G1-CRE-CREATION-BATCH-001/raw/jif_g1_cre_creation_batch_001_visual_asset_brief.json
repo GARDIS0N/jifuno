@@ -1,0 +1,53 @@
+{
+  "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+  "brand_palette": {
+    "forest_green": "#14532D",
+    "sunshine_yellow": "#FACC15",
+    "warm_cream": "#FFFDF2"
+  },
+  "assets": [
+    {
+      "asset_id": "VIS-G1-CRE-001",
+      "grade": "Grade 1",
+      "learning_area": "Christian Religious Education",
+      "lesson_id": "JIF-G1-CRE-1.1-L01",
+      "type": "illustration",
+      "aspect_ratio": "4:3",
+      "description": "Warm flat illustration of a smiling Kenyan boy and girl holding colourful name cards on #FFFDF2 background, with Kasuku fluttering joyfully beside them.",
+      "educational_purpose": "Affirm uniqueness and reinforce Genesis 1:27 & Isaiah 43:1.",
+      "required_labels": [
+        "I Am Special",
+        "God Knows My Name"
+      ]
+    },
+    {
+      "asset_id": "VIS-G1-CRE-002",
+      "grade": "Grade 1",
+      "learning_area": "Christian Religious Education",
+      "lesson_id": "JIF-G1-CRE-1.2-L01",
+      "type": "illustration",
+      "aspect_ratio": "16:9",
+      "description": "Cozy Kenyan family gathered around a wooden table praying happily before sharing chapatis and mangoes.",
+      "educational_purpose": "Model family unity, prayer, and sharing at home.",
+      "required_labels": [
+        "Praying Together",
+        "Sharing Together"
+      ]
+    },
+    {
+      "asset_id": "VIS-G1-CRE-003",
+      "grade": "Grade 1",
+      "learning_area": "Christian Religious Education",
+      "lesson_id": "JIF-G1-CRE-1.3-L01",
+      "type": "illustration",
+      "aspect_ratio": "16:9",
+      "description": "Bright Kenyan compound scene showing mango tree, green maize, a friendly cow, a hen, a child watering a small flower, and a neat litter bin.",
+      "educational_purpose": "Show God's creation of plants and animals and simple child-safe care.",
+      "required_labels": [
+        "Plants",
+        "Animals",
+        "Care & Keep Clean"
+      ]
+    }
+  ]
+}

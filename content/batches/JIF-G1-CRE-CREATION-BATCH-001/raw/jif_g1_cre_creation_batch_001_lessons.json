@@ -1,0 +1,373 @@
+{
+  "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+  "table": "public.lessons",
+  "schema_columns": 33,
+  "records": [
+    {
+      "id": "JIF-G1-CRE-1.1-L01",
+      "grade_id": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "language": "en",
+      "sub_strand_id": null,
+      "title": "I Am Special: God Knows Me by Name",
+      "theme": "Creation",
+      "strand": "1.0 Creation",
+      "sub_strand": "1.1 Self-Awareness",
+      "kicd_learning_area": "Christian Religious Education",
+      "specific_learning_outcomes": [
+        "Identify their uniqueness as guided by the word of God.",
+        "State their gender according to Genesis 1:27.",
+        "Appreciate that God knows them by their names (Isaiah 43:1)."
+      ],
+      "reading_passage": null,
+      "introduction": "Jambo! Kasuku is happy to see you. Do you know there is only one you in the whole world? God made you special. He knows your name and loves you very much.",
+      "prerequisite_knowledge": "Knowing your own first name and recognizing boys and girls in your family and class.",
+      "main_explanation": "The Holy Bible teaches us a wonderful truth about ourselves.\n• Genesis 1:27 says God created human beings in His own image—male and female. That means both boys and girls are special and loved by God.\n• Isaiah 43:1 reminds us that God calls each of us by name. You are not just one child in a big crowd. God knows your smile, your voice, and your name.\n\nBeing unique means no two people are exactly the same. Some children sing well. Others run fast, draw neatly, or share kindly. Because God made every child special, we should love ourselves and treat every classmate with kindness and respect.",
+      "key_concepts": [
+        {
+          "term": "Unique",
+          "definition": "Special and one of a kind; not exactly like anyone else."
+        },
+        {
+          "term": "Created",
+          "definition": "Made by God with care and love."
+        },
+        {
+          "term": "Respect",
+          "definition": "Treating yourself and other children with kindness."
+        }
+      ],
+      "examples": [
+        {
+          "problem": "Amani is a quiet girl who draws nice flowers. Brian is a boy who runs fast. Who is more special to God?",
+          "method": "Remember Genesis 1:27—God made both boys and girls in His image.",
+          "steps": [
+            "1. Amani is special because God made her with her own gifts.",
+            "2. Brian is special because God made him with his own gifts.",
+            "3. Both are equally loved and special to God."
+          ],
+          "answer": "Both Amani and Brian are equally special to God.",
+          "why_it_works": "God created every boy and girl unique and loves each one equally."
+        },
+        {
+          "problem": "Neema feels sad because she forgets her poem line in class. How can we encourage her using Isaiah 43:1?",
+          "method": "Remind her gently that God knows her by name and loves her.",
+          "steps": [
+            "1. Smile and speak kindly using her real name, Neema.",
+            "2. Say: 'God knows you by name and you are special. You can try again.'"
+          ],
+          "answer": "Call her by name kindly and remind her that God knows and loves her.",
+          "why_it_works": "Using a friend's name kindly shows love and builds self-esteem."
+        }
+      ],
+      "guided_learning_activities": [
+        {
+          "title": "My Special Name Card",
+          "materials": [
+            "Plain paper",
+            "Pencil",
+            "Crayons or coloured pencils"
+          ],
+          "steps": [
+            "Write your first name neatly in big letters on the paper.",
+            "Draw a simple smiling picture of yourself beside your name.",
+            "Colour your name card neatly and say: 'God knows my name.'"
+          ],
+          "safety_precautions": "Keep pencils pointed at the paper while drawing. Sit safely on a chair or mat.",
+          "safe_alternative": "Trace your name with your finger in the air or on a desk and smile with a parent."
+        },
+        {
+          "title": "Kind Names Greeting Song",
+          "materials": [
+            "Your voice",
+            "Your hands"
+          ],
+          "steps": [
+            "Sit in a circle with family or friends.",
+            "Clap gently and sing: 'God knows my name, [your name], I am special!'",
+            "Let each child take a turn singing their own name."
+          ],
+          "safety_precautions": "Clap gently so hands stay comfortable and take turns peacefully.",
+          "safe_alternative": "Say your name aloud kindly to a parent or guardian."
+        }
+      ],
+      "practical_application": "At home and school in Kenya, calling children by their real names and avoiding unkind nicknames shows that we value every boy and girl as God's special creation.",
+      "interactive_exercises": [
+        "Say aloud: 'I am a special ___ (boy / girl) made by God.'",
+        "Name one nice gift or habit that makes you unique."
+      ],
+      "summary": "God made every boy and girl unique in His image (Genesis 1:27). He knows each child by name (Isaiah 43:1). So we love ourselves and respect every friend.",
+      "revision_question_ids": [
+        "JIF-G1-CRE-Q01",
+        "JIF-G1-CRE-Q02",
+        "JIF-G1-CRE-Q07",
+        "JIF-G1-CRE-Q10",
+        "JIF-G1-CRE-Q12"
+      ],
+      "pedagogy_note": "Common difficulty: Young learners may think only loud or fast children are special. Affirm quiet gifts like listening, kindness, neatness, and helping at home.",
+      "extra": {
+        "kasuku_cue": "Kasuku says: Smile big today! God knows your name and made you wonderful!",
+        "remediation": "Help hesitant learners say just one sentence: 'My name is ___. I am special.'",
+        "extension_challenge": "Draw two friends from class and write one kind thing each friend does well.",
+        "visual_aids": [
+          "VIS-G1-CRE-001"
+        ],
+        "curriculum_mapping_flag": "VERIFIED_OFFICIAL_KICD_VOL3_AND_2024_MIRROR",
+        "sub_strand_id_note": "Left null intentionally until Staging G1 sub_strands UUID/ID is confirmed from DB."
+      },
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "source_reference": "OFFICIAL KICD: https://kicd.ac.ke/wp-content/uploads/2017/10/Volume-3-curriculum-designs-September-2017.pdf (cross-checked with 2024 rationalized mirror: https://teachersupdates.co.ke/curriculum-designs/grade-1/christian-religious-education)",
+      "display_order": 1,
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED",
+      "verified_by": null,
+      "verified_at": null,
+      "created_at": "2026-12-27T12:18:00Z",
+      "updated_at": "2026-12-27T12:18:00Z"
+    },
+    {
+      "id": "JIF-G1-CRE-1.2-L01",
+      "grade_id": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "language": "en",
+      "sub_strand_id": null,
+      "title": "My Family: Praying and Sharing Together",
+      "theme": "Creation",
+      "strand": "1.0 Creation",
+      "sub_strand": "1.2 My Family",
+      "kicd_learning_area": "Christian Religious Education",
+      "specific_learning_outcomes": [
+        "Name members of their family.",
+        "Pray with family members to foster unity.",
+        "Identify items family members share at home."
+      ],
+      "reading_passage": null,
+      "introduction": "Who wakes you up for school or shares warm chai and chapati with you? Your family! Kasuku loves hearing how Kenyan families pray, help, and share together at home.",
+      "prerequisite_knowledge": "Recognizing the people who live in your home and knowing simple polite words like 'please' and 'thank you'.",
+      "main_explanation": "A family is made of people who love and care for one another. Family members include father, mother, brothers, sisters, and sometimes grandparents, aunts, uncles, or guardians.\n\nFamilies grow strong and united when they do two happy things together:\n• Praying together: Families thank God before meals, before sleeping, or in the morning. Prayer helps family members feel peaceful and united.\n• Sharing at home: Family members share many everyday items—such as food, cups, plates, chairs, storybooks, and toys. Sharing shows love and stops quarrels.",
+      "key_concepts": [
+        {
+          "term": "Family",
+          "definition": "People who live together or care deeply for one another, like parents and children."
+        },
+        {
+          "term": "Prayer",
+          "definition": "Talking to God to say thank you, ask for help, or praise Him."
+        },
+        {
+          "term": "Sharing",
+          "definition": "Letting others use or enjoy something kindly alongside you."
+        }
+      ],
+      "examples": [
+        {
+          "problem": "Mother puts five ripe mangoes on a plate for Juma and his little sister. What should Juma do?",
+          "method": "Think about sharing kindly at home.",
+          "steps": [
+            "1. Wait until both children are seated together.",
+            "2. Share the mangoes kindly so both enjoy them.",
+            "3. Say a short thank-you prayer before eating."
+          ],
+          "answer": "Share the mangoes kindly with his sister and thank God.",
+          "why_it_works": "Sharing brings peace, love, and unity inside the family."
+        },
+        {
+          "problem": "List four everyday items a family shares at home in Kenya.",
+          "method": "Look around the living room, kitchen, and play space.",
+          "steps": [
+            "1. Food (like ugali, sukuma wiki, or mangoes).",
+            "2. Chairs and sofa.",
+            "3. Cups, plates, and spoons.",
+            "4. Storybooks or balls for playing."
+          ],
+          "answer": "Food, chairs, cups/plates, and storybooks or toys.",
+          "why_it_works": "Sharing everyday items teaches care and stops selfishness."
+        }
+      ],
+      "guided_learning_activities": [
+        {
+          "title": "My Family Drawing",
+          "materials": [
+            "Plain paper",
+            "Pencil",
+            "Crayons"
+          ],
+          "steps": [
+            "Draw the people in your family holding hands or sharing a meal.",
+            "Write or ask a grown-up to help write their names under each picture.",
+            "Count how many people you drew."
+          ],
+          "safety_precautions": "Sit comfortably while colouring and keep crayons away from mouths.",
+          "safe_alternative": "Name the members of your family aloud while pointing to fingers on your hand."
+        },
+        {
+          "title": "Short Thank-You Prayer Practice",
+          "materials": [
+            "No materials needed"
+          ],
+          "steps": [
+            "Fold your hands politely with a parent or friend.",
+            "Say one simple line: 'Thank you, God, for my family and our food. Amen.'",
+            "Talk about one time your family prays together at home."
+          ],
+          "safety_precautions": "Safe seated or standing reflection activity.",
+          "safe_alternative": "Repeat the short prayer softly in your heart or aloud with a guardian."
+        }
+      ],
+      "practical_application": "Kenyan families show love every evening by sharing a meal, helping with small chores, and praying together for peace and good health.",
+      "interactive_exercises": [
+        "Name three members of your family.",
+        "Give one example of a meal or item you shared at home this week."
+      ],
+      "summary": "Our families include parents, guardians, brothers, sisters, and relatives who care for us. Praying and sharing items at home builds love, peace, and family unity.",
+      "revision_question_ids": [
+        "JIF-G1-CRE-Q03",
+        "JIF-G1-CRE-Q04",
+        "JIF-G1-CRE-Q08",
+        "JIF-G1-CRE-Q11",
+        "JIF-G1-CRE-Q13"
+      ],
+      "pedagogy_note": "Sensitivity note: Families in Kenya take different shapes (two-parent, single-parent, grandparent-led, or guardian-led). Always affirm every loving home structure equally.",
+      "extra": {
+        "kasuku_cue": "Kasuku says: Saying 'thank you' and sharing makes every home feel warm and happy!",
+        "remediation": "Use simple picture cards (mother, father, baby, grandmother, cup, book) for naming and sorting.",
+        "extension_challenge": "With a parent, count how many times your family prays together in one whole day.",
+        "visual_aids": [
+          "VIS-G1-CRE-002"
+        ],
+        "curriculum_mapping_flag": "VERIFIED_OFFICIAL_KICD_VOL3_AND_2024_MIRROR",
+        "sub_strand_id_note": "Left null intentionally until Staging G1 sub_strands UUID/ID is confirmed from DB."
+      },
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "source_reference": "OFFICIAL KICD: https://kicd.ac.ke/wp-content/uploads/2017/10/Volume-3-curriculum-designs-September-2017.pdf (cross-checked with 2024 rationalized mirror: https://teachersupdates.co.ke/curriculum-designs/grade-1/christian-religious-education)",
+      "display_order": 2,
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED",
+      "verified_by": null,
+      "verified_at": null,
+      "created_at": "2026-12-27T12:18:00Z",
+      "updated_at": "2026-12-27T12:18:00Z"
+    },
+    {
+      "id": "JIF-G1-CRE-1.3-L01",
+      "grade_id": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "language": "en",
+      "sub_strand_id": null,
+      "title": "God Made Plants and Animals",
+      "theme": "Creation",
+      "strand": "1.0 Creation",
+      "sub_strand": "1.3 Creation of Plants and Animals",
+      "kicd_learning_area": "Christian Religious Education",
+      "specific_learning_outcomes": [
+        "Name plants and animals created by God in the environment.",
+        "Take part in keeping the home environment clean.",
+        "Appreciate God's creation by caring for plants and animals."
+      ],
+      "reading_passage": null,
+      "introduction": "Look outside! Green maize plants, tall mango trees, buzzing bees, and friendly cows all share our Kenyan land. Kasuku wants to explore how God made them and how we care for them.",
+      "prerequisite_knowledge": "Seeing common plants and domestic animals around the home compound or school.",
+      "main_explanation": "The Bible tells us in Genesis 1:11 and Genesis 1:24 that God created all plants and all animals. Plants give us food (like beans, maize, and mangoes), fresh air, and cool shade. Animals such as cows, goats, chickens, and sheep give us milk, eggs, and companionship. Wild animals like elephants, giraffes, and birds make Kenya beautiful.\n\nBecause God gave us this wonderful creation, we are His helpers when we:\n• Water small plants gently.\n• Never kick, stone, or hurt animals.\n• Keep our home and school compound clean by putting litter in a bin.",
+      "key_concepts": [
+        {
+          "term": "Creation",
+          "definition": "Everything God made, including people, plants, and animals."
+        },
+        {
+          "term": "Care",
+          "definition": "Helping plants grow and keeping animals safe and well."
+        },
+        {
+          "term": "Clean environment",
+          "definition": "A compound free of scattered litter and dirt."
+        }
+      ],
+      "examples": [
+        {
+          "problem": "Baraka sees a dry young flower beside his door and an empty sweet wrapper on the path. What two good things can he do?",
+          "method": "Think about caring for plants and keeping the compound clean.",
+          "steps": [
+            "1. Water the young flower gently with clean water.",
+            "2. Pick up the paper wrapper with a grown-up nearby and place it in a litter bin."
+          ],
+          "answer": "Water the flower and put the wrapper in the bin.",
+          "why_it_works": "Simple daily care protects God's plants and keeps our home neat."
+        },
+        {
+          "problem": "Sort these into Plants and Animals: mango tree, cow, maize, hen.",
+          "method": "Check which ones grow in soil with leaves (plants) and which move and breathe around us (animals).",
+          "steps": [
+            "1. Plants: mango tree, maize.",
+            "2. Animals: cow, hen."
+          ],
+          "answer": "Plants: mango tree, maize. Animals: cow, hen.",
+          "why_it_works": "Both plants and animals are part of God's good creation."
+        }
+      ],
+      "guided_learning_activities": [
+        {
+          "title": "Supervised Compound Nature Look",
+          "materials": [
+            "Notebook",
+            "Pencil",
+            "Adult supervision"
+          ],
+          "steps": [
+            "Step outside your door with a parent or guardian.",
+            "Spot and name two plants (e.g., grass, tree, flower) and two animals or birds.",
+            "Draw one plant and one animal inside your notebook."
+          ],
+          "safety_precautions": "Stay close to an adult. Do NOT touch strange insects, stray animals, or thorny plants.",
+          "safe_alternative": "Look out of a window safely and draw one tree and one bird you see."
+        },
+        {
+          "title": "Care for Our Compound Step",
+          "materials": [
+            "Small clean cup of water",
+            "Litter bin"
+          ],
+          "steps": [
+            "With a parent watching, pour a little water on a safe home plant or potted flower.",
+            "Put any clean paper scraps around your desk into the bin.",
+            "Wash your hands with soap and clean water when done."
+          ],
+          "safety_precautions": "Never touch sharp glass, rusty tins, or animal waste. Wash hands with soap afterward under adult supervision.",
+          "safe_alternative": "Promise aloud one way you will keep your bedroom and compound neat today."
+        }
+      ],
+      "practical_application": "Kenyan homes and schools look after God's creation every day by planting trees, feeding chickens and cows kindly, and putting waste inside proper bins.",
+      "interactive_exercises": [
+        "Name two animals God created that you see in Kenya.",
+        "Give one kind way children care for a small plant at home."
+      ],
+      "summary": "God created all plants (Genesis 1:11) and animals (Genesis 1:24). We thank Him by watering plants, being kind to animals, and keeping our homes clean.",
+      "revision_question_ids": [
+        "JIF-G1-CRE-Q05",
+        "JIF-G1-CRE-Q06",
+        "JIF-G1-CRE-Q09",
+        "JIF-G1-CRE-Q14",
+        "JIF-G1-CRE-Q15"
+      ],
+      "pedagogy_note": "Safety reminder: Reinforce watching animals kindly from a safe distance rather than touching unfamiliar dogs, cats, or buzzing insects.",
+      "extra": {
+        "kasuku_cue": "Kasuku says: Every green leaf and chirping bird is a gift—let us care for them gently!",
+        "remediation": "Point to familiar picture cards (cow, goat, banana tree, maize) and name each aloud together.",
+        "extension_challenge": "Draw your favourite Kenyan wild animal (like a giraffe or elephant) and tell a parent why we must protect it.",
+        "visual_aids": [
+          "VIS-G1-CRE-003"
+        ],
+        "curriculum_mapping_flag": "VERIFIED_OFFICIAL_KICD_VOL3_AND_2024_MIRROR",
+        "sub_strand_id_note": "Left null intentionally until Staging G1 sub_strands UUID/ID is confirmed from DB."
+      },
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "source_reference": "OFFICIAL KICD: https://kicd.ac.ke/wp-content/uploads/2017/10/Volume-3-curriculum-designs-September-2017.pdf (cross-checked with 2024 rationalized mirror: https://teachersupdates.co.ke/curriculum-designs/grade-1/christian-religious-education)",
+      "display_order": 3,
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED",
+      "verified_by": null,
+      "verified_at": null,
+      "created_at": "2026-12-27T12:18:00Z",
+      "updated_at": "2026-12-27T12:18:00Z"
+    }
+  ]
+}

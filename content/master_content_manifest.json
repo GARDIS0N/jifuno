@@ -67,6 +67,48 @@
       "production_import_allowed": false,
       "batch_status": "PARTIALLY_IMPORTED",
       "notes": "3 eligible lessons imported to Staging with sub_strand_id=NULL (nullable). 15 pedagogically valid questions are quarantined in batch_001_failed_records.json because public.questions.sub_strand_id is NOT NULL and Staging gla-la-social-g7 lacks Strand 1.0 Personal Development / 1.1 Self Exploration. See proposed_staging_hierarchy_migration_g7_ss_personal_dev.sql."
+    },
+    {
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "grade_id": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "strand": "1.0 Creation",
+      "sub_strands": ["1.1 Self-Awareness", "1.2 My Family", "1.3 Creation of Plants and Animals"],
+      "staging_sub_strand_id": null,
+      "counts": { "source_lessons": 3, "validated_lessons": 3, "staging_lessons_inserted": 3, "source_questions": 15, "pedagogically_valid_questions": 15, "staging_questions_inserted": 0, "staging_questions_blocked_missing_hierarchy": 15 },
+      "staging_supabase_ref": "hmbpethyexejjvvizqpo",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED",
+      "production_import_allowed": false,
+      "batch_status": "PARTIALLY_IMPORTED"
+    },
+    {
+      "batch_id": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "Pre-Technical Studies",
+      "strand": "1.0 Foundations of Pre-Technical Studies",
+      "sub_strands": ["1.1 Fire and Data Safety"],
+      "staging_sub_strand_id": null,
+      "counts": { "source_lessons": 3, "validated_lessons": 3, "staging_lessons_inserted": 3, "source_questions": 15, "pedagogically_valid_questions": 15, "staging_questions_inserted": 0, "staging_questions_blocked_missing_hierarchy": 15 },
+      "staging_supabase_ref": "hmbpethyexejjvvizqpo",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED",
+      "production_import_allowed": false,
+      "batch_status": "PARTIALLY_IMPORTED"
+    },
+    {
+      "batch_id": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Creative Arts and Sports",
+      "strand": "1.0 Foundations of Creative Arts and Sports",
+      "sub_strands": ["1.1 Careers in Creative Arts and Sports", "1.2 Components of Creative Arts and Sports"],
+      "staging_sub_strand_id": null,
+      "counts": { "source_lessons": 3, "validated_lessons": 3, "staging_lessons_inserted": 3, "source_questions": 15, "pedagogically_valid_questions": 15, "staging_questions_inserted": 0, "staging_questions_blocked_missing_hierarchy": 15 },
+      "staging_supabase_ref": "hmbpethyexejjvvizqpo",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED",
+      "production_import_allowed": false,
+      "batch_status": "PARTIALLY_IMPORTED"
     }
   ]
 }

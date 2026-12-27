@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-12-27T13:05:25.129Z",
+  "batches_audited": [
+    {
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "source_type": "THIRD_PARTY_MIRROR (teacher.co.ke)",
+      "official_kicd_verified": false,
+      "status": "REQUIRES_OFFICIAL_KICD_PDF_CROSSCHECK",
+      "discrepancies": [
+        "Third-party mirror used; human reviewer must verify against official kicd.ac.ke Grade 7 Integrated Science PDF before marking VERIFIED."
+      ]
+    },
+    {
+      "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "source_type": "THIRD_PARTY_MIRROR (mwalimuprime.co.ke)",
+      "official_kicd_verified": false,
+      "status": "REQUIRES_OFFICIAL_KICD_PDF_CROSSCHECK",
+      "discrepancies": [
+        "Third-party mirror used; human reviewer must verify against official kicd.ac.ke Grade 7 Social Studies 2024 rationalised PDF.",
+        "Editorial note on JIF-G7-SS-1.1-L03: mentions \"KCSE/KJSEA preparation years\" — under CBC, Grade 9 sits KJSEA and Senior School replaces 8-4-4 KCSE."
+      ]
+    },
+    {
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "source_type": "OFFICIAL_KICD_PDF (kicd.ac.ke Volume 3) + 2024 mirror",
+      "official_kicd_verified": true,
+      "status": "SOURCE_VERIFIED_PENDING_DB_HIERARCHY"
+    },
+    {
+      "batch_id": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "source_type": "OFFICIAL_KICD_PDF (kicd.ac.ke GRADE.8.PRE-TECHNICAL.STUDIES.pdf)",
+      "official_kicd_verified": true,
+      "status": "SOURCE_VERIFIED_PENDING_DB_HIERARCHY"
+    },
+    {
+      "batch_id": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "source_type": "KICD_INDEX + rationalised mirrors",
+      "official_kicd_verified": false,
+      "status": "REQUIRES_OFFICIAL_KICD_PDF_CROSSCHECK"
+    }
+  ]
+}

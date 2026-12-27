@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-12-27T13:05:25.129Z",
+  "staging_project_ref": "hmbpethyexejjvvizqpo",
+  "batches": [
+    {
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "staging_gla_id": "gla-la-int-sci-g7",
+      "staging_strand_id": "strand-int-sci-g7-scientific-investigation",
+      "resolved_sub_strand_id": "substrand-int-sci-g7-scientific-investigation-01",
+      "status": "MAPPED_VERIFIED",
+      "notes": "Verified under Scientific Investigation -> Laboratory Safety, Apparatus and SI Units."
+    },
+    {
+      "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Social Studies",
+      "staging_gla_id": "gla-la-social-g7",
+      "resolved_sub_strand_id": null,
+      "status": "BLOCKED_MISSING_STAGING_STRAND",
+      "notes": "Staging gla-la-social-g7 lacks KICD 2024 Strand 1.0 Personal Development / 1.1 Self Exploration."
+    },
+    {
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "grade_id": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "staging_gla_id": null,
+      "resolved_sub_strand_id": null,
+      "status": "BLOCKED_MISSING_STAGING_LEARNING_AREA",
+      "notes": "Staging grade-1 has no CRE learning area (only Creative Activities, English, Env, Kiswahili, Math)."
+    },
+    {
+      "batch_id": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "Pre-Technical Studies",
+      "staging_gla_id": "gla-la-pre-tech-g8",
+      "resolved_sub_strand_id": null,
+      "status": "BLOCKED_MISSING_STAGING_STRAND",
+      "notes": "Staging gla-la-pre-tech-g8 lacks exact KICD 2024 Strand 1.0 Foundations / 1.1 Fire and Data Safety."
+    },
+    {
+      "batch_id": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Creative Arts and Sports",
+      "staging_gla_id": "gla-la-creative-g9",
+      "resolved_sub_strand_id": null,
+      "status": "BLOCKED_MISSING_STAGING_STRAND",
+      "notes": "Staging gla-la-creative-g9 lacks exact KICD 2024 Strand 1.0 Foundations / 1.1 Careers & 1.2 Components."
+    }
+  ]
+}

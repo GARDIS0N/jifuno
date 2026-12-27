@@ -1,0 +1,145 @@
+{
+  "report_id": "JIF-PROGRESS-REPORT-2026-12-27",
+  "generated_at": "2026-12-27T12:35:00Z",
+  "programme": "Jifuno Master Autonomous Curriculum Content Expansion Programme — Grades 1–9",
+  "platform": "Jifuno Learning Technologies (https://jifuno.com)",
+  "environment_policy": {
+    "production_db_modified": false,
+    "staging_db_modified": false,
+    "auto_approved_or_published": false,
+    "v1_batches_modified": false,
+    "drive_root_folder_id": "1t1bRC0pscFHkC5BvC5xSl6A9rg2uxhQH",
+    "drive_folder_privacy": "PRIVATE (owner: gardisonkirui11@gmail.com)"
+  },
+  "totals": {
+    "v1_provisional": {
+      "batches": 6,
+      "lessons": 54,
+      "questions": 540,
+      "auto_gradeable_questions": 418,
+      "open_ended_held_back": 122
+    },
+    "v2_expansion": {
+      "batches": 5,
+      "lessons": 15,
+      "questions": 75,
+      "auto_gradeable_questions": 75,
+      "open_ended_held_back": 0,
+      "difficulty_distribution": {
+        "EASY": 30,
+        "MEDIUM": 30,
+        "HARD": 15
+      },
+      "question_type_distribution": {
+        "MULTIPLE_CHOICE": 30,
+        "SCENARIO": 15,
+        "FILL_BLANK": 10,
+        "TRUE_FALSE": 10,
+        "MATCHING": 5,
+        "ORDERING": 5
+      },
+      "raw_latex_hits": 0,
+      "duplicate_questions": 0,
+      "status_lock": "100% content_status=DRAFT, verification_status=UNVERIFIED"
+    },
+    "grand_total": {
+      "batches": 11,
+      "lessons": 69,
+      "questions": 615,
+      "auto_gradeable_questions": 493,
+      "open_ended_held_back": 122
+    }
+  },
+  "v1_batches": [
+    { "batch_id": "JIF-2026-12-21-B01", "lessons": 9, "questions": 90, "auto_gradeable": 65, "open_ended": 25 },
+    { "batch_id": "JIF-2026-12-21-B02", "lessons": 9, "questions": 90, "auto_gradeable": 69, "open_ended": 21 },
+    { "batch_id": "JIF-2026-12-21-B03", "lessons": 9, "questions": 90, "auto_gradeable": 69, "open_ended": 21 },
+    { "batch_id": "JIF-2026-12-21-B04", "lessons": 9, "questions": 90, "auto_gradeable": 71, "open_ended": 19 },
+    { "batch_id": "JIF-2026-12-21-B05", "lessons": 9, "questions": 90, "auto_gradeable": 72, "open_ended": 18 },
+    { "batch_id": "JIF-2026-12-21-B06", "lessons": 9, "questions": 90, "auto_gradeable": 72, "open_ended": 18 }
+  ],
+  "v2_batches": [
+    {
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "grade": "grade-7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strands": ["1.1 Introduction to Integrated Science", "1.2 Laboratory Safety"],
+      "lessons": 3,
+      "questions": 15,
+      "validation_status": "PASS_WITH_CURRICULUM_REVIEW_FLAG",
+      "checks_passing": "10/11 (Curriculum mapping flagged REVIEW: third-party mirror, sub_strand_id null)",
+      "drive_folder_id": "1M62RBGnw72V2tPyUOGKpzwaEgiW1olmD",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1M62RBGnw72V2tPyUOGKpzwaEgiW1olmD",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "grade": "grade-7",
+      "learning_area": "Social Studies",
+      "strand": "1.0 Personal Development",
+      "sub_strands": ["1.1 Self Exploration"],
+      "lessons": 3,
+      "questions": 15,
+      "validation_status": "PASS_WITH_CURRICULUM_REVIEW_FLAG",
+      "checks_passing": "10/11 (Curriculum mapping flagged REVIEW: third-party mirror, sub_strand_id null)",
+      "drive_folder_id": "1gamccosBUfQ7hDnTsRnRQRVRftI7JeK0",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1gamccosBUfQ7hDnTsRnRQRVRftI7JeK0",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "grade": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "strand": "1.0 Creation",
+      "sub_strands": ["1.1 Self-Awareness", "1.2 My Family", "1.3 Creation of Plants and Animals"],
+      "lessons": 3,
+      "questions": 15,
+      "validation_status": "PASS",
+      "checks_passing": "11/11 (Curriculum mapping PASS_WITH_DB_ID_PENDING; official KICD Volume 3 PDF verified)",
+      "drive_folder_id": "1mdYRGUaUdnloAGru1HRdsjBFI5paN4-N",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1mdYRGUaUdnloAGru1HRdsjBFI5paN4-N",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "batch_id": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "grade": "grade-8",
+      "learning_area": "Pre-Technical Studies",
+      "strand": "1.0 Foundations of Pre-Technical Studies",
+      "sub_strands": ["1.1 Fire and Data Safety"],
+      "lessons": 3,
+      "questions": 15,
+      "validation_status": "PASS",
+      "checks_passing": "11/11 (Curriculum mapping PASS_WITH_DB_ID_PENDING; official KICD Grade 8 PDF verified)",
+      "drive_folder_id": "1EVtyfOONBoDHKTtzAAWuY6nJ3iNH6Gth",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1EVtyfOONBoDHKTtzAAWuY6nJ3iNH6Gth",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "batch_id": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "grade": "grade-9",
+      "learning_area": "Creative Arts and Sports",
+      "strand": "1.0 Foundations of Creative Arts and Sports",
+      "sub_strands": ["1.1 Careers in Creative Arts and Sports", "1.2 Components of Creative Arts and Sports"],
+      "lessons": 3,
+      "questions": 15,
+      "validation_status": "PASS",
+      "checks_passing": "11/11 (Curriculum mapping PASS_WITH_DB_ID_PENDING; KICD index + rationalized mirrors)",
+      "drive_folder_id": "1DbLbhK8E8ubSlu8gvfepB1zyYyEjpV8I",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1DbLbhK8E8ubSlu8gvfepB1zyYyEjpV8I",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    }
+  ],
+  "open_blockers_and_next_actions": [
+    "Reconcile Staging Supabase (hmbpethyexejjvvizqpo) DDL: add public.lessons (33 cols) and public.curriculum_import_batches before importing v2 batches.",
+    "Populate live sub_strand_id UUIDs from Staging DB (G1, G2, G7, G8, G9) and Production DB (G3–G6) before moving any v2 record past DRAFT.",
+    "Cross-check G7 ISCI and G7 SS against official kicd.ac.ke PDFs to clear their REVIEW curriculum-mapping flags.",
+    "Resolve legacy Production issue LIB-001 (183 UNVERIFIED B01–B03 questions currently marked PUBLISHED) and align Production public.questions review columns/trigger.",
+    "Complete human editorial review and generate visual assets from the 5 visual_asset_brief JSON packages."
+  ]
+}
