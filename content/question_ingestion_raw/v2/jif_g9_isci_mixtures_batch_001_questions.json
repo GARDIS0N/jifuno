@@ -1,0 +1,551 @@
+{
+  "batch_id": "JIF-G9-ISCI-MIXTURES-BATCH-001",
+  "table": "public.questions",
+  "difficulty_distribution": {
+    "EASY": 6,
+    "MEDIUM": 6,
+    "HARD": 3
+  },
+  "question_type_distribution": {
+    "MULTIPLE_CHOICE": 6,
+    "SCENARIO": 3,
+    "FILL_BLANK": 2,
+    "TRUE_FALSE": 2,
+    "MATCHING": 1,
+    "ORDERING": 1
+  },
+  "records": [
+    {
+      "id": "JIF-G9-ISCI-Q01",
+      "batch_id": "JIF-G9-ISCI-MIXTURES-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Structure of the atom",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Which two sub-atomic particles are found inside the nucleus of an atom?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Protons and neutrons"
+        },
+        {
+          "id": "B",
+          "text": "Protons and electrons"
+        },
+        {
+          "id": "C",
+          "text": "Neutrons and electrons"
+        },
+        {
+          "id": "D",
+          "text": "Electrons and shells"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The dense central nucleus holds positively charged protons and neutral neutrons, while electrons orbit outside in shells.",
+      "hint": "Recall which particles stay tightly packed in the centre of an atom.",
+      "swahili_prompt": "Ni chembe zipi mbili ndogo za atomi zinazopatikana ndani ya kiini (nyukliasi)?",
+      "swahili_explanation": "Kiini cha katikati cha atomi kina protoni zenye chaji chanya na nyutroni zisizo na chaji, huku elektroni zikizunguka nje.",
+      "swahili_hint": "Kumbuka chembe zinazokaa katikati ya atomi wala si kwenye mizingo.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS: https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-9-Integrated-Science-Curriculum-Design.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-integrated-science/ (cross-checked with https://www.scribd.com/document/820325592/GRADE-9-INTEGRATED-SCIENCE-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ISCI-Q02",
+      "batch_id": "JIF-G9-ISCI-MIXTURES-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Structure of the atom",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "A sodium atom has 11 protons and 12 neutrons. What is its mass number?",
+      "options": [
+        {
+          "id": "A",
+          "text": "23"
+        },
+        {
+          "id": "B",
+          "text": "11"
+        },
+        {
+          "id": "C",
+          "text": "12"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mass number equals protons plus neutrons. For sodium, 11 protons + 12 neutrons = 23.",
+      "hint": "Add the number of protons and the number of neutrons together.",
+      "swahili_prompt": "Atomi ya sodiamu ina protoni 11 na nyutroni 12. Nambari yake ya tungamo ni ipi?",
+      "swahili_explanation": "Nambari ya tungamo ni jumla ya protoni na nyutroni. Kwa sodiamu, 11 + 12 = 23.",
+      "swahili_hint": "Jumlisha idadi ya protoni na idadi ya nyutroni pamoja.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS: https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-9-Integrated-Science-Curriculum-Design.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-integrated-science/ (cross-checked with https://www.scribd.com/document/820325592/GRADE-9-INTEGRATED-SCIENCE-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ISCI-Q03",
+      "batch_id": "JIF-G9-ISCI-MIXTURES-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.2 Metals and Alloys",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Which property describes a metal that can be hammered into thin sheets without breaking?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Malleability"
+        },
+        {
+          "id": "B",
+          "text": "Ductility"
+        },
+        {
+          "id": "C",
+          "text": "Brittleness"
+        },
+        {
+          "id": "D",
+          "text": "Solubility"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Malleability allows metals to be flattened or hammered into thin sheets (like mabati), whereas ductility draws them into wires.",
+      "hint": "Distinguish between flattening into sheets and stretching into wires.",
+      "swahili_prompt": "Ni sifa ipi inayoelezea chuma kinachoweza kupigwa nyundo kuwa mabati membamba bila kuvunjika?",
+      "swahili_explanation": "Unyumbufu wa bapa (malleability) huruhusu metali kutengenezwa kuwa mabati membamba, ilhali ductility hutengeneza nyaya.",
+      "swahili_hint": "Tofautisha kati ya kupiga kuwa bati na kuvuta kuwa waya.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS: https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-9-Integrated-Science-Curriculum-Design.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-integrated-science/ (cross-checked with https://www.scribd.com/document/820325592/GRADE-9-INTEGRATED-SCIENCE-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ISCI-Q04",
+      "batch_id": "JIF-G9-ISCI-MIXTURES-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.2 Metals and Alloys",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Which two elements are combined to make the common alloy brass?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Copper and zinc"
+        },
+        {
+          "id": "B",
+          "text": "Iron and carbon"
+        },
+        {
+          "id": "C",
+          "text": "Copper and tin"
+        },
+        {
+          "id": "D",
+          "text": "Aluminium and lead"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Brass is an alloy of copper and zinc, prized for door handles and musical instruments because it resists corrosion.",
+      "hint": "Recall that iron + carbon makes steel, while copper + tin makes bronze.",
+      "swahili_prompt": "Ni elementi zipi mbili zinazochanganywa kutengeneza aloi ya shaba nyeupe (brass)?",
+      "swahili_explanation": "Brass hutengenezwa kwa kuchanganya shaba (copper) na zinki (zinc), na hupendwa kwa vipini vya milango kwa sababu haishiki kutu.",
+      "swahili_hint": "Kumbuka chuma + kaboni ni feleji (steel), na shaba + bati ni shaba nyekundu (bronze).",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS: https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-9-Integrated-Science-Curriculum-Design.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-integrated-science/ (cross-checked with https://www.scribd.com/document/820325592/GRADE-9-INTEGRATED-SCIENCE-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ISCI-Q05",
+      "batch_id": "JIF-G9-ISCI-MIXTURES-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.3 Water hardness",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Which dissolved ions are responsible for making natural water hard?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Calcium and magnesium"
+        },
+        {
+          "id": "B",
+          "text": "Sodium and potassium"
+        },
+        {
+          "id": "C",
+          "text": "Oxygen and nitrogen"
+        },
+        {
+          "id": "D",
+          "text": "Hydrogen and helium"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Dissolved calcium (Ca²⁺) and magnesium (Mg²⁺) ions react with soap to form scum instead of rich lather, creating hard water.",
+      "hint": "Think of the mineral that also helps build strong bones and teeth.",
+      "swahili_prompt": "Ni ioni zipi zilizoyeyuka zinazofanya maji ya asili kuwa magumu?",
+      "swahili_explanation": "Ioni za kalsiamu (Ca²⁺) na magnesiamu (Mg²⁺) zilizoyeyuka huunda povu gumu (scum) na sabuni, na kufanya maji kuwa magumu.",
+      "swahili_hint": "Fikiria madini ambayo pia husaidia kujenga mifupa na meno imara.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS: https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-9-Integrated-Science-Curriculum-Design.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-integrated-science/ (cross-checked with https://www.scribd.com/document/820325592/GRADE-9-INTEGRATED-SCIENCE-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ISCI-Q06",
+      "batch_id": "JIF-G9-ISCI-MIXTURES-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.3 Water hardness",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Which natural water source is most likely to lather easily with soap (soft water)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Clean rainwater"
+        },
+        {
+          "id": "B",
+          "text": "Borehole water rich in calcium"
+        },
+        {
+          "id": "C",
+          "text": "Hard spring water from limestone rock"
+        },
+        {
+          "id": "D",
+          "text": "Water leaving white kettle scale"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Clean rainwater contains very few dissolved calcium or magnesium salts, so it is naturally soft and forms rich lather easily.",
+      "hint": "Pick the water source that has not passed through mineral-rich limestone rocks.",
+      "swahili_prompt": "Ni chanzo kipi cha maji ya asili kinachotoa povu kwa urahisi na sabuni (maji laini)?",
+      "swahili_explanation": "Maji safi ya mvua yana chumvi chache sana za kalsiamu au magnesiamu, hivyo ni laini kiasili na hutoa povu haraka.",
+      "swahili_hint": "Chagua maji ambayo hayajapita kwenye miamba yenye madini mengi.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS: https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-9-Integrated-Science-Curriculum-Design.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-integrated-science/ (cross-checked with https://www.scribd.com/document/820325592/GRADE-9-INTEGRATED-SCIENCE-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ISCI-Q07",
+      "batch_id": "JIF-G9-ISCI-MIXTURES-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Structure of the atom",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "MEDIUM",
+      "story_scenario": "During a periodic table activity, Brian examined an unknown neutral element X with atomic number 17. He wrote its electron arrangement as 2.8.7 and checked how many electrons sit in its outermost shell.",
+      "swahili_story_scenario": "Wakati wa zoezi la jedwali la elementi, Brian alichunguza elementi X isiyo na chaji yenye nambari ya atomi 17. Aliandika mpangilio wake wa elektroni kuwa 2.8.7 na kuangalia idadi ya elektroni kwenye mzingo wa nje.",
+      "prompt": "How should Brian correctly classify element X based on its electron arrangement 2.8.7?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A non-metal because it has 7 outer electrons"
+        },
+        {
+          "id": "B",
+          "text": "A metal because it has 3 shells"
+        },
+        {
+          "id": "C",
+          "text": "A noble gas because all shells are full"
+        },
+        {
+          "id": "D",
+          "text": "An alloy because it contains 17 protons"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Elements with 5, 6, or 7 electrons in the outermost energy level are non-metals (2.8.7 is chlorine, a classic non-metal).",
+      "hint": "Check the last number (7): metals usually have 1, 2, or 3 outer electrons.",
+      "swahili_prompt": "Brian anapaswa kuainisha elementi X vipi kulingana na mpangilio wake wa 2.8.7?",
+      "swahili_explanation": "Elementi zenye elektroni 5, 6, au 7 kwenye mzingo wa nje ni zisizo metali (2.8.7 ni klorini).",
+      "swahili_hint": "Angalia nambari ya mwisho (7): metali mara nyingi huwa na elektroni 1, 2, au 3 nje.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS: https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-9-Integrated-Science-Curriculum-Design.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-integrated-science/ (cross-checked with https://www.scribd.com/document/820325592/GRADE-9-INTEGRATED-SCIENCE-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ISCI-Q08",
+      "batch_id": "JIF-G9-ISCI-MIXTURES-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.2 Metals and Alloys",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "MEDIUM",
+      "story_scenario": "A school contractor is building outdoor stairs and roof trusses that must carry heavy loads without bending. Pure iron is too soft for the job, so the engineer orders an alloy made from iron mixed with a small amount of carbon.",
+      "swahili_story_scenario": "Mkandarasi wa shule anajenga ngazi za nje na vyuma vya paa vinavyopaswa kubeba uzito mkubwa bila kupinda. Chuma safi ni laini mno, hivyo mhandisi anaagiza aloi iliyotengenezwa kwa chuma kilichochanganywa na kaboni kidogo.",
+      "prompt": "Which alloy did the engineer order for the stairs and roof trusses?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Steel"
+        },
+        {
+          "id": "B",
+          "text": "Brass"
+        },
+        {
+          "id": "C",
+          "text": "Bronze"
+        },
+        {
+          "id": "D",
+          "text": "Pure copper"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Steel is formed by adding small amounts of carbon to iron, making it far stronger and harder than pure iron for construction.",
+      "hint": "Recall the iron + carbon alloy widely used for bridges and buildings.",
+      "swahili_prompt": "Ni aloi ipi ambayo mhandisi aliagiza kwa ajili ya ngazi na paa hilo?",
+      "swahili_explanation": "Feleji (steel) huundwa kwa kuongeza kaboni kidogo kwenye chuma, na kuifanya kuwa imara zaidi kwa ujenzi.",
+      "swahili_hint": "Kumbuka aloi ya chuma + kaboni inayotumika kujenga madaraja na majengo.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS: https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-9-Integrated-Science-Curriculum-Design.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-integrated-science/ (cross-checked with https://www.scribd.com/document/820325592/GRADE-9-INTEGRATED-SCIENCE-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ISCI-Q09",
+      "batch_id": "JIF-G9-ISCI-MIXTURES-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.3 Water hardness",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "A household tested their borehole water and found it failed to lather even AFTER boiling it thoroughly and letting it cool. They now want a method that removes BOTH temporary and permanent water hardness for laundry.",
+      "swahili_story_scenario": "Familia moja ilipima maji ya kisima chake na kugundua hayatoi povu hata BAADA ya kuchemshwa vizuri na kupoa. Sasa wanataka njia itakayoondoa ugumu wa muda mfupi na wa kudumu kwa ajili ya kufua.",
+      "prompt": "Which practical method will BEST soften this water for household laundry?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Adding washing soda (sodium carbonate)"
+        },
+        {
+          "id": "B",
+          "text": "Filtering it through a clean cloth only"
+        },
+        {
+          "id": "C",
+          "text": "Freezing the water into ice cubes"
+        },
+        {
+          "id": "D",
+          "text": "Adding more cooking salt"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Since boiling did not soften the water, it has permanent hardness. Washing soda precipitates calcium/magnesium ions to soften it.",
+      "hint": "Boiling failed, so choose the chemical additive used for laundry softening.",
+      "swahili_prompt": "Ni njia ipi inayofaa ZAIDI kulainisha maji haya kwa ajili ya kufua nguo?",
+      "swahili_explanation": "Kwa kuwa kuchemsha hakukulainisha maji, yana ugumu wa kudumu. Magadi ya kufulia (washing soda) huondoa ioni za kalsiamu/magnesiamu.",
+      "swahili_hint": "Kuchemsha kumeshindwa, hivyo chagua kemikali ya kufulia inayolainisha maji.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS: https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-9-Integrated-Science-Curriculum-Design.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-integrated-science/ (cross-checked with https://www.scribd.com/document/820325592/GRADE-9-INTEGRATED-SCIENCE-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ISCI-Q10",
+      "batch_id": "JIF-G9-ISCI-MIXTURES-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Structure of the atom",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "MEDIUM",
+      "prompt": "In a neutral atom, the number of protons is always equal to the number of ______.",
+      "acceptable_answers": [
+        "electrons",
+        "Electrons",
+        "ELECTRONS"
+      ],
+      "explanation": "Positive protons (+1) cancel negative electrons (−1), so a neutral atom must contain equal counts of both particles.",
+      "hint": "Name the negatively charged particles orbiting outside the nucleus.",
+      "swahili_prompt": "Katika atomi isiyo na chaji, idadi ya protoni daima ni sawa na idadi ya ______.",
+      "swahili_explanation": "Protoni chanya (+1) husawazisha elektroni hasi (−1), hivyo atomi isiyo na chaji ina idadi sawa ya zote mbili.",
+      "swahili_hint": "Taja chembe zenye chaji hasi zinazozunguka nje ya kiini.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS: https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-9-Integrated-Science-Curriculum-Design.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-integrated-science/ (cross-checked with https://www.scribd.com/document/820325592/GRADE-9-INTEGRATED-SCIENCE-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ISCI-Q11",
+      "batch_id": "JIF-G9-ISCI-MIXTURES-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.2 Metals and Alloys",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "MEDIUM",
+      "prompt": "Coating iron roofing sheets (mabati) with a thin layer of zinc to prevent rusting is called ______.",
+      "acceptable_answers": [
+        "galvanizing",
+        "galvanising",
+        "Galvanizing",
+        "Galvanising"
+      ],
+      "explanation": "Galvanizing coats iron or steel with zinc, blocking water and oxygen so the roofing sheet resists rusting for years.",
+      "hint": "It starts with 'g' and refers to protecting iron with a zinc coating.",
+      "swahili_prompt": "Kupaka mabati ya chuma safu nyembamba ya zinki ili kuzuia kutu huitwa ______.",
+      "swahili_explanation": "Kugalvaniza (galvanizing) hufunika chuma kwa zinki, kuzuia maji na oksijeni ili mabati yasishike kutu haraka.",
+      "swahili_hint": "Neno hili la Kiingereza linaanza na herufi 'g' na hutumia madini ya zinki.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS: https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-9-Integrated-Science-Curriculum-Design.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-integrated-science/ (cross-checked with https://www.scribd.com/document/820325592/GRADE-9-INTEGRATED-SCIENCE-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ISCI-Q12",
+      "batch_id": "JIF-G9-ISCI-MIXTURES-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.2 Metals and Alloys",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "MEDIUM",
+      "prompt": "True or False: Iron can rust in completely dry air even when no water or moisture is present.",
+      "correct_boolean": false,
+      "explanation": "False. Rusting of iron requires BOTH oxygen (air) and water (moisture); removing either condition prevents rust.",
+      "hint": "Remember the two conditions needed together in the iron-nail rusting test.",
+      "swahili_prompt": "Kweli au Si kweli: Chuma kinaweza kushika kutu katika hewa kavu kabisa hata bila maji au unyevu.",
+      "swahili_explanation": "Si kweli. Kutu ya chuma inahitaji vyote VIWILI: oksijeni (hewa) na maji (unyevu); kuondoa kimoja huzuia kutu.",
+      "swahili_hint": "Kumbuka masharti mawili yanayohitajika pamoja katika jaribio la msumari.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS: https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-9-Integrated-Science-Curriculum-Design.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-integrated-science/ (cross-checked with https://www.scribd.com/document/820325592/GRADE-9-INTEGRATED-SCIENCE-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ISCI-Q13",
+      "batch_id": "JIF-G9-ISCI-MIXTURES-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.3 Water hardness",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "MEDIUM",
+      "prompt": "True or False: Hard water contains dissolved calcium that can help support strong bones and teeth when drunk.",
+      "correct_boolean": true,
+      "explanation": "True. Although hard water wastes soap and scales kettles, dissolved calcium is a beneficial mineral for bones and teeth.",
+      "hint": "Think about one advantage of drinking hard water despite laundry drawbacks.",
+      "swahili_prompt": "Kweli au Si kweli: Maji magumu yana kalsiamu iliyoyeyuka inayosaidia kujenga mifupa na meno imara.",
+      "swahili_explanation": "Kweli. Ingawa maji magumu hupoteza sabuni na kuacha ukoko birikani, kalsiamu yake ni faida kwa mifupa na meno.",
+      "swahili_hint": "Fikiria faida moja ya kunywa maji magumu licha ya changamoto za kufulia.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS: https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-9-Integrated-Science-Curriculum-Design.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-integrated-science/ (cross-checked with https://www.scribd.com/document/820325592/GRADE-9-INTEGRATED-SCIENCE-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ISCI-Q14",
+      "batch_id": "JIF-G9-ISCI-MIXTURES-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Structure of the atom",
+      "sub_strand_id": null,
+      "question_type": "MATCHING",
+      "difficulty": "HARD",
+      "prompt": "Match each Grade 9 chemistry item to its exact charge or composition.",
+      "pairs": [
+        {
+          "left": "Proton",
+          "right": "Relative charge +1 (in nucleus)"
+        },
+        {
+          "left": "Neutron",
+          "right": "Relative charge 0 (in nucleus)"
+        },
+        {
+          "left": "Electron",
+          "right": "Relative charge −1 (in shells)"
+        },
+        {
+          "left": "Bronze alloy",
+          "right": "Copper + Tin"
+        }
+      ],
+      "explanation": "Protons carry +1 in the nucleus, neutrons carry 0 in the nucleus, electrons carry −1 in shells, and bronze is copper plus tin.",
+      "hint": "Remember positive protons, neutral neutrons, negative electrons, and bronze composition.",
+      "swahili_prompt": "Oanisha kila kipengele cha kemia ya Gredi ya 9 na chaji au muundo wake sahihi.",
+      "swahili_explanation": "Protoni ni +1 ndani ya kiini, nyutroni ni 0 ndani ya kiini, elektroni ni −1 kwenye mizingo, na bronze ni shaba + bati.",
+      "swahili_hint": "Kumbuka protoni chanya, nyutroni bila chaji, elektroni hasi, na muundo wa bronze.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS: https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-9-Integrated-Science-Curriculum-Design.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-integrated-science/ (cross-checked with https://www.scribd.com/document/820325592/GRADE-9-INTEGRATED-SCIENCE-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ISCI-Q15",
+      "batch_id": "JIF-G9-ISCI-MIXTURES-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Structure of the atom",
+      "sub_strand_id": null,
+      "question_type": "ORDERING",
+      "difficulty": "HARD",
+      "prompt": "Arrange these four elements in ASCENDING order of atomic number (from smallest Z to largest Z).",
+      "items": [
+        {
+          "id": "E1",
+          "text": "Carbon (2.4)"
+        },
+        {
+          "id": "E2",
+          "text": "Oxygen (2.6)"
+        },
+        {
+          "id": "E3",
+          "text": "Sodium (2.8.1)"
+        },
+        {
+          "id": "E4",
+          "text": "Chlorine (2.8.7)"
+        }
+      ],
+      "correct_order_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "explanation": "Adding the electrons in each arrangement gives Carbon Z=6, Oxygen Z=8, Sodium Z=11, and Chlorine Z=17 (6 < 8 < 11 < 17).",
+      "hint": "Add the digits inside each electron arrangement to find its atomic number Z.",
+      "swahili_prompt": "Panga elementi hizi nne kwa mpangilio wa KUPANDA wa nambari ya atomi (kutoka Z ndogo hadi kubwa).",
+      "swahili_explanation": "Kujumlisha elektroni kunatoa Kaboni Z=6, Oksijeni Z=8, Sodiamu Z=11, na Klorini Z=17 (6 < 8 < 11 < 17).",
+      "swahili_hint": "Jumlisha nambari ndani ya kila mpangilio wa elektroni kupata nambari ya atomi Z.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS: https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-9-Integrated-Science-Curriculum-Design.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-integrated-science/ (cross-checked with https://www.scribd.com/document/820325592/GRADE-9-INTEGRATED-SCIENCE-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    }
+  ]
+}

@@ -1,0 +1,550 @@
+{
+  "batch_id": "JIF-G5-KIS-UFAHAMU-BATCH-001",
+  "table": "public.questions",
+  "difficulty_distribution": {
+    "EASY": 6,
+    "MEDIUM": 6,
+    "HARD": 3
+  },
+  "question_type_distribution": {
+    "MULTIPLE_CHOICE": 6,
+    "SCENARIO": 3,
+    "FILL_BLANK": 2,
+    "TRUE_FALSE": 2,
+    "MATCHING": 1,
+    "ORDERING": 1
+  },
+  "records": [
+    {
+      "id": "JIF-G5-KIS-Q01",
+      "batch_id": "JIF-G5-KIS-UFAHAMU-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "Kiswahili",
+      "strand": "1.1 Kusikiliza na Kuzungumza",
+      "sub_strand": "Matamshi Bora",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Chagua neno sahihi la kukamilisha sentensi: 'Wananchi walipanga foleni kupiga ________ siku ya uchaguzi.'",
+      "options": [
+        {
+          "id": "A",
+          "text": "kura"
+        },
+        {
+          "id": "B",
+          "text": "kula"
+        },
+        {
+          "id": "C",
+          "text": "fua"
+        },
+        {
+          "id": "D",
+          "text": "vua"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "'Kura' (kwa sauti r) inamaanisha kuchagua kiongozi wakati wa uchaguzi, ilhali 'kula' (kwa sauti l) inamaanisha kutumia chakula.",
+      "hint": "Tofautisha kati ya sauti 'r' ya uchaguzi na sauti 'l' ya chakula.",
+      "swahili_prompt": "Chagua neno sahihi la kukamilisha sentensi: 'Wananchi walipanga foleni kupiga ________ siku ya uchaguzi.'",
+      "swahili_explanation": "'Kura' (kwa sauti r) inamaanisha kuchagua kiongozi wakati wa uchaguzi, ilhali 'kula' (kwa sauti l) inamaanisha kutumia chakula.",
+      "swahili_hint": "Tofautisha kati ya sauti 'r' ya uchaguzi na sauti 'l' ya chakula.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with rationalized Grade 5 Kiswahili mirrors: https://mwalimufocus.co.ke/schemes-of-work/11950/grade-5-kiswahili-rationalized-schemes-of-work-term-1-2027/ and https://simbicom.co.ke/grade-5-schemes-of-work)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-KIS-Q02",
+      "batch_id": "JIF-G5-KIS-UFAHAMU-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "Kiswahili",
+      "strand": "1.1 Kusikiliza na Kuzungumza",
+      "sub_strand": "Matamshi Bora",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Ni jozi ipi ya herufi inayohusisha sauti isiyo na mtetemo na sauti yenye mtetemo kooni?",
+      "options": [
+        {
+          "id": "A",
+          "text": "f na v"
+        },
+        {
+          "id": "B",
+          "text": "a na e"
+        },
+        {
+          "id": "C",
+          "text": "m na n"
+        },
+        {
+          "id": "D",
+          "text": "o na u"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Sauti 'f' haina mtetemo kooni (k.m. fua), ilhali 'v' hutamkwa mahali pamoja mdomoni ikiwa na mtetemo kooni (k.m. vua).",
+      "hint": "Weka vidole kooni unaposema fua na vua; irabu haziko kwenye jozi hii.",
+      "swahili_prompt": "Ni jozi ipi ya herufi inayohusisha sauti isiyo na mtetemo na sauti yenye mtetemo kooni?",
+      "swahili_explanation": "Sauti 'f' haina mtetemo kooni (k.m. fua), ilhali 'v' hutamkwa mahali pamoja mdomoni ikiwa na mtetemo kooni (k.m. vua).",
+      "swahili_hint": "Weka vidole kooni unaposema fua na vua; irabu haziko kwenye jozi hii.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with rationalized Grade 5 Kiswahili mirrors: https://mwalimufocus.co.ke/schemes-of-work/11950/grade-5-kiswahili-rationalized-schemes-of-work-term-1-2027/ and https://simbicom.co.ke/grade-5-schemes-of-work)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-KIS-Q03",
+      "batch_id": "JIF-G5-KIS-UFAHAMU-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "Kiswahili",
+      "strand": "1.2 Kusoma",
+      "sub_strand": "Kusoma kwa Ufahamu",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Katika msamiati wa mapishi, ni kifaa kipi kinachotumika kukoroga ugali au mchuzi kwenye sufuria?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mwiko"
+        },
+        {
+          "id": "B",
+          "text": "Kalamu"
+        },
+        {
+          "id": "C",
+          "text": "Rula"
+        },
+        {
+          "id": "D",
+          "text": "Kifutio"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mwiko ni kifaa cha jikoni kinachotumika kukoroga vyakula kama ugali, uji, au mchuzi ndani ya sufuria wakati wa kupika.",
+      "hint": "Chagua kifaa pekee cha jikoni kinachopatikana kwenye orodha hii.",
+      "swahili_prompt": "Katika msamiati wa mapishi, ni kifaa kipi kinachotumika kukoroga ugali au mchuzi kwenye sufuria?",
+      "swahili_explanation": "Mwiko ni kifaa cha jikoni kinachotumika kukoroga vyakula kama ugali, uji, au mchuzi ndani ya sufuria wakati wa kupika.",
+      "swahili_hint": "Chagua kifaa pekee cha jikoni kinachopatikana kwenye orodha hii.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with rationalized Grade 5 Kiswahili mirrors: https://mwalimufocus.co.ke/schemes-of-work/11950/grade-5-kiswahili-rationalized-schemes-of-work-term-1-2027/ and https://simbicom.co.ke/grade-5-schemes-of-work)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-KIS-Q04",
+      "batch_id": "JIF-G5-KIS-UFAHAMU-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "Kiswahili",
+      "strand": "1.4 Sarufi",
+      "sub_strand": "Aina za Nomino",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Ni lipi kati ya maneno yafuatayo ni NOMINO YA PEKEE?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Kisumu"
+        },
+        {
+          "id": "B",
+          "text": "mji"
+        },
+        {
+          "id": "C",
+          "text": "sahani"
+        },
+        {
+          "id": "D",
+          "text": "kikapu"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "'Kisumu' ni jina maalum la mji nchini Kenya, hivyo ni nomino ya pekee na daima huanza na herufi kubwa.",
+      "hint": "Tafuta jina maalum la mahali linaloanza na herufi kubwa.",
+      "swahili_prompt": "Ni lipi kati ya maneno yafuatayo ni NOMINO YA PEKEE?",
+      "swahili_explanation": "'Kisumu' ni jina maalum la mji nchini Kenya, hivyo ni nomino ya pekee na daima huanza na herufi kubwa.",
+      "swahili_hint": "Tafuta jina maalum la mahali linaloanza na herufi kubwa.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with rationalized Grade 5 Kiswahili mirrors: https://mwalimufocus.co.ke/schemes-of-work/11950/grade-5-kiswahili-rationalized-schemes-of-work-term-1-2027/ and https://simbicom.co.ke/grade-5-schemes-of-work)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-KIS-Q05",
+      "batch_id": "JIF-G5-KIS-UFAHAMU-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "Kiswahili",
+      "strand": "1.4 Sarufi",
+      "sub_strand": "Aina za Nomino",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "Chagua sentensi iliyotumia herufi kubwa kwa USAHIHI katika nomino za pekee:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Amina alisafiri kwenda Mombasa siku ya Jumamosi."
+        },
+        {
+          "id": "B",
+          "text": "amina alisafiri kwenda mombasa siku ya jumamosi."
+        },
+        {
+          "id": "C",
+          "text": "Amina Alisafiri Kwenda Mombasa Siku ya jumamosi."
+        },
+        {
+          "id": "D",
+          "text": "amina alisafiri Kwenda Mombasa siku ya Jumamosi."
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Amina (jina la mtu), Mombasa (mji), na Jumamosi (siku ya wiki) ni nomino za pekee na zote zinaanza na herufi kubwa ipasavyo.",
+      "hint": "Angalia majina yote matatu ya pekee: mtu, mji, na siku ya wiki.",
+      "swahili_prompt": "Chagua sentensi iliyotumia herufi kubwa kwa USAHIHI katika nomino za pekee:",
+      "swahili_explanation": "Amina (jina la mtu), Mombasa (mji), na Jumamosi (siku ya wiki) ni nomino za pekee na zote zinaanza na herufi kubwa ipasavyo.",
+      "swahili_hint": "Angalia majina yote matatu ya pekee: mtu, mji, na siku ya wiki.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with rationalized Grade 5 Kiswahili mirrors: https://mwalimufocus.co.ke/schemes-of-work/11950/grade-5-kiswahili-rationalized-schemes-of-work-term-1-2027/ and https://simbicom.co.ke/grade-5-schemes-of-work)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-KIS-Q06",
+      "batch_id": "JIF-G5-KIS-UFAHAMU-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "Kiswahili",
+      "strand": "1.4 Sarufi",
+      "sub_strand": "Aina za Nomino",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "Katika sentensi 'Mwalimu Halima alinunua vitabu na kalamu dukani', ni maneno gani ni NOMINO ZA KAWAIDA?",
+      "options": [
+        {
+          "id": "A",
+          "text": "vitabu na kalamu"
+        },
+        {
+          "id": "B",
+          "text": "Halima na vitabu"
+        },
+        {
+          "id": "C",
+          "text": "Halima pekee"
+        },
+        {
+          "id": "D",
+          "text": "alinunua na dukani"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "'Vitabu' na 'kalamu' ni majina ya jumla ya vitu (nomino za kawaida), ilhali 'Halima' ni jina maalum la mtu (nomino ya pekee).",
+      "hint": "Tafuta majina ya jumla ya vitu visivyokuwa na herufi kubwa.",
+      "swahili_prompt": "Katika sentensi 'Mwalimu Halima alinunua vitabu na kalamu dukani', ni maneno gani ni NOMINO ZA KAWAIDA?",
+      "swahili_explanation": "'Vitabu' na 'kalamu' ni majina ya jumla ya vitu (nomino za kawaida), ilhali 'Halima' ni jina maalum la mtu (nomino ya pekee).",
+      "swahili_hint": "Tafuta majina ya jumla ya vitu visivyokuwa na herufi kubwa.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with rationalized Grade 5 Kiswahili mirrors: https://mwalimufocus.co.ke/schemes-of-work/11950/grade-5-kiswahili-rationalized-schemes-of-work-term-1-2027/ and https://simbicom.co.ke/grade-5-schemes-of-work)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-KIS-Q07",
+      "batch_id": "JIF-G5-KIS-UFAHAMU-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "Kiswahili",
+      "strand": "1.2 Kusoma",
+      "sub_strand": "Kusoma kwa Ufahamu",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "MEDIUM",
+      "story_scenario": "Read the Kiswahili passage: Jumapili iliyopita, Zawadi alimsaidia nyanya yake kupika pilau tamu nyumbani Mombasa. Waliandaa viungo kama mdalasini, hiliki, na tangawizi, kisha wakatumia sufuria kubwa na mwiko safi.",
+      "swahili_story_scenario": "Soma kifungu: Jumapili iliyopita, Zawadi alimsaidia nyanya yake kupika pilau tamu nyumbani Mombasa. Waliandaa viungo kama mdalasini, hiliki, na tangawizi, kisha wakatumia sufuria kubwa na mwiko safi.",
+      "prompt": "Kulingana na kifungu, Zawadi na nyanya yake walipika chakula gani?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Pilau"
+        },
+        {
+          "id": "B",
+          "text": "Chapati"
+        },
+        {
+          "id": "C",
+          "text": "Ugali"
+        },
+        {
+          "id": "D",
+          "text": "Mandazi"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Sentensi ya kwanza ya kifungu inataja moja kwa moja kuwa Zawadi alimsaidia nyanya yake kupika pilau tamu nyumbani Mombasa.",
+      "hint": "Soma tena sentensi ya kwanza ya kifungu kupata jina la chakula.",
+      "swahili_prompt": "Kulingana na kifungu, Zawadi na nyanya yake walipika chakula gani?",
+      "swahili_explanation": "Sentensi ya kwanza ya kifungu inataja moja kwa moja kuwa Zawadi alimsaidia nyanya yake kupika pilau tamu nyumbani Mombasa.",
+      "swahili_hint": "Soma tena sentensi ya kwanza ya kifungu kupata jina la chakula.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with rationalized Grade 5 Kiswahili mirrors: https://mwalimufocus.co.ke/schemes-of-work/11950/grade-5-kiswahili-rationalized-schemes-of-work-term-1-2027/ and https://simbicom.co.ke/grade-5-schemes-of-work)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-KIS-Q08",
+      "batch_id": "JIF-G5-KIS-UFAHAMU-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "Kiswahili",
+      "strand": "1.2 Kusoma",
+      "sub_strand": "Kusoma kwa Ufahamu",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "Read the Kiswahili passage: Baada ya kuongeza viungo na maji yaliyopimwa, Zawadi na nyanya walifunika sufuria na kuacha moto mdogo uivishe chakula taratibu hadi harufu nzuri ikaenea nyumbani kote.",
+      "swahili_story_scenario": "Soma kifungu: Baada ya kuongeza viungo na maji yaliyopimwa, Zawadi na nyanya walifunika sufuria na kuacha moto mdogo uivishe chakula taratibu hadi harufu nzuri ikaenea nyumbani kote.",
+      "prompt": "Kwa nini walitumia moto mdogo baada ya kufunika sufuria?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ili chakula kiive taratibu vizuri bila kuungua"
+        },
+        {
+          "id": "B",
+          "text": "Ili sufuria ipoe mara moja kabla ya kula"
+        },
+        {
+          "id": "C",
+          "text": "Ili maji yasichemke kamwe siku nzima"
+        },
+        {
+          "id": "D",
+          "text": "Ili viungo viondolewe nje ya sufuria"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Kufunika sufuria na kutumia moto mdogo huruhusu mchele na viungo kuiva taratibu na sawasawa bila kuungua chini.",
+      "hint": "Fikiria kinachotokea kwa pilau ikiwa moto ni mkali mno maji yanapopungua.",
+      "swahili_prompt": "Kwa nini walitumia moto mdogo baada ya kufunika sufuria?",
+      "swahili_explanation": "Kufunika sufuria na kutumia moto mdogo huruhusu mchele na viungo kuiva taratibu na sawasawa bila kuungua chini.",
+      "swahili_hint": "Fikiria kinachotokea kwa pilau ikiwa moto ni mkali mno maji yanapopungua.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with rationalized Grade 5 Kiswahili mirrors: https://mwalimufocus.co.ke/schemes-of-work/11950/grade-5-kiswahili-rationalized-schemes-of-work-term-1-2027/ and https://simbicom.co.ke/grade-5-schemes-of-work)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-KIS-Q09",
+      "batch_id": "JIF-G5-KIS-UFAHAMU-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "Kiswahili",
+      "strand": "1.2 Kusoma",
+      "sub_strand": "Kusoma kwa Ufahamu",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "Read the Kiswahili passage: Siku ya Jumamosi, Baraka na dada yake Amani walisafiri kutoka Nairobi hadi Nakuru. Walipofika, walimpa shangazi yao kikapu cha matunda, unga, na maziwa safi.",
+      "swahili_story_scenario": "Soma kifungu: Siku ya Jumamosi, Baraka na dada yake Amani walisafiri kutoka Nairobi hadi Nakuru. Walipofika, walimpa shangazi yao kikapu cha matunda, unga, na maziwa safi.",
+      "prompt": "Ni jumla ya NOMINO NGAPI ZA PEKEE zinazopatikana katika kifungu hiki?",
+      "options": [
+        {
+          "id": "A",
+          "text": "5 (Jumamosi, Baraka, Amani, Nairobi, Nakuru)"
+        },
+        {
+          "id": "B",
+          "text": "2 (Nairobi, Nakuru pekee)"
+        },
+        {
+          "id": "C",
+          "text": "3 (matunda, unga, maziwa)"
+        },
+        {
+          "id": "D",
+          "text": "1 (Baraka pekee)"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Kuna nomino tano za pekee: Jumamosi (siku), Baraka na Amani (watu), na Nairobi na Nakuru (miji). Matunda, unga, na maziwa ni za kawaida.",
+      "hint": "Hesabu majina yote maalum ya siku, watu, na miji katika kifungu hiki.",
+      "swahili_prompt": "Ni jumla ya NOMINO NGAPI ZA PEKEE zinazopatikana katika kifungu hiki?",
+      "swahili_explanation": "Kuna nomino tano za pekee: Jumamosi (siku), Baraka na Amani (watu), na Nairobi na Nakuru (miji). Matunda, unga, na maziwa ni za kawaida.",
+      "swahili_hint": "Hesabu majina yote maalum ya siku, watu, na miji katika kifungu hiki.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with rationalized Grade 5 Kiswahili mirrors: https://mwalimufocus.co.ke/schemes-of-work/11950/grade-5-kiswahili-rationalized-schemes-of-work-term-1-2027/ and https://simbicom.co.ke/grade-5-schemes-of-work)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-KIS-Q10",
+      "batch_id": "JIF-G5-KIS-UFAHAMU-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "Kiswahili",
+      "strand": "1.1 Kusikiliza na Kuzungumza",
+      "sub_strand": "Matamshi Bora",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "MEDIUM",
+      "prompt": "Kamilisha kitanzi: 'Fatu alifua ________ la farasi vizuri.' (chagua fazi au vazi)",
+      "acceptable_answers": [
+        "vazi",
+        "Vazi",
+        "VAZI"
+      ],
+      "explanation": "Neno sahihi ni 'vazi' (lenye sauti yenye mtetemo 'v') linalomaanisha nguo, na linafunza kutofautisha 'f' katika 'alifua' na 'v' katika 'vazi'.",
+      "hint": "Neno la Kiswahili linalomaanisha nguo linaanza na herufi 'v'.",
+      "swahili_prompt": "Kamilisha kitanzi: 'Fatu alifua ________ la farasi vizuri.' (chagua fazi au vazi)",
+      "swahili_explanation": "Neno sahihi ni 'vazi' (lenye sauti yenye mtetemo 'v') linalomaanisha nguo, na linafunza kutofautisha 'f' katika 'alifua' na 'v' katika 'vazi'.",
+      "swahili_hint": "Neno la Kiswahili linalomaanisha nguo linaanza na herufi 'v'.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with rationalized Grade 5 Kiswahili mirrors: https://mwalimufocus.co.ke/schemes-of-work/11950/grade-5-kiswahili-rationalized-schemes-of-work-term-1-2027/ and https://simbicom.co.ke/grade-5-schemes-of-work)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-KIS-Q11",
+      "batch_id": "JIF-G5-KIS-UFAHAMU-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "Kiswahili",
+      "strand": "1.4 Sarufi",
+      "sub_strand": "Aina za Nomino",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "MEDIUM",
+      "prompt": "Nomino za pekee daima huanza na herufi ________ hata zikiwa katikati ya sentensi.",
+      "acceptable_answers": [
+        "kubwa",
+        "Kubwa",
+        "KUBWA"
+      ],
+      "explanation": "Majina maalum ya watu, miji, nchi, siku, na miezi (nomino za pekee) daima huandikwa kwa kuanza na herufi kubwa.",
+      "hint": "Tofauti kati ya 'nairobi' (kosa) na 'Nairobi' (sahihi) ni herufi ________.",
+      "swahili_prompt": "Nomino za pekee daima huanza na herufi ________ hata zikiwa katikati ya sentensi.",
+      "swahili_explanation": "Majina maalum ya watu, miji, nchi, siku, na miezi (nomino za pekee) daima huandikwa kwa kuanza na herufi kubwa.",
+      "swahili_hint": "Tofauti kati ya 'nairobi' (kosa) na 'Nairobi' (sahihi) ni herufi ________.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with rationalized Grade 5 Kiswahili mirrors: https://mwalimufocus.co.ke/schemes-of-work/11950/grade-5-kiswahili-rationalized-schemes-of-work-term-1-2027/ and https://simbicom.co.ke/grade-5-schemes-of-work)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-KIS-Q12",
+      "batch_id": "JIF-G5-KIS-UFAHAMU-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "Kiswahili",
+      "strand": "1.4 Sarufi",
+      "sub_strand": "Aina za Nomino",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "EASY",
+      "prompt": "Kweli au Si kweli: Neno 'Kenya' ni nomino ya pekee.",
+      "correct_boolean": true,
+      "explanation": "Kweli. 'Kenya' ni jina maalum la nchi, hivyo ni nomino ya pekee na daima huanza na herufi kubwa.",
+      "hint": "Je, 'Kenya' ni jina la nchi maalum au jina la jumla la nchi yoyote?",
+      "swahili_prompt": "Kweli au Si kweli: Neno 'Kenya' ni nomino ya pekee.",
+      "swahili_explanation": "Kweli. 'Kenya' ni jina maalum la nchi, hivyo ni nomino ya pekee na daima huanza na herufi kubwa.",
+      "swahili_hint": "Je, 'Kenya' ni jina la nchi maalum au jina la jumla la nchi yoyote?",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with rationalized Grade 5 Kiswahili mirrors: https://mwalimufocus.co.ke/schemes-of-work/11950/grade-5-kiswahili-rationalized-schemes-of-work-term-1-2027/ and https://simbicom.co.ke/grade-5-schemes-of-work)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-KIS-Q13",
+      "batch_id": "JIF-G5-KIS-UFAHAMU-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "Kiswahili",
+      "strand": "1.4 Sarufi",
+      "sub_strand": "Aina za Nomino",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "EASY",
+      "prompt": "Kweli au Si kweli: Neno 'sufuria' ni nomino ya pekee.",
+      "correct_boolean": false,
+      "explanation": "Si kweli. 'Sufuria' ni jina la jumla la kifaa cha kupikia, hivyo ni nomino ya kawaida na huanza na herufi ndogo.",
+      "hint": "Fikiria ikiwa kuna sufuria nyingi zinazotumia jina hilohilo la jumla.",
+      "swahili_prompt": "Kweli au Si kweli: Neno 'sufuria' ni nomino ya pekee.",
+      "swahili_explanation": "Si kweli. 'Sufuria' ni jina la jumla la kifaa cha kupikia, hivyo ni nomino ya kawaida na huanza na herufi ndogo.",
+      "swahili_hint": "Fikiria ikiwa kuna sufuria nyingi zinazotumia jina hilohilo la jumla.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with rationalized Grade 5 Kiswahili mirrors: https://mwalimufocus.co.ke/schemes-of-work/11950/grade-5-kiswahili-rationalized-schemes-of-work-term-1-2027/ and https://simbicom.co.ke/grade-5-schemes-of-work)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-KIS-Q14",
+      "batch_id": "JIF-G5-KIS-UFAHAMU-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "Kiswahili",
+      "strand": "1.1 Kusikiliza na Kuzungumza",
+      "sub_strand": "Matamshi Bora",
+      "sub_strand_id": null,
+      "question_type": "MATCHING",
+      "difficulty": "MEDIUM",
+      "prompt": "Oanisha kila neno kushoto na maana yake sahihi kulia.",
+      "pairs": [
+        {
+          "left": "kula",
+          "right": "kutumia chakula"
+        },
+        {
+          "left": "kura",
+          "right": "kuchagua kiongozi"
+        },
+        {
+          "left": "fua",
+          "right": "kusafisha nguo"
+        },
+        {
+          "left": "vua",
+          "right": "kuondoa nguo au kushika samaki"
+        }
+      ],
+      "explanation": "Tofauti ndogo ya konsonanti (l/r au f/v) hubadilisha maana ya neno kabisa katika Kiswahili Sanifu.",
+      "hint": "Angalia herufi moja inayotofautiana katika kila jozi ya maneno.",
+      "swahili_prompt": "Oanisha kila neno kushoto na maana yake sahihi kulia.",
+      "swahili_explanation": "Tofauti ndogo ya konsonanti (l/r au f/v) hubadilisha maana ya neno kabisa katika Kiswahili Sanifu.",
+      "swahili_hint": "Angalia herufi moja inayotofautiana katika kila jozi ya maneno.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with rationalized Grade 5 Kiswahili mirrors: https://mwalimufocus.co.ke/schemes-of-work/11950/grade-5-kiswahili-rationalized-schemes-of-work-term-1-2027/ and https://simbicom.co.ke/grade-5-schemes-of-work)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-KIS-Q15",
+      "batch_id": "JIF-G5-KIS-UFAHAMU-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "Kiswahili",
+      "strand": "1.2 Kusoma",
+      "sub_strand": "Kusoma kwa Ufahamu",
+      "sub_strand_id": null,
+      "question_type": "ORDERING",
+      "difficulty": "HARD",
+      "prompt": "Panga hatua za kupika pilau kutoka hadithi ya Zawadi kwa mpangilio sahihi kuanzia ya kwanza hadi ya mwisho.",
+      "items": [
+        {
+          "id": "h_funika",
+          "text": "Funika sufuria na uache moto mdogo uivishe chakula taratibu"
+        },
+        {
+          "id": "h_andaa",
+          "text": "Andaa mchele safi, viungo na nyama laini"
+        },
+        {
+          "id": "h_pakua",
+          "text": "Familia yote ifurahie mlo wa pamoja kwa shukrani"
+        },
+        {
+          "id": "h_kaanga",
+          "text": "Kaanga vitunguu kwenye sufuria na mwiko safi"
+        }
+      ],
+      "correct_order_ids": [
+        "h_andaa",
+        "h_kaanga",
+        "h_funika",
+        "h_pakua"
+      ],
+      "explanation": "Mpangilio sahihi wa mapishi ni kuandaa viungo → kukaanga vitunguu → kufunika na kupika moto mdogo → kufurahia mlo.",
+      "hint": "Anza na maandalizi ya viungo na umalizie na kula mlo pamoja.",
+      "swahili_prompt": "Panga hatua za kupika pilau kutoka hadithi ya Zawadi kwa mpangilio sahihi kuanzia ya kwanza hadi ya mwisho.",
+      "swahili_explanation": "Mpangilio sahihi wa mapishi ni kuandaa viungo → kukaanga vitunguu → kufunika na kupika moto mdogo → kufurahia mlo.",
+      "swahili_hint": "Anza na maandalizi ya viungo na umalizie na kula mlo pamoja.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with rationalized Grade 5 Kiswahili mirrors: https://mwalimufocus.co.ke/schemes-of-work/11950/grade-5-kiswahili-rationalized-schemes-of-work-term-1-2027/ and https://simbicom.co.ke/grade-5-schemes-of-work)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    }
+  ]
+}

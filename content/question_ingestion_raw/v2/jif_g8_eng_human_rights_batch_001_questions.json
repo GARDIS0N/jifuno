@@ -1,0 +1,548 @@
+{
+  "batch_id": "JIF-G8-ENG-HUMAN-RIGHTS-BATCH-001",
+  "table": "public.questions",
+  "difficulty_distribution": {
+    "EASY": 6,
+    "MEDIUM": 6,
+    "HARD": 3
+  },
+  "question_type_distribution": {
+    "MULTIPLE_CHOICE": 6,
+    "SCENARIO": 3,
+    "FILL_BLANK": 2,
+    "TRUE_FALSE": 2,
+    "MATCHING": 1,
+    "ORDERING": 1
+  },
+  "records": [
+    {
+      "id": "JIF-G8-ENG-Q01",
+      "batch_id": "JIF-G8-ENG-HUMAN-RIGHTS-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "English",
+      "strand": "1.1 Listening and Speaking",
+      "sub_strand": "1.1.1 Polite Language: Telephone Etiquette",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Which response is the MOST polite way to answer a school office telephone call in the morning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Yes, what do you want?"
+        },
+        {
+          "id": "B",
+          "text": "Good morning, Kericho Junior School office. Amina speaking. How may I help you?"
+        },
+        {
+          "id": "C",
+          "text": "Speak quickly, I am busy."
+        },
+        {
+          "id": "D",
+          "text": "Hello? Who is calling me?"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Answering with a greeting, office name, your own name, and an offer to help sets a warm, professional, and respectful tone right from the start of the call.",
+      "hint": "Look for the option that includes a greeting, identity, and an offer to help.",
+      "swahili_prompt": "Ni jibu lipi lililo na ADABU ZAIDI unapopokea simu ya ofisi ya shule asubuhi?",
+      "swahili_explanation": "Kujibu kwa salamu, jina la ofisi, jina lako, na ombi la kusaidia kunaleta heshima, uwazi, na mazingira mema mwanzoni mwa mazungumzo ya simu.",
+      "swahili_hint": "Tafuta chaguo lenye salamu, utambulisho, na nia ya kumsaidia mpigaji simu.",
+      "source_reference": "Grade 8 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820326188/GRADE-8-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://teachme.co.ke/tools/scheme-of-work/grade-8-english/, https://opiq.co.ke/Kit/Details/128, and https://ifixafrika.co.ke/library/grade-8/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-ENG-Q02",
+      "batch_id": "JIF-G8-ENG-HUMAN-RIGHTS-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "English",
+      "strand": "1.1 Listening and Speaking",
+      "sub_strand": "1.1.1 Polite Language: Telephone Etiquette",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "When taking a telephone message for a teacher who is in class, which detail is LEAST essential to write down?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The caller's full name"
+        },
+        {
+          "id": "B",
+          "text": "The caller's return phone number"
+        },
+        {
+          "id": "C",
+          "text": "The colour of the caller's shoes"
+        },
+        {
+          "id": "D",
+          "text": "The time and reason for the call"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "A useful message note needs the caller's name, contact number, time, and reason for calling. The colour of their shoes is irrelevant over the telephone.",
+      "hint": "Pick the detail that cannot help the teacher return the call properly.",
+      "swahili_prompt": "Unapoandika ujumbe wa simu kwa ajili ya mwalimu aliye darasani, ni jambo lipi ambalo HALINA UMUHIMU?",
+      "swahili_explanation": "Ujumbe mzuri wa simu unahitaji jina la mpigaji, namba yake, muda, na sababu ya kupiga. Rangi ya viatu vyake haina umuhimu wowote kwenye simu.",
+      "swahili_hint": "Chagua maelezo ambayo hayamsaidii mwalimu kumjibu au kumpigia simu.",
+      "source_reference": "Grade 8 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820326188/GRADE-8-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://teachme.co.ke/tools/scheme-of-work/grade-8-english/, https://opiq.co.ke/Kit/Details/128, and https://ifixafrika.co.ke/library/grade-8/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-ENG-Q03",
+      "batch_id": "JIF-G8-ENG-HUMAN-RIGHTS-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "English",
+      "strand": "1.2 Reading",
+      "sub_strand": "1.2.1 Extensive Reading: Independent Reading",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Which of the following is an example of a NON-PRINT (digital) text?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A printed newspaper"
+        },
+        {
+          "id": "B",
+          "text": "A hardcover biography book"
+        },
+        {
+          "id": "C",
+          "text": "An interactive ebook on a school tablet"
+        },
+        {
+          "id": "D",
+          "text": "A paper brochure on human rights"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Non-print texts are accessed electronically on screens or audio devices, such as ebooks, web articles, and podcasts, unlike paper newspapers or brochures.",
+      "hint": "Look for the text that is read on an electronic device instead of paper.",
+      "swahili_prompt": "Ni ipi kati ya hizi ni mfano wa MATINI YA KIDIJITALI (non-print text)?",
+      "swahili_explanation": "Matini zisizo za kuchapishwa husomwa au kusikilizwa kwa vifaa vya kielektroniki kama vile vitabu vya kidijitali kwenye kompyuta kibao badala ya karatasi.",
+      "swahili_hint": "Tafuta chaguo linalotumia kifaa cha kielektroniki badala ya karatasi.",
+      "source_reference": "Grade 8 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820326188/GRADE-8-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://teachme.co.ke/tools/scheme-of-work/grade-8-english/, https://opiq.co.ke/Kit/Details/128, and https://ifixafrika.co.ke/library/grade-8/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-ENG-Q04",
+      "batch_id": "JIF-G8-ENG-HUMAN-RIGHTS-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "English",
+      "strand": "1.3 Grammar in Use",
+      "sub_strand": "1.3.1 Word Classes: Compound Nouns",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Which of the following is a CLOSED (one-word) compound noun?",
+      "options": [
+        {
+          "id": "A",
+          "text": "bus stop"
+        },
+        {
+          "id": "B",
+          "text": "bookshelf"
+        },
+        {
+          "id": "C",
+          "text": "mother-in-law"
+        },
+        {
+          "id": "D",
+          "text": "post office"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "'Bookshelf' joins 'book' and 'shelf' into a single word with no space or hyphen, making it a closed compound noun. The others are open or hyphenated.",
+      "hint": "Choose the noun written as one single word with no space or hyphen.",
+      "swahili_prompt": "Ni neno lipi kati ya yafuatayo ni NOMINO AMBATA ILIYOFUNGWA (neno moja)?",
+      "swahili_explanation": "'Bookshelf' inaunganisha 'book' na 'shelf' kuwa neno moja bila nafasi wala kistari, hivyo ni nomino ambata iliyofungwa tofauti na zingine.",
+      "swahili_hint": "Chagua neno lililoandikwa kama neno moja bila nafasi wala kistari.",
+      "source_reference": "Grade 8 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820326188/GRADE-8-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://teachme.co.ke/tools/scheme-of-work/grade-8-english/, https://opiq.co.ke/Kit/Details/128, and https://ifixafrika.co.ke/library/grade-8/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-ENG-Q05",
+      "batch_id": "JIF-G8-ENG-HUMAN-RIGHTS-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "English",
+      "strand": "1.3 Grammar in Use",
+      "sub_strand": "1.3.1 Word Classes: Compound Nouns",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "Which sentence uses the CORRECT plural form of the compound noun?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Two passer-bys helped clear the footpath."
+        },
+        {
+          "id": "B",
+          "text": "Two passers-by helped clear the footpath."
+        },
+        {
+          "id": "C",
+          "text": "Two passer-byes helped clear the footpath."
+        },
+        {
+          "id": "D",
+          "text": "Two passers-bys helped clear the footpath."
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "In hyphenated compound nouns like 'passer-by', you pluralise the main (head) noun 'passer' to form 'passers-by', leaving 'by' unchanged.",
+      "hint": "Ask yourself which word is the main noun that actually counts the people.",
+      "swahili_prompt": "Ni sentensi ipi inayotumia WINGI SAHIHI wa nomino ambata?",
+      "swahili_explanation": "Katika nomino ambata yenye kistari kama 'passer-by', tunabadilisha neno kuu 'passer' kuwa wingi na kupata 'passers-by' huku 'by' ikibaki vilevile.",
+      "swahili_hint": "Jiulize ni sehemu ipi ya neno inayowataja watu wanaopita njiani.",
+      "source_reference": "Grade 8 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820326188/GRADE-8-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://teachme.co.ke/tools/scheme-of-work/grade-8-english/, https://opiq.co.ke/Kit/Details/128, and https://ifixafrika.co.ke/library/grade-8/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-ENG-Q06",
+      "batch_id": "JIF-G8-ENG-HUMAN-RIGHTS-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "English",
+      "strand": "1.1 Listening and Speaking",
+      "sub_strand": "1.1.1 Polite Language: Telephone Etiquette",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "Why is it good telephone etiquette to read back a caller's phone number before ending the call?",
+      "options": [
+        {
+          "id": "A",
+          "text": "To make the call last much longer than necessary"
+        },
+        {
+          "id": "B",
+          "text": "To confirm every digit is accurate so the message can be returned"
+        },
+        {
+          "id": "C",
+          "text": "To test whether the caller remembers their own name"
+        },
+        {
+          "id": "D",
+          "text": "To avoid thanking the caller at the end"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Reading back key details like phone numbers and times catches hearing errors immediately and ensures the recipient can return the call without delay.",
+      "hint": "Think about what happens if one digit is written down wrongly over the phone.",
+      "swahili_prompt": "Kwa nini ni adabu njema kusoma tena namba ya simu ya mpigaji kabla ya kukata simu?",
+      "swahili_explanation": "Kurudia namba na muda kunasaidia kugundua makosa ya usikilizaji mara moja na kuhakikisha ujumbe unafika kwa usahihi ili simu irudishwe bila shida.",
+      "swahili_hint": "Fikiria nini kitatokea ikiwa tarakimu moja itaandikwa kimakosa.",
+      "source_reference": "Grade 8 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820326188/GRADE-8-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://teachme.co.ke/tools/scheme-of-work/grade-8-english/, https://opiq.co.ke/Kit/Details/128, and https://ifixafrika.co.ke/library/grade-8/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-ENG-Q07",
+      "batch_id": "JIF-G8-ENG-HUMAN-RIGHTS-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "English",
+      "strand": "1.2 Reading",
+      "sub_strand": "1.2.1 Extensive Reading: Independent Reading",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "MEDIUM",
+      "story_scenario": "While researching children's right to clean water for a class display, Baraka opened an online post on a shared tablet. The post had no author name, no publication date, and several spelling mistakes, yet it made alarming claims about a nearby river. Baraka paused and instead searched the county water board website and a printed daily newspaper, where he found dated reports written by named engineers.",
+      "swahili_story_scenario": "Wakati akitafiti kuhusu haki ya watoto ya kupata maji safi kwa maonesho ya darasa, Baraka alifungua chapisho la mtandaoni kwenye kompyuta kibao. Chapisho hilo halikuwa na jina la mwandishi wala tarehe, na lilikuwa na makosa mengi ya tahajia lakini lilitoa madai ya kutisha kuhusu mto wa karibu. Baraka alitulia na badala yake akatafuta tovuti rasmi ya bodi ya maji ya kaunti na gazeti la kila siku lenye ripoti zenye tarehe na majina ya wahandisi.",
+      "prompt": "Based on the passage, what responsible reading habit did Baraka demonstrate?",
+      "options": [
+        {
+          "id": "A",
+          "text": "He checked source reliability by choosing dated, authored reports over an untrustworthy post."
+        },
+        {
+          "id": "B",
+          "text": "He copied the alarming post directly onto his classroom poster."
+        },
+        {
+          "id": "C",
+          "text": "He stopped reading any print or digital text altogether."
+        },
+        {
+          "id": "D",
+          "text": "He only trusted posts that had spelling mistakes."
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Baraka evaluated the non-print source critically, noticing missing author and date details, and verified the facts using reliable official and print reports.",
+      "hint": "Look at the clues that made Baraka doubt the first online post.",
+      "swahili_prompt": "Kulingana na kifungu, ni tabia ipi ya uwajibikaji katika usomaji aliyoionyesha Baraka?",
+      "swahili_explanation": "Baraka alichunguza uaminifu wa chanzo cha kidijitali, akagundua hakina mwandishi wala tarehe, kisha akathibitisha ukweli kupitia vyanzo rasmi vya kuaminika.",
+      "swahili_hint": "Angalia dalili zilizomfanya Baraka atilie shaka chapisho la kwanza mtandaoni.",
+      "source_reference": "Grade 8 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820326188/GRADE-8-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://teachme.co.ke/tools/scheme-of-work/grade-8-english/, https://opiq.co.ke/Kit/Details/128, and https://ifixafrika.co.ke/library/grade-8/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-ENG-Q08",
+      "batch_id": "JIF-G8-ENG-HUMAN-RIGHTS-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "English",
+      "strand": "1.2 Reading",
+      "sub_strand": "1.2.1 Extensive Reading: Independent Reading",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "During Term One, Zawadi read three texts on human rights: a printed novel about a girl who insisted on attending school, a magazine interview with a youth paralegal in Kisumu, and a short audio podcast describing disability inclusion in sports. After each one, she wrote the title, text type, one main lesson, and one new word in her reading journal. When her class held a debate on equal opportunity, Zawadi gave strong, balanced examples drawn from all three sources.",
+      "swahili_story_scenario": "Katika Muhula wa Kwanza, Zawadi alisoma matini tatu kuhusu haki za binadamu: riwaya iliyochapishwa kuhusu msichana aliyepigania elimu, mahojiano ya jarida na msaidizi wa kisheria mjini Kisumu, na podikasti fupi kuhusu ushirikishwaji wa watu wenye ulemavu michezoni. Baada ya kila moja, aliandika kichwa, aina ya matini, funzo kuu, na neno moja jipya kwenye daftari lake la usomaji. Wakati darasa lilipofanya mjadala kuhusu fursa sawa, Zawadi alitoa mifano thabiti kutoka vyanzo vyote vitatu.",
+      "prompt": "Which conclusion is BEST supported by Zawadi's experience in the passage?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Combining print and non-print texts with brief journal notes strengthens understanding and speaking."
+        },
+        {
+          "id": "B",
+          "text": "Reading only novels gives better evidence than mixing different text formats."
+        },
+        {
+          "id": "C",
+          "text": "Audio podcasts cannot teach useful lessons about human rights."
+        },
+        {
+          "id": "D",
+          "text": "Writing down new vocabulary stops learners from winning debates."
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Zawadi blended print (novel, magazine) and non-print (podcast) texts and logged reflections, which helped her present rich, balanced arguments during the debate.",
+      "hint": "Notice how the different text types worked together to prepare her for the debate.",
+      "swahili_prompt": "Ni hitimisho lipi linaloungwa mkono VIZURI zaidi na uzoefu wa Zawadi katika kifungu?",
+      "swahili_explanation": "Zawadi alichanganya matini za kuchapishwa na za kidijitali pamoja na daftari la usomaji, jambo lililompa hoja imara na zenye mizani kwenye mjadala.",
+      "swahili_hint": "Angalia jinsi aina tofauti za matini zilivyomsaidia kujiandaa kwa mjadala.",
+      "source_reference": "Grade 8 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820326188/GRADE-8-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://teachme.co.ke/tools/scheme-of-work/grade-8-english/, https://opiq.co.ke/Kit/Details/128, and https://ifixafrika.co.ke/library/grade-8/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-ENG-Q09",
+      "batch_id": "JIF-G8-ENG-HUMAN-RIGHTS-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "English",
+      "strand": "1.3 Grammar in Use",
+      "sub_strand": "1.3.1 Word Classes: Compound Nouns",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "Read this excerpt from a Grade 8 newsletter draft:\n'Three editor-in-chief attended the regional human rights summit held beside the bus stop near our school. Each participant carried a notebook and greeted every passer-by with respect.'",
+      "swahili_story_scenario": "Soma dondoo hili kutoka rasimu ya jarida la Darasa la 8:\n'Three editor-in-chief attended the regional human rights summit held beside the bus stop near our school. Each participant carried a notebook and greeted every passer-by with respect.'",
+      "prompt": "Which correction fixes the compound noun error in the draft?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Change 'editor-in-chief' to 'editors-in-chief'."
+        },
+        {
+          "id": "B",
+          "text": "Change 'editor-in-chief' to 'editor-in-chiefs'."
+        },
+        {
+          "id": "C",
+          "text": "Change 'notebook' to 'notesbook'."
+        },
+        {
+          "id": "D",
+          "text": "Change 'bus stop' to 'buses stop'."
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "After 'Three', the plural is needed. Because 'editor' is the head noun in 'editor-in-chief', the correct plural form is 'editors-in-chief'.",
+      "hint": "Look right after the number 'Three' and pluralise the main noun.",
+      "swahili_prompt": "Ni marekebisho yapi yanayorekebisha kosa la nomino ambata katika rasimu hiyo?",
+      "swahili_explanation": "Baada ya neno 'Three' tunahitaji wingi. Kwa kuwa neno kuu katika 'editor-in-chief' ni 'editor', wingi sahihi ni 'editors-in-chief'.",
+      "swahili_hint": "Angalia neno linalofuata namba 'Three' kisha uweke neno kuu katika wingi.",
+      "source_reference": "Grade 8 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820326188/GRADE-8-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://teachme.co.ke/tools/scheme-of-work/grade-8-english/, https://opiq.co.ke/Kit/Details/128, and https://ifixafrika.co.ke/library/grade-8/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-ENG-Q10",
+      "batch_id": "JIF-G8-ENG-HUMAN-RIGHTS-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "English",
+      "strand": "1.3 Grammar in Use",
+      "sub_strand": "1.3.1 Word Classes: Compound Nouns",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "EASY",
+      "prompt": "Complete the sentence with the correct plural of 'classroom': 'All six _____ were cleaned before assembly.'",
+      "acceptable_answers": [
+        "classrooms",
+        "Classrooms"
+      ],
+      "explanation": "'Classroom' is a closed compound noun, so its plural is formed simply by adding '-s' at the end to give 'classrooms'.",
+      "hint": "Add '-s' to the end of this closed one-word compound noun.",
+      "swahili_prompt": "Kamilisha sentensi kwa wingi sahihi wa 'classroom': 'All six _____ were cleaned before assembly.'",
+      "swahili_explanation": "'Classroom' ni nomino ambata iliyofungwa (neno moja), kwa hivyo wingi wake huundwa kwa kuongeza '-s' mwishoni na kupata 'classrooms'.",
+      "swahili_hint": "Ongeza herufi '-s' mwishoni mwa nomino hii ambata ya neno moja.",
+      "source_reference": "Grade 8 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820326188/GRADE-8-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://teachme.co.ke/tools/scheme-of-work/grade-8-english/, https://opiq.co.ke/Kit/Details/128, and https://ifixafrika.co.ke/library/grade-8/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-ENG-Q11",
+      "batch_id": "JIF-G8-ENG-HUMAN-RIGHTS-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "English",
+      "strand": "1.3 Grammar in Use",
+      "sub_strand": "1.3.1 Word Classes: Compound Nouns",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "MEDIUM",
+      "prompt": "Write the correct plural form of the hyphenated compound noun 'mother-in-law'.",
+      "acceptable_answers": [
+        "mothers-in-law",
+        "Mothers-in-law"
+      ],
+      "explanation": "In 'mother-in-law', the head noun is 'mother', so we pluralise 'mother' to get 'mothers-in-law', not 'mother-in-laws'.",
+      "hint": "Pluralise the first word—the main person—and keep the hyphens.",
+      "swahili_prompt": "Andika wingi sahihi wa nomino ambata yenye kistari 'mother-in-law'.",
+      "swahili_explanation": "Katika 'mother-in-law', nomino kuu ni 'mother', hivyo tunaiweka kwenye wingi na kupata 'mothers-in-law' huku tukiweka vistari vyake.",
+      "swahili_hint": "Weka neno la kwanza kwenye wingi na ubakishe vistari vyote.",
+      "source_reference": "Grade 8 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820326188/GRADE-8-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://teachme.co.ke/tools/scheme-of-work/grade-8-english/, https://opiq.co.ke/Kit/Details/128, and https://ifixafrika.co.ke/library/grade-8/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-ENG-Q12",
+      "batch_id": "JIF-G8-ENG-HUMAN-RIGHTS-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "English",
+      "strand": "1.1 Listening and Speaking",
+      "sub_strand": "1.1.1 Polite Language: Telephone Etiquette",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "EASY",
+      "prompt": "True or False: When answering a telephone call, your tone of voice matters because the caller cannot see your facial expression.",
+      "correct_boolean": true,
+      "explanation": "Because callers cannot see smiles or hand gestures on a voice call, a calm, friendly, and clear tone carries your politeness and respect.",
+      "hint": "Remember what is missing during a voice call compared to a face-to-face chat.",
+      "swahili_prompt": "Kweli au Si Kweli: Unapojibu simu, sauti na lafudhi yako ni muhimu kwa sababu mpigaji hawezi kuona uso wako.",
+      "swahili_explanation": "Kwa kuwa mpigaji haoni tabasamu wala ishara za mwili kwenye simu ya sauti, sauti tulivu, ya kirafiki, na iliyo wazi ndiyo inayoonyesha heshima yako.",
+      "swahili_hint": "Kumbuka kile kisichoonekana wakati wa mazungumzo ya simu ya sauti.",
+      "source_reference": "Grade 8 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820326188/GRADE-8-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://teachme.co.ke/tools/scheme-of-work/grade-8-english/, https://opiq.co.ke/Kit/Details/128, and https://ifixafrika.co.ke/library/grade-8/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-ENG-Q13",
+      "batch_id": "JIF-G8-ENG-HUMAN-RIGHTS-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "English",
+      "strand": "1.2 Reading",
+      "sub_strand": "1.2.1 Extensive Reading: Independent Reading",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "MEDIUM",
+      "prompt": "True or False: Every article posted online can be trusted as accurate even if it has no author or date.",
+      "correct_boolean": false,
+      "explanation": "Online posts without an author, publisher, or date may be outdated or misleading. Responsible readers check source reliability before sharing facts.",
+      "hint": "Think about what clues help you trust a digital article before citing it.",
+      "swahili_prompt": "Kweli au Si Kweli: Kila makala inayochapishwa mtandaoni inaweza kuaminiwa kuwa sahihi hata kama haina mwandishi wala tarehe.",
+      "swahili_explanation": "Machapisho ya mtandaoni yasiyo na mwandishi, mchapishaji, wala tarehe yanaweza kupotosha au kupitwa na wakati. Msomaji makini huthibitisha chanzo kwanza.",
+      "swahili_hint": "Fikiria dalili zinazokufanya uamini makala ya kidijitali kabla ya kuinukuu.",
+      "source_reference": "Grade 8 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820326188/GRADE-8-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://teachme.co.ke/tools/scheme-of-work/grade-8-english/, https://opiq.co.ke/Kit/Details/128, and https://ifixafrika.co.ke/library/grade-8/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-ENG-Q14",
+      "batch_id": "JIF-G8-ENG-HUMAN-RIGHTS-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "English",
+      "strand": "1.3 Grammar in Use",
+      "sub_strand": "1.3.1 Word Classes: Compound Nouns",
+      "sub_strand_id": null,
+      "question_type": "MATCHING",
+      "difficulty": "MEDIUM",
+      "prompt": "Match each compound noun on the left with its correct form or description on the right.",
+      "pairs": [
+        {
+          "left": "blackboard",
+          "right": "Closed compound noun (joined as one word)"
+        },
+        {
+          "left": "bus stop",
+          "right": "Open compound noun (written with a space)"
+        },
+        {
+          "left": "editor-in-chief",
+          "right": "Hyphenated compound noun (joined with hyphens)"
+        },
+        {
+          "left": "bookshelves",
+          "right": "Plural form of the closed noun 'bookshelf'"
+        }
+      ],
+      "explanation": "'Blackboard' is one joined word (closed), 'bus stop' uses a space (open), 'editor-in-chief' uses hyphens, and 'bookshelves' is the plural of 'bookshelf'.",
+      "hint": "Look visually at spaces, hyphens, and the plural ending '-ves'.",
+      "swahili_prompt": "Oanisha kila nomino ambata upande wa kushoto na umbo au maelezo yake sahihi upande wa kulia.",
+      "swahili_explanation": "'Blackboard' ni neno moja lililofungwa, 'bus stop' ina nafasi (wazi), 'editor-in-chief' ina vistari, na 'bookshelves' ni wingi wa 'bookshelf'.",
+      "swahili_hint": "Angalia nafasi, vistari, na mwisho wa wingi '-ves' kwa kila neno.",
+      "source_reference": "Grade 8 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820326188/GRADE-8-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://teachme.co.ke/tools/scheme-of-work/grade-8-english/, https://opiq.co.ke/Kit/Details/128, and https://ifixafrika.co.ke/library/grade-8/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-ENG-Q15",
+      "batch_id": "JIF-G8-ENG-HUMAN-RIGHTS-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "English",
+      "strand": "1.1 Listening and Speaking",
+      "sub_strand": "1.1.1 Polite Language: Telephone Etiquette",
+      "sub_strand_id": null,
+      "question_type": "ORDERING",
+      "difficulty": "HARD",
+      "prompt": "Arrange these four steps in the BEST order for handling a polite school-office telephone call when the teacher is unavailable.",
+      "items": [
+        {
+          "id": "S1",
+          "text": "Answer promptly with a greeting, the school name, your name, and an offer to help."
+        },
+        {
+          "id": "S2",
+          "text": "Politely explain that the teacher is unavailable and offer to take a message."
+        },
+        {
+          "id": "S3",
+          "text": "Write down the caller's name, number, time, and reason for calling."
+        },
+        {
+          "id": "S4",
+          "text": "Read back the message details to confirm accuracy, then thank the caller and say goodbye."
+        }
+      ],
+      "correct_order_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "explanation": "A courteous call starts with a prompt greeting, explains availability politely, records accurate message details, and ends with a read-back confirmation and goodbye.",
+      "hint": "Start with picking up the ringing phone and end with confirming details and saying goodbye.",
+      "swahili_prompt": "Panga hatua hizi nne kwa MTIRIRIKO BORA zaidi wa kupokea simu ya ofisi ya shule kwa adabu wakati mwalimu hayupo.",
+      "swahili_explanation": "Simu yenye adabu huanza na salamu na utambulisho, kueleza kutokuwepo kwa mwalimu, kuandika ujumbe kamili, na kumaliza kwa kuthibitisha maelezo na kuaga.",
+      "swahili_hint": "Anza na kupokea simu inapolia na umalizie kwa kuthibitisha maelezo na kuaga.",
+      "source_reference": "Grade 8 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820326188/GRADE-8-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://teachme.co.ke/tools/scheme-of-work/grade-8-english/, https://opiq.co.ke/Kit/Details/128, and https://ifixafrika.co.ke/library/grade-8/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    }
+  ]
+}

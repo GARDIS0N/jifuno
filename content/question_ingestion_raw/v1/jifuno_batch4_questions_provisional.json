@@ -1,0 +1,2238 @@
+{
+  "package_type": "PROVISIONAL_CONTENT_PACKAGE_AWAITING_ANTIGRAVITY_SCHEMA",
+  "batch_id": "JIF-2026-12-21-B04",
+  "created_date": "2026-12-21",
+  "status": "DRAFT",
+  "antigravity_validation_status": "PENDING_SCHEMA_CONFIRMATION",
+  "difficulty_labels": [
+    "Easy",
+    "Medium",
+    "Hard"
+  ],
+  "total_questions": 90,
+  "difficulty_summary": {
+    "Easy": 36,
+    "Medium": 36,
+    "Hard": 18
+  },
+  "question_type_summary": {
+    "MCQ_4_OPTION": 45,
+    "TRUE_FALSE": 9,
+    "FILL_IN_THE_BLANK": 17,
+    "SHORT_ANSWER": 10,
+    "APPLICATION_WORD_PROBLEM": 9
+  },
+  "mcq_answer_position_distribution": {
+    "A": 12,
+    "B": 11,
+    "C": 13,
+    "D": 9
+  },
+  "questions": [
+    {
+      "question_id": "Q-G1-S01",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "Environmental Activities",
+      "strand": "1.0 Social Environment",
+      "sub_strand": "1.2 Our Home",
+      "specific_learning_outcome": "Identify cleaning tools",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which tool is used to sweep dry dust off the floor?",
+      "options": {
+        "A": "Pillow",
+        "B": "Plate",
+        "C": "Spoon",
+        "D": "Broom"
+      },
+      "correct_answer": "D",
+      "correct_value": "Broom",
+      "explanation": "A broom is used for sweeping dust and dirt from the floor.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENV",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G1-S02",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "Environmental Activities",
+      "strand": "1.0 Social Environment",
+      "sub_strand": "1.2 Our Home",
+      "specific_learning_outcome": "Dispose of litter properly",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Where should you put a sweet wrapper after eating?",
+      "options": {
+        "A": "In the drinking cup",
+        "B": "Under the chair",
+        "C": "In a rubbish bin",
+        "D": "On the floor"
+      },
+      "correct_answer": "C",
+      "correct_value": "In a rubbish bin",
+      "explanation": "Putting litter in a bin keeps the home clean and safe.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENV",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G1-S03",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "Environmental Activities",
+      "strand": "1.0 Social Environment",
+      "sub_strand": "1.2 Our Home",
+      "specific_learning_outcome": "Prevent slips at home",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: Leaving spilled water on the floor can make someone slip and fall.",
+      "options": null,
+      "correct_answer": "True",
+      "correct_value": "True",
+      "explanation": "Wet floors are slippery and unsafe until wiped dry.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENV",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G1-S04",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "Environmental Activities",
+      "strand": "1.0 Social Environment",
+      "sub_strand": "1.2 Our Home",
+      "specific_learning_outcome": "Identify dust-collecting tool",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "A ___ is used together with a broom to scoop up swept dirt.",
+      "options": null,
+      "correct_answer": "dustpan",
+      "correct_value": "dustpan",
+      "explanation": "A dustpan collects the dirt swept into a pile.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENV",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G1-S05",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "Environmental Activities",
+      "strand": "1.0 Social Environment",
+      "sub_strand": "1.2 Our Home",
+      "specific_learning_outcome": "Choose right tool for a task",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Which item is BEST for wiping dust off a wooden table?",
+      "options": {
+        "A": "A cooking pot",
+        "B": "A broom",
+        "C": "A soft cloth",
+        "D": "A heavy stone"
+      },
+      "correct_answer": "C",
+      "correct_value": "A soft cloth",
+      "explanation": "A soft cloth gently wipes dust without scratching the table.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENV",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G1-S06",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "Environmental Activities",
+      "strand": "1.0 Social Environment",
+      "sub_strand": "1.2 Our Home",
+      "specific_learning_outcome": "Apply safety at home",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Why should toys be picked up from the hallway after playing?",
+      "options": {
+        "A": "To block the door",
+        "B": "To break the toys",
+        "C": "So nobody trips over them",
+        "D": "To make the floor wet"
+      },
+      "correct_answer": "C",
+      "correct_value": "So nobody trips over them",
+      "explanation": "Clear walkways prevent tripping accidents at home.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENV",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G1-S07",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "Environmental Activities",
+      "strand": "1.0 Social Environment",
+      "sub_strand": "1.2 Our Home",
+      "specific_learning_outcome": "Identify home safety rule",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "If you see a bottle of strong cleaning liquid on the floor, what should you do?",
+      "options": null,
+      "correct_answer": "Do not touch it; tell an adult right away.",
+      "correct_value": "Do not touch it; tell an adult right away.",
+      "explanation": "Household cleaning chemicals are unsafe for children to touch.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENV",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G1-S08",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "Environmental Activities",
+      "strand": "1.0 Social Environment",
+      "sub_strand": "1.2 Our Home",
+      "specific_learning_outcome": "Match cleaning task",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Medium",
+      "question_text": "We use clean water and a ___ to wipe up spilled juice on a tiled floor.",
+      "options": null,
+      "correct_answer": "mop",
+      "correct_value": "mop",
+      "explanation": "A mop (or floor cloth) absorbs liquid spills.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENV",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G1-S09",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "Environmental Activities",
+      "strand": "1.0 Social Environment",
+      "sub_strand": "1.2 Our Home",
+      "specific_learning_outcome": "Solve everyday home hygiene problem",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "Amina finishes sweeping the sitting room into a neat pile. What is the BEST next step?",
+      "options": {
+        "A": "Pour water on the pile",
+        "B": "Scoop the pile into a dustpan and empty it into the bin",
+        "C": "Kick the pile under the sofa",
+        "D": "Leave the pile in the doorway"
+      },
+      "correct_answer": "B",
+      "correct_value": "Scoop the pile into a dustpan and empty it into the bin",
+      "explanation": "Using a dustpan and bin removes dirt completely.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENV",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G1-S10",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "Environmental Activities",
+      "strand": "1.0 Social Environment",
+      "sub_strand": "1.2 Our Home",
+      "specific_learning_outcome": "Apply hygiene and safety together",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "difficulty": "Hard",
+      "question_text": "Give one reason why keeping your home clean helps your family stay healthy.",
+      "options": null,
+      "correct_answer": "It keeps dust, dirt, and pests away (Accept any accurate health/safety reason).",
+      "correct_value": "It keeps dust, dirt, and pests away (Accept any accurate health/safety reason).",
+      "explanation": "Clean environments reduce slips, pests, and germs.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENV",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G2-S01",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "Environmental Activities",
+      "strand": "2.0 Natural Environment",
+      "sub_strand": "2.1 Weather and the Sky",
+      "specific_learning_outcome": "Describe night sky",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which objects can we often see in the dark night sky?",
+      "options": {
+        "A": "Raincoats and boots",
+        "B": "Moon and stars",
+        "C": "Kites and butterflies",
+        "D": "Sun and rainbows"
+      },
+      "correct_answer": "B",
+      "correct_value": "Moon and stars",
+      "explanation": "The moon and stars are visible in the night sky.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENV",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G2-S02",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "Environmental Activities",
+      "strand": "2.0 Natural Environment",
+      "sub_strand": "2.1 Weather and the Sky",
+      "specific_learning_outcome": "Dress for rainy weather",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "What is best to carry when dark grey clouds fill the sky?",
+      "options": {
+        "A": "Flip-flops only",
+        "B": "An umbrella",
+        "C": "Sunglasses",
+        "D": "A kite"
+      },
+      "correct_answer": "B",
+      "correct_value": "An umbrella",
+      "explanation": "Dark clouds often signal rain, so an umbrella keeps you dry.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENV",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G2-S03",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "Environmental Activities",
+      "strand": "2.0 Natural Environment",
+      "sub_strand": "2.1 Weather and the Sky",
+      "specific_learning_outcome": "Observe eye safety",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: It is safe to look straight at the bright Sun during the day.",
+      "options": null,
+      "correct_answer": "False",
+      "correct_value": "False",
+      "explanation": "Looking directly at the Sun can seriously damage your eyes.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENV",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G2-S04",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "Environmental Activities",
+      "strand": "2.0 Natural Environment",
+      "sub_strand": "2.1 Weather and the Sky",
+      "specific_learning_outcome": "Identify daytime light source",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "During the day, the sky is bright because of light from the ___.",
+      "options": null,
+      "correct_answer": "Sun",
+      "correct_value": "Sun",
+      "explanation": "Sunlight brightens the daytime sky.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENV",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G2-S05",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "Environmental Activities",
+      "strand": "2.0 Natural Environment",
+      "sub_strand": "2.1 Weather and the Sky",
+      "specific_learning_outcome": "Choose clothes for sunny weather",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Which clothes are most comfortable on a hot, sunny afternoon in Mombasa?",
+      "options": {
+        "A": "Thick gumboots and scarf",
+        "B": "Light cotton clothes",
+        "C": "Raincoat",
+        "D": "Heavy woollen coat"
+      },
+      "correct_answer": "B",
+      "correct_value": "Light cotton clothes",
+      "explanation": "Light clothes allow air to cool the body in hot weather.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENV",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G2-S06",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "Environmental Activities",
+      "strand": "2.0 Natural Environment",
+      "sub_strand": "2.1 Weather and the Sky",
+      "specific_learning_outcome": "Identify windy weather clue",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Which clue tells you that it is a windy day?",
+      "options": {
+        "A": "Dew drops on grass at midnight",
+        "B": "Tree branches swaying and leaves blowing",
+        "C": "Silence in a dark room",
+        "D": "Stars twinkling brightly"
+      },
+      "correct_answer": "B",
+      "correct_value": "Tree branches swaying and leaves blowing",
+      "explanation": "Moving air (wind) pushes tree branches and loose leaves.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENV",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G2-S07",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "Environmental Activities",
+      "strand": "2.0 Natural Environment",
+      "sub_strand": "2.1 Weather and the Sky",
+      "specific_learning_outcome": "Identify weather symbol meaning",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "What kind of weather is shown by a dark cloud with falling lines underneath?",
+      "options": null,
+      "correct_answer": "Rainy weather",
+      "correct_value": "Rainy weather",
+      "explanation": "Falling lines beneath a cloud represent raindrops.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENV",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G2-S08",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "Environmental Activities",
+      "strand": "2.0 Natural Environment",
+      "sub_strand": "2.1 Weather and the Sky",
+      "specific_learning_outcome": "Describe cloud colour",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Medium",
+      "question_text": "Big, heavy clouds that often bring rain usually look dark ___.",
+      "options": null,
+      "correct_answer": "grey",
+      "correct_value": "grey",
+      "explanation": "Thick rain clouds block sunlight and appear dark grey.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENV",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G2-S09",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "Environmental Activities",
+      "strand": "2.0 Natural Environment",
+      "sub_strand": "2.1 Weather and the Sky",
+      "specific_learning_outcome": "Connect weather to farming",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "Why do farmers in Kenya look forward to rainy weather after planting seeds?",
+      "options": {
+        "A": "Rain makes soil turn into rocks",
+        "B": "Crops only grow at night",
+        "C": "Seeds need water to sprout and grow",
+        "D": "Rain stops plants from growing"
+      },
+      "correct_answer": "C",
+      "correct_value": "Seeds need water to sprout and grow",
+      "explanation": "Rain provides water that germinating seeds need.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENV",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G2-S10",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "Environmental Activities",
+      "strand": "2.0 Natural Environment",
+      "sub_strand": "2.1 Weather and the Sky",
+      "specific_learning_outcome": "Apply weather safety",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "difficulty": "Hard",
+      "question_text": "It is cold and rainy as Otieno walks to school. Name two things he should wear or carry to stay warm and dry.",
+      "options": null,
+      "correct_answer": "Any two of: raincoat, jacket/sweater, umbrella, gumboots.",
+      "correct_value": "Any two of: raincoat, jacket/sweater, umbrella, gumboots.",
+      "explanation": "Appropriate clothing protects learners from getting cold and wet.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENV",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G3-S01",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "Environmental Activities",
+      "strand": "1.0 Social Environment",
+      "sub_strand": "1.1 Our Living Environment",
+      "specific_learning_outcome": "Identify bedding items",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which of the following is an item used as bedding?",
+      "options": {
+        "A": "Sufuria",
+        "B": "Rake",
+        "C": "Blanket",
+        "D": "Chalkboard"
+      },
+      "correct_answer": "C",
+      "correct_value": "Blanket",
+      "explanation": "Blankets, sheets, pillows, and mattresses are bedding items.",
+      "provenance": {
+        "source_id": "SRC-G3-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G3-S02",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "Environmental Activities",
+      "strand": "1.0 Social Environment",
+      "sub_strand": "1.1 Our Living Environment",
+      "specific_learning_outcome": "Prevent mosquito bites",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "What should be hung over a bed at night to protect against mosquitoes?",
+      "options": {
+        "A": "A heavy curtain on the floor",
+        "B": "A wet towel",
+        "C": "A bucket of water",
+        "D": "A mosquito net"
+      },
+      "correct_answer": "D",
+      "correct_value": "A mosquito net",
+      "explanation": "A mosquito net blocks mosquitoes from biting sleepers.",
+      "provenance": {
+        "source_id": "SRC-G3-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G3-S03",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "Environmental Activities",
+      "strand": "1.0 Social Environment",
+      "sub_strand": "1.1 Our Living Environment",
+      "specific_learning_outcome": "Maintain bedroom hygiene",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: Opening windows in the morning lets fresh air into the sleeping area.",
+      "options": null,
+      "correct_answer": "True",
+      "correct_value": "True",
+      "explanation": "Fresh air and sunlight reduce dampness and dust.",
+      "provenance": {
+        "source_id": "SRC-G3-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G3-S04",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "Environmental Activities",
+      "strand": "1.0 Social Environment",
+      "sub_strand": "1.1 Our Living Environment",
+      "specific_learning_outcome": "Care for bedsheets",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "Bedsheets should be washed regularly with clean water and ___.",
+      "options": null,
+      "correct_answer": "soap",
+      "correct_value": "soap",
+      "explanation": "Soap helps remove dirt, sweat, and germs.",
+      "provenance": {
+        "source_id": "SRC-G3-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G3-S05",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "Environmental Activities",
+      "strand": "1.0 Social Environment",
+      "sub_strand": "1.1 Our Living Environment",
+      "specific_learning_outcome": "Avoid pests in sleeping area",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Why should you NOT eat snacks while sitting on your bed?",
+      "options": {
+        "A": "Blankets turn into food",
+        "B": "Beds only work in the afternoon",
+        "C": "Food crumbs can attract ants and other pests",
+        "D": "Pillows stop fresh air"
+      },
+      "correct_answer": "C",
+      "correct_value": "Food crumbs can attract ants and other pests",
+      "explanation": "Crumbs attract insects and soil the bedding.",
+      "provenance": {
+        "source_id": "SRC-G3-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G3-S06",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "Environmental Activities",
+      "strand": "1.0 Social Environment",
+      "sub_strand": "1.1 Our Living Environment",
+      "specific_learning_outcome": "Identify ventilation benefit",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "What is the meaning of 'ventilation' in a bedroom?",
+      "options": {
+        "A": "Allowing fresh air to move in and out",
+        "B": "Keeping dust under the mattress",
+        "C": "Locking every window all week",
+        "D": "Stacking wet clothes on the bed"
+      },
+      "correct_answer": "A",
+      "correct_value": "Allowing fresh air to move in and out",
+      "explanation": "Good ventilation keeps rooms fresh and less damp.",
+      "provenance": {
+        "source_id": "SRC-G3-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G3-S07",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "Environmental Activities",
+      "strand": "1.0 Social Environment",
+      "sub_strand": "1.1 Our Living Environment",
+      "specific_learning_outcome": "List morning bed-care habit",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "Name one thing you should do to your bedding right after waking up.",
+      "options": null,
+      "correct_answer": "Make the bed / fold the blanket neatly / straighten the sheet.",
+      "correct_value": "Make the bed / fold the blanket neatly / straighten the sheet.",
+      "explanation": "Tidying bedding keeps the sleeping area clean and aired.",
+      "provenance": {
+        "source_id": "SRC-G3-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G3-S08",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "Environmental Activities",
+      "strand": "1.0 Social Environment",
+      "sub_strand": "1.1 Our Living Environment",
+      "specific_learning_outcome": "Identify disease prevented by nets",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Medium",
+      "question_text": "Sleeping under a treated mosquito net helps protect us from ___.",
+      "options": null,
+      "correct_answer": "malaria",
+      "correct_value": "malaria",
+      "explanation": "Mosquitoes transmit malaria when they bite at night.",
+      "provenance": {
+        "source_id": "SRC-G3-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G3-S09",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "Environmental Activities",
+      "strand": "1.0 Social Environment",
+      "sub_strand": "1.1 Our Living Environment",
+      "specific_learning_outcome": "Evaluate hygiene scenario",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "Wanjiku notices her bedroom smells musty and damp during the rainy week. What is the BEST safe action?",
+      "options": {
+        "A": "Hide dirty clothes under the bed",
+        "B": "Spray perfume over unwashed sheets",
+        "C": "Keep all doors sealed tightly for a month",
+        "D": "Ask an adult to open the windows during dry hours to air the room"
+      },
+      "correct_answer": "D",
+      "correct_value": "Ask an adult to open the windows during dry hours to air the room",
+      "explanation": "Fresh air and regular washing solve dampness rather than masking smells.",
+      "provenance": {
+        "source_id": "SRC-G3-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G3-S10",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "Environmental Activities",
+      "strand": "1.0 Social Environment",
+      "sub_strand": "1.1 Our Living Environment",
+      "specific_learning_outcome": "Plan weekly hygiene habit",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "difficulty": "Hard",
+      "question_text": "Why should wet bedding be dried completely in the sun before placing it back on the bed?",
+      "options": null,
+      "correct_answer": "To prevent dampness, bad smells, and mould growth.",
+      "correct_value": "To prevent dampness, bad smells, and mould growth.",
+      "explanation": "Sunlight dries moisture and keeps bedding fresh and hygienic.",
+      "provenance": {
+        "source_id": "SRC-G3-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G4-S01",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.1 Plants",
+      "specific_learning_outcome": "Identify root function",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which external part of a plant absorbs water from the soil?",
+      "options": {
+        "A": "Leaf",
+        "B": "Roots",
+        "C": "Fruit",
+        "D": "Flower"
+      },
+      "correct_answer": "B",
+      "correct_value": "Roots",
+      "explanation": "Roots anchor the plant and absorb water and mineral salts.",
+      "provenance": {
+        "source_id": "SRC-G4-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G4-S02",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.1 Plants",
+      "specific_learning_outcome": "Identify leaf function",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "What is the main job of green leaves on a plant?",
+      "options": {
+        "A": "Pumping blood",
+        "B": "Making food using sunlight",
+        "C": "Holding the plant underground",
+        "D": "Producing noise"
+      },
+      "correct_answer": "B",
+      "correct_value": "Making food using sunlight",
+      "explanation": "Leaves make food for the plant through photosynthesis.",
+      "provenance": {
+        "source_id": "SRC-G4-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G4-S03",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.1 Plants",
+      "specific_learning_outcome": "Identify plant characteristic",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: Plants are living things because they grow and reproduce.",
+      "options": null,
+      "correct_answer": "True",
+      "correct_value": "True",
+      "explanation": "Growth and reproduction are key signs of living things.",
+      "provenance": {
+        "source_id": "SRC-G4-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G4-S04",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.1 Plants",
+      "specific_learning_outcome": "Identify stem function",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "The ___ supports the leaves and carries water upward from the roots.",
+      "options": null,
+      "correct_answer": "stem",
+      "correct_value": "stem",
+      "explanation": "The stem holds the plant upright and transports water.",
+      "provenance": {
+        "source_id": "SRC-G4-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G4-S05",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.1 Plants",
+      "specific_learning_outcome": "Identify flower function",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Which part of a bean plant develops into pods with seeds?",
+      "options": {
+        "A": "Lower stem",
+        "B": "Dry bark",
+        "C": "Root hair",
+        "D": "Flower"
+      },
+      "correct_answer": "D",
+      "correct_value": "Flower",
+      "explanation": "Flowers are the reproductive parts that form fruits and seeds.",
+      "provenance": {
+        "source_id": "SRC-G4-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G4-S06",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.1 Plants",
+      "specific_learning_outcome": "Observe plant safety",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Why should learners avoid tasting unknown wild plants during a nature walk?",
+      "options": {
+        "A": "Tasting helps roots absorb water",
+        "B": "Wild plants always taste sweet",
+        "C": "Plants disappear when tasted",
+        "D": "Some plants can be poisonous or irritate the mouth"
+      },
+      "correct_answer": "D",
+      "correct_value": "Some plants can be poisonous or irritate the mouth",
+      "explanation": "Safety rule: never taste unknown plants.",
+      "provenance": {
+        "source_id": "SRC-G4-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G4-S07",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.1 Plants",
+      "specific_learning_outcome": "Apply plant care",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "When watering a potted plant, which part of the soil should receive the water and why?",
+      "options": null,
+      "correct_answer": "Near the base/roots, because roots absorb water for the plant.",
+      "correct_value": "Near the base/roots, because roots absorb water for the plant.",
+      "explanation": "Directing water to the roots ensures efficient absorption.",
+      "provenance": {
+        "source_id": "SRC-G4-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G4-S08",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.1 Plants",
+      "specific_learning_outcome": "Name external parts",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Medium",
+      "question_text": "The four main external parts of a flowering plant are roots, stem, leaves, and ___.",
+      "options": null,
+      "correct_answer": "flowers",
+      "correct_value": "flowers",
+      "explanation": "These four parts work together for survival and reproduction.",
+      "provenance": {
+        "source_id": "SRC-G4-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G4-S09",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.1 Plants",
+      "specific_learning_outcome": "Analyse plant experiment outcome",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "If all green leaves are removed from a young seedling, what is MOST likely to happen over time?",
+      "options": {
+        "A": "It will weaken and fail to make enough food to grow",
+        "B": "Its roots will turn into flowers",
+        "C": "It will immediately grow taller",
+        "D": "It will produce twice as many seeds"
+      },
+      "correct_answer": "A",
+      "correct_value": "It will weaken and fail to make enough food to grow",
+      "explanation": "Without leaves, the plant cannot capture sunlight to make food.",
+      "provenance": {
+        "source_id": "SRC-G4-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G4-S10",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.1 Plants",
+      "specific_learning_outcome": "Apply root anchorage concept",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "difficulty": "Hard",
+      "question_text": "Why does a tall mango tree rarely fall over during strong winds in Kericho?",
+      "options": null,
+      "correct_answer": "Its strong, deep roots anchor it firmly in the soil.",
+      "correct_value": "Its strong, deep roots anchor it firmly in the soil.",
+      "explanation": "Root systems provide mechanical anchorage as well as absorption.",
+      "provenance": {
+        "source_id": "SRC-G4-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G5-S01",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.1 Classification of Plants",
+      "specific_learning_outcome": "Identify flowering plant",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which of the following is a flowering plant?",
+      "options": {
+        "A": "Bean plant",
+        "B": "Pine tree",
+        "C": "Fern",
+        "D": "Moss"
+      },
+      "correct_answer": "A",
+      "correct_value": "Bean plant",
+      "explanation": "Beans produce flowers that turn into pods with seeds.",
+      "provenance": {
+        "source_id": "SRC-G5-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G5-S02",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.1 Classification of Plants",
+      "specific_learning_outcome": "Identify non-flowering plant",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which plant below is NON-flowering?",
+      "options": {
+        "A": "Maize",
+        "B": "Hibiscus",
+        "C": "Fern",
+        "D": "Mango"
+      },
+      "correct_answer": "C",
+      "correct_value": "Fern",
+      "explanation": "Ferns do not produce flowers; they reproduce using spores.",
+      "provenance": {
+        "source_id": "SRC-G5-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G5-S03",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.1 Classification of Plants",
+      "specific_learning_outcome": "Identify petal function",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: Brightly coloured petals help attract insects such as bees to a flower.",
+      "options": null,
+      "correct_answer": "True",
+      "correct_value": "True",
+      "explanation": "Colourful petals attract pollinators.",
+      "provenance": {
+        "source_id": "SRC-G5-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G5-S04",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.1 Classification of Plants",
+      "specific_learning_outcome": "Identify male flower part",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "The male part of a flower that produces pollen is called the ___.",
+      "options": null,
+      "correct_answer": "stamen",
+      "correct_value": "stamen",
+      "explanation": "Stamens produce pollen grains.",
+      "provenance": {
+        "source_id": "SRC-G5-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G5-S05",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.1 Classification of Plants",
+      "specific_learning_outcome": "Identify sepal function",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "What is the main job of green sepals on a flower bud?",
+      "options": {
+        "A": "To absorb rainwater for roots",
+        "B": "To produce pollen grains",
+        "C": "To anchor the plant in soil",
+        "D": "To protect the flower while it is still a bud"
+      },
+      "correct_answer": "D",
+      "correct_value": "To protect the flower while it is still a bud",
+      "explanation": "Sepals enclose and protect developing petals and inner parts.",
+      "provenance": {
+        "source_id": "SRC-G5-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G5-S06",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.1 Classification of Plants",
+      "specific_learning_outcome": "Identify female flower part",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Which part of a flower contains the ovary that later develops into a fruit?",
+      "options": {
+        "A": "Sepal",
+        "B": "Stamen",
+        "C": "Pistil (carpel)",
+        "D": "Petal"
+      },
+      "correct_answer": "C",
+      "correct_value": "Pistil (carpel)",
+      "explanation": "The pistil/carpel houses the ovary.",
+      "provenance": {
+        "source_id": "SRC-G5-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G5-S07",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.1 Classification of Plants",
+      "specific_learning_outcome": "Compare reproduction",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "How do ferns differ from mango trees in how they reproduce?",
+      "options": null,
+      "correct_answer": "Ferns reproduce using spores without flowers, while mango trees produce flowers, fruits, and seeds.",
+      "correct_value": "Ferns reproduce using spores without flowers, while mango trees produce flowers, fruits, and seeds.",
+      "explanation": "Key distinction between non-flowering ferns and flowering plants.",
+      "provenance": {
+        "source_id": "SRC-G5-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G5-S08",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.1 Classification of Plants",
+      "specific_learning_outcome": "Identify plant group",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Medium",
+      "question_text": "A pine tree does not produce flowers; instead, its seeds grow inside ___.",
+      "options": null,
+      "correct_answer": "cones",
+      "correct_value": "cones",
+      "explanation": "Conifers like pine trees bear seeds inside cones.",
+      "provenance": {
+        "source_id": "SRC-G5-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G5-S09",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.1 Classification of Plants",
+      "specific_learning_outcome": "Predict pollination impact",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "If bees disappear from a mango orchard during flowering season, what is MOST likely to happen?",
+      "options": {
+        "A": "Trees produce twice as many mangoes",
+        "B": "Leaves stop being green",
+        "C": "Less pollination occurs and fewer mango fruits form",
+        "D": "Mango roots turn into cones"
+      },
+      "correct_answer": "C",
+      "correct_value": "Less pollination occurs and fewer mango fruits form",
+      "explanation": "Many fruit trees depend on insects to transfer pollen.",
+      "provenance": {
+        "source_id": "SRC-G5-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G5-S10",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.1 Classification of Plants",
+      "specific_learning_outcome": "Classify Kenyan crops",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "difficulty": "Hard",
+      "question_text": "A learner says maize is non-flowering because it does not have bright red petals. Explain why the learner is incorrect.",
+      "options": null,
+      "correct_answer": "Maize produces flowers (the tassel and silk) that form seeds/cobs, so it is a flowering plant even though its flowers are not brightly coloured.",
+      "correct_value": "Maize produces flowers (the tassel and silk) that form seeds/cobs, so it is a flowering plant even though its flowers are not brightly coloured.",
+      "explanation": "Wind-pollinated flowering plants often have small, dull flowers.",
+      "provenance": {
+        "source_id": "SRC-G5-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G6-S01",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.2 Invertebrates",
+      "specific_learning_outcome": "Define invertebrate",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "What do ALL invertebrates have in common?",
+      "options": {
+        "A": "They do not have a backbone",
+        "B": "They all live in the ocean",
+        "C": "They all fly",
+        "D": "They all have eight legs"
+      },
+      "correct_answer": "A",
+      "correct_value": "They do not have a backbone",
+      "explanation": "By definition, invertebrates lack a vertebral column (backbone).",
+      "provenance": {
+        "source_id": "SRC-G6-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G6-S02",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.2 Invertebrates",
+      "specific_learning_outcome": "Identify insect leg count",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "How many legs does an insect such as a bee or grasshopper have?",
+      "options": {
+        "A": "4",
+        "B": "8",
+        "C": "10",
+        "D": "6"
+      },
+      "correct_answer": "D",
+      "correct_value": "6",
+      "explanation": "Insects have 3 pairs of legs (6 total) and 3 body parts.",
+      "provenance": {
+        "source_id": "SRC-G6-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G6-S03",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.2 Invertebrates",
+      "specific_learning_outcome": "Distinguish arachnids from insects",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: A spider is an insect because it has six legs.",
+      "options": null,
+      "correct_answer": "False",
+      "correct_value": "False",
+      "explanation": "A spider is an arachnid with 8 legs and 2 body parts.",
+      "provenance": {
+        "source_id": "SRC-G6-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G6-S04",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.2 Invertebrates",
+      "specific_learning_outcome": "Name insect body regions",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "The three main body parts of an insect are the head, thorax, and ___.",
+      "options": null,
+      "correct_answer": "abdomen",
+      "correct_value": "abdomen",
+      "explanation": "Insects always have head, thorax, and abdomen.",
+      "provenance": {
+        "source_id": "SRC-G6-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G6-S05",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.2 Invertebrates",
+      "specific_learning_outcome": "Identify soil-aerating invertebrate",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Which invertebrate improves farm soil by digging tiny tunnels that let in air and water?",
+      "options": {
+        "A": "Earthworm",
+        "B": "Mosquito",
+        "C": "Tick",
+        "D": "Housefly"
+      },
+      "correct_answer": "A",
+      "correct_value": "Earthworm",
+      "explanation": "Earthworms aerate soil and enrich it with organic matter.",
+      "provenance": {
+        "source_id": "SRC-G6-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G6-S06",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.2 Invertebrates",
+      "specific_learning_outcome": "Practice safe handling",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "What is the SAFEST way to study a wasp or centipede outdoors?",
+      "options": {
+        "A": "Shake its nest with a stick",
+        "B": "Pick it up with bare fingers",
+        "C": "Put it inside your shirt pocket",
+        "D": "Observe it from a safe distance without touching it"
+      },
+      "correct_answer": "D",
+      "correct_value": "Observe it from a safe distance without touching it",
+      "explanation": "Stinging/biting invertebrates must never be handled bare-handed.",
+      "provenance": {
+        "source_id": "SRC-G6-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G6-S07",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.2 Invertebrates",
+      "specific_learning_outcome": "Identify beneficial role",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "Name one invertebrate that helps pollinate coffee and fruit crops in Kenya.",
+      "options": null,
+      "correct_answer": "Bee (Accept: butterfly, moth, wasp/beetle where relevant.)",
+      "correct_value": "Bee (Accept: butterfly, moth, wasp/beetle where relevant.)",
+      "explanation": "Pollinators carry pollen between flowers so fruits develop.",
+      "provenance": {
+        "source_id": "SRC-G6-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G6-S08",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.2 Invertebrates",
+      "specific_learning_outcome": "Identify harmful role",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Medium",
+      "question_text": "Swarms of desert ___ can destroy large fields of maize and pasture.",
+      "options": null,
+      "correct_answer": "locusts",
+      "correct_value": "locusts",
+      "explanation": "Locusts are major crop pests when they swarm.",
+      "provenance": {
+        "source_id": "SRC-G6-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G6-S09",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.2 Invertebrates",
+      "specific_learning_outcome": "Analyse organism features",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "An animal found in a garden has no backbone, 2 body parts, and 4 pairs of legs. Which group does it belong to?",
+      "options": {
+        "A": "Reptile",
+        "B": "Arachnid",
+        "C": "Fish",
+        "D": "Insect"
+      },
+      "correct_answer": "B",
+      "correct_value": "Arachnid",
+      "explanation": "4 pairs = 8 legs + 2 body parts = arachnid (e.g., spider).",
+      "provenance": {
+        "source_id": "SRC-G6-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G6-S10",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and their Environment",
+      "sub_strand": "1.2 Invertebrates",
+      "specific_learning_outcome": "Apply ecological reasoning",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "difficulty": "Hard",
+      "question_text": "Explain two ways invertebrates can be BOTH helpful and harmful to human beings in Kenya.",
+      "options": null,
+      "correct_answer": "Helpful: bees pollinate crops / earthworms aerate soil. Harmful: mosquitoes spread malaria / ticks harm livestock / locusts eat crops.",
+      "correct_value": "Helpful: bees pollinate crops / earthworms aerate soil. Harmful: mosquitoes spread malaria / ticks harm livestock / locusts eat crops.",
+      "explanation": "Shows balanced understanding of economic importance.",
+      "provenance": {
+        "source_id": "SRC-G6-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G7-S01",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.2 Laboratory Safety",
+      "specific_learning_outcome": "Interpret toxic symbol",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "What does a skull-and-crossbones symbol on a chemical bottle warn you about?",
+      "options": {
+        "A": "The substance is toxic (poisonous)",
+        "B": "The substance cools rooms",
+        "C": "The substance is safe to drink",
+        "D": "The substance makes food sweet"
+      },
+      "correct_answer": "A",
+      "correct_value": "The substance is toxic (poisonous)",
+      "explanation": "Skull-and-crossbones indicates a toxic/poisonous hazard.",
+      "provenance": {
+        "source_id": "SRC-G7-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G7-S02",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.2 Laboratory Safety",
+      "specific_learning_outcome": "Interpret flammable symbol",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "A flame icon on a container means the liquid is:",
+      "options": {
+        "A": "Flammable (catches fire easily)",
+        "B": "Corrosive",
+        "C": "Radioactive",
+        "D": "Nutritious"
+      },
+      "correct_answer": "A",
+      "correct_value": "Flammable (catches fire easily)",
+      "explanation": "Flammable substances ignite easily near sparks or heat.",
+      "provenance": {
+        "source_id": "SRC-G7-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G7-S03",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.2 Laboratory Safety",
+      "specific_learning_outcome": "Follow lab safety rule",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: It is safe to taste an unknown clear liquid in the lab to find out if it is water.",
+      "options": null,
+      "correct_answer": "False",
+      "correct_value": "False",
+      "explanation": "Never taste or smell unknown substances in a laboratory.",
+      "provenance": {
+        "source_id": "SRC-G7-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G7-S04",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.2 Laboratory Safety",
+      "specific_learning_outcome": "Name corrosive hazard",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "A chemical that burns skin and damages metal surfaces is called ___.",
+      "options": null,
+      "correct_answer": "corrosive",
+      "correct_value": "corrosive",
+      "explanation": "Corrosive substances destroy living tissue and materials.",
+      "provenance": {
+        "source_id": "SRC-G7-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G7-S05",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.2 Laboratory Safety",
+      "specific_learning_outcome": "Identify integrated science components",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Which three main science disciplines are combined in Junior School Integrated Science?",
+      "options": {
+        "A": "Biology, Chemistry, and Physics",
+        "B": "Geography, Civics, and Law",
+        "C": "History, Music, and Art",
+        "D": "Kiswahili, English, and French"
+      },
+      "correct_answer": "A",
+      "correct_value": "Biology, Chemistry, and Physics",
+      "explanation": "Integrated Science integrates Biology, Chemistry, and Physics.",
+      "provenance": {
+        "source_id": "SRC-G7-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G7-S06",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.2 Laboratory Safety",
+      "specific_learning_outcome": "Respond to laboratory spill",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "If a classmate accidentally spills an unknown liquid on a lab bench, what should you do FIRST?",
+      "options": {
+        "A": "Smell it to guess what it is",
+        "B": "Add another random liquid to it",
+        "C": "Step back calmly and report it immediately to the teacher",
+        "D": "Wipe it up with your sleeve"
+      },
+      "correct_answer": "C",
+      "correct_value": "Step back calmly and report it immediately to the teacher",
+      "explanation": "Immediate reporting prevents burns, fumes, or dangerous reactions.",
+      "provenance": {
+        "source_id": "SRC-G7-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G7-S07",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.2 Laboratory Safety",
+      "specific_learning_outcome": "Explain safety precaution",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "Why should learners with long hair tie it back before entering a science laboratory?",
+      "options": null,
+      "correct_answer": "To prevent hair from catching in equipment, dipping into substances, or obstructing vision.",
+      "correct_value": "To prevent hair from catching in equipment, dipping into substances, or obstructing vision.",
+      "explanation": "Loose hair poses entanglement and contamination risks.",
+      "provenance": {
+        "source_id": "SRC-G7-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G7-S08",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.2 Laboratory Safety",
+      "specific_learning_outcome": "Identify home hazard label",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "Name one household product in Kenya that carries a warning label and should be kept away from small children.",
+      "options": null,
+      "correct_answer": "Any of: bleach/jik, paraffin, pesticide, toilet cleaner, rat poison.",
+      "correct_value": "Any of: bleach/jik, paraffin, pesticide, toilet cleaner, rat poison.",
+      "explanation": "Links lab safety awareness directly to home safety.",
+      "provenance": {
+        "source_id": "SRC-G7-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G7-S09",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.2 Laboratory Safety",
+      "specific_learning_outcome": "Evaluate pictogram design",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "Why do hazard symbols use pictures instead of only written words?",
+      "options": {
+        "A": "Anyone can recognise the danger quickly regardless of language",
+        "B": "Only scientists know how to read",
+        "C": "Pictures take up less ink than words",
+        "D": "Words are forbidden on bottles"
+      },
+      "correct_answer": "A",
+      "correct_value": "Anyone can recognise the danger quickly regardless of language",
+      "explanation": "Standard pictograms communicate danger rapidly across languages.",
+      "provenance": {
+        "source_id": "SRC-G7-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G7-S10",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.2 Laboratory Safety",
+      "specific_learning_outcome": "Apply first-aid awareness",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "difficulty": "Hard",
+      "question_text": "A learner gets a small drop of irritating liquid on their hand during a supervised demo. State two safe steps that should be taken.",
+      "options": null,
+      "correct_answer": "1) Immediately inform the teacher; 2) Rinse the affected area gently with plenty of clean running water (do not rub eyes).",
+      "correct_value": "1) Immediately inform the teacher; 2) Rinse the affected area gently with plenty of clean running water (do not rub eyes).",
+      "explanation": "Prompt adult reporting and clean-water rinsing minimise irritation.",
+      "provenance": {
+        "source_id": "SRC-G7-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G8-S01",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Elements and Compounds",
+      "specific_learning_outcome": "Identify chemical symbol",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "What is the correct chemical symbol for Sodium?",
+      "options": {
+        "A": "Na",
+        "B": "So",
+        "C": "NA",
+        "D": "S"
+      },
+      "correct_answer": "A",
+      "correct_value": "Na",
+      "explanation": "Sodium's symbol comes from Latin *natrium* -> `Na` (capital N, lowercase a).",
+      "provenance": {
+        "source_id": "SRC-G8-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G8-S02",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Elements and Compounds",
+      "specific_learning_outcome": "Distinguish element vs compound",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which of the following is a COMPOUND?",
+      "options": {
+        "A": "Oxygen",
+        "B": "Water",
+        "C": "Copper",
+        "D": "Carbon"
+      },
+      "correct_answer": "B",
+      "correct_value": "Water",
+      "explanation": "Water combines Hydrogen and Oxygen chemically in a fixed ratio.",
+      "provenance": {
+        "source_id": "SRC-G8-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G8-S03",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Elements and Compounds",
+      "specific_learning_outcome": "Apply symbol capitalization rule",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: In a two-letter chemical symbol, both letters should be written in capitals (e.g., CL for Chlorine).",
+      "options": null,
+      "correct_answer": "False",
+      "correct_value": "False",
+      "explanation": "The first letter is capital and the second is lowercase (`Cl`).",
+      "provenance": {
+        "source_id": "SRC-G8-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G8-S04",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Elements and Compounds",
+      "specific_learning_outcome": "Recall symbol for Iron",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "The chemical symbol for Iron is ___.",
+      "options": null,
+      "correct_answer": "Fe",
+      "correct_value": "Fe",
+      "explanation": "Derived from the Latin word *ferrum*.",
+      "provenance": {
+        "source_id": "SRC-G8-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G8-S05",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Elements and Compounds",
+      "specific_learning_outcome": "Identify elements in table salt",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Table salt (sodium chloride) is formed from which two elements?",
+      "options": {
+        "A": "Iron and Copper",
+        "B": "Hydrogen and Nitrogen",
+        "C": "Sodium and Chlorine",
+        "D": "Carbon and Oxygen"
+      },
+      "correct_answer": "C",
+      "correct_value": "Sodium and Chlorine",
+      "explanation": "Sodium (Na) + Chlorine (Cl) -> Sodium chloride (NaCl).",
+      "provenance": {
+        "source_id": "SRC-G8-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G8-S06",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Elements and Compounds",
+      "specific_learning_outcome": "Match element to everyday use",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Which element is widely used to make electrical wires in Kenyan homes?",
+      "options": {
+        "A": "Copper (Cu)",
+        "B": "Chlorine (Cl)",
+        "C": "Carbon (C)",
+        "D": "Oxygen (O)"
+      },
+      "correct_answer": "A",
+      "correct_value": "Copper (Cu)",
+      "explanation": "Copper conducts electricity efficiently and is ductile.",
+      "provenance": {
+        "source_id": "SRC-G8-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G8-S07",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Elements and Compounds",
+      "specific_learning_outcome": "Explain element vs compound",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "State one key difference between an element and a compound.",
+      "options": null,
+      "correct_answer": "An element consists of only one type of atom, while a compound consists of two or more different elements chemically combined.",
+      "correct_value": "An element consists of only one type of atom, while a compound consists of two or more different elements chemically combined.",
+      "explanation": "Core structural distinction between elements and compounds.",
+      "provenance": {
+        "source_id": "SRC-G8-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G8-S08",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Elements and Compounds",
+      "specific_learning_outcome": "Recall symbol for Aluminium",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Medium",
+      "question_text": "Cooking sufurias are often made from Aluminium, whose chemical symbol is ___.",
+      "options": null,
+      "correct_answer": "Al",
+      "correct_value": "Al",
+      "explanation": "First letter capital A, second letter lowercase l.",
+      "provenance": {
+        "source_id": "SRC-G8-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G8-S09",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Elements and Compounds",
+      "specific_learning_outcome": "Interpret compound formula",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "Why does Carbon dioxide (`CO2`) count as a compound rather than a mixture?",
+      "options": {
+        "A": "It only exists in Nairobi",
+        "B": "It can be separated by hand-picking",
+        "C": "It contains only Carbon atoms",
+        "D": "Carbon and Oxygen are chemically bonded in a fixed ratio"
+      },
+      "correct_answer": "D",
+      "correct_value": "Carbon and Oxygen are chemically bonded in a fixed ratio",
+      "explanation": "Fixed chemical bonding distinguishes compounds from physical mixtures.",
+      "provenance": {
+        "source_id": "SRC-G8-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G8-S10",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Elements and Compounds",
+      "specific_learning_outcome": "Analyse packaging label",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "difficulty": "Hard",
+      "question_text": "A fortified maize flour label lists Iron (Fe) and Calcium (Ca). Explain why writing `FE` instead of `Fe` is chemically incorrect.",
+      "options": null,
+      "correct_answer": "Chemical symbols follow the international convention of capitalising only the first letter; writing all capitals can confuse elements with two different symbols.",
+      "correct_value": "Chemical symbols follow the international convention of capitalising only the first letter; writing all capitals can confuse elements with two different symbols.",
+      "explanation": "Accurate notation prevents confusion (e.g., `Co` = Cobalt vs `CO` = Carbon monoxide).",
+      "provenance": {
+        "source_id": "SRC-G8-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G9-S01",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Structure of the Atom",
+      "specific_learning_outcome": "Identify subatomic charges",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which subatomic particle carries a negative electrical charge?",
+      "options": {
+        "A": "Neutron",
+        "B": "Nucleus",
+        "C": "Electron",
+        "D": "Proton"
+      },
+      "correct_answer": "C",
+      "correct_value": "Electron",
+      "explanation": "Electrons carry a −1 charge and orbit around the nucleus.",
+      "provenance": {
+        "source_id": "SRC-G9-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G9-S02",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Structure of the Atom",
+      "specific_learning_outcome": "Identify particles in nucleus",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which two particles are found inside the nucleus of an atom?",
+      "options": {
+        "A": "Protons and electrons",
+        "B": "Neutrons and electrons",
+        "C": "Protons and neutrons",
+        "D": "Electrons only"
+      },
+      "correct_answer": "C",
+      "correct_value": "Protons and neutrons",
+      "explanation": "The central nucleus contains protons (+) and neutrons (0).",
+      "provenance": {
+        "source_id": "SRC-G9-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G9-S03",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Structure of the Atom",
+      "specific_learning_outcome": "Verify neutral atom rule",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: In a neutral atom, the number of protons equals the number of electrons.",
+      "options": null,
+      "correct_answer": "True",
+      "correct_value": "True",
+      "explanation": "Equal positive and negative charges balance to zero overall charge.",
+      "provenance": {
+        "source_id": "SRC-G9-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G9-S04",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Structure of the Atom",
+      "specific_learning_outcome": "Define atomic number",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "The number of protons in the nucleus of an atom is called its ___ number.",
+      "options": null,
+      "correct_answer": "atomic",
+      "correct_value": "atomic",
+      "explanation": "Atomic number (Z) uniquely identifies each element.",
+      "provenance": {
+        "source_id": "SRC-G9-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G9-S05",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Structure of the Atom",
+      "specific_learning_outcome": "Calculate neutrons from A and Z",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Sodium has atomic number 11 and mass number 23. How many neutrons are in its nucleus?",
+      "options": {
+        "A": "23",
+        "B": "12",
+        "C": "11",
+        "D": "34"
+      },
+      "correct_answer": "B",
+      "correct_value": "12",
+      "explanation": "Neutrons = Mass number (A) − Atomic number (Z) = 23 − 11 = 12.",
+      "provenance": {
+        "source_id": "SRC-G9-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G9-S06",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Structure of the Atom",
+      "specific_learning_outcome": "Determine electrons in neutral atom",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Oxygen has atomic number 8. How many electrons does a neutral oxygen atom have?",
+      "options": {
+        "A": "16",
+        "B": "8",
+        "C": "0",
+        "D": "4"
+      },
+      "correct_answer": "B",
+      "correct_value": "8",
+      "explanation": "In a neutral atom, electrons = protons = atomic number = 8.",
+      "provenance": {
+        "source_id": "SRC-G9-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G9-S07",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Structure of the Atom",
+      "specific_learning_outcome": "Calculate mass number",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "An atom has 7 protons and 7 neutrons. What is its mass number (A)?",
+      "options": null,
+      "correct_answer": "14",
+      "correct_value": "14",
+      "explanation": "Mass number A = protons + neutrons = 7 + 7 = 14.",
+      "provenance": {
+        "source_id": "SRC-G9-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G9-S08",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Structure of the Atom",
+      "specific_learning_outcome": "Identify neutron charge",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Medium",
+      "question_text": "A neutron has a ___ (zero) electrical charge.",
+      "options": null,
+      "correct_answer": "neutral",
+      "correct_value": "neutral",
+      "explanation": "Neutrons carry no electrical charge (0).",
+      "provenance": {
+        "source_id": "SRC-G9-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G9-S09",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Structure of the Atom",
+      "specific_learning_outcome": "Identify element from proton count",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "Atom X has 6 protons and 6 neutrons; Atom Y has 6 protons and 8 neutrons. Why are both still Carbon?",
+      "options": {
+        "A": "Both have the same atomic number (6 protons)",
+        "B": "Both have the same mass number",
+        "C": "They have no electrons",
+        "D": "They both have 8 neutrons"
+      },
+      "correct_answer": "A",
+      "correct_value": "Both have the same atomic number (6 protons)",
+      "explanation": "Atomic number (number of protons) determines the identity of an element.",
+      "provenance": {
+        "source_id": "SRC-G9-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G9-S10",
+      "batch_id": "JIF-2026-12-21-B04",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Mixtures, Elements and Compounds",
+      "sub_strand": "1.1 Structure of the Atom",
+      "specific_learning_outcome": "Solve atomic structure problem",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "difficulty": "Hard",
+      "question_text": "Aluminium has atomic number 13 and mass number 27. State the exact numbers of protons, neutrons, and electrons in a neutral aluminium atom.",
+      "options": null,
+      "correct_answer": "Protons: 13; Neutrons: 14; Electrons: 13.",
+      "correct_value": "Protons: 13; Neutrons: 14; Electrons: 13.",
+      "explanation": "Z = 13 -> 13 protons, 13 electrons (neutral), neutrons = 27 − 13 = 14.",
+      "provenance": {
+        "source_id": "SRC-G9-SCI",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    }
+  ]
+}

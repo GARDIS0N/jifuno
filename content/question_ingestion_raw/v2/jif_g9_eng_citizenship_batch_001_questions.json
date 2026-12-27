@@ -1,0 +1,552 @@
+{
+  "batch_id": "JIF-G9-ENG-CITIZENSHIP-BATCH-001",
+  "table": "public.questions",
+  "difficulty_distribution": {
+    "EASY": 6,
+    "MEDIUM": 6,
+    "HARD": 3
+  },
+  "question_type_distribution": {
+    "MULTIPLE_CHOICE": 6,
+    "SCENARIO": 3,
+    "FILL_BLANK": 2,
+    "TRUE_FALSE": 2,
+    "MATCHING": 1,
+    "ORDERING": 1
+  },
+  "records": [
+    {
+      "id": "JIF-G9-ENG-Q01",
+      "batch_id": "JIF-G9-ENG-CITIZENSHIP-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "English",
+      "strand": "1.1 Listening and Speaking",
+      "sub_strand": "1.1.1 Polite Language: Euphemism",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Which phrase is a polite EUPHEMISM for 'died'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "passed away"
+        },
+        {
+          "id": "B",
+          "text": "ran quickly"
+        },
+        {
+          "id": "C",
+          "text": "spoke loudly"
+        },
+        {
+          "id": "D",
+          "text": "arrived early"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "'Passed away' is a gentle euphemism used instead of the blunt word 'died' to show kindness, sympathy, and respect to grieving family and friends.",
+      "hint": "Choose the phrase people commonly use gently during funerals or condolences.",
+      "swahili_prompt": "Ni usemi upi ulio TASFIDA (euphemism) ya heshima badala ya kusema 'alikufa'?",
+      "swahili_explanation": "'Passed away' (alifariki au aliaga dunia) ni tasfida ya upole inayotumika kuonyesha huruma, heshima, na faraja kwa familia yenye msiba.",
+      "swahili_hint": "Chagua usemi laini unaotumiwa kwa heshima wakati wa kutoa pole.",
+      "source_reference": "Grade 9 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820324281/GRADE-9-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://www.scribd.com/document/812620722/English-Grade-9, https://mwalimufocus.co.ke/curriculum-designs/7056/grade-9-rationalized-english-curriculum-design/, https://opiq.co.ke/Kit/Details/167, and https://ifixafrika.co.ke/library/grade-9/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ENG-Q02",
+      "batch_id": "JIF-G9-ENG-CITIZENSHIP-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "English",
+      "strand": "1.1 Listening and Speaking",
+      "sub_strand": "1.1.1 Polite Language: Euphemism",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Which sentence demonstrates polite disagreement during a formal class debate?",
+      "options": [
+        {
+          "id": "A",
+          "text": "That idea is totally silly and useless!"
+        },
+        {
+          "id": "B",
+          "text": "Shut up and sit down so I can talk."
+        },
+        {
+          "id": "C",
+          "text": "I respect the previous speaker's view, however the evidence points differently."
+        },
+        {
+          "id": "D",
+          "text": "Nobody should listen to your weak speech."
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Respectful debate acknowledges the opposing speaker's right to speak before introducing counter-evidence calmly, keeping dialogue constructive and fair.",
+      "hint": "Look for the response that attacks the argument with evidence instead of the person.",
+      "swahili_prompt": "Ni sentensi ipi inayoonyesha kutokubaliana kwa ADABU wakati wa mjadala rasmi darasani?",
+      "swahili_explanation": "Mjadala wenye heshima hukubali kwanza haki ya mzungumzaji mwingine kutoa maoni kabla ya kuleta ushahidi tofauti kwa utulivu na bila matusi.",
+      "swahili_hint": "Tafuta jibu linalomheshimu mzungumzaji na kutumia hoja badala ya dharau.",
+      "source_reference": "Grade 9 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820324281/GRADE-9-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://www.scribd.com/document/812620722/English-Grade-9, https://mwalimufocus.co.ke/curriculum-designs/7056/grade-9-rationalized-english-curriculum-design/, https://opiq.co.ke/Kit/Details/167, and https://ifixafrika.co.ke/library/grade-9/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ENG-Q03",
+      "batch_id": "JIF-G9-ENG-CITIZENSHIP-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "English",
+      "strand": "1.2 Reading",
+      "sub_strand": "1.2.1 Independent Reading: Grade Appropriate Text",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Which item is MOST useful to include in a structured reading log besides the book title and author?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A short summary, new vocabulary, and personal reflection"
+        },
+        {
+          "id": "B",
+          "text": "The price of every shop on your street"
+        },
+        {
+          "id": "C",
+          "text": "A list of classmates who did not read the book"
+        },
+        {
+          "id": "D",
+          "text": "Only the number of colours on the cover"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Recording a brief summary, new words with meanings, and a real-life reflection turns a reading log into an active tool for comprehension and growth.",
+      "hint": "Pick the option that shows you actually understood and learned from the text.",
+      "swahili_prompt": "Ni jambo lipi MUHIMU zaidi kuweka kwenye daftari la usomaji mbali na kichwa cha kitabu na mwandishi?",
+      "swahili_explanation": "Kuandika muhtasari mfupi, msamiati mpya, na tafakari binafsi kunageuza daftari la usomaji kuwa zana bora ya kuimarisha uelewa na kujifunza.",
+      "swahili_hint": "Chagua chaguo linaloonyesha kweli umeelewa na kufaidika na ulichosoma.",
+      "source_reference": "Grade 9 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820324281/GRADE-9-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://www.scribd.com/document/812620722/English-Grade-9, https://mwalimufocus.co.ke/curriculum-designs/7056/grade-9-rationalized-english-curriculum-design/, https://opiq.co.ke/Kit/Details/167, and https://ifixafrika.co.ke/library/grade-9/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ENG-Q04",
+      "batch_id": "JIF-G9-ENG-CITIZENSHIP-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "English",
+      "strand": "1.3 Grammar in Use",
+      "sub_strand": "1.3.1 Gender Neutral Language",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "What is the BEST gender-neutral replacement for the word 'fireman'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "firefighter"
+        },
+        {
+          "id": "B",
+          "text": "fireboy"
+        },
+        {
+          "id": "C",
+          "text": "firegentleman"
+        },
+        {
+          "id": "D",
+          "text": "firelady"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "'Firefighter' accurately describes anyone—male or female—trained to put out fires, removing the unnecessary gender assumption in 'fireman'.",
+      "hint": "Choose the modern job title that fits both men and women equally.",
+      "swahili_prompt": "Ni neno lipi BORA lisilobagua kijinsia la kuchukua nafasi ya 'fireman'?",
+      "swahili_explanation": "'Firefighter' (mzimamoto) linamfaa mtu yeyote—mwanamume au mwanamke—aliyesoma kazi ya kuzima moto bila kubagua jinsia yoyote.",
+      "swahili_hint": "Chagua jina la kisasa la kazi linalowafaa wanaume na wanawake wote.",
+      "source_reference": "Grade 9 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820324281/GRADE-9-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://www.scribd.com/document/812620722/English-Grade-9, https://mwalimufocus.co.ke/curriculum-designs/7056/grade-9-rationalized-english-curriculum-design/, https://opiq.co.ke/Kit/Details/167, and https://ifixafrika.co.ke/library/grade-9/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ENG-Q05",
+      "batch_id": "JIF-G9-ENG-CITIZENSHIP-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "English",
+      "strand": "1.3 Grammar in Use",
+      "sub_strand": "1.3.1 Gender Neutral Language",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "Which sentence uses gender-neutral language MOST effectively?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Every citizen should guard his ballot carefully."
+        },
+        {
+          "id": "B",
+          "text": "The spokesman and stewardess greeted the chairman."
+        },
+        {
+          "id": "C",
+          "text": "All citizens should guard their ballots carefully."
+        },
+        {
+          "id": "D",
+          "text": "A good policeman serves all mankind bravely."
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "Shifting to the plural 'All citizens... their ballots' includes every gender naturally and avoids gendered titles such as 'spokesman', 'policeman', or 'mankind'.",
+      "hint": "Look for the sentence with zero gendered titles or one-gender pronouns.",
+      "swahili_prompt": "Ni sentensi ipi inayotumia lugha isiyobagua kijinsia kwa UFANISI zaidi?",
+      "swahili_explanation": "Kutumia wingi 'All citizens... their ballots' kunamjumlisha kila raia bila ubaguzi wa kijinsia na kuepuka maneno kama 'spokesman' au 'mankind'.",
+      "swahili_hint": "Tafuta sentensi isiyo na neno wala kiwakilishi kinachoelekeza jinsia moja.",
+      "source_reference": "Grade 9 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820324281/GRADE-9-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://www.scribd.com/document/812620722/English-Grade-9, https://mwalimufocus.co.ke/curriculum-designs/7056/grade-9-rationalized-english-curriculum-design/, https://opiq.co.ke/Kit/Details/167, and https://ifixafrika.co.ke/library/grade-9/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ENG-Q06",
+      "batch_id": "JIF-G9-ENG-CITIZENSHIP-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "English",
+      "strand": "1.1 Listening and Speaking",
+      "sub_strand": "1.1.1 Polite Language: Euphemism",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "When should a speaker AVOID hiding behind a euphemism?",
+      "options": [
+        {
+          "id": "A",
+          "text": "When comforting a friend whose grandparent has died"
+        },
+        {
+          "id": "B",
+          "text": "When reporting an urgent safety hazard or serious wrongdoing that needs clear facts"
+        },
+        {
+          "id": "C",
+          "text": "When asking politely where the restroom is"
+        },
+        {
+          "id": "D",
+          "text": "When introducing senior citizens at a community hall"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Euphemisms exist for kindness and tact, not to obscure danger or dishonesty. In urgent safety or accountability reports, plain and accurate language is essential.",
+      "hint": "Think about when clarity matters more than softening harsh words.",
+      "swahili_prompt": "Ni wakati upi mzungumzaji hapaswi kujificha nyuma ya tasfida (euphemism)?",
+      "swahili_explanation": "Tasfida hutumika kwa upole na heshima, si kuficha hatari au makosa makubwa. Katika ripoti za dharura au uwajibikaji, lugha wazi na ya moja kwa moja ni lazima.",
+      "swahili_hint": "Fikiria hali ambayo uwazi wa haraka ni muhimu zaidi kuliko kulainisha maneno.",
+      "source_reference": "Grade 9 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820324281/GRADE-9-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://www.scribd.com/document/812620722/English-Grade-9, https://mwalimufocus.co.ke/curriculum-designs/7056/grade-9-rationalized-english-curriculum-design/, https://opiq.co.ke/Kit/Details/167, and https://ifixafrika.co.ke/library/grade-9/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ENG-Q07",
+      "batch_id": "JIF-G9-ENG-CITIZENSHIP-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "English",
+      "strand": "1.2 Reading",
+      "sub_strand": "1.2.1 Independent Reading: Grade Appropriate Text",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "MEDIUM",
+      "story_scenario": "During independent reading week in Grade 9, Kipchoge wanted to understand how Kenyan counties fund clean-water projects. Instead of borrowing a primary-level picture story, he selected a current-affairs magazine article and a concise civic guide written for teenagers. Before checking them out, he scanned the headings, read one sample paragraph, and noted only two unfamiliar terms that he could look up easily.",
+      "swahili_story_scenario": "Katika wiki ya usomaji huru Darasa la 9, Kipchoge alitaka kuelewa jinsi kaunti za Kenya zinavyofadhili miradi ya maji safi. Badala ya kuazima kitabu cha picha cha madarasa ya chini, alichagua makala ya jarida la habari za sasa na mwongozo mfupi wa uraia ulioandikwa kwa vijana. Kabla ya kuvichukua, alipitia vichwa vidogo, akasoma aya moja ya mfano, na akaona maneno mawili tu mageni anayoweza kuyatafuta kwa urahisi.",
+      "prompt": "Based on the passage, why were Kipchoge's two choices grade-appropriate?",
+      "options": [
+        {
+          "id": "A",
+          "text": "They matched his topic goal, maturity level, and reading ability with manageable new words."
+        },
+        {
+          "id": "B",
+          "text": "They had no words at all, only large colourful drawings."
+        },
+        {
+          "id": "C",
+          "text": "Every single sentence required a dictionary to understand."
+        },
+        {
+          "id": "D",
+          "text": "He chose them without looking at the headings or any paragraph."
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Kipchoge matched both texts to his inquiry topic, age maturity, and comprehension level—only two unfamiliar words per sample—making them ideal for Grade 9 growth.",
+      "hint": "Check how Kipchoge previewed both texts and judged their difficulty.",
+      "swahili_prompt": "Kulingana na kifungu, kwa nini chaguo la vitabu vya Kipchoge lililingana na daraja lake?",
+      "swahili_explanation": "Kipchoge alioanisha matini zote na mada yake, umri, na uwezo wake wa uelewa—maneno mawili tu mageni—hivyo zinafaa kabisa kwa mwanafunzi wa Darasa la 9.",
+      "swahili_hint": "Kagua jinsi Kipchoge alivyovihakiki vitabu hivyo kabla ya kuviazima.",
+      "source_reference": "Grade 9 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820324281/GRADE-9-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://www.scribd.com/document/812620722/English-Grade-9, https://mwalimufocus.co.ke/curriculum-designs/7056/grade-9-rationalized-english-curriculum-design/, https://opiq.co.ke/Kit/Details/167, and https://ifixafrika.co.ke/library/grade-9/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ENG-Q08",
+      "batch_id": "JIF-G9-ENG-CITIZENSHIP-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "English",
+      "strand": "1.2 Reading",
+      "sub_strand": "1.2.1 Independent Reading: Grade Appropriate Text",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "Over two months, Naliaka read exclusively adventure novels from one single author. Although she read quickly, when her teacher asked the class to prepare a civic presentation on environmental laws, Naliaka struggled to find factual vocabulary or structured arguments. Her friend Juma, who rotated between novels, plays, science features, and biographies while keeping a reading log, contributed clear facts, varied vocabulary, and confident examples.",
+      "swahili_story_scenario": "Kwa miezi miwili, Naliaka alisoma riwaya za matukio kutoka kwa mwandishi mmoja pekee. Ingawa alisoma haraka, mwalimu alipoliomba darasa liandae wasilisho la uraia kuhusu sheria za mazingira, Naliaka alipata ugumu kupata msamiati wa kitaalamu na hoja zilizopangwa. Rafiki yake Juma, aliyebadilisha kati ya riwaya, tamthilia, makala za sayansi, na tawasifu huku akitunza daftari la usomaji, alitoa ukweli ulio wazi, msamiati mpana, na mifano yenye ujasiri.",
+      "prompt": "Which lesson about independent reading is BEST supported by the comparison between Naliaka and Juma?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Reading widely across varied genres and logging takeaways builds richer knowledge and vocabulary."
+        },
+        {
+          "id": "B",
+          "text": "Fast reading of one single author is the best preparation for every subject."
+        },
+        {
+          "id": "C",
+          "text": "Plays and biographies should never be read by Junior School learners."
+        },
+        {
+          "id": "D",
+          "text": "Keeping a reading log slows down learning and reduces confidence."
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Juma's varied genre choices and reading log equipped him with factual vocabulary and structured evidence for civic topics, unlike Naliaka's narrow reading pattern.",
+      "hint": "Compare what Juma read differently from Naliaka and how that affected the presentation.",
+      "swahili_prompt": "Ni funzo lipi kuhusu usomaji huru linaloungwa mkono zaidi na ulinganisho kati ya Naliaka na Juma?",
+      "swahili_explanation": "Usomaji mpana wa Juma katika tanzu mbalimbali na daftari lake la usomaji ulimpa msamiati na ushahidi thabiti, tofauti na mwelekeo finyu wa Naliaka.",
+      "swahili_hint": "Linganisha tofauti ya vitabu walivyosoma na matokeo yake kwenye wasilisho.",
+      "source_reference": "Grade 9 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820324281/GRADE-9-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://www.scribd.com/document/812620722/English-Grade-9, https://mwalimufocus.co.ke/curriculum-designs/7056/grade-9-rationalized-english-curriculum-design/, https://opiq.co.ke/Kit/Details/167, and https://ifixafrika.co.ke/library/grade-9/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ENG-Q09",
+      "batch_id": "JIF-G9-ENG-CITIZENSHIP-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "English",
+      "strand": "1.3 Grammar in Use",
+      "sub_strand": "1.3.1 Gender Neutral Language",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "Read this short draft announcement written by a student committee:\n'The chairman invites every pupil to bring his notebook. A policeman and a stewardess will speak about careers that serve all mankind.'",
+      "swahili_story_scenario": "Soma rasimu hii fupi ya tangazo iliyoandikwa na kamati ya wanafunzi:\n'The chairman invites every pupil to bring his notebook. A policeman and a stewardess will speak about careers that serve all mankind.'",
+      "prompt": "Which revision makes the ENTIRE announcement gender-neutral without changing its core meaning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The chairperson invites all pupils to bring their notebooks. A police officer and a flight attendant will speak about careers that serve all humanity."
+        },
+        {
+          "id": "B",
+          "text": "The chairman invites all pupils to bring her notebooks. A policewoman and a stewardess will speak about careers that serve all men."
+        },
+        {
+          "id": "C",
+          "text": "The chairperson invites every pupil to bring his notebook. A policeman and a flight attendant will speak about careers for mankind."
+        },
+        {
+          "id": "D",
+          "text": "The headmaster invites every boy to bring his notebook. A fireman and a stewardess will speak about careers that serve all mankind."
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Option A replaces every single biased term cleanly: 'chairperson', 'all pupils... their', 'police officer', 'flight attendant', and 'humanity'—making the whole notice inclusive.",
+      "hint": "Check that ALL five biased expressions are replaced—not just one or two.",
+      "swahili_prompt": "Ni marekebisho yapi yanayolifanya tangazo LOTE liwe bila ubaguzi wa kijinsia bila kubadilisha maana yake kuu?",
+      "swahili_explanation": "Chaguo A linabadilisha maneno yote yenye upendeleo wa kijinsia: 'chairperson', 'all pupils... their', 'police officer', 'flight attendant', na 'humanity'.",
+      "swahili_hint": "Hakikisha maneno yote matano yenye upendeleo yamebadilishwa kwa usahihi.",
+      "source_reference": "Grade 9 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820324281/GRADE-9-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://www.scribd.com/document/812620722/English-Grade-9, https://mwalimufocus.co.ke/curriculum-designs/7056/grade-9-rationalized-english-curriculum-design/, https://opiq.co.ke/Kit/Details/167, and https://ifixafrika.co.ke/library/grade-9/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ENG-Q10",
+      "batch_id": "JIF-G9-ENG-CITIZENSHIP-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "English",
+      "strand": "1.3 Grammar in Use",
+      "sub_strand": "1.3.1 Gender Neutral Language",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "EASY",
+      "prompt": "Replace the gendered title 'chairman' with its standard one-word gender-neutral equivalent: 'The _____ opened the meeting on time.'",
+      "acceptable_answers": [
+        "chairperson",
+        "Chairperson",
+        "chair",
+        "Chair"
+      ],
+      "explanation": "'Chairperson' (or 'chair') names the leader of a meeting fairly regardless of whether the leader is a woman or a man.",
+      "hint": "Keep 'chair-' and replace '-man' with a word that includes everyone.",
+      "swahili_prompt": "Badilisha cheo 'chairman' kwa neno moja la Kiingereza lisilobagua kijinsia: 'The _____ opened the meeting on time.'",
+      "swahili_explanation": "'Chairperson' (au 'chair') linamtaja kiongozi wa kikao kwa usawa bila kujali kama ni mwanamke au mwanamume anayeongoza mkutano huo.",
+      "swahili_hint": "Bakisha sehemu ya 'chair-' na ubadilishe '-man' kwa neno linalowajumuisha wote.",
+      "source_reference": "Grade 9 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820324281/GRADE-9-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://www.scribd.com/document/812620722/English-Grade-9, https://mwalimufocus.co.ke/curriculum-designs/7056/grade-9-rationalized-english-curriculum-design/, https://opiq.co.ke/Kit/Details/167, and https://ifixafrika.co.ke/library/grade-9/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ENG-Q11",
+      "batch_id": "JIF-G9-ENG-CITIZENSHIP-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "English",
+      "strand": "1.3 Grammar in Use",
+      "sub_strand": "1.3.1 Gender Neutral Language",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "MEDIUM",
+      "prompt": "Write the gender-neutral word for 'mankind' that begins with 'h': 'Clean air is vital for all _____.'",
+      "acceptable_answers": [
+        "humanity",
+        "Humanity",
+        "humankind",
+        "Humankind"
+      ],
+      "explanation": "'Humanity' or 'humankind' includes every person on earth equally, replacing the older masculine-leaning noun 'mankind'.",
+      "hint": "Think of the inclusive noun starting with 'human-' that means all people.",
+      "swahili_prompt": "Andika neno la Kiingereza lisilobagua kijinsia lenye maana ya 'mankind' linaloanza na 'h': 'Clean air is vital for all _____.'",
+      "swahili_explanation": "'Humanity' au 'humankind' (binadamu wote) linawajumuisha watu wote duniani kwa usawa badala ya neno la zamani la 'mankind' lenye mwelekeo wa kiume.",
+      "swahili_hint": "Fikiria nomino inayoanza na 'human-' inayomaanisha watu wote duniani.",
+      "source_reference": "Grade 9 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820324281/GRADE-9-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://www.scribd.com/document/812620722/English-Grade-9, https://mwalimufocus.co.ke/curriculum-designs/7056/grade-9-rationalized-english-curriculum-design/, https://opiq.co.ke/Kit/Details/167, and https://ifixafrika.co.ke/library/grade-9/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ENG-Q12",
+      "batch_id": "JIF-G9-ENG-CITIZENSHIP-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "English",
+      "strand": "1.1 Listening and Speaking",
+      "sub_strand": "1.1.1 Polite Language: Euphemism",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "EASY",
+      "prompt": "True or False: Saying 'senior citizen' instead of 'old person' is an example of using a euphemism to show respect.",
+      "correct_boolean": true,
+      "explanation": "'Senior citizen' expresses dignity and respect for older adults, replacing the blunter label 'old person' with a polite euphemism.",
+      "hint": "Compare the tone of 'senior citizen' with the tone of 'old person'.",
+      "swahili_prompt": "Kweli au Si Kweli: Kusema 'senior citizen' badala ya 'old person' ni mfano wa kutumia tasfida kuonyesha heshima.",
+      "swahili_explanation": "Usemi 'senior citizen' (mzee mstaafu/raia mwandamizi) unaonyesha heshima na utu kwa watu wazima badala ya kauli kali ya 'old person'.",
+      "swahili_hint": "Linganisha upole na heshima kati ya misemo hiyo miwili.",
+      "source_reference": "Grade 9 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820324281/GRADE-9-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://www.scribd.com/document/812620722/English-Grade-9, https://mwalimufocus.co.ke/curriculum-designs/7056/grade-9-rationalized-english-curriculum-design/, https://opiq.co.ke/Kit/Details/167, and https://ifixafrika.co.ke/library/grade-9/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ENG-Q13",
+      "batch_id": "JIF-G9-ENG-CITIZENSHIP-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "English",
+      "strand": "1.2 Reading",
+      "sub_strand": "1.2.1 Independent Reading: Grade Appropriate Text",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "MEDIUM",
+      "prompt": "True or False: Grade 9 independent reading should only use fiction storybooks because non-fiction articles do not improve English.",
+      "correct_boolean": false,
+      "explanation": "Both fiction and non-fiction texts sharpen English. Biographies, science features, and civic articles build real-world vocabulary, comprehension, and reasoning.",
+      "hint": "Recall the benefits of reading biographies, plays, and informational articles.",
+      "swahili_prompt": "Kweli au Si Kweli: Usomaji huru wa Darasa la 9 unapaswa kutumia hadithi za kubuni pekee kwa sababu makala za ukweli hazikuza Kiingereza.",
+      "swahili_explanation": "Matini za kubuni na zisizo za kubuni zote hukuza Kiingereza. Tawasifu, makala za sayansi, na uraia hujenga msamiati mpana na uelewa wa ulimwengu halisi.",
+      "swahili_hint": "Kumbuka faida za kusoma tawasifu, tamthilia, na makala za habari.",
+      "source_reference": "Grade 9 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820324281/GRADE-9-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://www.scribd.com/document/812620722/English-Grade-9, https://mwalimufocus.co.ke/curriculum-designs/7056/grade-9-rationalized-english-curriculum-design/, https://opiq.co.ke/Kit/Details/167, and https://ifixafrika.co.ke/library/grade-9/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ENG-Q14",
+      "batch_id": "JIF-G9-ENG-CITIZENSHIP-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "English",
+      "strand": "1.1 Listening and Speaking",
+      "sub_strand": "1.1.1 Polite Language: Euphemism",
+      "sub_strand_id": null,
+      "question_type": "MATCHING",
+      "difficulty": "MEDIUM",
+      "prompt": "Match each blunt or direct expression on the left with its polite euphemism on the right.",
+      "pairs": [
+        {
+          "left": "fired from a job",
+          "right": "let go"
+        },
+        {
+          "left": "toilet",
+          "right": "restroom"
+        },
+        {
+          "left": "died",
+          "right": "passed away"
+        },
+        {
+          "left": "old person",
+          "right": "senior citizen"
+        }
+      ],
+      "explanation": "Each right-hand phrase softens a blunt expression politely: 'let go' (fired), 'restroom' (toilet), 'passed away' (died), and 'senior citizen' (old person).",
+      "hint": "Connect each direct term with the milder phrase used in formal settings.",
+      "swahili_prompt": "Oanisha kila usemi wa moja kwa moja upande wa kushoto na tasfida yake ya adabu upande wa kulia.",
+      "swahili_explanation": "Kila usemi wa kulia hulainisha maneno makali: 'let go' (kufutwa kazi), 'restroom' (choo), 'passed away' (kufa), na 'senior citizen' (mzee).",
+      "swahili_hint": "Unganisha kila neno la moja kwa moja na usemi laini wa heshima.",
+      "source_reference": "Grade 9 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820324281/GRADE-9-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://www.scribd.com/document/812620722/English-Grade-9, https://mwalimufocus.co.ke/curriculum-designs/7056/grade-9-rationalized-english-curriculum-design/, https://opiq.co.ke/Kit/Details/167, and https://ifixafrika.co.ke/library/grade-9/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-ENG-Q15",
+      "batch_id": "JIF-G9-ENG-CITIZENSHIP-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "English",
+      "strand": "1.2 Reading",
+      "sub_strand": "1.2.1 Independent Reading: Grade Appropriate Text",
+      "sub_strand_id": null,
+      "question_type": "ORDERING",
+      "difficulty": "HARD",
+      "prompt": "Arrange these four steps in the BEST order for completing a Grade 9 independent reading cycle.",
+      "items": [
+        {
+          "id": "S1",
+          "text": "Choose a topic and select a grade-appropriate fiction or non-fiction text."
+        },
+        {
+          "id": "S2",
+          "text": "Preview the headings, table of contents, and a sample paragraph for readability."
+        },
+        {
+          "id": "S3",
+          "text": "Read steadily for comprehension while noting key ideas and new vocabulary."
+        },
+        {
+          "id": "S4",
+          "text": "Update your reading log with a concise summary and personal real-life reflection."
+        }
+      ],
+      "correct_order_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "explanation": "An effective independent reading cycle moves from selecting a text, previewing readability, reading actively for meaning, and finally logging your summary and reflection.",
+      "hint": "Start with choosing the text and finish with recording your reflection in the log.",
+      "swahili_prompt": "Panga hatua hizi nne kwa MTIRIRIKO BORA zaidi wa kukamilisha mzunguko wa usomaji huru wa Darasa la 9.",
+      "swahili_explanation": "Mzunguko bora wa usomaji huru huanza na kuchagua matini, kuhakiki uelewekevu, kusoma kwa umakini, na kumaliza kwa kurekodi muhtasari na tafakari kwenye daftari.",
+      "swahili_hint": "Anza na kuchagua matini na umalizie kwa kuandika tafakari kwenye daftari.",
+      "source_reference": "Grade 9 English Curriculum Design (2024 Rationalized): https://www.scribd.com/document/820324281/GRADE-9-ENGLISH-CURRICULUM-DESIGN-compressed (cross-checked with https://www.scribd.com/document/812620722/English-Grade-9, https://mwalimufocus.co.ke/curriculum-designs/7056/grade-9-rationalized-english-curriculum-design/, https://opiq.co.ke/Kit/Details/167, and https://ifixafrika.co.ke/library/grade-9/english/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    }
+  ]
+}

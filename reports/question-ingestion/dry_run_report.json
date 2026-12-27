@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-27T17:01:52.382Z",
+  "target_environment": "STAGING_ONLY",
+  "staging_project_ref": "hmbpethyexejjvvizqpo",
+  "source_batches_discovered": 28,
+  "v1_batches": 6,
+  "v2_batches": 22,
+  "existing_questions_in_staging_before": 5172,
+  "questions_read": 870,
+  "open_ended_held_back": 122,
+  "duplicates_already_in_staging_or_source": 718,
+  "structurally_valid_new_questions": 30,
+  "curriculum_mapped_eligible_for_insert": 30,
+  "rejected_total": 0,
+  "rejected_unmapped_curriculum": 0,
+  "rejected_structural_errors": 0,
+  "expected_insert_count": 30,
+  "expected_update_count": 0,
+  "sql_chunks_generated": [
+    "staging_import_remaining_chunk_01.sql",
+    "staging_import_remaining_chunk_02.sql"
+  ],
+  "eligible_by_batch": {
+    "JIF-G1-CRE-CREATION-BATCH-001": 15,
+    "JIF-G7-SS-PERSONAL-DEV-BATCH-001": 15
+  },
+  "unmapped_by_batch": {}
+}

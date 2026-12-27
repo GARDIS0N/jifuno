@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-12-27T17:06:00Z",
+  "ingestion_run_id": "JIF-POST-INGESTION-REMAINING-30-2026-12-27",
+  "curriculum_import_batch_uuid": "8bd3d318-b7cd-440e-a688-2fddb67563c6",
+  "curriculum_import_batch_status": "STAGED",
+  "seeded_migration": "20261227195500_staging_seed_g1_cre_and_g7_ss_personal_dev",
+  "environment": {
+    "target_name": "jifuno-staging",
+    "target_project_ref": "hmbpethyexejjvvizqpo",
+    "region": "eu-west-1",
+    "postgres_version": "17.11.0.018",
+    "production_project_ref": "gvddvgscydjzpqffwxrn",
+    "production_modified": false,
+    "production_ingested_by_master_pipeline": 0,
+    "production_seeded_sub_strands": 0,
+    "production_total_questions_read_only_check": 13558
+  },
+  "remaining_30_batches": [
+    {
+      "chunk": "staging_import_remaining_chunk_01.sql",
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "grade_id": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "inserted_count": 15,
+      "question_ids": [
+        "JIF-G1-CRE-Q01", "JIF-G1-CRE-Q02", "JIF-G1-CRE-Q03", "JIF-G1-CRE-Q04", "JIF-G1-CRE-Q05",
+        "JIF-G1-CRE-Q06", "JIF-G1-CRE-Q07", "JIF-G1-CRE-Q08", "JIF-G1-CRE-Q09", "JIF-G1-CRE-Q10",
+        "JIF-G1-CRE-Q11", "JIF-G1-CRE-Q12", "JIF-G1-CRE-Q13", "JIF-G1-CRE-Q14", "JIF-G1-CRE-Q15"
+      ],
+      "sub_strand_ids": [
+        "substrand-cre-g1-creation-01",
+        "substrand-cre-g1-creation-02",
+        "substrand-cre-g1-creation-03"
+      ]
+    },
+    {
+      "chunk": "staging_import_remaining_chunk_02.sql",
+      "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Social Studies",
+      "inserted_count": 15,
+      "question_ids": [
+        "JIF-G7-SS-Q01", "JIF-G7-SS-Q02", "JIF-G7-SS-Q03", "JIF-G7-SS-Q04", "JIF-G7-SS-Q05",
+        "JIF-G7-SS-Q06", "JIF-G7-SS-Q07", "JIF-G7-SS-Q08", "JIF-G7-SS-Q09", "JIF-G7-SS-Q10",
+        "JIF-G7-SS-Q11", "JIF-G7-SS-Q12", "JIF-G7-SS-Q13", "JIF-G7-SS-Q14", "JIF-G7-SS-Q15"
+      ],
+      "sub_strand_ids": [
+        "substrand-social-g7-personal-development-01"
+      ]
+    }
+  ],
+  "final_complete_reconciliation": {
+    "source_batches_total": 28,
+    "v1_batches": 6,
+    "v2_batches": 22,
+    "source_questions_total": 870,
+    "open_ended_held_back": 122,
+    "pre_existing_duplicates_before_master_run": 433,
+    "newly_imported_pass_1": 285,
+    "newly_imported_pass_2": 30,
+    "cumulative_newly_imported_v2": 315,
+    "v2_total_accounted_in_staging": 330,
+    "quarantined_remaining": 0,
+    "staging_questions_original_baseline": 4887,
+    "staging_questions_after_pass_1": 5172,
+    "staging_questions_final": 5202,
+    "strictly_draft_unverified_review": 315,
+    "auto_published_or_verified": 0,
+    "orphan_fk_count": 0,
+    "anon_can_select_questions": false,
+    "idempotency_replay_duplicates": 0
+  }
+}

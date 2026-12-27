@@ -1,0 +1,548 @@
+{
+  "batch_id": "JIF-G7-KIS-USAFI-BATCH-001",
+  "table": "public.questions",
+  "difficulty_distribution": {
+    "EASY": 6,
+    "MEDIUM": 6,
+    "HARD": 3
+  },
+  "question_type_distribution": {
+    "MULTIPLE_CHOICE": 6,
+    "SCENARIO": 3,
+    "FILL_BLANK": 2,
+    "TRUE_FALSE": 2,
+    "MATCHING": 1,
+    "ORDERING": 1
+  },
+  "records": [
+    {
+      "id": "JIF-G7-KIS-Q01",
+      "batch_id": "JIF-G7-KIS-USAFI-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Kiswahili",
+      "strand": "1.1 Kusikiliza na Kuzungumza",
+      "sub_strand": "1.1.1 Kusikiliza na Kujibu Mazungumzo",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Ni tabia ipi inayoonyesha USIKILIZAJI BORA wakati mwalimu anatoa maelezo kuhusu usafi wa kibinafsi?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Kuketi wima na kumwangalia mwalimu bila kumkatiza"
+        },
+        {
+          "id": "B",
+          "text": "Kuendelea kupiga soga na rafiki yako"
+        },
+        {
+          "id": "C",
+          "text": "Kumkatiza mwalimu katikati ya sentensi"
+        },
+        {
+          "id": "D",
+          "text": "Kufunika masikio wakati wa somo"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Kuketi wima na kumwangalia mzungumzaji bila kumkatiza kunaonyesha heshima, umakini, na utayari wa kuelewa ujumbe mkuu wa mazungumzo.",
+      "hint": "Chagua kitendo kinachoonyesha heshima na umakini kwa mzungumzaji.",
+      "swahili_prompt": "Ni tabia ipi inayoonyesha USIKILIZAJI BORA wakati mwalimu anatoa maelezo kuhusu usafi wa kibinafsi?",
+      "swahili_explanation": "Kuketi wima na kumwangalia mzungumzaji bila kumkatiza kunaonyesha heshima, umakini, na utayari wa kuelewa ujumbe mkuu wa mazungumzo.",
+      "swahili_hint": "Chagua kitendo kinachoonyesha heshima na umakini kwa mzungumzaji.",
+      "source_reference": "KICD Junior School Designs Index: https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/ (cross-checked with Grade 7 Kiswahili 2024 Rationalized mirrors: https://teachersupdates.co.ke/curriculum-designs/grade-7/kiswahili, https://www.scribd.com/document/820575913/GRADE-7-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/lesson-notes/16852/grade-7-kiswahili-strand-10-usafi-wa-kibinafsi-complete-notes/, and https://elimu254.co.ke/catalog/grade-7-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-KIS-Q02",
+      "batch_id": "JIF-G7-KIS-USAFI-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Kiswahili",
+      "strand": "1.1 Kusikiliza na Kuzungumza",
+      "sub_strand": "1.1.1 Kusikiliza na Kujibu Mazungumzo",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Iwapo hukuelewa vizuri hatua ya kusafisha mswaki iliyotajwa kwenye mazungumzo, unapaswa kufanya nini?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Kubuni jibu lako mwenyewe kimyakimya"
+        },
+        {
+          "id": "B",
+          "text": "Kuomba ufafanuzi kwa adabu baada ya mzungumzaji kumaliza"
+        },
+        {
+          "id": "C",
+          "text": "Kumpigia kelele mzungumzaji"
+        },
+        {
+          "id": "D",
+          "text": "Kutoka nje ya darasa mara moja"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Kuomba ufafanuzi kwa adabu baada ya mzungumzaji kumaliza kunakusaidia kupata ujumbe sahihi huku ukiheshimu zamu ya mazungumzo.",
+      "hint": "Fikiria njia ya heshima ya kujua ukweli pale ambapo hukusikia vizuri.",
+      "swahili_prompt": "Iwapo hukuelewa vizuri hatua ya kusafisha mswaki iliyotajwa kwenye mazungumzo, unapaswa kufanya nini?",
+      "swahili_explanation": "Kuomba ufafanuzi kwa adabu baada ya mzungumzaji kumaliza kunakusaidia kupata ujumbe sahihi huku ukiheshimu zamu ya mazungumzo.",
+      "swahili_hint": "Fikiria njia ya heshima ya kujua ukweli pale ambapo hukusikia vizuri.",
+      "source_reference": "KICD Junior School Designs Index: https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/ (cross-checked with Grade 7 Kiswahili 2024 Rationalized mirrors: https://teachersupdates.co.ke/curriculum-designs/grade-7/kiswahili, https://www.scribd.com/document/820575913/GRADE-7-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/lesson-notes/16852/grade-7-kiswahili-strand-10-usafi-wa-kibinafsi-complete-notes/, and https://elimu254.co.ke/catalog/grade-7-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-KIS-Q03",
+      "batch_id": "JIF-G7-KIS-USAFI-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Kiswahili",
+      "strand": "1.2 Kusoma",
+      "sub_strand": "1.2.1 Kusoma kwa Ufahamu: Kifungu cha Simulizi",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Katika kusoma kwa ufahamu, neno 'muktadha' linamaanisha nini?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Rangi ya jalada la kitabu"
+        },
+        {
+          "id": "B",
+          "text": "Maneno au hali inayozunguka neno geni ili kusaidia kulielewa"
+        },
+        {
+          "id": "C",
+          "text": "Idadi ya kurasa zote za daftari"
+        },
+        {
+          "id": "D",
+          "text": "Jina la mchapishaji pekee"
+        }
+      ],
+      "correct_option_id": "B",
+      "explanation": "Muktadha ni maneno au sentensi zinazozunguka neno geni ambazo humsaidia msomaji kutabiri maana yake sahihi bila haraka ya kamusi.",
+      "hint": "Angalia kile kinachokusaidia kuelewa neno jipya ndani ya sentensi.",
+      "swahili_prompt": "Katika kusoma kwa ufahamu, neno 'muktadha' linamaanisha nini?",
+      "swahili_explanation": "Muktadha ni maneno au sentensi zinazozunguka neno geni ambazo humsaidia msomaji kutabiri maana yake sahihi bila haraka ya kamusi.",
+      "swahili_hint": "Angalia kile kinachokusaidia kuelewa neno jipya ndani ya sentensi.",
+      "source_reference": "KICD Junior School Designs Index: https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/ (cross-checked with Grade 7 Kiswahili 2024 Rationalized mirrors: https://teachersupdates.co.ke/curriculum-designs/grade-7/kiswahili, https://www.scribd.com/document/820575913/GRADE-7-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/lesson-notes/16852/grade-7-kiswahili-strand-10-usafi-wa-kibinafsi-complete-notes/, and https://elimu254.co.ke/catalog/grade-7-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-KIS-Q04",
+      "batch_id": "JIF-G7-KIS-USAFI-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Kiswahili",
+      "strand": "1.3 Sarufi",
+      "sub_strand": "1.3.1 Aina za Nomino: Za Pekee, Za Kawaida na Za Makundi",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Ni neno lipi kati ya yafuatayo ni NOMINO YA PEKEE?",
+      "options": [
+        {
+          "id": "A",
+          "text": "sabuni"
+        },
+        {
+          "id": "B",
+          "text": "mswaki"
+        },
+        {
+          "id": "C",
+          "text": "Eldoret"
+        },
+        {
+          "id": "D",
+          "text": "taulo"
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "'Eldoret' ni jina maalum la mji, kwa hivyo ni nomino ya pekee ambayo daima huanza kwa herufi kubwa katika uandishi wa Kiswahili.",
+      "hint": "Nomino ya pekee hutaja jina maalum na huanza kwa herufi kubwa.",
+      "swahili_prompt": "Ni neno lipi kati ya yafuatayo ni NOMINO YA PEKEE?",
+      "swahili_explanation": "'Eldoret' ni jina maalum la mji, kwa hivyo ni nomino ya pekee ambayo daima huanza kwa herufi kubwa katika uandishi wa Kiswahili.",
+      "swahili_hint": "Nomino ya pekee hutaja jina maalum na huanza kwa herufi kubwa.",
+      "source_reference": "KICD Junior School Designs Index: https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/ (cross-checked with Grade 7 Kiswahili 2024 Rationalized mirrors: https://teachersupdates.co.ke/curriculum-designs/grade-7/kiswahili, https://www.scribd.com/document/820575913/GRADE-7-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/lesson-notes/16852/grade-7-kiswahili-strand-10-usafi-wa-kibinafsi-complete-notes/, and https://elimu254.co.ke/catalog/grade-7-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-KIS-Q05",
+      "batch_id": "JIF-G7-KIS-USAFI-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Kiswahili",
+      "strand": "1.3 Sarufi",
+      "sub_strand": "1.3.1 Aina za Nomino: Za Pekee, Za Kawaida na Za Makundi",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "Ni chaguo lipi lenye NOMINO YA MAKUNDI?",
+      "options": [
+        {
+          "id": "A",
+          "text": "umati wa wanunuzi"
+        },
+        {
+          "id": "B",
+          "text": "kitambaa safi"
+        },
+        {
+          "id": "C",
+          "text": "siku ya Jumapili"
+        },
+        {
+          "id": "D",
+          "text": "maji ya kunywa"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "'Umati wa wanunuzi' hutaja mkusanyiko wa watu wengi pamoja, hivyo ni nomino ya makundi. Chaguo zingine ni za kawaida au za pekee.",
+      "hint": "Tafuta neno linalotaja mkusanyiko wa watu au vitu pamoja.",
+      "swahili_prompt": "Ni chaguo lipi lenye NOMINO YA MAKUNDI?",
+      "swahili_explanation": "'Umati wa wanunuzi' hutaja mkusanyiko wa watu wengi pamoja, hivyo ni nomino ya makundi. Chaguo zingine ni za kawaida au za pekee.",
+      "swahili_hint": "Tafuta neno linalotaja mkusanyiko wa watu au vitu pamoja.",
+      "source_reference": "KICD Junior School Designs Index: https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/ (cross-checked with Grade 7 Kiswahili 2024 Rationalized mirrors: https://teachersupdates.co.ke/curriculum-designs/grade-7/kiswahili, https://www.scribd.com/document/820575913/GRADE-7-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/lesson-notes/16852/grade-7-kiswahili-strand-10-usafi-wa-kibinafsi-complete-notes/, and https://elimu254.co.ke/catalog/grade-7-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-KIS-Q06",
+      "batch_id": "JIF-G7-KIS-USAFI-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Kiswahili",
+      "strand": "1.1 Kusikiliza na Kuzungumza",
+      "sub_strand": "1.1.1 Kusikiliza na Kujibu Mazungumzo",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "Kwa nini msikilizaji hupendekezwa kurudia wazo kuu kwa ufupi baada ya maelezo muhimu?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ili kuthibitisha kuwa ameuelewa ujumbe kwa usahihi"
+        },
+        {
+          "id": "B",
+          "text": "Ili kupoteza muda wa darasa"
+        },
+        {
+          "id": "C",
+          "text": "Ili kumzuia mzungumzaji asiendelee"
+        },
+        {
+          "id": "D",
+          "text": "Ili kubadilisha mada ya mazungumzo"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Kurudia wazo kuu kwa ufupi humhakikishia mzungumzaji na msikilizaji kuwa maelekezo muhimu yamepokelewa na kueleweka bila upotoshaji.",
+      "hint": "Fikiria jinsi unavyothibitisha kuwa hujapoteza ujumbe muhimu.",
+      "swahili_prompt": "Kwa nini msikilizaji hupendekezwa kurudia wazo kuu kwa ufupi baada ya maelezo muhimu?",
+      "swahili_explanation": "Kurudia wazo kuu kwa ufupi humhakikishia mzungumzaji na msikilizaji kuwa maelekezo muhimu yamepokelewa na kueleweka bila upotoshaji.",
+      "swahili_hint": "Fikiria jinsi unavyothibitisha kuwa hujapoteza ujumbe muhimu.",
+      "source_reference": "KICD Junior School Designs Index: https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/ (cross-checked with Grade 7 Kiswahili 2024 Rationalized mirrors: https://teachersupdates.co.ke/curriculum-designs/grade-7/kiswahili, https://www.scribd.com/document/820575913/GRADE-7-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/lesson-notes/16852/grade-7-kiswahili-strand-10-usafi-wa-kibinafsi-complete-notes/, and https://elimu254.co.ke/catalog/grade-7-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-KIS-Q07",
+      "batch_id": "JIF-G7-KIS-USAFI-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Kiswahili",
+      "strand": "1.2 Kusoma",
+      "sub_strand": "1.2.1 Kusoma kwa Ufahamu: Kifungu cha Simulizi",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "MEDIUM",
+      "story_scenario": "Amina aliishi na bibi yake katika kijiji cha Murang'a. Kila asubuhi kabla ya kwenda shuleni, alioga kwa maji safi, akapiga mswaki wake, akachana nywele zake, na kuvaa sare safi iliyopigwa pasi. Pia alihakikisha amenawa mikono kwa sabuni kabla ya kifungua kinywa. Kutokana na tabia hiyo njema, hakuwahi kuugua magonjwa ya tumbo wala kukosa vipindi darasani.",
+      "swahili_story_scenario": "Amina aliishi na bibi yake katika kijiji cha Murang'a. Kila asubuhi kabla ya kwenda shuleni, alioga kwa maji safi, akapiga mswaki wake, akachana nywele zake, na kuvaa sare safi iliyopigwa pasi. Pia alihakikisha amenawa mikono kwa sabuni kabla ya kifungua kinywa. Kutokana na tabia hiyo njema, hakuwahi kuugua magonjwa ya tumbo wala kukosa vipindi darasani.",
+      "prompt": "Kulingana na kifungu hiki cha ufahamu, ni nini kilichomsaidia Amina kuepuka magonjwa ya tumbo?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Tabia yake ya kudumisha usafi wa kibinafsi na kunawa mikono kwa sabuni"
+        },
+        {
+          "id": "B",
+          "text": "Kukosa kwenda shuleni siku za mvua"
+        },
+        {
+          "id": "C",
+          "text": "Kula chakula bila kunawa mikono"
+        },
+        {
+          "id": "D",
+          "text": "Kucheza mpira mchana kutwa"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Kifungu kinaeleza wazi kuwa usafi wa kila siku—kuoga, kupiga mswaki, na kunawa mikono kwa sabuni kabla ya kula—kulimlinda Amina dhidi ya magonjwa.",
+      "hint": "Soma sentensi mbili za mwisho za kifungu kutafuta sababu ya afya njema.",
+      "swahili_prompt": "Kulingana na kifungu hiki cha ufahamu, ni nini kilichomsaidia Amina kuepuka magonjwa ya tumbo?",
+      "swahili_explanation": "Kifungu kinaeleza wazi kuwa usafi wa kila siku—kuoga, kupiga mswaki, na kunawa mikono kwa sabuni kabla ya kula—kulimlinda Amina dhidi ya magonjwa.",
+      "swahili_hint": "Soma sentensi mbili za mwisho za kifungu kutafuta sababu ya afya njema.",
+      "source_reference": "KICD Junior School Designs Index: https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/ (cross-checked with Grade 7 Kiswahili 2024 Rationalized mirrors: https://teachersupdates.co.ke/curriculum-designs/grade-7/kiswahili, https://www.scribd.com/document/820575913/GRADE-7-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/lesson-notes/16852/grade-7-kiswahili-strand-10-usafi-wa-kibinafsi-complete-notes/, and https://elimu254.co.ke/catalog/grade-7-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-KIS-Q08",
+      "batch_id": "JIF-G7-KIS-USAFI-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Kiswahili",
+      "strand": "1.2 Kusoma",
+      "sub_strand": "1.2.1 Kusoma kwa Ufahamu: Kifungu cha Simulizi",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "Katika msimu wa mvua, wanafunzi wa Shule ya Kericho waligundua kuwa matope na takataka zilisababisha madimbwi karibu na darasa lao. Badala ya kulalamika tu, kiongozi wao Zawadi aliwakusanya wenzake wakachimba mifereji midogo, wakazoa taka zote, na wakapanda miti midogo kando ya uwanja. Baada ya siku chache, mazingira yalikuwa safi na nzi walipungua kabisa.",
+      "swahili_story_scenario": "Katika msimu wa mvua, wanafunzi wa Shule ya Kericho waligundua kuwa matope na takataka zilisababisha madimbwi karibu na darasa lao. Badala ya kulalamika tu, kiongozi wao Zawadi aliwakusanya wenzake wakachimba mifereji midogo, wakazoa taka zote, na wakapanda miti midogo kando ya uwanja. Baada ya siku chache, mazingira yalikuwa safi na nzi walipungua kabisa.",
+      "prompt": "Ni hitimisho lipi BORA zaidi linalotokana na kifungu hiki?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ushirikiano na uwajibikaji huweza kutatua matatizo ya usafi wa mazingira"
+        },
+        {
+          "id": "B",
+          "text": "Kulalamika pekee kunamaliza madimbwi na taka haraka"
+        },
+        {
+          "id": "C",
+          "text": "Mvua husababisha nzi kupotea bila kazi yoyote"
+        },
+        {
+          "id": "D",
+          "text": "Wanafunzi hawapaswi kushiriki katika usafi wa shule"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Kifungu kinaonyesha kuwa Zawadi na wenzake walishirikiana kuchimba mifereji na kuzoa taka, jambo lililoboresha usafi na kupunguza nzi.",
+      "hint": "Angalia tofauti kati ya kulalamika tu na kuchukua hatua ya pamoja.",
+      "swahili_prompt": "Ni hitimisho lipi BORA zaidi linalotokana na kifungu hiki?",
+      "swahili_explanation": "Kifungu kinaonyesha kuwa Zawadi na wenzake walishirikiana kuchimba mifereji na kuzoa taka, jambo lililoboresha usafi na kupunguza nzi.",
+      "swahili_hint": "Angalia tofauti kati ya kulalamika tu na kuchukua hatua ya pamoja.",
+      "source_reference": "KICD Junior School Designs Index: https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/ (cross-checked with Grade 7 Kiswahili 2024 Rationalized mirrors: https://teachersupdates.co.ke/curriculum-designs/grade-7/kiswahili, https://www.scribd.com/document/820575913/GRADE-7-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/lesson-notes/16852/grade-7-kiswahili-strand-10-usafi-wa-kibinafsi-complete-notes/, and https://elimu254.co.ke/catalog/grade-7-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-KIS-Q09",
+      "batch_id": "JIF-G7-KIS-USAFI-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Kiswahili",
+      "strand": "1.2 Kusoma",
+      "sub_strand": "1.2.1 Kusoma kwa Ufahamu: Kifungu cha Simulizi",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "Soma sentensi hii kutoka katika ufahamu: 'Kila mwanafunzi alibeba leso safi mfukoni ili aweze kufutia pua na uso bila kuchafua mikono yake.' Mpaka jioni, madarasa yote yalibaki nadhifu na wanafunzi walijisikia huru na wenye furaha.",
+      "swahili_story_scenario": "Soma sentensi hii kutoka katika ufahamu: 'Kila mwanafunzi alibeba leso safi mfukoni ili aweze kufutia pua na uso bila kuchafua mikono yake.' Mpaka jioni, madarasa yote yalibaki nadhifu na wanafunzi walijisikia huru na wenye furaha.",
+      "prompt": "Kulingana na muktadha wa kifungu, neno 'nadhifu' lina maana gani?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Safi na yenye mpangilio mzuri"
+        },
+        {
+          "id": "B",
+          "text": "Yenye vumbi na fujo nyingi"
+        },
+        {
+          "id": "C",
+          "text": "Ndogo na yenye giza"
+        },
+        {
+          "id": "D",
+          "text": "Yenye kelele kubwa"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Kwa kuwa wanafunzi walitumia leso safi na kujisikia furaha, muktadha unaonyesha wazi kuwa 'nadhifu' linamaanisha safi na yenye mpangilio mzuri.",
+      "hint": "Unganisha neno 'nadhifu' na leso safi pamoja na furaha ya wanafunzi.",
+      "swahili_prompt": "Kulingana na muktadha wa kifungu, neno 'nadhifu' lina maana gani?",
+      "swahili_explanation": "Kwa kuwa wanafunzi walitumia leso safi na kujisikia furaha, muktadha unaonyesha wazi kuwa 'nadhifu' linamaanisha safi na yenye mpangilio mzuri.",
+      "swahili_hint": "Unganisha neno 'nadhifu' na leso safi pamoja na furaha ya wanafunzi.",
+      "source_reference": "KICD Junior School Designs Index: https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/ (cross-checked with Grade 7 Kiswahili 2024 Rationalized mirrors: https://teachersupdates.co.ke/curriculum-designs/grade-7/kiswahili, https://www.scribd.com/document/820575913/GRADE-7-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/lesson-notes/16852/grade-7-kiswahili-strand-10-usafi-wa-kibinafsi-complete-notes/, and https://elimu254.co.ke/catalog/grade-7-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-KIS-Q10",
+      "batch_id": "JIF-G7-KIS-USAFI-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Kiswahili",
+      "strand": "1.3 Sarufi",
+      "sub_strand": "1.3.1 Aina za Nomino: Za Pekee, Za Kawaida na Za Makundi",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "EASY",
+      "prompt": "Kamilisha nomino hii ya makundi kwa neno moja sahihi: '_____ la wanafunzi lilifagia uwanja wa shule.'",
+      "acceptable_answers": [
+        "Kundi",
+        "kundi"
+      ],
+      "explanation": "'Kundi la wanafunzi' ni nomino ya makundi inayotaja mkusanyiko wa wanafunzi wanaofanya kazi pamoja kwa ushirikiano.",
+      "hint": "Fikiria neno la makundi linalotumiwa na ngeli ya LI-YA ('___ la wanafunzi').",
+      "swahili_prompt": "Kamilisha nomino hii ya makundi kwa neno moja sahihi: '_____ la wanafunzi lilifagia uwanja wa shule.'",
+      "swahili_explanation": "'Kundi la wanafunzi' ni nomino ya makundi inayotaja mkusanyiko wa wanafunzi wanaofanya kazi pamoja kwa ushirikiano.",
+      "swahili_hint": "Fikiria neno la makundi linalotumiwa na ngeli ya LI-YA ('___ la wanafunzi').",
+      "source_reference": "KICD Junior School Designs Index: https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/ (cross-checked with Grade 7 Kiswahili 2024 Rationalized mirrors: https://teachersupdates.co.ke/curriculum-designs/grade-7/kiswahili, https://www.scribd.com/document/820575913/GRADE-7-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/lesson-notes/16852/grade-7-kiswahili-strand-10-usafi-wa-kibinafsi-complete-notes/, and https://elimu254.co.ke/catalog/grade-7-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-KIS-Q11",
+      "batch_id": "JIF-G7-KIS-USAFI-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Kiswahili",
+      "strand": "1.3 Sarufi",
+      "sub_strand": "1.3.1 Aina za Nomino: Za Pekee, Za Kawaida na Za Makundi",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "MEDIUM",
+      "prompt": "Nomino zinazotaja majina maalum ya watu, miji, siku na miezi na huanza kwa herufi kubwa huitwa nomino za _____.",
+      "acceptable_answers": [
+        "pekee",
+        "Pekee"
+      ],
+      "explanation": "Nomino za pekee hutaja majina maalum (kama Nairobi, Ijumaa, Amina) na daima huandikwa zikianza kwa herufi kubwa.",
+      "hint": "Chagua neno linalomaanisha 'maalum' kati ya pekee, kawaida, na makundi.",
+      "swahili_prompt": "Nomino zinazotaja majina maalum ya watu, miji, siku na miezi na huanza kwa herufi kubwa huitwa nomino za _____.",
+      "swahili_explanation": "Nomino za pekee hutaja majina maalum (kama Nairobi, Ijumaa, Amina) na daima huandikwa zikianza kwa herufi kubwa.",
+      "swahili_hint": "Chagua neno linalomaanisha 'maalum' kati ya pekee, kawaida, na makundi.",
+      "source_reference": "KICD Junior School Designs Index: https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/ (cross-checked with Grade 7 Kiswahili 2024 Rationalized mirrors: https://teachersupdates.co.ke/curriculum-designs/grade-7/kiswahili, https://www.scribd.com/document/820575913/GRADE-7-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/lesson-notes/16852/grade-7-kiswahili-strand-10-usafi-wa-kibinafsi-complete-notes/, and https://elimu254.co.ke/catalog/grade-7-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-KIS-Q12",
+      "batch_id": "JIF-G7-KIS-USAFI-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Kiswahili",
+      "strand": "1.1 Kusikiliza na Kuzungumza",
+      "sub_strand": "1.1.1 Kusikiliza na Kujibu Mazungumzo",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "EASY",
+      "prompt": "Kweli au Si Kweli: Ni adabu njema kumwacha mzungumzaji amalize kauli yake kabla ya kutoa maoni yako.",
+      "correct_boolean": true,
+      "explanation": "Kumwacha mzungumzaji amalize kauli yake huonyesha heshima ya mabadilishano ya zamu na hufanya mazungumzo yaeleweke vizuri.",
+      "hint": "Kumbuka kanuni kuu ya kuheshimu zamu katika mazungumzo.",
+      "swahili_prompt": "Kweli au Si Kweli: Ni adabu njema kumwacha mzungumzaji amalize kauli yake kabla ya kutoa maoni yako.",
+      "swahili_explanation": "Kumwacha mzungumzaji amalize kauli yake huonyesha heshima ya mabadilishano ya zamu na hufanya mazungumzo yaeleweke vizuri.",
+      "swahili_hint": "Kumbuka kanuni kuu ya kuheshimu zamu katika mazungumzo.",
+      "source_reference": "KICD Junior School Designs Index: https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/ (cross-checked with Grade 7 Kiswahili 2024 Rationalized mirrors: https://teachersupdates.co.ke/curriculum-designs/grade-7/kiswahili, https://www.scribd.com/document/820575913/GRADE-7-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/lesson-notes/16852/grade-7-kiswahili-strand-10-usafi-wa-kibinafsi-complete-notes/, and https://elimu254.co.ke/catalog/grade-7-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-KIS-Q13",
+      "batch_id": "JIF-G7-KIS-USAFI-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Kiswahili",
+      "strand": "1.2 Kusoma",
+      "sub_strand": "1.2.1 Kusoma kwa Ufahamu: Kifungu cha Simulizi",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "MEDIUM",
+      "prompt": "Kweli au Si Kweli: Katika mtihani wa ufahamu, msomaji anapaswa kujibu maswali kwa kubahatisha bila kutegemea kifungu alichosoma.",
+      "correct_boolean": false,
+      "explanation": "Majibu yote ya ufahamu yanapaswa kutokana na ushahidi au muktadha uliomo ndani ya kifungu, si kubahatisha bila ushahidi.",
+      "hint": "Jiulize chanzo cha majibu sahihi katika somo la ufahamu ni kipi.",
+      "swahili_prompt": "Kweli au Si Kweli: Katika mtihani wa ufahamu, msomaji anapaswa kujibu maswali kwa kubahatisha bila kutegemea kifungu alichosoma.",
+      "swahili_explanation": "Majibu yote ya ufahamu yanapaswa kutokana na ushahidi au muktadha uliomo ndani ya kifungu, si kubahatisha bila ushahidi.",
+      "swahili_hint": "Jiulize chanzo cha majibu sahihi katika somo la ufahamu ni kipi.",
+      "source_reference": "KICD Junior School Designs Index: https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/ (cross-checked with Grade 7 Kiswahili 2024 Rationalized mirrors: https://teachersupdates.co.ke/curriculum-designs/grade-7/kiswahili, https://www.scribd.com/document/820575913/GRADE-7-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/lesson-notes/16852/grade-7-kiswahili-strand-10-usafi-wa-kibinafsi-complete-notes/, and https://elimu254.co.ke/catalog/grade-7-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-KIS-Q14",
+      "batch_id": "JIF-G7-KIS-USAFI-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Kiswahili",
+      "strand": "1.3 Sarufi",
+      "sub_strand": "1.3.1 Aina za Nomino: Za Pekee, Za Kawaida na Za Makundi",
+      "sub_strand_id": null,
+      "question_type": "MATCHING",
+      "difficulty": "MEDIUM",
+      "prompt": "Oanisha kila mfano wa nomino upande wa kushoto na aina yake sahihi upande wa kulia.",
+      "pairs": [
+        {
+          "left": "Mombasa",
+          "right": "Nomino ya pekee (jina maalum la mji)"
+        },
+        {
+          "left": "kikosi cha wahudumu",
+          "right": "Nomino ya makundi (mkusanyiko)"
+        },
+        {
+          "left": "sabuni",
+          "right": "Nomino ya kawaida (kitu cha jumla)"
+        },
+        {
+          "left": "Jumamosi",
+          "right": "Nomino ya pekee (jina maalum la siku)"
+        }
+      ],
+      "explanation": "'Mombasa' na 'Jumamosi' ni nomino za pekee (herufi kubwa), 'kikosi cha wahudumu' ni ya makundi, na 'sabuni' ni nomino ya kawaida.",
+      "hint": "Tambua kwanza maneno yenye herufi kubwa na lile linalotaja mkusanyiko.",
+      "swahili_prompt": "Oanisha kila mfano wa nomino upande wa kushoto na aina yake sahihi upande wa kulia.",
+      "swahili_explanation": "'Mombasa' na 'Jumamosi' ni nomino za pekee (herufi kubwa), 'kikosi cha wahudumu' ni ya makundi, na 'sabuni' ni nomino ya kawaida.",
+      "swahili_hint": "Tambua kwanza maneno yenye herufi kubwa na lile linalotaja mkusanyiko.",
+      "source_reference": "KICD Junior School Designs Index: https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/ (cross-checked with Grade 7 Kiswahili 2024 Rationalized mirrors: https://teachersupdates.co.ke/curriculum-designs/grade-7/kiswahili, https://www.scribd.com/document/820575913/GRADE-7-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/lesson-notes/16852/grade-7-kiswahili-strand-10-usafi-wa-kibinafsi-complete-notes/, and https://elimu254.co.ke/catalog/grade-7-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-KIS-Q15",
+      "batch_id": "JIF-G7-KIS-USAFI-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Kiswahili",
+      "strand": "1.1 Kusikiliza na Kuzungumza",
+      "sub_strand": "1.1.1 Kusikiliza na Kujibu Mazungumzo",
+      "sub_strand_id": null,
+      "question_type": "ORDERING",
+      "difficulty": "HARD",
+      "prompt": "Panga hatua hizi nne kwa MTIRIRIKO BORA wa kusikiliza na kujibu mazungumzo kwa heshima.",
+      "items": [
+        {
+          "id": "S1",
+          "text": "Punguza kelele na elekeza fikira zako zote kwa mzungumzaji."
+        },
+        {
+          "id": "S2",
+          "text": "Msikilize hadi amalize kauli yake bila kumkatiza."
+        },
+        {
+          "id": "S3",
+          "text": "Omba ufafanuzi kwa adabu iwapo kuna jambo lisiloeleweka."
+        },
+        {
+          "id": "S4",
+          "text": "Jibu kwa uwazi na urudie ujumbe mkuu kwa ufupi kuthibitisha uelewa."
+        }
+      ],
+      "correct_order_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "explanation": "Usikilizaji bora huanza na kuondoa vikwazo, kumwacha mzungumzaji amalize, kuomba ufafanuzi kwa adabu, na kumalizia kwa kujibu na kuthibitisha uelewa.",
+      "hint": "Anza na kujiandaa kusikiliza na umalizie kwa kutoa jibu lako sahihi.",
+      "swahili_prompt": "Panga hatua hizi nne kwa MTIRIRIKO BORA wa kusikiliza na kujibu mazungumzo kwa heshima.",
+      "swahili_explanation": "Usikilizaji bora huanza na kuondoa vikwazo, kumwacha mzungumzaji amalize, kuomba ufafanuzi kwa adabu, na kumalizia kwa kujibu na kuthibitisha uelewa.",
+      "swahili_hint": "Anza na kujiandaa kusikiliza na umalizie kwa kutoa jibu lako sahihi.",
+      "source_reference": "KICD Junior School Designs Index: https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/ (cross-checked with Grade 7 Kiswahili 2024 Rationalized mirrors: https://teachersupdates.co.ke/curriculum-designs/grade-7/kiswahili, https://www.scribd.com/document/820575913/GRADE-7-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/lesson-notes/16852/grade-7-kiswahili-strand-10-usafi-wa-kibinafsi-complete-notes/, and https://elimu254.co.ke/catalog/grade-7-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    }
+  ]
+}

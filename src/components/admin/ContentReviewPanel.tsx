@@ -36,12 +36,14 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
   } | null>(null);
   const [detailTab, setDetailTab] = useState<'PREVIEW' | 'QUALITY' | 'VERSIONS' | 'AUDIT'>('PREVIEW');
 
-  // 10 Filters
+  // 12 Filters (including Batch and Language)
   const [gradeFilter, setGradeFilter] = useState('ALL');
   const [areaFilter, setAreaFilter] = useState('ALL');
   const [strandFilter, setStrandFilter] = useState('ALL');
   const [subStrandFilter, setSubStrandFilter] = useState('ALL');
   const [topicFilter, setTopicFilter] = useState('ALL');
+  const [batchFilter, setBatchFilter] = useState<string>('ALL');
+  const [languageFilter, setLanguageFilter] = useState<string>('ALL');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
   const [typeFilter, setTypeFilter] = useState<string>('ALL');
   const [difficultyFilter, setDifficultyFilter] = useState<string>('ALL');
@@ -126,10 +128,18 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
   const canPublish = actor?.role === 'super_admin' || (actor?.role === 'content_admin' && actor?.canPublishContent);
   const isSuperAdmin = actor?.role === 'super_admin';
 
-  // Apply client-side facets for Topic/Lesson, Difficulty, Curriculum Verification, and QA Check Status
+  // Apply client-side facets for Topic/Lesson, Batch, Language, Difficulty, Curriculum Verification, and QA Check Status
   const topicOptions = Array.from(new Set(items.map(i => i.topicId))).sort();
+  const batchOptions = Array.from(new Set(items.map(i => i.batchId).filter((b): b is string => Boolean(b)))).sort();
   const filteredItems = items.filter(item => {
     if (topicFilter !== 'ALL' && item.topicId !== topicFilter) return false;
+    if (batchFilter !== 'ALL' && item.batchId !== batchFilter) return false;
+    if (languageFilter !== 'ALL') {
+      const mode = item.languageMode || (item.content.swahili_prompt ? 'BILINGUAL_EN_SW' : 'EN_ONLY');
+      if (languageFilter === 'BILINGUAL_EN_SW' && mode !== 'BILINGUAL_EN_SW') return false;
+      if (languageFilter === 'EN_ONLY' && mode !== 'EN_ONLY') return false;
+      if (languageFilter === 'SW_ONLY' && mode !== 'SW_ONLY') return false;
+    }
     if (difficultyFilter !== 'ALL' && item.difficulty !== difficultyFilter) return false;
     if (scopeFilter !== 'ALL' && item.scopeStatus !== scopeFilter) return false;
     if (qaFilter === 'PASS' && !item.qualityChecks.checks_passed) return false;
@@ -435,6 +445,16 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
             <option value="APPROVED">APPROVED</option>
             <option value="PUBLISHED">PUBLISHED</option>
             <option value="ARCHIVED">ARCHIVED</option>
+          </select>
+          <select aria-label="Filter by batch" value={batchFilter} onChange={e => setBatchFilter(e.target.value)} className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-900 dark:text-slate-100">
+            <option value="ALL">11. All Batches</option>
+            {batchOptions.map(b => <option key={b} value={b}>{b}</option>)}
+          </select>
+          <select aria-label="Filter by language" value={languageFilter} onChange={e => setLanguageFilter(e.target.value)} className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-900 dark:text-slate-100">
+            <option value="ALL">12. All Languages</option>
+            <option value="BILINGUAL_EN_SW">Bilingual (EN + SW)</option>
+            <option value="EN_ONLY">English Only</option>
+            <option value="SW_ONLY">Kiswahili Only</option>
           </select>
           <input
             type="text"
@@ -753,13 +773,43 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
                   ) : (
                     <>
                       <div className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 space-y-2">
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between flex-wrap gap-1.5">
                           <span className="font-bold text-slate-900 dark:text-slate-100">Practice Question</span>
-                          <span className="text-[10px] font-black px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                            Difficulty: {detail.item.difficulty}
-                          </span>
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            {detail.item.batchId && (
+                              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-indigo-800 dark:text-indigo-200">
+                                Batch: {detail.item.batchId}
+                              </span>
+                            )}
+                            {detail.item.languageMode && (
+                              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200">
+                                {detail.item.languageMode}
+                              </span>
+                            )}
+                            <span className="text-[10px] font-black px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                              Difficulty: {detail.item.difficulty}
+                            </span>
+                          </div>
                         </div>
+                        {detail.item.content.story_scenario && (
+                          <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
+                            <span className="font-bold text-slate-900 dark:text-slate-100">Scenario (EN): </span>
+                            {detail.item.content.story_scenario}
+                          </div>
+                        )}
+                        {detail.item.content.swahili_story_scenario && detail.item.content.swahili_story_scenario !== detail.item.content.story_scenario && (
+                          <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
+                            <span className="font-bold text-slate-900 dark:text-slate-100">Muktadha (SW): </span>
+                            {detail.item.content.swahili_story_scenario}
+                          </div>
+                        )}
                         <p className="text-sm font-bold text-slate-900 dark:text-slate-100">{detail.item.content.prompt}</p>
+                        {detail.item.content.swahili_prompt && detail.item.content.swahili_prompt !== detail.item.content.prompt && (
+                          <p className="text-xs italic text-slate-700 dark:text-slate-300">
+                            <span className="font-bold not-italic">SW: </span>
+                            {detail.item.content.swahili_prompt}
+                          </p>
+                        )}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                           {Object.entries(detail.item.content.options || {}).map(([key, val]) => {
                             const isCorrect = key === detail.item.content.correct_option;
@@ -779,10 +829,30 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
                           })}
                         </div>
                       </div>
-                      <div className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 space-y-1">
+                      <div className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 space-y-1.5">
                         <div className="font-bold text-slate-900 dark:text-slate-100">Answer Explanation</div>
                         <p className="text-slate-900 dark:text-slate-100">{detail.item.content.answer_explanation}</p>
+                        {detail.item.content.swahili_explanation && detail.item.content.swahili_explanation !== detail.item.content.answer_explanation && (
+                          <p className="text-slate-700 dark:text-slate-300 italic">
+                            <span className="font-bold not-italic">SW: </span>
+                            {detail.item.content.swahili_explanation}
+                          </p>
+                        )}
                       </div>
+                      {(detail.item.content.hint || detail.item.content.swahili_hint) && (
+                        <div className="bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl p-3 space-y-1">
+                          <div className="font-bold text-amber-900 dark:text-amber-200">Learner Hint</div>
+                          {detail.item.content.hint && (
+                            <p className="text-slate-900 dark:text-slate-100">{detail.item.content.hint}</p>
+                          )}
+                          {detail.item.content.swahili_hint && detail.item.content.swahili_hint !== detail.item.content.hint && (
+                            <p className="text-slate-700 dark:text-slate-300 italic">
+                              <span className="font-bold not-italic">SW: </span>
+                              {detail.item.content.swahili_hint}
+                            </p>
+                          )}
+                        </div>
+                      )}
                     </>
                   )}
 
