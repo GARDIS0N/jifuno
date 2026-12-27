@@ -1,0 +1,753 @@
+{
+  "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+  "lessons": [],
+  "questions": [
+    {
+      "record": {
+        "id": "JIF-G7-SS-Q01",
+        "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+        "grade_id": "grade-7",
+        "learning_area": "Social Studies",
+        "strand": "1.0 Personal Development",
+        "sub_strand": "1.1 Self Exploration",
+        "sub_strand_id": null,
+        "question_type": "MULTIPLE_CHOICE",
+        "difficulty": "EASY",
+        "prompt": "What is the best definition of self exploration?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Honestly discovering your strengths, talents, interests, and values"
+          },
+          {
+            "id": "b",
+            "text": "Copying every habit your closest friend has"
+          },
+          {
+            "id": "c",
+            "text": "Avoiding new clubs and school activities"
+          },
+          {
+            "id": "d",
+            "text": "Comparing yourself unfairly to strangers online"
+          }
+        ],
+        "correct_option_id": "a",
+        "explanation": "Self exploration is the thoughtful process of understanding your own talents, interests, values, and areas for growth.",
+        "hint": "Think about learning who you are from the inside out.",
+        "swahili_prompt": "Ni ipi maana sahihi ya kujitambua (self exploration)?",
+        "swahili_explanation": "Kujitambua ni mchakato wa kweli wa kugundua vipaji, mapendeleo, maadili, na maeneo unayotaka kuboresha.",
+        "swahili_hint": "Fikiria kujijua mwenyewe kwa uaminifu.",
+        "source_reference": "SRC-G7-SS (https://mwalimuprime.co.ke/blog/grade-7-social-studies-scheme-of-work-three-terms/) — PARTIALLY_VERIFIED third-party mirror; note edition variance across mirrors",
+        "content_status": "DRAFT",
+        "verification_status": "UNVERIFIED"
+      },
+      "issues": [
+        {
+          "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+          "recordId": "JIF-G7-SS-Q01",
+          "recordType": "QUESTION",
+          "field": "sub_strand_id",
+          "severity": "BLOCKER",
+          "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+          "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+          "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "JIF-G7-SS-Q02",
+        "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+        "grade_id": "grade-7",
+        "learning_area": "Social Studies",
+        "strand": "1.0 Personal Development",
+        "sub_strand": "1.1 Self Exploration",
+        "sub_strand_id": null,
+        "question_type": "MULTIPLE_CHOICE",
+        "difficulty": "EASY",
+        "prompt": "Which item is the best example of a learned skill rather than a natural talent?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Naturally humming tunes easily as a child"
+          },
+          {
+            "id": "b",
+            "text": "Typing accurately after weeks of steady practice"
+          },
+          {
+            "id": "c",
+            "text": "Feeling curious about Kenyan wildlife"
+          },
+          {
+            "id": "d",
+            "text": "Enjoying weekend storytelling with grandparents"
+          }
+        ],
+        "correct_option_id": "b",
+        "explanation": "Learned skills are built deliberately through instruction, repetition, and practice—just like accurate keyboard typing.",
+        "hint": "Look for the option created through repeated training.",
+        "swahili_prompt": "Ni kipi mfano bora wa ujuzi uliopatikana kwa kujifunza badala ya kipaji cha asili?",
+        "swahili_explanation": "Ujuzi wa kujifunza hujengwa kwa mafunzo na mazoezi ya mara kwa mara, kama kuchapa kwa usahihi kwenye kibodi.",
+        "swahili_hint": "Tafuta jibu linalohusisha mazoezi ya wiki nyingi.",
+        "source_reference": "SRC-G7-SS (https://mwalimuprime.co.ke/blog/grade-7-social-studies-scheme-of-work-three-terms/) — PARTIALLY_VERIFIED third-party mirror; note edition variance across mirrors",
+        "content_status": "DRAFT",
+        "verification_status": "UNVERIFIED"
+      },
+      "issues": [
+        {
+          "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+          "recordId": "JIF-G7-SS-Q02",
+          "recordType": "QUESTION",
+          "field": "sub_strand_id",
+          "severity": "BLOCKER",
+          "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+          "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+          "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "JIF-G7-SS-Q03",
+        "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+        "grade_id": "grade-7",
+        "learning_area": "Social Studies",
+        "strand": "1.0 Personal Development",
+        "sub_strand": "1.1 Self Exploration",
+        "sub_strand_id": null,
+        "question_type": "MULTIPLE_CHOICE",
+        "difficulty": "EASY",
+        "prompt": "Which personal value means doing what is right even when nobody is watching you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Arrogance"
+          },
+          {
+            "id": "b",
+            "text": "Jealousy"
+          },
+          {
+            "id": "c",
+            "text": "Integrity"
+          },
+          {
+            "id": "d",
+            "text": "Carelessness"
+          }
+        ],
+        "correct_option_id": "c",
+        "explanation": "Integrity is steadfast honesty—making the right, fair choice whether someone is watching or not.",
+        "hint": "Think of the word closely linked with honesty and trust.",
+        "swahili_prompt": "Ni thamani ipi binafsi inayomaanisha kutenda lililo sahihi hata wakati hakuna anayekuona?",
+        "swahili_explanation": "Uadilifu (integrity) ni uaminifu thabiti—kuchagua lililo sahihi hata ukiwa peke yako.",
+        "swahili_hint": "Fikiria neno linalohusiana na uaminifu na tabia njema.",
+        "source_reference": "SRC-G7-SS (https://mwalimuprime.co.ke/blog/grade-7-social-studies-scheme-of-work-three-terms/) — PARTIALLY_VERIFIED third-party mirror; note edition variance across mirrors",
+        "content_status": "DRAFT",
+        "verification_status": "UNVERIFIED"
+      },
+      "issues": [
+        {
+          "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+          "recordId": "JIF-G7-SS-Q03",
+          "recordType": "QUESTION",
+          "field": "sub_strand_id",
+          "severity": "BLOCKER",
+          "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+          "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+          "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "JIF-G7-SS-Q04",
+        "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+        "grade_id": "grade-7",
+        "learning_area": "Social Studies",
+        "strand": "1.0 Personal Development",
+        "sub_strand": "1.1 Self Exploration",
+        "sub_strand_id": null,
+        "question_type": "MULTIPLE_CHOICE",
+        "difficulty": "MEDIUM",
+        "prompt": "Which statement best describes healthy self-esteem?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Believing you are better than every classmate"
+          },
+          {
+            "id": "b",
+            "text": "Refusing to listen to any teacher feedback"
+          },
+          {
+            "id": "c",
+            "text": "Feeling ashamed whenever you make one mistake"
+          },
+          {
+            "id": "d",
+            "text": "Valuing yourself fairly while respecting others and learning from feedback"
+          }
+        ],
+        "correct_option_id": "d",
+        "explanation": "Healthy self-esteem balances self-worth with humility, respect for peers, and openness to constructive feedback.",
+        "hint": "Choose the balanced option that avoids both pride and shame.",
+        "swahili_prompt": "Ni kauli ipi inayoeleza vyema kujiamini kwa afya (healthy self-esteem)?",
+        "swahili_explanation": "Kujiamini kwa afya huweka usawa kati ya kujithamini, kuwaheshimu wengine, na kupokea maoni ya kujenga.",
+        "swahili_hint": "Chagua jibu lenye usawa lisilo na majivuno wala aibu.",
+        "source_reference": "SRC-G7-SS (https://mwalimuprime.co.ke/blog/grade-7-social-studies-scheme-of-work-three-terms/) — PARTIALLY_VERIFIED third-party mirror; note edition variance across mirrors",
+        "content_status": "DRAFT",
+        "verification_status": "UNVERIFIED"
+      },
+      "issues": [
+        {
+          "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+          "recordId": "JIF-G7-SS-Q04",
+          "recordType": "QUESTION",
+          "field": "sub_strand_id",
+          "severity": "BLOCKER",
+          "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+          "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+          "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "JIF-G7-SS-Q05",
+        "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+        "grade_id": "grade-7",
+        "learning_area": "Social Studies",
+        "strand": "1.0 Personal Development",
+        "sub_strand": "1.1 Self Exploration",
+        "sub_strand_id": null,
+        "question_type": "MULTIPLE_CHOICE",
+        "difficulty": "MEDIUM",
+        "prompt": "What is the main purpose of constructive feedback from a teacher or mentor?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To embarrass learners in front of peers"
+          },
+          {
+            "id": "b",
+            "text": "To give helpful advice that improves a skill or habit"
+          },
+          {
+            "id": "c",
+            "text": "To stop students from trying new clubs"
+          },
+          {
+            "id": "d",
+            "text": "To force everyone into the same career"
+          }
+        ],
+        "correct_option_id": "b",
+        "explanation": "Constructive feedback points out specific ways to improve respectfully rather than attacking a learner's worth.",
+        "hint": "Notice the word 'constructive'—it means building up.",
+        "swahili_prompt": "Ni lipi lengo kuu la maoni ya kujenga kutoka kwa mwalimu au mshauri?",
+        "swahili_explanation": "Maoni ya kujenga hutoa ushauri maalum wa kuboresha ujuzi kwa heshima badala ya kumkosoa mtu vibaya.",
+        "swahili_hint": "Neno 'kujenga' linamaanisha kusaidia kukua.",
+        "source_reference": "SRC-G7-SS (https://mwalimuprime.co.ke/blog/grade-7-social-studies-scheme-of-work-three-terms/) — PARTIALLY_VERIFIED third-party mirror; note edition variance across mirrors",
+        "content_status": "DRAFT",
+        "verification_status": "UNVERIFIED"
+      },
+      "issues": [
+        {
+          "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+          "recordId": "JIF-G7-SS-Q05",
+          "recordType": "QUESTION",
+          "field": "sub_strand_id",
+          "severity": "BLOCKER",
+          "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+          "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+          "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "JIF-G7-SS-Q06",
+        "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+        "grade_id": "grade-7",
+        "learning_area": "Social Studies",
+        "strand": "1.0 Personal Development",
+        "sub_strand": "1.1 Self Exploration",
+        "sub_strand_id": null,
+        "question_type": "MULTIPLE_CHOICE",
+        "difficulty": "MEDIUM",
+        "prompt": "Who is the most suitable mentor for reviewing a Grade 7 personal development plan?",
+        "options": [
+          {
+            "id": "a",
+            "text": "An anonymous stranger in an online chat"
+          },
+          {
+            "id": "b",
+            "text": "A friend who skips homework regularly"
+          },
+          {
+            "id": "c",
+            "text": "A trusted parent, guardian, or teacher"
+          },
+          {
+            "id": "d",
+            "text": "Nobody—growth plans must never be discussed"
+          }
+        ],
+        "correct_option_id": "c",
+        "explanation": "Trusted parents, guardians, and teachers offer safe, reliable guidance and encouragement tailored to your goals.",
+        "hint": "Pick the safe, experienced adult who knows you well.",
+        "swahili_prompt": "Nani anafaa zaidi kuwa mshauri wa kukagua mpango wako wa maendeleo binafsi darasa la 7?",
+        "swahili_explanation": "Mzazi, mlezi, au mwalimu anayeaminika hutoa mwongozo salama na wa kutia moyo unaoendana na malengo yako.",
+        "swahili_hint": "Chagua mtu mzima salama na mwenye uzoefu.",
+        "source_reference": "SRC-G7-SS (https://mwalimuprime.co.ke/blog/grade-7-social-studies-scheme-of-work-three-terms/) — PARTIALLY_VERIFIED third-party mirror; note edition variance across mirrors",
+        "content_status": "DRAFT",
+        "verification_status": "UNVERIFIED"
+      },
+      "issues": [
+        {
+          "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+          "recordId": "JIF-G7-SS-Q06",
+          "recordType": "QUESTION",
+          "field": "sub_strand_id",
+          "severity": "BLOCKER",
+          "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+          "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+          "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "JIF-G7-SS-Q07",
+        "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+        "grade_id": "grade-7",
+        "learning_area": "Social Studies",
+        "strand": "1.0 Personal Development",
+        "sub_strand": "1.1 Self Exploration",
+        "sub_strand_id": null,
+        "question_type": "SCENARIO",
+        "difficulty": "EASY",
+        "story_scenario": "In Meru, Amani loves reading books about animals, easily remembers local tree names, and often organizes clean-up tasks during club meetings.",
+        "swahili_story_scenario": "Huko Meru, Amani anapenda kusoma vitabu kuhusu wanyama, anakumbuka kwa urahisi majina ya miti ya kienyeji, na hupanga shughuli za usafi katika klabu.",
+        "prompt": "Which school club best matches Amani's combination of interests and strengths?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Environmental / Wildlife Club"
+          },
+          {
+            "id": "b",
+            "text": "Indoor Chess Only Club"
+          },
+          {
+            "id": "c",
+            "text": "Skipping Practice Club"
+          },
+          {
+            "id": "d",
+            "text": "Silent Reading Alone"
+          }
+        ],
+        "correct_option_id": "a",
+        "explanation": "Loving animals, knowing local trees, and leading clean-ups fit the Environmental or Wildlife Club naturally.",
+        "hint": "Match nature interest plus organizing leadership.",
+        "swahili_prompt": "Ni klabu ipi shuleni inayolingana vyema na mapendeleo na nguvu za Amani?",
+        "swahili_explanation": "Kupenda wanyama, kufahamu miti, na kuongoza usafi kunalingana vyema na Klabu ya Mazingira au Wanyamapori.",
+        "swahili_hint": "Oanisha upendo wa mazingira na uongozi wa vikundi.",
+        "source_reference": "SRC-G7-SS (https://mwalimuprime.co.ke/blog/grade-7-social-studies-scheme-of-work-three-terms/) — PARTIALLY_VERIFIED third-party mirror; note edition variance across mirrors",
+        "content_status": "DRAFT",
+        "verification_status": "UNVERIFIED"
+      },
+      "issues": [
+        {
+          "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+          "recordId": "JIF-G7-SS-Q07",
+          "recordType": "QUESTION",
+          "field": "sub_strand_id",
+          "severity": "BLOCKER",
+          "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+          "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+          "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "JIF-G7-SS-Q08",
+        "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+        "grade_id": "grade-7",
+        "learning_area": "Social Studies",
+        "strand": "1.0 Personal Development",
+        "sub_strand": "1.1 Self Exploration",
+        "sub_strand_id": null,
+        "question_type": "SCENARIO",
+        "difficulty": "HARD",
+        "story_scenario": "During a Grade 7 group presentation in Mombasa, Brian stutters nervously while reading his slide. A couple of classmates begin giggling softly at the back.",
+        "swahili_story_scenario": "Wakati wa uwasilishaji wa kundi darasa la 7 huko Mombasa, Brian anapata woga na kusita akisoma slaidi yake. Wanafunzi wachache wanaanza kucheka kwa siri nyuma.",
+        "prompt": "Which response best shows empathy and healthy respect for Brian's self-esteem?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Join the giggling so everyone relaxes"
+          },
+          {
+            "id": "b",
+            "text": "Grab the paper out of Brian's hands mid-sentence"
+          },
+          {
+            "id": "c",
+            "text": "Listen calmly, stop peer teasing politely, and encourage Brian afterward"
+          },
+          {
+            "id": "d",
+            "text": "Tell the teacher Brian should never present again"
+          }
+        ],
+        "correct_option_id": "c",
+        "explanation": "Listening respectfully, discouraging teasing, and offering kind encouragement protect Brian's dignity and build confidence.",
+        "hint": "Think how you would wish to be treated if you felt nervous.",
+        "swahili_prompt": "Ni jibu lipi linaloonyesha vyema huruma na heshima kwa kujiamini kwa Brian?",
+        "swahili_explanation": "Kusikiliza kwa utulivu, kuzuia kejeli kwa heshima, na kumtia moyo Brian baadaye hulinda heshima na kujiamini kwake.",
+        "swahili_hint": "Fikiria jinsi ungependa kutendewa ukiwa na woga.",
+        "source_reference": "SRC-G7-SS (https://mwalimuprime.co.ke/blog/grade-7-social-studies-scheme-of-work-three-terms/) — PARTIALLY_VERIFIED third-party mirror; note edition variance across mirrors",
+        "content_status": "DRAFT",
+        "verification_status": "UNVERIFIED"
+      },
+      "issues": [
+        {
+          "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+          "recordId": "JIF-G7-SS-Q08",
+          "recordType": "QUESTION",
+          "field": "sub_strand_id",
+          "severity": "BLOCKER",
+          "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+          "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+          "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "JIF-G7-SS-Q09",
+        "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+        "grade_id": "grade-7",
+        "learning_area": "Social Studies",
+        "strand": "1.0 Personal Development",
+        "sub_strand": "1.1 Self Exploration",
+        "sub_strand_id": null,
+        "question_type": "SCENARIO",
+        "difficulty": "HARD",
+        "story_scenario": "Faith set a goal to read for 20 minutes every evening, but on Wednesday she got home late from helping her family and missed her reading time. On Thursday she wonders whether to quit completely.",
+        "swahili_story_scenario": "Faith alijiwekea lengo la kusoma dakika 20 kila jioni, lakini Jumatano alichelewa kurudi nyumbani akisaidia familia yake na akakosa muda wa kusoma. Alhamisi anajiuliza kama aache kabisa.",
+        "prompt": "What is the wisest personal development step Faith should take?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Throw away her goal card immediately"
+          },
+          {
+            "id": "b",
+            "text": "Resume her 20-minute habit on Thursday and review her evening schedule flexibly"
+          },
+          {
+            "id": "c",
+            "text": "Stay awake until midnight reading to punish herself"
+          },
+          {
+            "id": "d",
+            "text": "Never set another study goal in Grade 7"
+          }
+        ],
+        "correct_option_id": "b",
+        "explanation": "One missed day does not erase progress; resuming calmly and adjusting the schedule builds lasting resilience and consistency.",
+        "hint": "Progress review means adjusting—not quitting after one bump.",
+        "swahili_prompt": "Ni hatua ipi ya busara zaidi ambayo Faith anapaswa kuchukua?",
+        "swahili_explanation": "Kukosa siku moja hakufuti maendeleo; kuendelea Alhamisi na kurekebisha ratiba hujenga ustahimilivu na uthabiti.",
+        "swahili_hint": "Kukagua maendeleo ni kurekebisha, si kuacha kabisa.",
+        "source_reference": "SRC-G7-SS (https://mwalimuprime.co.ke/blog/grade-7-social-studies-scheme-of-work-three-terms/) — PARTIALLY_VERIFIED third-party mirror; note edition variance across mirrors",
+        "content_status": "DRAFT",
+        "verification_status": "UNVERIFIED"
+      },
+      "issues": [
+        {
+          "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+          "recordId": "JIF-G7-SS-Q09",
+          "recordType": "QUESTION",
+          "field": "sub_strand_id",
+          "severity": "BLOCKER",
+          "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+          "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+          "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "JIF-G7-SS-Q10",
+        "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+        "grade_id": "grade-7",
+        "learning_area": "Social Studies",
+        "strand": "1.0 Personal Development",
+        "sub_strand": "1.1 Self Exploration",
+        "sub_strand_id": null,
+        "question_type": "FILL_BLANK",
+        "difficulty": "EASY",
+        "prompt": "A natural aptitude that helps you pick up an activity quickly is called a ___.",
+        "acceptable_answers": [
+          "talent",
+          "Talent"
+        ],
+        "explanation": "A talent is an innate strength or aptitude that shines even brighter with steady practice and mentorship.",
+        "hint": "Starts with 't' and differs from a purely learned skill.",
+        "swahili_prompt": "Uwezo wa asili unaokusaidia kujifunza shughuli fulani haraka unaitwa ___.",
+        "swahili_explanation": "Kipaji (talent) ni uwezo wa asili ambao hung'aa zaidi kupitia mazoezi na ushauri mzuri.",
+        "swahili_hint": "Kwa Kiingereza huanza na herufi 't'.",
+        "source_reference": "SRC-G7-SS (https://mwalimuprime.co.ke/blog/grade-7-social-studies-scheme-of-work-three-terms/) — PARTIALLY_VERIFIED third-party mirror; note edition variance across mirrors",
+        "content_status": "DRAFT",
+        "verification_status": "UNVERIFIED"
+      },
+      "issues": [
+        {
+          "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+          "recordId": "JIF-G7-SS-Q10",
+          "recordType": "QUESTION",
+          "field": "sub_strand_id",
+          "severity": "BLOCKER",
+          "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+          "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+          "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "JIF-G7-SS-Q11",
+        "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+        "grade_id": "grade-7",
+        "learning_area": "Social Studies",
+        "strand": "1.0 Personal Development",
+        "sub_strand": "1.1 Self Exploration",
+        "sub_strand_id": null,
+        "question_type": "FILL_BLANK",
+        "difficulty": "MEDIUM",
+        "prompt": "Understanding and caring about how another person feels is called ___.",
+        "acceptable_answers": [
+          "empathy",
+          "Empathy"
+        ],
+        "explanation": "Empathy strengthens friendships and prevents bullying by helping us imagine another person's perspective.",
+        "hint": "A 7-letter value starting with 'e' about sharing feelings.",
+        "swahili_prompt": "Kuelewa na kujali jinsi mtu mwingine anavyohisi kunaitwa ___.",
+        "swahili_explanation": "Huruma (empathy) huimarisha urafiki na kuzuia uonevu kwa kutusaidia kuelewa mtazamo wa wengine.",
+        "swahili_hint": "Neno la Kiingereza lenye herufi 7 linaloanza na 'e'.",
+        "source_reference": "SRC-G7-SS (https://mwalimuprime.co.ke/blog/grade-7-social-studies-scheme-of-work-three-terms/) — PARTIALLY_VERIFIED third-party mirror; note edition variance across mirrors",
+        "content_status": "DRAFT",
+        "verification_status": "UNVERIFIED"
+      },
+      "issues": [
+        {
+          "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+          "recordId": "JIF-G7-SS-Q11",
+          "recordType": "QUESTION",
+          "field": "sub_strand_id",
+          "severity": "BLOCKER",
+          "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+          "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+          "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "JIF-G7-SS-Q12",
+        "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+        "grade_id": "grade-7",
+        "learning_area": "Social Studies",
+        "strand": "1.0 Personal Development",
+        "sub_strand": "1.1 Self Exploration",
+        "sub_strand_id": null,
+        "question_type": "TRUE_FALSE",
+        "difficulty": "EASY",
+        "prompt": "True or False: Healthy self-esteem means refusing to admit mistakes or ask for help.",
+        "correct_boolean": false,
+        "explanation": "False. Healthy self-esteem stays humble—it welcomes honest feedback and sees mistakes as normal steps in learning.",
+        "hint": "Think whether proud refusal helps someone learn faster.",
+        "swahili_prompt": "Kweli au Si kweli: Kujiamini kwa afya kunamaanisha kukataa kukiri makosa au kuomba msaada.",
+        "swahili_explanation": "Si kweli. Kujiamini kwa afya hupokea maoni ya kujenga na huona makosa kama sehemu ya kawaida ya kujifunza.",
+        "swahili_hint": "Fikiria kama kiburi kinamsaidia mtu kujifunza.",
+        "source_reference": "SRC-G7-SS (https://mwalimuprime.co.ke/blog/grade-7-social-studies-scheme-of-work-three-terms/) — PARTIALLY_VERIFIED third-party mirror; note edition variance across mirrors",
+        "content_status": "DRAFT",
+        "verification_status": "UNVERIFIED"
+      },
+      "issues": [
+        {
+          "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+          "recordId": "JIF-G7-SS-Q12",
+          "recordType": "QUESTION",
+          "field": "sub_strand_id",
+          "severity": "BLOCKER",
+          "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+          "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+          "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "JIF-G7-SS-Q13",
+        "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+        "grade_id": "grade-7",
+        "learning_area": "Social Studies",
+        "strand": "1.0 Personal Development",
+        "sub_strand": "1.1 Self Exploration",
+        "sub_strand_id": null,
+        "question_type": "TRUE_FALSE",
+        "difficulty": "MEDIUM",
+        "prompt": "True or False: Personal values such as integrity and respect help guide responsible decisions in school.",
+        "correct_boolean": true,
+        "explanation": "True. Strong personal values anchor honest conduct, teamwork, and healthy peer relationships.",
+        "hint": "Consider how honesty and respect affect daily choices.",
+        "swahili_prompt": "Kweli au Si kweli: Maadili binafsi kama uadilifu na heshima husaidia kuongoza maamuzi ya uwajibikaji shuleni.",
+        "swahili_explanation": "Kweli. Maadili imara huongoza uaminifu, ushirikiano, na uhusiano mzuri kati ya wanafunzi.",
+        "swahili_hint": "Fikiria jinsi uaminifu na heshima huathiri maamuzi ya kila siku.",
+        "source_reference": "SRC-G7-SS (https://mwalimuprime.co.ke/blog/grade-7-social-studies-scheme-of-work-three-terms/) — PARTIALLY_VERIFIED third-party mirror; note edition variance across mirrors",
+        "content_status": "DRAFT",
+        "verification_status": "UNVERIFIED"
+      },
+      "issues": [
+        {
+          "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+          "recordId": "JIF-G7-SS-Q13",
+          "recordType": "QUESTION",
+          "field": "sub_strand_id",
+          "severity": "BLOCKER",
+          "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+          "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+          "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "JIF-G7-SS-Q14",
+        "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+        "grade_id": "grade-7",
+        "learning_area": "Social Studies",
+        "strand": "1.0 Personal Development",
+        "sub_strand": "1.1 Self Exploration",
+        "sub_strand_id": null,
+        "question_type": "MATCHING",
+        "difficulty": "MEDIUM",
+        "prompt": "Match each personal development term with its correct description.",
+        "pairs": [
+          {
+            "left_id": "l1",
+            "left_text": "Talent",
+            "right_id": "r1",
+            "right_text": "Natural ability picked up easily"
+          },
+          {
+            "left_id": "l2",
+            "left_text": "Interest",
+            "right_id": "r2",
+            "right_text": "Topic or hobby you enjoy exploring"
+          },
+          {
+            "left_id": "l3",
+            "left_text": "Integrity",
+            "right_id": "r3",
+            "right_text": "Doing what is right even when unwatched"
+          },
+          {
+            "left_id": "l4",
+            "left_text": "Mentor",
+            "right_id": "r4",
+            "right_text": "Trusted adult who guides and encourages"
+          }
+        ],
+        "explanation": "Each term describes a distinct pillar of personal development: aptitude, curiosity, honesty, and trusted guidance.",
+        "hint": "Pair each key term with its exact everyday meaning.",
+        "swahili_prompt": "Oanisha kila dhana ya maendeleo binafsi na maelezo yake sahihi.",
+        "swahili_explanation": "Kila dhana inaeleza nguzo maalum ya maendeleo binafsi: kipaji, mapendeleo, uadilifu, na mshauri.",
+        "swahili_hint": "Oanisha kila neno na maana yake ya kila siku.",
+        "source_reference": "SRC-G7-SS (https://mwalimuprime.co.ke/blog/grade-7-social-studies-scheme-of-work-three-terms/) — PARTIALLY_VERIFIED third-party mirror; note edition variance across mirrors",
+        "content_status": "DRAFT",
+        "verification_status": "UNVERIFIED"
+      },
+      "issues": [
+        {
+          "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+          "recordId": "JIF-G7-SS-Q14",
+          "recordType": "QUESTION",
+          "field": "sub_strand_id",
+          "severity": "BLOCKER",
+          "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+          "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+          "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "JIF-G7-SS-Q15",
+        "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+        "grade_id": "grade-7",
+        "learning_area": "Social Studies",
+        "strand": "1.0 Personal Development",
+        "sub_strand": "1.1 Self Exploration",
+        "sub_strand_id": null,
+        "question_type": "ORDERING",
+        "difficulty": "HARD",
+        "prompt": "Arrange the four steps of turning self exploration into personal growth from first to last.",
+        "items": [
+          {
+            "id": "step_3",
+            "text": "Set one realistic, measurable weekly goal"
+          },
+          {
+            "id": "step_1",
+            "text": "Discover your honest talents, interests, and values"
+          },
+          {
+            "id": "step_4",
+            "text": "Review progress with a mentor and adjust as needed"
+          },
+          {
+            "id": "step_2",
+            "text": "Explore matching clubs, service roles, and career options"
+          }
+        ],
+        "correct_order_ids": [
+          "step_1",
+          "step_2",
+          "step_3",
+          "step_4"
+        ],
+        "explanation": "Self-awareness comes first, then exploring options, setting one realistic goal, and finally reviewing progress with a mentor.",
+        "hint": "Begin by knowing yourself, and finish by checking your progress.",
+        "swahili_prompt": "Panga hatua nne za kubadilisha kujitambua kuwa maendeleo binafsi kuanzia ya kwanza hadi ya mwisho.",
+        "swahili_explanation": "Kujitambua huanza kwanza, kisha kuchunguza chaguo, kuweka lengo halisi, na mwisho kukagua maendeleo na mshauri.",
+        "swahili_hint": "Anza kwa kujijua na maliza kwa kukagua maendeleo.",
+        "source_reference": "SRC-G7-SS (https://mwalimuprime.co.ke/blog/grade-7-social-studies-scheme-of-work-three-terms/) — PARTIALLY_VERIFIED third-party mirror; note edition variance across mirrors",
+        "content_status": "DRAFT",
+        "verification_status": "UNVERIFIED"
+      },
+      "issues": [
+        {
+          "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+          "recordId": "JIF-G7-SS-Q15",
+          "recordType": "QUESTION",
+          "field": "sub_strand_id",
+          "severity": "BLOCKER",
+          "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+          "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+          "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+        }
+      ]
+    }
+  ]
+}

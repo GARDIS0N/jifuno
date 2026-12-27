@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-12-27T13:05:25.129Z",
+  "production_project_ref": "gvddvgscydjzpqffwxrn",
+  "read_only_confirmed": true,
+  "original_183_b01_b03_status": {
+    "published_unverified_count": 0,
+    "draft_verified_count": 250,
+    "published_verified_count": 20,
+    "finding": "RESOLVED in Stage B + subsequent verification pass: 0 B01-B03 questions remain PUBLISHED+UNVERIFIED."
+  },
+  "broader_legacy_g3_6_finding": {
+    "total_published_unverified": 8726,
+    "by_grade": {
+      "grade-3": 1488,
+      "grade-4": 2342,
+      "grade-5": 2448,
+      "grade-6": 2448
+    },
+    "risk_classification": "HIGH (Data Quality & Governance)",
+    "learner_api_exposure": "/api/curriculum/published-questions filters verification_status=VERIFIED so Supabase API does NOT leak them, but legacy static data/cbe_database.json still serves G3-6 missions.",
+    "recommended_action": "Do NOT bulk-unpublish G3-6 (would empty G3-6 learners). Instead, run phased human-governed verification + remediation (fix 203 G4 duplicates, 256 broken ORDERING, numeric 1/2/3 difficulties) before flipping verification_status = VERIFIED.",
+    "approval_required": "Explicit Owner Approval required before any Production migration."
+  }
+}

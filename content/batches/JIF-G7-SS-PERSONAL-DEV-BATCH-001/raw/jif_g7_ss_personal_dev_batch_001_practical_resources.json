@@ -1,0 +1,23 @@
+{
+  "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+  "status": "DRAFT",
+  "resources": [
+    {
+      "resource_id": "PRAC-G7-SS-001",
+      "lesson_id": "JIF-G7-SS-1.1-L03",
+      "title": "4-Week Personal Growth Reflection Card",
+      "materials": [
+        "Index card or notebook page",
+        "Pen"
+      ],
+      "safety_precautions": "Keep personal reflection private unless the learner chooses to share with a trusted parent or teacher.",
+      "sections": [
+        "My Top 2 Strengths",
+        "One Habit to Build",
+        "Weekly Check-In Day",
+        "Trusted Mentor"
+      ],
+      "expected_outcome": "A realistic, measurable personal habit tracker reviewed honestly each week."
+    }
+  ]
+}

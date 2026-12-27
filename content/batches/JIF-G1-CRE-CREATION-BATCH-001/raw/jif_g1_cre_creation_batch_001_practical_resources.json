@@ -1,0 +1,19 @@
+{
+  "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+  "status": "DRAFT",
+  "resources": [
+    {
+      "resource_id": "PRAC-G1-CRE-001",
+      "lesson_id": "JIF-G1-CRE-1.3-L01",
+      "title": "My Special Name & Creation Care Card",
+      "materials": [
+        "Plain paper",
+        "Pencil",
+        "Crayons",
+        "Small cup of clean water (for guided plant care)"
+      ],
+      "safety_precautions": "Adult supervision required during outdoor plant look; never touch strange insects or stray animals; wash hands with soap afterward.",
+      "expected_outcome": "Child draws a neat smiling self-portrait with name and practises one gentle act of caring for a home plant."
+    }
+  ]
+}

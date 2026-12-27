@@ -1,0 +1,37 @@
+{
+  "batch_id": "JIF-G8-PTS-SAFETY-BATCH-001",
+  "brand_palette": {
+    "forest_green": "#14532D",
+    "yellow": "#FACC15",
+    "cream": "#FFFDF2"
+  },
+  "mascot": "Kasuku (friendly Kenyan parrot learning companion wearing tiny safety goggles)",
+  "assets": [
+    {
+      "asset_id": "VIS-G8-PTS-001",
+      "lesson_id": "JIF-G8-PTS-1.1-L01",
+      "title": "The Fire Triangle & Workshop Prevention Checklist",
+      "format": "Clean vector infographic (16:9)",
+      "description": "High-contrast diagram showing Fuel, Heat, and Oxygen sides of the fire triangle surrounded by 4 Kenyan workshop prevention icons: sealed flammable cabinet, tidy sawdust bin, intact cable, and clear green exit door.",
+      "accessibility_alt": "Diagram of the three-sided fire triangle labelled Fuel, Heat, and Oxygen with four workshop fire prevention habits."
+    },
+    {
+      "asset_id": "VIS-G8-PTS-002",
+      "lesson_id": "JIF-G8-PTS-1.1-L02",
+      "title": "PASS Extinguisher Steps & Do-Not-Use-Water Alert",
+      "format": "4-panel horizontal step card (16:9)",
+      "description": "Numbered step card illustrating Pull, Aim at Base, Squeeze, Sweep alongside a clear red warning badge showing water must never be poured on electrical sockets or burning petrol.",
+      "accessibility_alt": "Four-step visual guide showing Pull, Aim, Squeeze, Sweep with a warning against pouring water on electrical or petrol fires."
+    },
+    {
+      "asset_id": "VIS-G8-PTS-003",
+      "lesson_id": "JIF-G8-PTS-1.1-L03",
+      "title": "4 Shields of Electronic Data Safety",
+      "format": "Square educational card (1:1)",
+      "description": "Kasuku pointing to four protective shields around a Kenyan student laptop: Strong Unique Password, Antivirus USB Scan, Cloud/External Backup, and Ignore Phishing Links.",
+      "accessibility_alt": "Mascot Kasuku displaying four data security shields around a laptop: strong passwords, antivirus, backups, and phishing awareness."
+    }
+  ],
+  "content_status": "DRAFT",
+  "verification_status": "UNVERIFIED"
+}

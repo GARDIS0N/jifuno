@@ -1,0 +1,62 @@
+{
+  "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+  "validated_at": "2026-12-27T12:18:00Z",
+  "checks": [
+    {
+      "check": "JSON validity",
+      "result": "PASS",
+      "details": "All 6 deliverable JSON files serialized cleanly."
+    },
+    {
+      "check": "Schema compliance",
+      "result": "PASS",
+      "details": "3/3 lessons match exact 33-column public.lessons schema; 15/15 questions use supported auto-gradeable types."
+    },
+    {
+      "check": "Curriculum mapping",
+      "result": "PASS_WITH_DB_ID_PENDING",
+      "details": "Strand 1.0 & sub-strands 1.1/1.2/1.3 verified directly against official KICD Volume 3 (kicd.ac.ke) + 2024 mirror; sub_strand_id stays null until Staging lookup."
+    },
+    {
+      "check": "Correct answers",
+      "result": "PASS",
+      "details": "All MCQ/SCENARIO/FILL_BLANK/TRUE_FALSE/MATCHING/ORDERING keys validated."
+    },
+    {
+      "check": "Difficulty values",
+      "result": "PASS",
+      "details": "Uppercase exact split: {'EASY': 6, 'MEDIUM': 6, 'HARD': 3}."
+    },
+    {
+      "check": "Duplicate detection",
+      "result": "PASS",
+      "details": "0 within-batch; 0 cross-batch against 570 prior questions."
+    },
+    {
+      "check": "Question-type validation",
+      "result": "PASS",
+      "details": "Exact Master Prompt mix: {'MULTIPLE_CHOICE': 6, 'SCENARIO': 3, 'FILL_BLANK': 2, 'TRUE_FALSE': 2, 'MATCHING': 1, 'ORDERING': 1}."
+    },
+    {
+      "check": "Explanation quality",
+      "result": "PASS",
+      "details": "All 15 explanations 80–220 characters with Kiswahili Sanifu paired."
+    },
+    {
+      "check": "Hint quality",
+      "result": "PASS",
+      "details": "All 15 hints 40–120 characters with Kiswahili Sanifu paired."
+    },
+    {
+      "check": "LaTeX check",
+      "result": "PASS",
+      "details": "0 raw LaTeX expressions detected."
+    },
+    {
+      "check": "Publication status",
+      "result": "PASS",
+      "details": "100% locked to content_status=DRAFT and verification_status=UNVERIFIED."
+    }
+  ],
+  "overall_status": "PASS"
+}

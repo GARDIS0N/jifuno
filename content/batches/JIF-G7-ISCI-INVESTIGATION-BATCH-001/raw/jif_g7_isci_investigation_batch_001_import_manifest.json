@@ -1,0 +1,41 @@
+{
+  "manifest_version": "2.0.0",
+  "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+  "grade": "grade-7",
+  "learning_area": "Integrated Science",
+  "strand": "1.0 Scientific Investigation",
+  "sub_strands": [
+    "1.1 Introduction to Integrated Science",
+    "1.2 Laboratory Safety"
+  ],
+  "intended_environment": "STAGING_ONLY (hmbpethyexejjvvizqpo) — AFTER public.lessons DDL sync",
+  "production_import_allowed": false,
+  "lesson_count": 3,
+  "question_count": 15,
+  "lesson_ids": [
+    "JIF-G7-ISCI-1.1-L01",
+    "JIF-G7-ISCI-1.2-L01",
+    "JIF-G7-ISCI-1.2-L02"
+  ],
+  "question_ids": [
+    "JIF-G7-ISCI-Q01",
+    "JIF-G7-ISCI-Q02",
+    "JIF-G7-ISCI-Q03",
+    "JIF-G7-ISCI-Q04",
+    "JIF-G7-ISCI-Q05",
+    "JIF-G7-ISCI-Q06",
+    "JIF-G7-ISCI-Q07",
+    "JIF-G7-ISCI-Q08",
+    "JIF-G7-ISCI-Q09",
+    "JIF-G7-ISCI-Q10",
+    "JIF-G7-ISCI-Q11",
+    "JIF-G7-ISCI-Q12",
+    "JIF-G7-ISCI-Q13",
+    "JIF-G7-ISCI-Q14",
+    "JIF-G7-ISCI-Q15"
+  ],
+  "content_status": "DRAFT",
+  "verification_status": "UNVERIFIED",
+  "review_status": "IMPORT_PENDING_STAGING_DDL",
+  "source_reference": "SRC-G7-ISCI (https://teacher.co.ke/wp-content/uploads/2024/07/GRADE-7-CURRICULUM-DESIGNS-INTEGRATED-SCIENCE-2024-TEACHER.CO_.KE_.pdf) — PARTIALLY_VERIFIED mirror"
+}

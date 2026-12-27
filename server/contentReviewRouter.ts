@@ -285,36 +285,105 @@ export function createContentReviewRouter(service: ContentReviewService = conten
   router.post('/items/:id/publish', async (req: Request, res: Response) => {
     const actor = requireContentReviewCapability(req, res, 'PUBLISH');
     if (!actor) return;
+    await service.hydrateFromSupabase(supabaseServer);
     const id = strParam(req.params.id);
     const result = service.publishItem(id, actor);
     if (!result.ok) {
       return res.status(result.statusCode).json({ error: result.error });
     }
-    if (result.data && isSupabaseConfigured() && result.data.itemType === 'QUESTION') {
-      const persisted = await persistPublishedReviewQuestionToSupabase(result.data);
-      if (!persisted.ok) {
-        service.unpublishItem(id, actor, `Automatic rollback: ${persisted.error}`);
-        return res.status(500).json({ error: persisted.error || 'Failed to persist published question to database.' });
+    if (result.data && isSupabaseConfigured() && supabaseServer) {
+      if (result.data.itemType === 'QUESTION') {
+        const persisted = await persistPublishedReviewQuestionToSupabase(result.data);
+        if (!persisted.ok) {
+          service.unpublishItem(id, actor, `Automatic rollback: ${persisted.error}`);
+          return res.status(500).json({ error: persisted.error || 'Failed to persist published question to database.' });
+        }
+      } else if (result.data.itemType === 'LESSON') {
+        const { error } = await supabaseServer
+          .from('lessons')
+          .update({
+            content_status: 'PUBLISHED',
+            verification_status: 'VERIFIED',
+            updated_at: new Date().toISOString()
+          })
+          .eq('id', id);
+        if (error) {
+          service.unpublishItem(id, actor, `Automatic rollback: ${error.message}`);
+          return res.status(500).json({ error: error.message || 'Failed to persist published lesson to database.' });
+        }
       }
     }
     return res.json({ success: true, item: result.data });
+  });
+
+  // POST /api/admin/content-review/bulk-publish (APPROVED items only; requires explicit admin confirmation)
+  router.post('/bulk-publish', async (req: Request, res: Response) => {
+    const actor = requireContentReviewCapability(req, res, 'PUBLISH');
+    if (!actor) return;
+    await service.hydrateFromSupabase(supabaseServer);
+    const { itemIds, confirmBulkPublish } = req.body || {};
+    const result = service.bulkPublishItems(itemIds, actor, confirmBulkPublish === true);
+    if (!result.ok) {
+      return res.status(result.statusCode).json({ error: result.error });
+    }
+    const persistedIds: string[] = [];
+    const blocked = [...(result.data?.blocked || [])];
+
+    if (result.data && result.data.publishedIds.length > 0 && isSupabaseConfigured() && supabaseServer) {
+      const nowIso = new Date().toISOString();
+      for (const id of result.data.publishedIds) {
+        const detail = service.getItemDetail(id);
+        if (!detail) continue;
+        if (detail.item.itemType === 'QUESTION') {
+          const persisted = await persistPublishedReviewQuestionToSupabase(detail.item);
+          if (!persisted.ok) {
+            service.unpublishItem(id, actor, `Automatic rollback: ${persisted.error}`);
+            blocked.push({ id, reason: persisted.error || 'Database persist failed' });
+          } else {
+            persistedIds.push(id);
+          }
+        } else if (detail.item.itemType === 'LESSON') {
+          const { error } = await supabaseServer
+            .from('lessons')
+            .update({ content_status: 'PUBLISHED', verification_status: 'VERIFIED', updated_at: nowIso })
+            .eq('id', id);
+          if (error) {
+            service.unpublishItem(id, actor, `Automatic rollback: ${error.message}`);
+            blocked.push({ id, reason: error.message || 'Database persist failed' });
+          } else {
+            persistedIds.push(id);
+          }
+        }
+      }
+      return res.json({ success: true, publishedIds: persistedIds, blocked });
+    }
+    return res.json({ success: true, publishedIds: result.data?.publishedIds || [], blocked });
   });
 
   // POST /api/admin/content-review/items/:id/unpublish
   router.post('/items/:id/unpublish', async (req: Request, res: Response) => {
     const actor = requireContentReviewCapability(req, res, 'UNPUBLISH');
     if (!actor) return;
+    await service.hydrateFromSupabase(supabaseServer);
     const id = strParam(req.params.id);
     const { reason } = req.body || {};
     const result = service.unpublishItem(id, actor, reason);
     if (!result.ok) {
       return res.status(result.statusCode).json({ error: result.error });
     }
-    if (result.data && isSupabaseConfigured() && result.data.itemType === 'QUESTION' && supabaseServer) {
-      await supabaseServer
-        .from('questions')
-        .update({ content_status: 'DRAFT', updated_at: new Date().toISOString() })
-        .eq('id', id);
+    if (result.data && isSupabaseConfigured() && supabaseServer) {
+      const nowIso = new Date().toISOString();
+      if (result.data.itemType === 'QUESTION') {
+        await supabaseServer
+          .from('questions')
+          .update({ content_status: 'DRAFT', updated_at: nowIso })
+          .eq('id', id);
+      } else if (result.data.itemType === 'LESSON') {
+        await supabaseServer
+          .from('lessons')
+          .update({ content_status: 'DRAFT', updated_at: nowIso })
+          .eq('id', id);
+      }
     }
     return res.json({ success: true, item: result.data });
   });

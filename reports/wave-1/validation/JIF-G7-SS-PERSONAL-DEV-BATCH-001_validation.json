@@ -1,0 +1,719 @@
+{
+  "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+  "gradeId": "grade-7",
+  "learningArea": "Social Studies",
+  "strand": "1.0 Personal Development",
+  "subStrands": [
+    "1.1 Self Exploration"
+  ],
+  "validatedAt": "2026-12-27T13:05:25.201Z",
+  "stagingProjectRef": "hmbpethyexejjvvizqpo",
+  "checksums": {
+    "jif_g7_ss_personal_dev_batch_001_import_manifest.json": "60d8914e82c19eb1e75040f768fed4ce57ca1a201e432548b5c6788f63f4f3ae",
+    "jif_g7_ss_personal_dev_batch_001_lessons.json": "2ae6257d629b4af04976ad685c8b349b686b54b635189896dd572e593215f157",
+    "jif_g7_ss_personal_dev_batch_001_practical_resources.json": "282e39c73d188359931a2b833b7c148a16d22c2c352afe73bdaa6a8a919be46d",
+    "jif_g7_ss_personal_dev_batch_001_questions.json": "445478680b4b3d483656b46e5b0c9b1bd425d84736bf56fe4603877b3a9932bf",
+    "jif_g7_ss_personal_dev_batch_001_validation_report.json": "83ac51dff39130cb54ca86a32acc9edaa814dab396ef29a825f794da891ac5e4",
+    "jif_g7_ss_personal_dev_batch_001_visual_asset_brief.json": "8d4ae48d761384a048a2f60d60f21bc87997031c1eccb652a3a8cf724ca76f9e"
+  },
+  "totals": {
+    "lessonsTotal": 3,
+    "lessonsEligibleForStaging": 3,
+    "lessonsFailed": 0,
+    "questionsTotal": 15,
+    "questionsPedagogicallyValid": 15,
+    "questionsEligibleForStaging": 0,
+    "questionsBlockedMapping": 15,
+    "questionsFailedContent": 0,
+    "practicalResourcesValid": 1,
+    "visualBriefsValid": 3,
+    "blockers": 15,
+    "errors": 0,
+    "warnings": 3,
+    "normalizations": 34
+  },
+  "normalizations": [
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q01",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q01",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q02",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q02",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q03",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q03",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q04",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q04",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q05",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q05",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q06",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q06",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q07",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "SCENARIO"
+      },
+      "normalizedValue": {
+        "type": "SCENARIO"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q07",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q08",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "SCENARIO"
+      },
+      "normalizedValue": {
+        "type": "SCENARIO"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q08",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q09",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "SCENARIO"
+      },
+      "normalizedValue": {
+        "type": "SCENARIO"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q09",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q10",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "FILL_BLANK"
+      },
+      "normalizedValue": {
+        "type": "FILL_BLANK"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q10",
+      "recordType": "QUESTION",
+      "field": "fill_blank_answers",
+      "originalValue": [
+        "talent",
+        "Talent"
+      ],
+      "normalizedValue": [
+        "talent",
+        "Talent"
+      ],
+      "reason": "Map acceptable_answers -> fill_blank_answers.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q10",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q11",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "FILL_BLANK"
+      },
+      "normalizedValue": {
+        "type": "FILL_BLANK"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q11",
+      "recordType": "QUESTION",
+      "field": "fill_blank_answers",
+      "originalValue": [
+        "empathy",
+        "Empathy"
+      ],
+      "normalizedValue": [
+        "empathy",
+        "Empathy"
+      ],
+      "reason": "Map acceptable_answers -> fill_blank_answers.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q11",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q12",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "TRUE_FALSE"
+      },
+      "normalizedValue": {
+        "type": "TRUE_FALSE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q12",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q13",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "TRUE_FALSE"
+      },
+      "normalizedValue": {
+        "type": "TRUE_FALSE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q13",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q14",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MATCHING"
+      },
+      "normalizedValue": {
+        "type": "MATCHING"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q14",
+      "recordType": "QUESTION",
+      "field": "matching_pairs",
+      "originalValue": [
+        {
+          "left_id": "l1",
+          "left_text": "Talent",
+          "right_id": "r1",
+          "right_text": "Natural ability picked up easily"
+        },
+        {
+          "left_id": "l2",
+          "left_text": "Interest",
+          "right_id": "r2",
+          "right_text": "Topic or hobby you enjoy exploring"
+        },
+        {
+          "left_id": "l3",
+          "left_text": "Integrity",
+          "right_id": "r3",
+          "right_text": "Doing what is right even when unwatched"
+        },
+        {
+          "left_id": "l4",
+          "left_text": "Mentor",
+          "right_id": "r4",
+          "right_text": "Trusted adult who guides and encourages"
+        }
+      ],
+      "normalizedValue": [
+        {
+          "id": "pair-1",
+          "leftId": "l1",
+          "leftText": "Talent",
+          "rightId": "r1",
+          "rightText": "Natural ability picked up easily"
+        },
+        {
+          "id": "pair-2",
+          "leftId": "l2",
+          "leftText": "Interest",
+          "rightId": "r2",
+          "rightText": "Topic or hobby you enjoy exploring"
+        },
+        {
+          "id": "pair-3",
+          "leftId": "l3",
+          "leftText": "Integrity",
+          "rightId": "r3",
+          "rightText": "Doing what is right even when unwatched"
+        },
+        {
+          "id": "pair-4",
+          "leftId": "l4",
+          "leftText": "Mentor",
+          "rightId": "r4",
+          "rightText": "Trusted adult who guides and encourages"
+        }
+      ],
+      "reason": "Map pairs -> camelCase matching_pairs for DB trigger.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q14",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q15",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "ORDERING"
+      },
+      "normalizedValue": {
+        "type": "ORDERING"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q15",
+      "recordType": "QUESTION",
+      "field": "options",
+      "originalValue": [
+        {
+          "id": "step_3",
+          "text": "Set one realistic, measurable weekly goal"
+        },
+        {
+          "id": "step_1",
+          "text": "Discover your honest talents, interests, and values"
+        },
+        {
+          "id": "step_4",
+          "text": "Review progress with a mentor and adjust as needed"
+        },
+        {
+          "id": "step_2",
+          "text": "Explore matching clubs, service roles, and career options"
+        }
+      ],
+      "normalizedValue": [
+        {
+          "id": "step_3",
+          "text": "Set one realistic, measurable weekly goal"
+        },
+        {
+          "id": "step_1",
+          "text": "Discover your honest talents, interests, and values"
+        },
+        {
+          "id": "step_4",
+          "text": "Review progress with a mentor and adjust as needed"
+        },
+        {
+          "id": "step_2",
+          "text": "Explore matching clubs, service roles, and career options"
+        }
+      ],
+      "reason": "Map ORDERING items -> options.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q15",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    }
+  ],
+  "issues": [
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-1.1-L01",
+      "recordType": "LESSON",
+      "field": "sub_strand_id",
+      "severity": "WARNING",
+      "code": "STAGING_SUB_STRAND_UNMAPPED",
+      "message": "No verified Staging sub_strand_id exists for \"grade-7|Social Studies|1.1 Self Exploration\". Preserved NULL (public.lessons.sub_strand_id is nullable).",
+      "recommendedAction": "Approve Staging hierarchy migration for this KICD 2024 strand/sub-strand, then backfill sub_strand_id."
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-1.1-L02",
+      "recordType": "LESSON",
+      "field": "sub_strand_id",
+      "severity": "WARNING",
+      "code": "STAGING_SUB_STRAND_UNMAPPED",
+      "message": "No verified Staging sub_strand_id exists for \"grade-7|Social Studies|1.1 Self Exploration\". Preserved NULL (public.lessons.sub_strand_id is nullable).",
+      "recommendedAction": "Approve Staging hierarchy migration for this KICD 2024 strand/sub-strand, then backfill sub_strand_id."
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-1.1-L03",
+      "recordType": "LESSON",
+      "field": "sub_strand_id",
+      "severity": "WARNING",
+      "code": "STAGING_SUB_STRAND_UNMAPPED",
+      "message": "No verified Staging sub_strand_id exists for \"grade-7|Social Studies|1.1 Self Exploration\". Preserved NULL (public.lessons.sub_strand_id is nullable).",
+      "recommendedAction": "Approve Staging hierarchy migration for this KICD 2024 strand/sub-strand, then backfill sub_strand_id."
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q01",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q02",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q03",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q04",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q05",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q06",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q07",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q08",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q09",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q10",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q11",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q12",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q13",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q14",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "recordId": "JIF-G7-SS-Q15",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-7|Social Studies|1.1 Self Exploration\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "batchId": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+  "lessons": [
+    {
+      "id": "JIF-G9-CAS-1.1-L01",
+      "grade_id": "grade-9",
+      "learning_area": "Creative Arts and Sports",
+      "language": "en",
+      "sub_strand_id": null,
+      "title": "Careers and Entrepreneurial Opportunities in Creative Arts and Sports",
+      "theme": "Foundations of Creative Arts and Sports",
+      "strand": "1.0 Foundations of Creative Arts and Sports",
+      "sub_strand": "1.1 Careers in Creative Arts and Sports",
+      "kicd_learning_area": "Creative Arts and Sports",
+      "specific_learning_outcomes": [
+        "Identify diverse careers across Visual Arts, Performing Arts, and Sports in Kenya.",
+        "Illustrate entrepreneurial and income-generating opportunities in Creative Arts and Sports.",
+        "Appreciate ethics, teamwork, and personal strengths when exploring Creative Arts and Sports career pathways."
+      ],
+      "reading_passage": "During Career Day at Rift Valley Junior School in Eldoret, four Kenyan professionals shared how their school talents grew into livelihoods. Beatrice runs a graphic design studio creating logos and packaging for dairy cooperatives. Otieno works as a sound engineer and music producer recording emerging Benga and gospel artists. Chebet coaches junior athletics clubs and manages race timing events, while Mutua directs short community theatre films. All four agreed that behind every star performer stands a whole ecosystem of creative, technical, and business professionals.",
+      "introduction": "Many people think Creative Arts and Sports only offer careers to famous singers, actors, or marathon champions. In reality, Kenya's creative and sports industries employ thousands of designers, coaches, photographers, scriptwriters, physiotherapists, referees, and entrepreneurs. As a Grade 9 learner preparing for Senior School pathways, discovering these careers helps you match your interests with real opportunities.",
+      "prerequisite_knowledge": "Grade 7 and Grade 8 Creative Arts and Sports exposure to visual arts, performing arts, and athletics, plus basic entrepreneurship ideas from Pre-Technical Studies.",
+      "main_explanation": "Creative Arts and Sports spans three connected fields, each with performance, technical, and business roles.\n\n1. Visual Arts: Graphic designers, illustrators, photographers, sculptors, textile artists, interior designers, and animators create visual products for media, fashion, and advertising.\n2. Performing Arts: Musicians, dancers, actors, scriptwriters, choreographers, stage managers, lighting technicians, and sound engineers bring stories and music to audiences.\n3. Sports and Physical Education: Athletes, coaches, referees, sports journalists, physiotherapists, nutritionists, and sports facility managers keep teams healthy, fair, and competitive.\n\nBeyond salaried jobs, entrepreneurship lets young Kenyans create their own income ethically. Examples include printing custom T-shirts and school logos, offering photography or videography at community events, running holiday sports camps, making handcrafted beadwork or pottery, and producing original digital content online. Success in any pathway requires discipline, respect for others' intellectual property (avoiding piracy), clear communication, and continuous skill-building.",
+      "key_concepts": [
+        "Multidisciplinary ecosystem: Every artwork, show, or match depends on performers, technical crews, and managers.",
+        "Visual Arts careers: Graphic design, photography, animation, fashion/textiles, curation, and fine art.",
+        "Performing Arts careers: Music production, choreography, acting, scriptwriting, sound engineering, and directing.",
+        "Sports careers: Coaching, officiating (refereeing), sports medicine/physiotherapy, journalism, and event management.",
+        "Entrepreneurship: Turning creative or athletic skills into ethical income-generating ventures."
+      ],
+      "examples": [
+        "A Eldoret-based physiotherapist helps long-distance runners prevent injuries and recover faster.",
+        "A Nairobi graphic designer sells custom brand logos and social media posters to local small businesses.",
+        "A group of youths in Kisumu operates a weekend football clinic and sells branded training jerseys.",
+        "A scriptwriter and video editor collaborate to produce educational short dramas for digital platforms."
+      ],
+      "guided_learning_activities": [
+        "In groups of four, brainstorm 3 careers each from Visual Arts, Performing Arts, and Sports, separating 'performer' roles from 'behind-the-scenes' roles.",
+        "Sketch a simple one-page business idea card describing a creative or sports micro-venture suited to your local Kenyan community.",
+        "Role-play a short 2-minute interview between a Grade 9 learner and a sports referee or music producer."
+      ],
+      "practical_application": "Interview one creative artist, tailor, photographer, coach, or musician in your neighbourhood to learn what skills and daily habits help them earn reliably.",
+      "interactive_exercises": [
+        "Sort 6 professions into Visual Arts, Performing Arts, or Sports.",
+        "Choose the most ethical way for a young creator to use another artist's song or logo."
+      ],
+      "summary": "Creative Arts and Sports offer wide career pathways across Visual Arts, Performing Arts, and Sports — both on stage/field and behind the scenes. Pairing talent with entrepreneurial planning, discipline, digital skills, and ethical conduct prepares Grade 9 learners for Senior School Arts & Sports Science pathways.",
+      "revision_question_ids": [
+        "JIF-G9-CAS-Q01",
+        "JIF-G9-CAS-Q02",
+        "JIF-G9-CAS-Q07",
+        "JIF-G9-CAS-Q12",
+        "JIF-G9-CAS-Q14"
+      ],
+      "pedagogy_note": "Highlight gender inclusivity across all pathways (e.g. women sound engineers, male textile designers, female football referees) and connect directly to Grade 9 Senior School pathway exploration.",
+      "extra": {
+        "kasuku_cue": "Kasuku says: Every big show needs a team! Dream on stage, behind the camera, or as a boss!",
+        "remediation": "Ask learners to list one hobby they enjoy and brainstorm two jobs connected to that hobby.",
+        "extension_challenge": "Draft a simple startup budget listing materials, pricing, and target customers for a school craft or sports club venture.",
+        "visual_aids": [
+          "VIS-G9-CAS-001"
+        ],
+        "core_competencies": [
+          "Communication and Collaboration",
+          "Self-Efficacy"
+        ],
+        "values": [
+          "Respect",
+          "Integrity",
+          "Responsibility"
+        ],
+        "curriculum_mapping_flag": "VERIFIED_VIA_KICD_INDEX_AND_RATIONALIZED_MIRRORS",
+        "sub_strand_id_note": "Left null intentionally until Staging G9 sub_strands UUID/ID is confirmed from DB.",
+        "visual_asset_specs": [
+          {
+            "asset_id": "VIS-G9-CAS-001",
+            "lesson_id": "JIF-G9-CAS-1.1-L01",
+            "title": "3 Pillars of Careers in Creative Arts & Sports",
+            "format": "Clean 3-column infographic (16:9)",
+            "description": "Forest-green and cream card displaying Visual Arts, Performing Arts, and Sports icons with both performer and behind-the-scenes Kenyan career examples.",
+            "accessibility_alt": "Three-column career map showing Visual Arts, Performing Arts, and Sports roles in Kenya."
+          }
+        ]
+      },
+      "batch_id": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/ (sub-strand text cross-checked with rationalized Grade 9 design mirrors: https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-9-Creative-Arts-and-Sports-Curriculum-Design.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-creative-arts-and-sports/)",
+      "display_order": 1,
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-CAS-1.2-L01",
+      "grade_id": "grade-9",
+      "learning_area": "Creative Arts and Sports",
+      "language": "en",
+      "sub_strand_id": null,
+      "title": "Elements of a Play and Components of Physical Fitness",
+      "theme": "Foundations of Creative Arts and Sports",
+      "strand": "1.0 Foundations of Creative Arts and Sports",
+      "sub_strand": "1.2 Components of Creative Arts and Sports",
+      "kicd_learning_area": "Creative Arts and Sports",
+      "specific_learning_outcomes": [
+        "Describe the key elements of a play (plot, characters, theme, dialogue, setting, and conflict).",
+        "Distinguish health-related and skill-related components of physical fitness with safe practical examples.",
+        "Explain why athletes should avoid performance-enhancing drugs and instead build fitness through safe training and nutrition."
+      ],
+      "reading_passage": "During rehearsal for the regional Kenya National Drama and Film Festival, Grade 9 learners discussed why their short play kept the audience glued to their seats. It opened with a clear conflict: two siblings disagreed on whether to sell or conserve a family wetland. Realistic dialogue revealed each character's personality, while the village setting and steady plot kept the story moving. After rehearsal, the same group joined their coach on the field for agility cones, stretching, and relay sprints — reminding each other that clean fitness comes from consistent training, rest, and balanced Kenyan meals, never banned substances.",
+      "introduction": "Whether crafting a memorable stage drama or preparing for an inter-school athletics meet, strong foundations matter. In this lesson, you will explore the core building blocks of a play alongside the components of physical fitness that keep athletes agile, strong, and drug-free.",
+      "prerequisite_knowledge": "Lower Junior School experience in skits, storytelling, warm-up routines, and basic fitness exercises.",
+      "main_explanation": "Elements of a play give structure and meaning to theatre:\n• Plot: The sequence of connected events (introduction, rising action, climax, falling action, resolution).\n• Characters: The people, animals, or roles who carry out the action.\n• Theme: The central message or moral idea of the play (such as honesty or conservation).\n• Dialogue: Spoken conversation between characters that drives the story forward.\n• Setting: Where and when the story takes place.\n• Conflict: The problem or struggle that creates tension and audience interest.\n\nPhysical fitness is grouped into components that help us move efficiently and stay healthy:\n• Strength: Ability of muscles to exert force (e.g. push-ups, lifting safely).\n• Endurance: Ability of heart, lungs, and muscles to work over time (e.g. steady jogging, cycling).\n• Flexibility: Ability of joints to move through a full range of motion (e.g. dynamic and static stretching).\n• Agility and Speed: Moving fast and changing direction quickly with control (e.g. shuttle runs around cones).\n• Coordination and Balance: Controlling body movements smoothly (e.g. dribbling a ball or landing evenly).\n\nAthletes must avoid performance-enhancing substances (doping) because they harm organs, break fair-play ethics, and cause disqualification. True progress comes from structured training, hydration, sleep, and balanced nutrition.",
+      "key_concepts": [
+        "Play elements: Plot, characters, theme, dialogue, setting, and conflict work together to engage an audience.",
+        "Fitness components: Strength, endurance, flexibility, agility, speed, balance, and coordination.",
+        "Fair play and clean sport: Training, rest, hydration, and nutrition build safe fitness without banned enhancers."
+      ],
+      "examples": [
+        "Climax in a play: The dramatic turning point where the main conflict reaches peak tension before resolution.",
+        "Shuttle run between two lines 10 metres apart develops both speed and agility.",
+        "A 12-minute steady run builds cardiovascular endurance safely.",
+        "Stretching hamstrings and shoulders before and after practice improves flexibility and reduces injury risk."
+      ],
+      "guided_learning_activities": [
+        "Read a short 6-line dialogue aloud in pairs and identify the characters, setting, conflict, and theme.",
+        "Perform a safe 4-station fitness circuit (30 seconds each): jumping jacks (endurance), wall sit (strength), cone zig-zag (agility), and gentle hamstring stretch (flexibility).",
+        "Hold a class mini-debate on why anti-doping rules protect both athlete health and fair competition."
+      ],
+      "practical_application": "Write a short 3-sentence plot outline for a community play about water conservation, and schedule three 20-minute clean fitness sessions this week.",
+      "interactive_exercises": [
+        "Match each play element to its exact description.",
+        "Classify four everyday PE drills by the main fitness component each trains."
+      ],
+      "summary": "Great plays unite plot, characters, theme, dialogue, setting, and conflict to communicate meaning clearly. Great athletes develop strength, endurance, flexibility, speed, agility, balance, and coordination through disciplined, drug-free training and balanced nutrition.",
+      "revision_question_ids": [
+        "JIF-G9-CAS-Q03",
+        "JIF-G9-CAS-Q04",
+        "JIF-G9-CAS-Q08",
+        "JIF-G9-CAS-Q10",
+        "JIF-G9-CAS-Q13"
+      ],
+      "pedagogy_note": "Screen for learner health limitations before running physical fitness stations; allow low-impact modifications so every learner participates safely.",
+      "extra": {
+        "kasuku_cue": "Kasuku says: Strong plot on stage, clean fitness on the field — no shortcuts, just steady training!",
+        "remediation": "Use a familiar Kenyan folk story to point out plot, setting, characters, conflict, and theme quickly.",
+        "extension_challenge": "Design a 1-week clean fitness log showing one activity for each of strength, endurance, flexibility, and agility.",
+        "visual_aids": [
+          "VIS-G9-CAS-002"
+        ],
+        "core_competencies": [
+          "Critical Thinking and Problem Solving",
+          "Learning to Learn"
+        ],
+        "values": [
+          "Integrity",
+          "Responsibility",
+          "Unity"
+        ],
+        "curriculum_mapping_flag": "VERIFIED_VIA_KICD_INDEX_AND_RATIONALIZED_MIRRORS",
+        "sub_strand_id_note": "Left null intentionally until Staging G9 sub_strands UUID/ID is confirmed from DB.",
+        "visual_asset_specs": [
+          {
+            "asset_id": "VIS-G9-CAS-002",
+            "lesson_id": "JIF-G9-CAS-1.2-L01",
+            "title": "Play Storyboard Elements & Clean Fitness Icons",
+            "format": "Split educational card (16:9)",
+            "description": "Left side labels Plot, Character, Theme, Dialogue, Setting, Conflict; right side illustrates Strength, Endurance, Flexibility, and Agility with a Clean Sport badge.",
+            "accessibility_alt": "Two-panel card pairing the six elements of a play with four physical fitness components and a clean sport symbol."
+          }
+        ]
+      },
+      "batch_id": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/ (sub-strand text cross-checked with rationalized Grade 9 design mirrors: https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-9-Creative-Arts-and-Sports-Curriculum-Design.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-creative-arts-and-sports/)",
+      "display_order": 2,
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-CAS-1.2-L02",
+      "grade_id": "grade-9",
+      "learning_area": "Creative Arts and Sports",
+      "language": "en",
+      "sub_strand_id": null,
+      "title": "Music Notation: The Grand Stave, 4/4 Time, and F Major Scale",
+      "theme": "Foundations of Creative Arts and Sports",
+      "strand": "1.0 Foundations of Creative Arts and Sports",
+      "sub_strand": "1.2 Components of Creative Arts and Sports",
+      "kicd_learning_area": "Creative Arts and Sports",
+      "specific_learning_outcomes": [
+        "Name pitches accurately on the grand stave using both the treble (G) clef and bass (F) clef.",
+        "Group music notes accurately in 4/4 time, incorporating note extensions such as dotted notes and ties.",
+        "Construct the scale of F major (F–G–A–B♭–C–D–E–F) on a staff using the correct tone–tone–semitone pattern."
+      ],
+      "reading_passage": "In the music room at Alliance-area junior school, Wambui sat before a keyboard with a sheet of choral music. She noticed two joined five-line staves connected by a curved brace — the grand stave. Her right hand followed the high treble clef notes while her left hand read the deep bass clef lines below Middle C. Each bar held exactly 4 crotchet beats in 4/4 time, with a dotted minim holding a long, smooth note over 3 beats before a single crotchet closed the phrase in the warm key of F major.",
+      "introduction": "Music notation works like a universal map that lets musicians across Kenya and the world read rhythm and pitch accurately. In this lesson, you will connect the treble and bass clefs on the grand stave, count extended notes in 4/4 time, and build the scale of F major with its signature B♭.",
+      "prerequisite_knowledge": "Grade 7 and Grade 8 treble clef note names (lines E-G-B-D-F, spaces F-A-C-E), basic note values (semibreve, minim, crotchet, quaver), and C/G major scales.",
+      "main_explanation": "1. The Grand Stave: Joins the treble clef staff (upper, for higher pitches) and bass clef staff (lower, for lower pitches) using a vertical bar line and curved brace. Middle C sits on a single ledger line right between the two staves.\n• Treble clef lines (bottom to top): E–G–B–D–F; spaces: F–A–C–E.\n• Bass clef lines (bottom to top): G–B–D–F–A; spaces: A–C–E–G.\n\n2. Grouping Notes in 4/4 Time and Note Extension: A 4/4 time signature means 4 crotchet (quarter-note) beats per bar. A dot placed after a note adds HALF of its original value: a dotted minim (2 + 1 = 3 beats), a dotted crotchet (1 + 0.5 = 1.5 beats). A tie is a curved line joining two notes of the SAME pitch so their durations add together smoothly without re-striking the note.\n\n3. Scale of F Major: Every major scale follows the interval pattern Tone – Tone – Semitone – Tone – Tone – Tone – Semitone (T–T–S–T–T–T–S). Starting on F:\nF → (T) G → (T) A → (S) B♭ → (T) C → (T) D → (T) E → (S) F.\nThat is why the key signature of F major has exactly ONE flat: B♭ (B flat).",
+      "key_concepts": [
+        "Grand stave: Treble clef + bass clef joined by a brace, bridged by Middle C on a ledger line.",
+        "4/4 time signature: Exactly 4 crotchet beats in every bar.",
+        "Dotted note rule: A dot increases a note's duration by half of its own value (dotted minim = 3 beats).",
+        "Tie: Curved line uniting two notes of the same pitch to extend sound continuously.",
+        "F major scale: F–G–A–B♭–C–D–E–F (one flat, B♭, keeps the T–T–S–T–T–T–S pattern)."
+      ],
+      "examples": [
+        "In 4/4 time: 1 dotted minim (3 beats) + 1 crotchet (1 beat) = 4 beats total.",
+        "In 4/4 time: 1 minim (2 beats) + 2 quavers (1 beat) + 1 crotchet (1 beat) = 4 beats total.",
+        "Two tied crotchets of the same pitch ring smoothly for 2 full beats as one sound.",
+        "Between A and B is a tone, so to make a semitone after A in F major we lower B to B♭."
+      ],
+      "guided_learning_activities": [
+        "Draw a grand stave in your exercise book, mark the brace, treble clef, bass clef, and Middle C between them.",
+        "Clap and count aloud four bars of 4/4 rhythm that mix minims, dotted minims, crotchets, and paired quavers.",
+        "Write out the ascending F major scale on a treble staff placing the flat sign cleanly before B (B♭)."
+      ],
+      "practical_application": "Sing or play the F major scale up and down on a descant recorder or keyboard app, listening closely for the smooth semitone step between A–B♭ and E–F.",
+      "interactive_exercises": [
+        "Calculate the total beats of a bar combining a dotted minim and a crotchet.",
+        "Order the steps used to build the F major scale from starting note to key signature."
+      ],
+      "summary": "The grand stave links treble and bass clefs across Middle C so musicians read wide pitch ranges. In 4/4 time, every bar totals 4 crotchet beats using notes, dots (adding half a note's value), and ties. The F major scale uses the T–T–S–T–T–T–S pattern, producing one flat: B♭.",
+      "revision_question_ids": [
+        "JIF-G9-CAS-Q05",
+        "JIF-G9-CAS-Q06",
+        "JIF-G9-CAS-Q09",
+        "JIF-G9-CAS-Q11",
+        "JIF-G9-CAS-Q15"
+      ],
+      "pedagogy_note": "Keep visual notation crisp using Unicode sharp/flat symbols (♭, ♯) instead of raw LaTeX. Use clapping or tabletop tapping so learners feel note extensions physically before computing beat sums.",
+      "extra": {
+        "kasuku_cue": "Kasuku says: T-T-S-T-T-T-S! Remember F major keeps one flat friend — B♭!",
+        "remediation": "Count beats on four fingers for every 4/4 bar so dotted minims (3 fingers) plus crotchet (1 finger) feel intuitive.",
+        "extension_challenge": "Compose a 4-bar rhythmic phrase in 4/4 time using at least one tie and one dotted note, then clap it for a partner.",
+        "visual_aids": [
+          "VIS-G9-CAS-003"
+        ],
+        "core_competencies": [
+          "Critical Thinking and Problem Solving",
+          "Creativity and Imagination"
+        ],
+        "values": [
+          "Responsibility",
+          "Appreciation"
+        ],
+        "curriculum_mapping_flag": "VERIFIED_VIA_KICD_INDEX_AND_RATIONALIZED_MIRRORS",
+        "sub_strand_id_note": "Left null intentionally until Staging G9 sub_strands UUID/ID is confirmed from DB.",
+        "visual_asset_specs": [
+          {
+            "asset_id": "VIS-G9-CAS-003",
+            "lesson_id": "JIF-G9-CAS-1.2-L02",
+            "title": "Grand Stave, Dotted Minim & F Major Scale",
+            "format": "Vector music theory sheet (16:9)",
+            "description": "Crisp treble and bass staves joined by a brace highlighting Middle C, a dotted minim + crotchet = 4 beats bar, and the ascending F major scale with B♭ highlighted in yellow.",
+            "accessibility_alt": "Diagram showing the grand stave bridged by Middle C, 4/4 beat math for a dotted minim, and the F major scale with B flat."
+          }
+        ]
+      },
+      "batch_id": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/ (sub-strand text cross-checked with rationalized Grade 9 design mirrors: https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-9-Creative-Arts-and-Sports-Curriculum-Design.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-creative-arts-and-sports/)",
+      "display_order": 3,
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    }
+  ],
+  "questions": [],
+  "practicalResources": [],
+  "visualBriefs": [
+    {
+      "asset_id": "VIS-G9-CAS-001",
+      "lesson_id": "JIF-G9-CAS-1.1-L01",
+      "title": "3 Pillars of Careers in Creative Arts & Sports",
+      "format": "Clean 3-column infographic (16:9)",
+      "description": "Forest-green and cream card displaying Visual Arts, Performing Arts, and Sports icons with both performer and behind-the-scenes Kenyan career examples.",
+      "accessibility_alt": "Three-column career map showing Visual Arts, Performing Arts, and Sports roles in Kenya."
+    },
+    {
+      "asset_id": "VIS-G9-CAS-002",
+      "lesson_id": "JIF-G9-CAS-1.2-L01",
+      "title": "Play Storyboard Elements & Clean Fitness Icons",
+      "format": "Split educational card (16:9)",
+      "description": "Left side labels Plot, Character, Theme, Dialogue, Setting, Conflict; right side illustrates Strength, Endurance, Flexibility, and Agility with a Clean Sport badge.",
+      "accessibility_alt": "Two-panel card pairing the six elements of a play with four physical fitness components and a clean sport symbol."
+    },
+    {
+      "asset_id": "VIS-G9-CAS-003",
+      "lesson_id": "JIF-G9-CAS-1.2-L02",
+      "title": "Grand Stave, Dotted Minim & F Major Scale",
+      "format": "Vector music theory sheet (16:9)",
+      "description": "Crisp treble and bass staves joined by a brace highlighting Middle C, a dotted minim + crotchet = 4 beats bar, and the ascending F major scale with B♭ highlighted in yellow.",
+      "accessibility_alt": "Diagram showing the grand stave bridged by Middle C, 4/4 beat math for a dotted minim, and the F major scale with B flat."
+    }
+  ]
+}

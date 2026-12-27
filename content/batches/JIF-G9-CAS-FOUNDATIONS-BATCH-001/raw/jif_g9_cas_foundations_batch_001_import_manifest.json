@@ -1,0 +1,41 @@
+{
+  "manifest_version": "2.0.0",
+  "batch_id": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+  "grade": "grade-9",
+  "learning_area": "Creative Arts and Sports",
+  "strand": "1.0 Foundations of Creative Arts and Sports",
+  "sub_strands": [
+    "1.1 Careers in Creative Arts and Sports",
+    "1.2 Components of Creative Arts and Sports"
+  ],
+  "intended_environment": "STAGING_ONLY (hmbpethyexejjvvizqpo) — AFTER public.lessons DDL sync",
+  "production_import_allowed": false,
+  "lesson_count": 3,
+  "question_count": 15,
+  "lesson_ids": [
+    "JIF-G9-CAS-1.1-L01",
+    "JIF-G9-CAS-1.2-L01",
+    "JIF-G9-CAS-1.2-L02"
+  ],
+  "question_ids": [
+    "JIF-G9-CAS-Q01",
+    "JIF-G9-CAS-Q02",
+    "JIF-G9-CAS-Q03",
+    "JIF-G9-CAS-Q04",
+    "JIF-G9-CAS-Q05",
+    "JIF-G9-CAS-Q06",
+    "JIF-G9-CAS-Q07",
+    "JIF-G9-CAS-Q08",
+    "JIF-G9-CAS-Q09",
+    "JIF-G9-CAS-Q10",
+    "JIF-G9-CAS-Q11",
+    "JIF-G9-CAS-Q12",
+    "JIF-G9-CAS-Q13",
+    "JIF-G9-CAS-Q14",
+    "JIF-G9-CAS-Q15"
+  ],
+  "content_status": "DRAFT",
+  "verification_status": "UNVERIFIED",
+  "review_status": "IMPORT_PENDING_STAGING_DDL",
+  "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/ (sub-strand text cross-checked with rationalized Grade 9 design mirrors: https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-9-Creative-Arts-and-Sports-Curriculum-Design.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-creative-arts-and-sports/)"
+}

@@ -1,0 +1,538 @@
+{
+  "batchId": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+  "validatedAt": "2026-12-27T12:04:40.465Z",
+  "targetEnvironment": "STAGING_ONLY",
+  "stagingProjectRef": "hmbpethyexejjvvizqpo",
+  "summary": {
+    "totalLessons": 3,
+    "passedLessons": 3,
+    "failedLessons": 0,
+    "totalQuestions": 15,
+    "passedQuestions": 15,
+    "failedQuestions": 0,
+    "correctionCount": 37,
+    "warningCount": 0,
+    "errorCount": 0,
+    "status": "READY_FOR_STAGING"
+  },
+  "corrections": [
+    {
+      "recordId": "JIF-G7-ISCI-1.1-L01",
+      "recordType": "LESSON",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "correctedValue": "substrand-int-sci-g7-scientific-investigation-01",
+      "reason": "Resolved intentional null sub_strand_id to verified Staging public.sub_strands record for \"1.1 Introduction to Integrated Science\" under strand \"Scientific Investigation\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-1.2-L01",
+      "recordType": "LESSON",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "correctedValue": "substrand-int-sci-g7-scientific-investigation-01",
+      "reason": "Resolved intentional null sub_strand_id to verified Staging public.sub_strands record for \"1.2 Laboratory Safety\" under strand \"Scientific Investigation\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-1.2-L02",
+      "recordType": "LESSON",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "correctedValue": "substrand-int-sci-g7-scientific-investigation-01",
+      "reason": "Resolved intentional null sub_strand_id to verified Staging public.sub_strands record for \"1.2 Laboratory Safety\" under strand \"Scientific Investigation\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q01",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "correctedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Mapped Gemini key \"question_type\" to public.questions column \"type\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q01",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "correctedValue": "substrand-int-sci-g7-scientific-investigation-01",
+      "reason": "Resolved NOT NULL public.questions.sub_strand_id to verified Staging record for \"1.1 Introduction to Integrated Science\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q02",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "correctedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Mapped Gemini key \"question_type\" to public.questions column \"type\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q02",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "correctedValue": "substrand-int-sci-g7-scientific-investigation-01",
+      "reason": "Resolved NOT NULL public.questions.sub_strand_id to verified Staging record for \"1.1 Introduction to Integrated Science\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q03",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "correctedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Mapped Gemini key \"question_type\" to public.questions column \"type\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q03",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "correctedValue": "substrand-int-sci-g7-scientific-investigation-01",
+      "reason": "Resolved NOT NULL public.questions.sub_strand_id to verified Staging record for \"1.2 Laboratory Safety\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q04",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "correctedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Mapped Gemini key \"question_type\" to public.questions column \"type\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q04",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "correctedValue": "substrand-int-sci-g7-scientific-investigation-01",
+      "reason": "Resolved NOT NULL public.questions.sub_strand_id to verified Staging record for \"1.2 Laboratory Safety\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q05",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "correctedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Mapped Gemini key \"question_type\" to public.questions column \"type\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q05",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "correctedValue": "substrand-int-sci-g7-scientific-investigation-01",
+      "reason": "Resolved NOT NULL public.questions.sub_strand_id to verified Staging record for \"1.2 Laboratory Safety\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q06",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "correctedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Mapped Gemini key \"question_type\" to public.questions column \"type\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q06",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "correctedValue": "substrand-int-sci-g7-scientific-investigation-01",
+      "reason": "Resolved NOT NULL public.questions.sub_strand_id to verified Staging record for \"1.2 Laboratory Safety\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q07",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "SCENARIO"
+      },
+      "correctedValue": {
+        "type": "SCENARIO"
+      },
+      "reason": "Mapped Gemini key \"question_type\" to public.questions column \"type\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q07",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "correctedValue": "substrand-int-sci-g7-scientific-investigation-01",
+      "reason": "Resolved NOT NULL public.questions.sub_strand_id to verified Staging record for \"1.1 Introduction to Integrated Science\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q08",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "SCENARIO"
+      },
+      "correctedValue": {
+        "type": "SCENARIO"
+      },
+      "reason": "Mapped Gemini key \"question_type\" to public.questions column \"type\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q08",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "correctedValue": "substrand-int-sci-g7-scientific-investigation-01",
+      "reason": "Resolved NOT NULL public.questions.sub_strand_id to verified Staging record for \"1.2 Laboratory Safety\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q09",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "SCENARIO"
+      },
+      "correctedValue": {
+        "type": "SCENARIO"
+      },
+      "reason": "Mapped Gemini key \"question_type\" to public.questions column \"type\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q09",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "correctedValue": "substrand-int-sci-g7-scientific-investigation-01",
+      "reason": "Resolved NOT NULL public.questions.sub_strand_id to verified Staging record for \"1.2 Laboratory Safety\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q10",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "FILL_BLANK"
+      },
+      "correctedValue": {
+        "type": "FILL_BLANK"
+      },
+      "reason": "Mapped Gemini key \"question_type\" to public.questions column \"type\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q10",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "correctedValue": "substrand-int-sci-g7-scientific-investigation-01",
+      "reason": "Resolved NOT NULL public.questions.sub_strand_id to verified Staging record for \"1.1 Introduction to Integrated Science\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q10",
+      "recordType": "QUESTION",
+      "field": "fill_blank_answers",
+      "originalValue": {
+        "acceptable_answers": [
+          "Chemistry",
+          "chemistry"
+        ]
+      },
+      "correctedValue": {
+        "fill_blank_answers": [
+          "Chemistry",
+          "chemistry"
+        ]
+      },
+      "reason": "Mapped Gemini key \"acceptable_answers\" to public.questions column \"fill_blank_answers\" (required by chk_fill_blank_answers).",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q11",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "FILL_BLANK"
+      },
+      "correctedValue": {
+        "type": "FILL_BLANK"
+      },
+      "reason": "Mapped Gemini key \"question_type\" to public.questions column \"type\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q11",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "correctedValue": "substrand-int-sci-g7-scientific-investigation-01",
+      "reason": "Resolved NOT NULL public.questions.sub_strand_id to verified Staging record for \"1.1 Introduction to Integrated Science\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q11",
+      "recordType": "QUESTION",
+      "field": "fill_blank_answers",
+      "originalValue": {
+        "acceptable_answers": [
+          "Physics",
+          "physics"
+        ]
+      },
+      "correctedValue": {
+        "fill_blank_answers": [
+          "Physics",
+          "physics"
+        ]
+      },
+      "reason": "Mapped Gemini key \"acceptable_answers\" to public.questions column \"fill_blank_answers\" (required by chk_fill_blank_answers).",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q12",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "TRUE_FALSE"
+      },
+      "correctedValue": {
+        "type": "TRUE_FALSE"
+      },
+      "reason": "Mapped Gemini key \"question_type\" to public.questions column \"type\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q12",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "correctedValue": "substrand-int-sci-g7-scientific-investigation-01",
+      "reason": "Resolved NOT NULL public.questions.sub_strand_id to verified Staging record for \"1.2 Laboratory Safety\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q13",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "TRUE_FALSE"
+      },
+      "correctedValue": {
+        "type": "TRUE_FALSE"
+      },
+      "reason": "Mapped Gemini key \"question_type\" to public.questions column \"type\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q13",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "correctedValue": "substrand-int-sci-g7-scientific-investigation-01",
+      "reason": "Resolved NOT NULL public.questions.sub_strand_id to verified Staging record for \"1.2 Laboratory Safety\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q14",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MATCHING"
+      },
+      "correctedValue": {
+        "type": "MATCHING"
+      },
+      "reason": "Mapped Gemini key \"question_type\" to public.questions column \"type\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q14",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "correctedValue": "substrand-int-sci-g7-scientific-investigation-01",
+      "reason": "Resolved NOT NULL public.questions.sub_strand_id to verified Staging record for \"1.1 Introduction to Integrated Science\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q14",
+      "recordType": "QUESTION",
+      "field": "matching_pairs",
+      "originalValue": {
+        "pairs": [
+          {
+            "left_id": "l1",
+            "left_text": "Flammable",
+            "right_id": "r1",
+            "right_text": "Catches fire easily near heat or sparks"
+          },
+          {
+            "left_id": "l2",
+            "left_text": "Corrosive",
+            "right_id": "r2",
+            "right_text": "Can burn skin and damage metals"
+          },
+          {
+            "left_id": "l3",
+            "left_text": "Toxic",
+            "right_id": "r3",
+            "right_text": "Poisonous if swallowed or inhaled"
+          },
+          {
+            "left_id": "l4",
+            "left_text": "Biology",
+            "right_id": "r4",
+            "right_text": "Study of living plants, animals, and health"
+          }
+        ]
+      },
+      "correctedValue": {
+        "matching_pairs": [
+          {
+            "id": "pair-1",
+            "leftId": "l1",
+            "leftText": "Flammable",
+            "rightId": "r1",
+            "rightText": "Catches fire easily near heat or sparks"
+          },
+          {
+            "id": "pair-2",
+            "leftId": "l2",
+            "leftText": "Corrosive",
+            "rightId": "r2",
+            "rightText": "Can burn skin and damage metals"
+          },
+          {
+            "id": "pair-3",
+            "leftId": "l3",
+            "leftText": "Toxic",
+            "rightId": "r3",
+            "rightText": "Poisonous if swallowed or inhaled"
+          },
+          {
+            "id": "pair-4",
+            "leftId": "l4",
+            "leftText": "Biology",
+            "rightId": "r4",
+            "rightText": "Study of living plants, animals, and health"
+          }
+        ]
+      },
+      "reason": "Mapped Gemini key \"pairs\" (left_text/right_text) to public.questions column \"matching_pairs\" with camelCase leftText/rightText required by validate_matching_pairs_integrity() trigger.",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q15",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "ORDERING"
+      },
+      "correctedValue": {
+        "type": "ORDERING"
+      },
+      "reason": "Mapped Gemini key \"question_type\" to public.questions column \"type\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q15",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "correctedValue": "substrand-int-sci-g7-scientific-investigation-01",
+      "reason": "Resolved NOT NULL public.questions.sub_strand_id to verified Staging record for \"1.2 Laboratory Safety\".",
+      "mode": "AUTOMATIC"
+    },
+    {
+      "recordId": "JIF-G7-ISCI-Q15",
+      "recordType": "QUESTION",
+      "field": "options",
+      "originalValue": {
+        "items": [
+          {
+            "id": "step_3",
+            "text": "Record honest observations carefully during the test"
+          },
+          {
+            "id": "step_1",
+            "text": "Ask a clear, testable scientific question"
+          },
+          {
+            "id": "step_4",
+            "text": "Draw an evidence-based conclusion"
+          },
+          {
+            "id": "step_2",
+            "text": "Check safety requirements and follow the approved procedure"
+          }
+        ]
+      },
+      "correctedValue": {
+        "options": [
+          {
+            "id": "step_3",
+            "text": "Record honest observations carefully during the test"
+          },
+          {
+            "id": "step_1",
+            "text": "Ask a clear, testable scientific question"
+          },
+          {
+            "id": "step_4",
+            "text": "Draw an evidence-based conclusion"
+          },
+          {
+            "id": "step_2",
+            "text": "Check safety requirements and follow the approved procedure"
+          }
+        ]
+      },
+      "reason": "Mapped Gemini ORDERING key \"items\" to public.questions column \"options\".",
+      "mode": "AUTOMATIC"
+    }
+  ],
+  "issues": [],
+  "checksums": {
+    "jif_g7_isci_investigation_batch_001_import_manifest.json": "504dd832345d0f00d056f598ab0fb562d41b239f272b78199f122246304a30a2",
+    "jif_g7_isci_investigation_batch_001_lessons.json": "60ef3b403d690146bc61333542ffcd00331075680b6c1452e0f7a665aaa86056",
+    "jif_g7_isci_investigation_batch_001_practical_resources.json": "247b6ff8f822c59558dbea6165c235128cb4e3a442bb475e93f78b87dacd761d",
+    "jif_g7_isci_investigation_batch_001_questions.json": "3744560d94076865b85ceed2c9aa532aa14ce4073d285ca9c328d90eab4fcefc",
+    "jif_g7_isci_investigation_batch_001_validation_report.json": "d85ccc166da94da123a39066c2cb2730ce7ef04b4c9e91b1a32af65e201521ce",
+    "jif_g7_isci_investigation_batch_001_visual_asset_brief.json": "64881f2e084a003d1cb60807954cbeda11405dd9075cc030a5de3c687649e3fb"
+  }
+}

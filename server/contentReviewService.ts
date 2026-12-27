@@ -1065,6 +1065,45 @@ export class ContentReviewService {
     return { ok: true, statusCode: 200, data: { approvedIds, blocked } };
   }
 
+  /**
+   * Bulk publication for ALREADY-APPROVED content only, with mandatory explicit
+   * administrator confirmation and PUBLISH capability. Never auto-approves DRAFT/PENDING items.
+   */
+  public bulkPublishItems(
+    itemIds: string[],
+    actor: ContentReviewActor,
+    confirmedExplicitly: boolean
+  ): ServiceResult<{ publishedIds: string[]; blocked: Array<{ id: string; reason: string }> }> {
+    const perm = canPerformContentReviewAction(actor, 'PUBLISH');
+    if (!perm.allowed) return { ok: false, statusCode: perm.statusCode, error: perm.reason };
+
+    if (confirmedExplicitly !== true) {
+      return {
+        ok: false,
+        statusCode: 400,
+        error: 'Explicit administrator confirmation (confirmBulkPublish: true) is required for bulk publish.'
+      };
+    }
+
+    if (!Array.isArray(itemIds) || itemIds.length === 0) {
+      return { ok: false, statusCode: 400, error: 'At least one itemId is required for bulk publish.' };
+    }
+
+    const publishedIds: string[] = [];
+    const blocked: Array<{ id: string; reason: string }> = [];
+
+    for (const id of itemIds) {
+      const res = this.publishItem(id, actor);
+      if (res.ok) {
+        publishedIds.push(id);
+      } else {
+        blocked.push({ id, reason: res.error || 'Blocked' });
+      }
+    }
+
+    return { ok: true, statusCode: 200, data: { publishedIds, blocked } };
+  }
+
   public rejectItem(
     id: string,
     actor: ContentReviewActor,

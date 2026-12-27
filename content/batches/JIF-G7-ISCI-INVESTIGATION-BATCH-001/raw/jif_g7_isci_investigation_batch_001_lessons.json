@@ -1,0 +1,386 @@
+{
+  "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+  "table": "public.lessons",
+  "schema_columns": 33,
+  "records": [
+    {
+      "id": "JIF-G7-ISCI-1.1-L01",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "language": "en",
+      "sub_strand_id": null,
+      "title": "What Is Integrated Science? Components and Careers",
+      "theme": "Scientific Investigation",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.1 Introduction to Integrated Science",
+      "kicd_learning_area": "Integrated Science",
+      "specific_learning_outcomes": [
+        "Explain the meaning of Integrated Science and identify its three core branches.",
+        "Outline the importance of Integrated Science in everyday Kenyan life.",
+        "Relate scientific skills to careers in Kenya such as medicine, engineering, and conservation."
+      ],
+      "reading_passage": null,
+      "introduction": "Habari! Kasuku here. When a Kenyan farmer tests soil moisture, a doctor reads a thermometer, or an engineer wires a solar lantern, they are all using science. Integrated Science brings Biology, Chemistry, and Physics together to solve real everyday problems.",
+      "prerequisite_knowledge": "Grade 6 Science and Technology understanding of living things, simple states of matter, and everyday tools used at home and school.",
+      "main_explanation": "Integrated Science combines knowledge from three main scientific branches so learners see how natural ideas connect rather than studying them in isolation:\n• Biology: the study of living things, including plants, animals, health, and ecosystems (for example, how maize plants make food or how malaria spreads).\n• Chemistry: the study of matter, its composition, properties, and changes (for example, water purification, rusting iron sheets, or mixing food nutrients).\n• Physics: the study of energy, forces, motion, light, heat, and electricity (for example, geothermal power in Olkaria, solar panels in off-grid homes, or bicycle gears).\n\nStudying Integrated Science builds critical thinking, accurate observation, safe practical skills, and data recording. In Kenya, these foundations support careers across healthcare (nurses, medical laboratory scientists, doctors), agriculture (agronomists, veterinarians), engineering (civil, electrical, software), environmental conservation, and aviation.",
+      "key_concepts": [
+        {
+          "term": "Integrated Science",
+          "definition": "A learning area combining Biology, Chemistry, and Physics to explain the natural world and solve practical problems."
+        },
+        {
+          "term": "Biology",
+          "definition": "The branch of science that studies living organisms, their growth, health, and interactions with the environment."
+        },
+        {
+          "term": "Chemistry",
+          "definition": "The branch of science that studies matter, its structure, properties, and chemical changes."
+        },
+        {
+          "term": "Physics",
+          "definition": "The branch of science that studies energy, forces, motion, sound, light, and electricity."
+        }
+      ],
+      "examples": [
+        {
+          "problem": "A Kenyan dairy farmer installs a solar-powered milk cooler, checks milk cleanliness with a simple test, and treats a sick cow with help from a vet. Identify the branch of science used in each step.",
+          "method": "Match each activity to its core scientific domain: energy/electricity (Physics), substance testing (Chemistry), and living organisms/health (Biology).",
+          "steps": [
+            "1. Solar-powered milk cooler converts sunlight into electricity → Physics.",
+            "2. Testing milk cleanliness/acidity checks chemical properties of matter → Chemistry.",
+            "3. Checking a cow's health involves living organisms → Biology."
+          ],
+          "answer": "Solar cooler: Physics; milk test: Chemistry; cow health: Biology.",
+          "why_it_works": "Real-world Kenyan farming rarely uses just one branch; combining all three makes Integrated Science practical."
+        },
+        {
+          "problem": "Nairobi engineers design an electric bus with rechargeable batteries and lightweight metal framing, while monitoring city air quality to protect lungs. Match two aspects to Chemistry and Biology.",
+          "method": "Separate substance/material reactions from human health effects.",
+          "steps": [
+            "1. Battery reactions and alloy metal properties involve matter and chemical changes → Chemistry.",
+            "2. Protecting human lungs from polluted air involves living body systems → Biology."
+          ],
+          "answer": "Batteries & metals: Chemistry; lung health: Biology.",
+          "why_it_works": "Recognizing how matter and living systems interact explains why cleaner transport improves public health."
+        }
+      ],
+      "guided_learning_activities": [
+        {
+          "title": "Household Science Branch Hunt",
+          "materials": [
+            "Notebook",
+            "Pen",
+            "Everyday home observations"
+          ],
+          "steps": [
+            "With a parent or guardian, identify three household items or chores (e.g., cooking ugali, boiling drinking water, watering sukuma wiki, using a torch).",
+            "Record each item in a table with two columns: 'Activity/Item' and 'Branch of Science Involved'.",
+            "Explain briefly why one activity can involve more than one branch."
+          ],
+          "safety_precautions": "Observe kitchen stoves, kettles, and electrical sockets from a safe distance under adult supervision. Do not touch hot surfaces or open sockets.",
+          "safe_alternative": "Complete the table using picture cards or memory of familiar home routines."
+        },
+        {
+          "title": "Career Connection Interview / Research",
+          "materials": [
+            "Exercise book",
+            "Pen"
+          ],
+          "steps": [
+            "Choose one science-related career found in your county (e.g., clinical officer, agricultural extension officer, electrician, wildlife ranger).",
+            "Write down which branch of Integrated Science it uses most and two ways it helps your community."
+          ],
+          "safety_precautions": "Desk-based reflection or supervised conversation with a trusted family member.",
+          "safe_alternative": "Write about a career you have read about in class or seen in your neighbourhood."
+        }
+      ],
+      "practical_application": "Integrated Science guides everyday choices in Kenya: boiling or treating water prevents waterborne illness (Biology & Chemistry), wearing reflective vests at dusk improves road safety (Physics), and solar lighting cuts household kerosene costs and indoor smoke (Physics & Chemistry).",
+      "interactive_exercises": [
+        "Classify: (a) Rusting iron sheet, (b) Digestion of beans, (c) Braking a matatu → Chemistry, Biology, Physics.",
+        "Name one Kenyan career that relies on both Biology and Chemistry."
+      ],
+      "summary": "Integrated Science unites Biology (life), Chemistry (matter), and Physics (energy and forces). Together, they explain everyday Kenyan life and prepare learners for diverse STEM careers.",
+      "revision_question_ids": [
+        "JIF-G7-ISCI-Q01",
+        "JIF-G7-ISCI-Q02",
+        "JIF-G7-ISCI-Q07",
+        "JIF-G7-ISCI-Q10",
+        "JIF-G7-ISCI-Q11",
+        "JIF-G7-ISCI-Q14"
+      ],
+      "pedagogy_note": "Common misconception: Learners often treat Integrated Science as purely memorizing lab terms separate from home life. Emphasize overlapping examples (e.g., cooking involves heat transfer, chemical change, and nutrition).",
+      "extra": {
+        "kasuku_cue": "Kasuku says: Every time you ask 'How does that work?', you are thinking like a Kenyan scientist!",
+        "remediation": "Use a 3-circle Venn diagram (Life / Matter / Energy) and sort 6 simple picture words before tackling career matching.",
+        "extension_challenge": "Research Kenya's Olkaria geothermal power station and write 4 lines explaining how Physics, Chemistry, and Biology each connect to geothermal energy.",
+        "visual_aids": [
+          "VIS-G7-ISCI-001"
+        ],
+        "curriculum_mapping_flag": "PARTIALLY_VERIFIED_THIRD_PARTY_MIRROR",
+        "sub_strand_id_note": "Left null intentionally until Staging G7 sub_strands UUID/ID is confirmed from DB."
+      },
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "source_reference": "SRC-G7-ISCI (https://teacher.co.ke/wp-content/uploads/2024/07/GRADE-7-CURRICULUM-DESIGNS-INTEGRATED-SCIENCE-2024-TEACHER.CO_.KE_.pdf) — PARTIALLY_VERIFIED mirror",
+      "display_order": 1,
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED",
+      "verified_by": null,
+      "verified_at": null,
+      "created_at": "2026-12-27T11:51:00Z",
+      "updated_at": "2026-12-27T11:51:00Z"
+    },
+    {
+      "id": "JIF-G7-ISCI-1.2-L01",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "language": "en",
+      "sub_strand_id": null,
+      "title": "Laboratory Safety Rules, Hazard Symbols and Accidents",
+      "theme": "Scientific Investigation",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.2 Laboratory Safety",
+      "kicd_learning_area": "Integrated Science",
+      "specific_learning_outcomes": [
+        "Identify common laboratory hazards and interpret standard warning symbols.",
+        "State essential laboratory safety rules that prevent cuts, burns, and chemical injury.",
+        "Apply safe decision-making when encountering spilled liquids, broken glass, or unlabeled bottles."
+      ],
+      "reading_passage": null,
+      "introduction": "Before you touch a single beaker, Kasuku reminds you: great scientists protect themselves and their classmates first! A school laboratory is an exciting place to discover, as long as we recognize hazard symbols and follow clear safety rules every single time.",
+      "prerequisite_knowledge": "Grade 7 Sub-strand 1.1 understanding of Integrated Science and basic home safety awareness around hot water, sharp items, and cleaning detergents.",
+      "main_explanation": "A laboratory contains glassware, heating equipment, and chemical substances that can cause harm if handled carelessly. Common hazard symbols printed on chemical bottles include:\n• Flammable (flame icon): catches fire easily — keep away from open flames and sparks.\n• Corrosive (liquid damaging hand/surface icon): burns skin, eyes, and metal — wear gloves and goggles.\n• Toxic (skull and crossbones icon): poisonous if swallowed, inhaled, or absorbed — never taste or smell directly.\n• Irritant / Harmful (exclamation mark icon): can cause skin or eye irritation — wash off immediately with plenty of clean water.\n\nCore laboratory safety rules:\n1. Never enter or begin an experiment without teacher permission and supervision.\n2. Never eat, drink, taste, or run inside the laboratory.\n3. Wear closed shoes, tie back long hair, and put on safety goggles when directed.\n4. Never smell a gas directly; waft gently only if instructed by the teacher.\n5. Report every spill, broken test tube, burn, or eye splash to the teacher immediately.",
+      "key_concepts": [
+        {
+          "term": "Hazard symbol",
+          "definition": "A standardized warning picture showing the specific danger posed by a substance or material."
+        },
+        {
+          "term": "Corrosive",
+          "definition": "A substance that can burn or destroy skin, eyes, clothing, or surfaces on contact."
+        },
+        {
+          "term": "Flammable",
+          "definition": "A material or liquid that ignites and burns very easily near heat or sparks."
+        },
+        {
+          "term": "Toxic",
+          "definition": "A poisonous substance that can cause serious illness or death if swallowed, inhaled, or absorbed."
+        }
+      ],
+      "examples": [
+        {
+          "problem": "A bottle on the lab shelf shows a flame icon. A learner wants to light a Bunsen burner beside it to heat water faster. What should happen?",
+          "method": "Identify the hazard symbol meaning first, then select the safest preventative action.",
+          "steps": [
+            "1. Flame icon = Flammable substance (catches fire easily).",
+            "2. Bringing an open flame close creates an immediate fire risk.",
+            "3. Stop the activity and alert the teacher to store the flammable bottle safely away from heat."
+          ],
+          "answer": "Do not light the burner near the bottle; alert the teacher to move the flammable chemical away from heat.",
+          "why_it_works": "Hazard symbols warn us before accidents happen so heat sources and flammables stay strictly separated."
+        },
+        {
+          "problem": "During a group lesson, a glass beaker slips and shatters on the tiled floor. What is the safest response?",
+          "method": "Protect hands/feet and escalate cleanup to the supervising adult.",
+          "steps": [
+            "1. Step back immediately so no one walks on shards.",
+            "2. Warn classmates nearby and do NOT pick up glass with bare hands.",
+            "3. Report immediately to the teacher, who will sweep pieces safely into a sharps bin."
+          ],
+          "answer": "Step back, warn classmates, avoid bare-handed touching, and inform the teacher immediately.",
+          "why_it_works": "Bare-handed glass pickup is a leading cause of preventable lab cuts; clear reporting keeps everyone safe."
+        }
+      ],
+      "guided_learning_activities": [
+        {
+          "title": "Hazard Symbol Flashcard Match",
+          "materials": [
+            "Plain paper cut into 8 small cards",
+            "Pencil and coloured pencils"
+          ],
+          "steps": [
+            "Draw four hazard symbols on four cards: Flammable, Corrosive, Toxic, and Irritant.",
+            "Write one matching safety rule on each of the remaining four cards.",
+            "Mix the cards face down, then practise matching each symbol to its rule with a classmate or parent."
+          ],
+          "safety_precautions": "Desk-based paper card activity. Handle scissors only under adult supervision or tear neatly along folded lines.",
+          "safe_alternative": "Draw the 4 symbols and write matching rules inside a neat two-column notebook table."
+        },
+        {
+          "title": "Home Label Inspection (Safe Visual Check)",
+          "materials": [
+            "Notebook",
+            "Pen",
+            "Adult supervision"
+          ],
+          "steps": [
+            "With a parent watching, inspect the warning labels on two sealed household cleaning bottles (such as bleach or paraffin) WITHOUT opening them.",
+            "Copy the warning words or symbol shapes into your notebook and list where they are stored safely out of younger children's reach."
+          ],
+          "safety_precautions": "NEVER open, mix, sniff, or taste household chemicals. Wash hands after inspecting containers. Strict adult supervision required.",
+          "safe_alternative": "Review printed warning symbols shown in your textbook or digital lesson instead of touching containers."
+        }
+      ],
+      "practical_application": "Hazard symbols are not just for school labs—they appear on household paraffin, methylated spirit, toilet cleaners, and agricultural storage containers across Kenya. Reading them protects the whole family.",
+      "interactive_exercises": [
+        "Which symbol means a substance can burn skin and damage metal surfaces? → Corrosive.",
+        "Why are closed shoes required inside a school laboratory? → To protect feet from spills and falling objects."
+      ],
+      "summary": "Hazard symbols warn us of flammable, corrosive, toxic, and irritant risks. Following lab rules—supervision, no eating, proper attire, and immediate reporting—keeps every learner safe.",
+      "revision_question_ids": [
+        "JIF-G7-ISCI-Q03",
+        "JIF-G7-ISCI-Q04",
+        "JIF-G7-ISCI-Q05",
+        "JIF-G7-ISCI-Q08",
+        "JIF-G7-ISCI-Q09",
+        "JIF-G7-ISCI-Q12",
+        "JIF-G7-ISCI-Q13"
+      ],
+      "pedagogy_note": "Common misconception: Learners often assume clear, colourless liquids in a lab are water. Reinforce strictly that unknown liquids must NEVER be tasted, touched, or assumed harmless.",
+      "extra": {
+        "kasuku_cue": "Kasuku says: When in doubt, stop and ask your teacher — never guess with mystery liquids!",
+        "remediation": "Focus first on pairing simple icon clues (flame = fire, hand drop = burns skin, skull = poison) with one-sentence safety actions.",
+        "extension_challenge": "Design a clean laboratory safety poster using Jifuno's brand colours (forest green #14532D, yellow #FACC15, cream #FFFDF2) highlighting 4 key rules.",
+        "visual_aids": [
+          "VIS-G7-ISCI-002"
+        ],
+        "curriculum_mapping_flag": "PARTIALLY_VERIFIED_THIRD_PARTY_MIRROR",
+        "sub_strand_id_note": "Left null intentionally until Staging G7 sub_strands UUID/ID is confirmed from DB."
+      },
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "source_reference": "SRC-G7-ISCI (https://teacher.co.ke/wp-content/uploads/2024/07/GRADE-7-CURRICULUM-DESIGNS-INTEGRATED-SCIENCE-2024-TEACHER.CO_.KE_.pdf) — PARTIALLY_VERIFIED mirror",
+      "display_order": 2,
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED",
+      "verified_by": null,
+      "verified_at": null,
+      "created_at": "2026-12-27T11:51:00Z",
+      "updated_at": "2026-12-27T11:51:00Z"
+    },
+    {
+      "id": "JIF-G7-ISCI-1.2-L02",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "language": "en",
+      "sub_strand_id": null,
+      "title": "First Aid Basics, Safe Apparatus Use and Scientific Inquiry",
+      "theme": "Scientific Investigation",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.2 Laboratory Safety",
+      "kicd_learning_area": "Integrated Science",
+      "specific_learning_outcomes": [
+        "Describe immediate first-aid steps for minor lab burns, cuts, and chemical splashes.",
+        "Sequence the basic steps of a safe scientific investigation.",
+        "Evaluate why accurate reporting and calm action reduce injury during laboratory incidents."
+      ],
+      "reading_passage": null,
+      "introduction": "Even careful scientists prepare for 'what if' moments! Knowing basic first aid and following the scientific inquiry steps in order lets you investigate confidently, respond calmly if a minor accident happens, and protect everyone in the room.",
+      "prerequisite_knowledge": "Grade 7 Lessons 1.1-L01 and 1.2-L01 covering Integrated Science branches, hazard symbols, and core laboratory safety rules.",
+      "main_explanation": "When a minor accident occurs in a laboratory, alert the teacher immediately and follow calm, safe first-aid basics:\n• Minor heat burn: cool the area gently under clean running water for 10 to 20 minutes. Do NOT apply toothpaste, butter, or oil, and do not pop blisters.\n• Minor cut: wash gently with clean water, press softly with a clean gauze pad to stop bleeding, and ask the teacher to apply a clean sterile plaster (wearing disposable gloves when helping others).\n• Chemical splash on skin or eye: flush immediately with plenty of clean running water and seek urgent medical review.\n\nSafe scientific investigations also follow a clear logical order:\n1. Ask a clear testable question.\n2. Check safety requirements and gather approved materials.\n3. Carry out the procedure carefully and record observations honestly.\n4. Analyze results and draw a conclusion supported by evidence.",
+      "key_concepts": [
+        {
+          "term": "First aid",
+          "definition": "Immediate, basic care given to an injured person before professional medical help arrives."
+        },
+        {
+          "term": "Observation",
+          "definition": "Information gathered carefully using approved senses or measuring tools during an investigation."
+        },
+        {
+          "term": "Conclusion",
+          "definition": "A final statement answering the investigation question based strictly on recorded evidence."
+        },
+        {
+          "term": "Personal protective equipment (PPE)",
+          "definition": "Safety gear such as goggles, lab coats, and closed shoes worn to reduce injury risk."
+        }
+      ],
+      "examples": [
+        {
+          "problem": "A learner accidentally splashes dilute salt solution into a classmate's eye during an approved experiment. What is the immediate first-aid step?",
+          "method": "Dilute and remove the substance right away using clean water while alerting an adult.",
+          "steps": [
+            "1. Tell the teacher immediately.",
+            "2. Guide the classmate calmly to the eye-wash station or clean running tap water.",
+            "3. Flush the eye gently with plenty of clean water for at least 10–15 minutes and seek medical attention if irritation continues."
+          ],
+          "answer": "Report immediately and flush the eye thoroughly with clean running water.",
+          "why_it_works": "Immediate rinsing washes away and dilutes the liquid before deeper irritation can occur."
+        },
+        {
+          "problem": "Put these 4 investigation steps in order: (A) Record observations, (B) Ask a question, (C) Draw a conclusion, (D) Check safety and follow the method.",
+          "method": "Sequence from planning through execution to evidence-based conclusion.",
+          "steps": [
+            "1. (B) Ask a clear question to know what you are testing.",
+            "2. (D) Check safety and follow the approved method.",
+            "3. (A) Record honest observations during the test.",
+            "4. (C) Draw a conclusion supported by the recorded observations."
+          ],
+          "answer": "B → D → A → C",
+          "why_it_works": "Checking safety before acting protects learners, and recording evidence before concluding keeps science accurate."
+        }
+      ],
+      "guided_learning_activities": [
+        {
+          "title": "First-Aid Action Sequence Drill (Paper-Based)",
+          "materials": [
+            "Notebook",
+            "Pen"
+          ],
+          "steps": [
+            "Write three mini-cards describing: (1) Minor burn on hand, (2) Paper cut on finger, (3) Liquid splash on arm.",
+            "Under each card, write the first TWO safe actions you would take and ONE unsafe myth to avoid (e.g., never apply toothpaste to burns)."
+          ],
+          "safety_precautions": "Discussion and writing drill only. Do not stage real cuts, burns, or chemical splashes.",
+          "safe_alternative": "Walk through the scenarios orally with a parent or study partner."
+        },
+        {
+          "title": "Safe Kitchen Observation Log",
+          "materials": [
+            "Two clear drinking cups",
+            "Clean cool water",
+            "1 teaspoon table salt",
+            "Notebook and pen"
+          ],
+          "steps": [
+            "Ask a clear question: 'Does stirring help salt dissolve faster in cool water?'",
+            "Put equal clean cool water and 1/2 teaspoon salt in both cups. Stir Cup A gently; leave Cup B untouched.",
+            "Observe and record which cup clears first, then write a 1-sentence conclusion based strictly on your evidence."
+          ],
+          "safety_precautions": "Use clean drinking water and edible table salt only under adult supervision. Do not taste laboratory materials.",
+          "safe_alternative": "Read a sample observation table and practice writing an evidence-based conclusion."
+        }
+      ],
+      "practical_application": "Knowing accurate first aid helps Kenyan families respond safely to everyday kitchen scalds and minor scrapes at home instead of relying on harmful myths like oil or toothpaste on burns.",
+      "interactive_exercises": [
+        "Why should toothpaste NOT be applied to a minor burn? → It traps heat and raises infection risk.",
+        "Which step comes before drawing a conclusion in an investigation? → Recording honest observations."
+      ],
+      "summary": "Calm first aid—running water for burns/splashes and clean pressure for minor cuts—reduces injury. Following ordered scientific inquiry steps keeps investigations both safe and accurate.",
+      "revision_question_ids": [
+        "JIF-G7-ISCI-Q06",
+        "JIF-G7-ISCI-Q15"
+      ],
+      "pedagogy_note": "Common misconception: Many learners repeat household myths (toothpaste, cooking oil, or ash on burns). Explicitly contrast myths with clean cool running water.",
+      "extra": {
+        "kasuku_cue": "Kasuku says: Calm minds and clean running water beat myths every time!",
+        "remediation": "Re-practice the 4-step sequence (Question → Safety & Method → Observe → Conclude) using one everyday example like testing which cloth dries faster.",
+        "extension_challenge": "Draft a 5-item classroom First Aid Box checklist and note why each item is included (no prescription medicines).",
+        "visual_aids": [
+          "VIS-G7-ISCI-003"
+        ],
+        "curriculum_mapping_flag": "PARTIALLY_VERIFIED_THIRD_PARTY_MIRROR",
+        "sub_strand_id_note": "Left null intentionally until Staging G7 sub_strands UUID/ID is confirmed from DB."
+      },
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "source_reference": "SRC-G7-ISCI (https://teacher.co.ke/wp-content/uploads/2024/07/GRADE-7-CURRICULUM-DESIGNS-INTEGRATED-SCIENCE-2024-TEACHER.CO_.KE_.pdf) — PARTIALLY_VERIFIED mirror",
+      "display_order": 3,
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED",
+      "verified_by": null,
+      "verified_at": null,
+      "created_at": "2026-12-27T11:51:00Z",
+      "updated_at": "2026-12-27T11:51:00Z"
+    }
+  ]
+}

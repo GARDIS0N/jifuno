@@ -1,0 +1,723 @@
+{
+  "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+  "gradeId": "grade-1",
+  "learningArea": "Christian Religious Education",
+  "strand": "1.0 Creation",
+  "subStrands": [
+    "1.1 Self-Awareness",
+    "1.2 My Family",
+    "1.3 Creation of Plants and Animals"
+  ],
+  "validatedAt": "2026-12-27T13:05:25.154Z",
+  "stagingProjectRef": "hmbpethyexejjvvizqpo",
+  "checksums": {
+    "jif_g1_cre_creation_batch_001_import_manifest.json": "c8b1220a17a5e93833775bc8aab5142d2a3ee70c39413cb4381ca59637a4aff8",
+    "jif_g1_cre_creation_batch_001_lessons.json": "757a19a309abadacfafea3eae5a42ab343308419d5322ead0c1f5800daa755b7",
+    "jif_g1_cre_creation_batch_001_practical_resources.json": "b116e849ecf553cd04a42dc7b138613f1b9ecbc03c93fa305b8b95e786dbb92c",
+    "jif_g1_cre_creation_batch_001_questions.json": "60d514be303f4687a76d3965fdca0cfefb1c5a2c7bfdb7f055ca7369bd0b3bae",
+    "jif_g1_cre_creation_batch_001_validation_report.json": "c9610e593021358e25b5d1be112d22b88a95e8e4a778eec590edbc19e353303e",
+    "jif_g1_cre_creation_batch_001_visual_asset_brief.json": "5c388ad0dca4829c79f5a2fa2340c4d37926aac4c0f173d5de67c2c4156341ae"
+  },
+  "totals": {
+    "lessonsTotal": 3,
+    "lessonsEligibleForStaging": 3,
+    "lessonsFailed": 0,
+    "questionsTotal": 15,
+    "questionsPedagogicallyValid": 15,
+    "questionsEligibleForStaging": 0,
+    "questionsBlockedMapping": 15,
+    "questionsFailedContent": 0,
+    "practicalResourcesValid": 1,
+    "visualBriefsValid": 3,
+    "blockers": 15,
+    "errors": 0,
+    "warnings": 3,
+    "normalizations": 34
+  },
+  "normalizations": [
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q01",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q01",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-1|Christian Religious Education|1.1 Self-Awareness\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q02",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q02",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-1|Christian Religious Education|1.1 Self-Awareness\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q03",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q03",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-1|Christian Religious Education|1.2 My Family\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q04",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q04",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-1|Christian Religious Education|1.2 My Family\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q05",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q05",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-1|Christian Religious Education|1.3 Creation of Plants and Animals\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q06",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q06",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-1|Christian Religious Education|1.3 Creation of Plants and Animals\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q07",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "SCENARIO"
+      },
+      "normalizedValue": {
+        "type": "SCENARIO"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q07",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-1|Christian Religious Education|1.1 Self-Awareness\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q08",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "SCENARIO"
+      },
+      "normalizedValue": {
+        "type": "SCENARIO"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q08",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-1|Christian Religious Education|1.2 My Family\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q09",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "SCENARIO"
+      },
+      "normalizedValue": {
+        "type": "SCENARIO"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q09",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-1|Christian Religious Education|1.3 Creation of Plants and Animals\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q10",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "FILL_BLANK"
+      },
+      "normalizedValue": {
+        "type": "FILL_BLANK"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q10",
+      "recordType": "QUESTION",
+      "field": "fill_blank_answers",
+      "originalValue": [
+        "girls",
+        "Girls"
+      ],
+      "normalizedValue": [
+        "girls",
+        "Girls"
+      ],
+      "reason": "Map acceptable_answers -> fill_blank_answers.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q10",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-1|Christian Religious Education|1.1 Self-Awareness\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q11",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "FILL_BLANK"
+      },
+      "normalizedValue": {
+        "type": "FILL_BLANK"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q11",
+      "recordType": "QUESTION",
+      "field": "fill_blank_answers",
+      "originalValue": [
+        "prayer",
+        "Prayer",
+        "praying"
+      ],
+      "normalizedValue": [
+        "prayer",
+        "Prayer",
+        "praying"
+      ],
+      "reason": "Map acceptable_answers -> fill_blank_answers.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q11",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-1|Christian Religious Education|1.2 My Family\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q12",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "TRUE_FALSE"
+      },
+      "normalizedValue": {
+        "type": "TRUE_FALSE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q12",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-1|Christian Religious Education|1.1 Self-Awareness\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q13",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "TRUE_FALSE"
+      },
+      "normalizedValue": {
+        "type": "TRUE_FALSE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q13",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-1|Christian Religious Education|1.2 My Family\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q14",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MATCHING"
+      },
+      "normalizedValue": {
+        "type": "MATCHING"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q14",
+      "recordType": "QUESTION",
+      "field": "matching_pairs",
+      "originalValue": [
+        {
+          "left_id": "l1",
+          "left_text": "Maize plant",
+          "right_id": "r1",
+          "right_text": "Plant that gives us food"
+        },
+        {
+          "left_id": "l2",
+          "left_text": "Cow",
+          "right_id": "r2",
+          "right_text": "Animal that gives us milk"
+        },
+        {
+          "left_id": "l3",
+          "left_text": "Litter bin",
+          "right_id": "r3",
+          "right_text": "Helps keep our home clean"
+        },
+        {
+          "left_id": "l4",
+          "left_text": "Family prayer",
+          "right_id": "r4",
+          "right_text": "Brings unity and thanks God"
+        }
+      ],
+      "normalizedValue": [
+        {
+          "id": "pair-1",
+          "leftId": "l1",
+          "leftText": "Maize plant",
+          "rightId": "r1",
+          "rightText": "Plant that gives us food"
+        },
+        {
+          "id": "pair-2",
+          "leftId": "l2",
+          "leftText": "Cow",
+          "rightId": "r2",
+          "rightText": "Animal that gives us milk"
+        },
+        {
+          "id": "pair-3",
+          "leftId": "l3",
+          "leftText": "Litter bin",
+          "rightId": "r3",
+          "rightText": "Helps keep our home clean"
+        },
+        {
+          "id": "pair-4",
+          "leftId": "l4",
+          "leftText": "Family prayer",
+          "rightId": "r4",
+          "rightText": "Brings unity and thanks God"
+        }
+      ],
+      "reason": "Map pairs -> camelCase matching_pairs for DB trigger.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q14",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-1|Christian Religious Education|1.3 Creation of Plants and Animals\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q15",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "ORDERING"
+      },
+      "normalizedValue": {
+        "type": "ORDERING"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q15",
+      "recordType": "QUESTION",
+      "field": "options",
+      "originalValue": [
+        {
+          "id": "step_3",
+          "text": "Water the plant gently with a small cup"
+        },
+        {
+          "id": "step_1",
+          "text": "Find the dry little plant with a grown-up"
+        },
+        {
+          "id": "step_4",
+          "text": "Wash your hands with soap and clean water"
+        },
+        {
+          "id": "step_2",
+          "text": "Fill a small cup with clean water"
+        }
+      ],
+      "normalizedValue": [
+        {
+          "id": "step_3",
+          "text": "Water the plant gently with a small cup"
+        },
+        {
+          "id": "step_1",
+          "text": "Find the dry little plant with a grown-up"
+        },
+        {
+          "id": "step_4",
+          "text": "Wash your hands with soap and clean water"
+        },
+        {
+          "id": "step_2",
+          "text": "Fill a small cup with clean water"
+        }
+      ],
+      "reason": "Map ORDERING items -> options.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q15",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-1|Christian Religious Education|1.3 Creation of Plants and Animals\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    }
+  ],
+  "issues": [
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-1.1-L01",
+      "recordType": "LESSON",
+      "field": "sub_strand_id",
+      "severity": "WARNING",
+      "code": "STAGING_SUB_STRAND_UNMAPPED",
+      "message": "No verified Staging sub_strand_id exists for \"grade-1|Christian Religious Education|1.1 Self-Awareness\". Preserved NULL (public.lessons.sub_strand_id is nullable).",
+      "recommendedAction": "Approve Staging hierarchy migration for this KICD 2024 strand/sub-strand, then backfill sub_strand_id."
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-1.2-L01",
+      "recordType": "LESSON",
+      "field": "sub_strand_id",
+      "severity": "WARNING",
+      "code": "STAGING_SUB_STRAND_UNMAPPED",
+      "message": "No verified Staging sub_strand_id exists for \"grade-1|Christian Religious Education|1.2 My Family\". Preserved NULL (public.lessons.sub_strand_id is nullable).",
+      "recommendedAction": "Approve Staging hierarchy migration for this KICD 2024 strand/sub-strand, then backfill sub_strand_id."
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-1.3-L01",
+      "recordType": "LESSON",
+      "field": "sub_strand_id",
+      "severity": "WARNING",
+      "code": "STAGING_SUB_STRAND_UNMAPPED",
+      "message": "No verified Staging sub_strand_id exists for \"grade-1|Christian Religious Education|1.3 Creation of Plants and Animals\". Preserved NULL (public.lessons.sub_strand_id is nullable).",
+      "recommendedAction": "Approve Staging hierarchy migration for this KICD 2024 strand/sub-strand, then backfill sub_strand_id."
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q01",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-1|Christian Religious Education|1.1 Self-Awareness\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q02",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-1|Christian Religious Education|1.1 Self-Awareness\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q03",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-1|Christian Religious Education|1.2 My Family\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q04",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-1|Christian Religious Education|1.2 My Family\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q05",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-1|Christian Religious Education|1.3 Creation of Plants and Animals\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q06",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-1|Christian Religious Education|1.3 Creation of Plants and Animals\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q07",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-1|Christian Religious Education|1.1 Self-Awareness\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q08",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-1|Christian Religious Education|1.2 My Family\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q09",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-1|Christian Religious Education|1.3 Creation of Plants and Animals\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q10",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-1|Christian Religious Education|1.1 Self-Awareness\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q11",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-1|Christian Religious Education|1.2 My Family\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q12",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-1|Christian Religious Education|1.1 Self-Awareness\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q13",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-1|Christian Religious Education|1.2 My Family\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q14",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-1|Christian Religious Education|1.3 Creation of Plants and Animals\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G1-CRE-CREATION-BATCH-001",
+      "recordId": "JIF-G1-CRE-Q15",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-1|Christian Religious Education|1.3 Creation of Plants and Animals\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+  "lessons": [
+    {
+      "id": "JIF-G8-PTS-1.1-L01",
+      "grade_id": "grade-8",
+      "learning_area": "Pre-Technical Studies",
+      "language": "en",
+      "sub_strand_id": null,
+      "title": "Fire Hazards and Prevention in the Work Environment",
+      "theme": "Safety in the Work Environment",
+      "strand": "1.0 Foundations of Pre-Technical Studies",
+      "sub_strand": "1.1 Fire and Data Safety",
+      "kicd_learning_area": "Pre-Technical Studies",
+      "specific_learning_outcomes": [
+        "Explain the possible causes of fire in a work environment (flammable substances, electrical faults, combustible materials).",
+        "Describe practical ways of preventing fire from starting or spreading in a workshop, school lab, or home.",
+        "Acknowledge the importance of fire safety in day-to-day life to protect people and property."
+      ],
+      "reading_passage": "During a busy afternoon at Mwamba Junior School workshop in Nakuru, Grade 8 learners prepared to sand wooden stools. Before turning on any tools, their prefect, Baraka, noticed two hazards: a frayed extension cable running across a damp bench and an open tin of varnish placed right beside the electrical socket. He immediately paused the group and alerted the teacher. The teacher praised Baraka for spotting both an ignition risk and a flammable fuel source before a spark could happen. Together, the class stored the varnish in a sealed metal cabinet, replaced the damaged cable, swept dry sawdust into a covered bin, and checked that the workshop exit door remained clear.",
+      "introduction": "Every workshop, computer lab, kitchen, and jua kali stall carries potential fire risks. When we understand what causes fires, we can stop most emergencies before a single flame appears. In this lesson, you will learn how fuel, heat, and oxygen interact — and how simple daily habits keep Kenyan work environments safe.",
+      "prerequisite_knowledge": "Grade 7 Pre-Technical Studies personal and workplace safety rules, and Upper Primary Science and Technology knowledge of heat and burning.",
+      "main_explanation": "A fire requires three elements to start and keep burning: fuel (something that burns), heat (an ignition source), and oxygen (from the air). In a work environment, common causes of fire fall into three main groups. First, electrical faults such as overloaded sockets, frayed cables, short circuits, and appliances left plugged in can create sparks and overheating. Second, flammable substances such as petrol, kerosene, methylated spirit, paints, and varnish ignite easily even from a tiny spark or hot surface. Third, combustible materials such as dry sawdust, paper, cardboard, textiles, and timber catch fire quickly when piled near heat sources.\n\nFire prevention works by removing or controlling at least one element of the fire triangle before ignition happens. Good housekeeping keeps walkways clear and sawdust or waste paper disposed of in covered bins. Flammable liquids must be sealed, clearly labelled, and stored in cool, ventilated cabinets away from sockets and open flames. Electrical safety requires inspecting cables for wear, never overloading multi-plugs, and unplugging machines before cleaning or maintenance. Proper ventilation clears flammable vapours, while clear, unlocked exit routes guarantee safe evacuation if an alarm sounds.",
+      "key_concepts": [
+        "Fire triangle: Fuel, heat (ignition source), and oxygen are all needed for a fire to burn.",
+        "Electrical faults: Overloaded sockets, damaged insulation, and short circuits trigger sparks and heat.",
+        "Flammable substances: Petrol, kerosene, solvents, and varnish catch fire easily from sparks or fumes.",
+        "Combustible materials: Paper, sawdust, wood shavings, and cloth fuel fires if stored carelessly.",
+        "Fire prevention: Safe storage, ventilation, cable inspection, unplugging equipment, and clear exits."
+      ],
+      "examples": [
+        "A carpenter sweeps wood shavings away from a grinding wheel every evening to limit available fuel.",
+        "A science lab technician locks ethanol and methylated spirit inside a labelled, ventilated metal cabinet.",
+        "A Grade 8 learner unplugs a soldering iron from the wall socket before replacing the tip.",
+        "A school keeps the rear workshop corridor free of broken desks so learners can exit quickly during a drill."
+      ],
+      "guided_learning_activities": [
+        "Walk around your classroom or workshop in pairs and list three possible ignition sources and three combustible materials.",
+        "Group common items (petrol, dry paper, faulty plug, varnish, cotton rags, overloaded socket) into Flammable, Combustible, or Electrical Fault.",
+        "Create a simple 4-rule Fire Prevention Poster using locally available manila paper and markers."
+      ],
+      "practical_application": "At home in the kitchen or at a local workshop, inspect whether jerrycans of kerosene or cooking gas cylinders are stored away from open stoves, and check that extension cords are not cracked, knotted, or covered by rugs.",
+      "interactive_exercises": [
+        "Spot the hazard: Choose the safest storage spot for an opened tin of varnish in a woodworking room.",
+        "Quick sort: Match each fire hazard to the prevention rule that stops it."
+      ],
+      "summary": "Fires start when fuel, heat, and oxygen meet. Preventing fire in Kenyan workshops, labs, and homes means controlling flammable liquids, clearing combustible waste, maintaining safe electrical wiring, ensuring good ventilation, and keeping emergency exits completely unobstructed.",
+      "revision_question_ids": [
+        "JIF-G8-PTS-Q01",
+        "JIF-G8-PTS-Q02",
+        "JIF-G8-PTS-Q07",
+        "JIF-G8-PTS-Q10",
+        "JIF-G8-PTS-Q12"
+      ],
+      "pedagogy_note": "Link fire prevention directly to Integrated Science concepts of combustion and oxygen. Emphasise prevention over heroics: learners should report hazards early and never tamper with damaged live wiring.",
+      "extra": {
+        "kasuku_cue": "Kasuku says: Spot the spark before it starts! Clear exits, neat cables, sealed tins.",
+        "remediation": "Use the three-corner fire triangle diagram on the board to show how removing one side stops a fire.",
+        "extension_challenge": "Draft a 5-point weekly fire safety inspection checklist for a school computer lab or kitchen.",
+        "visual_aids": [
+          "VIS-G8-PTS-001"
+        ],
+        "core_competencies": [
+          "Critical Thinking and Problem Solving",
+          "Communication and Collaboration"
+        ],
+        "values": [
+          "Responsibility",
+          "Respect"
+        ],
+        "curriculum_mapping_flag": "VERIFIED_OFFICIAL_KICD_PDF_AND_RATIONALIZED_MIRRORS",
+        "sub_strand_id_note": "Left null intentionally until Staging G8 sub_strands UUID/ID is confirmed from DB.",
+        "visual_asset_specs": [
+          {
+            "asset_id": "VIS-G8-PTS-001",
+            "lesson_id": "JIF-G8-PTS-1.1-L01",
+            "title": "The Fire Triangle & Workshop Prevention Checklist",
+            "format": "Clean vector infographic (16:9)",
+            "description": "High-contrast diagram showing Fuel, Heat, and Oxygen sides of the fire triangle surrounded by 4 Kenyan workshop prevention icons: sealed flammable cabinet, tidy sawdust bin, intact cable, and clear green exit door.",
+            "accessibility_alt": "Diagram of the three-sided fire triangle labelled Fuel, Heat, and Oxygen with four workshop fire prevention habits."
+          }
+        ]
+      },
+      "batch_id": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "source_reference": "OFFICIAL KICD: https://kicd.ac.ke/wp-content/uploads/2024/01/GRADE.8.PRE-TECHNICAL.STUDIES.pdf (cross-checked with rationalized curriculum design mirrors: https://teachme.co.ke/tools/scheme-of-work/grade-8-pre-technical-studies/ and https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-8-Pretechnical-Studies-Curriculum-Design.pdf)",
+      "display_order": 1,
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-PTS-1.1-L02",
+      "grade_id": "grade-8",
+      "learning_area": "Pre-Technical Studies",
+      "language": "en",
+      "sub_strand_id": null,
+      "title": "Firefighting Techniques and Emergency Evacuation",
+      "theme": "Safety in the Work Environment",
+      "strand": "1.0 Foundations of Pre-Technical Studies",
+      "sub_strand": "1.1 Fire and Data Safety",
+      "kicd_learning_area": "Pre-Technical Studies",
+      "specific_learning_outcomes": [
+        "Describe and apply appropriate firefighting techniques (cooling, smothering, starving, and safe extinguisher use) to stop a small fire.",
+        "Distinguish why water must never be poured on electrical or flammable liquid fires.",
+        "Outline safe emergency evacuation actions during a fire alarm, including staying low beneath toxic smoke."
+      ],
+      "reading_passage": "During a Friday fire drill at Kisumu Day Junior School, a smoke alarm rang across the corridor. Instead of rushing back for their schoolbags, learners followed the painted green arrows calmly in single file to the assembly point on the field. In the courtyard, the local fire officer demonstrated how to put out a small fire in a metal drum safely. She explained that dry sand cuts off oxygen to smother flames, while water cools ordinary paper or wood fires. She then held up a warning sign: 'Never pour water on live electricity or burning petrol — it can shock you or spread the flames!'",
+      "introduction": "Even with strong prevention, a small fire can still break out unexpectedly. Knowing which firefighting technique matches the fuel — and when to leave the room immediately — saves lives. In this lesson, you will explore cooling, smothering, starving, the PASS extinguisher steps, and safe evacuation rules.",
+      "prerequisite_knowledge": "Lesson 1 causes of fire and the fire triangle (fuel, heat, oxygen).",
+      "main_explanation": "Firefighting works by breaking one side of the fire triangle. Cooling removes heat, usually by pouring water on ordinary solid fires such as wood, paper, or cardboard (Class A). Smothering removes oxygen by covering small flames with dry sand, a fire blanket, or foam. Starving removes fuel by turning off a gas valve or moving nearby combustible materials safely away from a small fire.\n\nChoosing the WRONG method is dangerous. Never pour water on an electrical fire because water conducts electricity and causes severe shock. Never pour water on burning petrol, oil, or kerosene because liquid fuels float on water and spread flames wider. For live electrical fires, trained adults use carbon dioxide (CO2) or dry powder extinguishers. When operating a portable extinguisher, follow the PASS steps in order: Pull the pin, Aim at the base of the fire, Squeeze the handle, and Sweep side to side.\n\nIf a fire grows larger than a small waste bin, evacuate immediately. Raise the alarm, close doors behind you if safe to slow smoke spread, stay low to the ground to avoid inhaling toxic smoke, leave bags behind, and assemble at the designated assembly point for roll call.",
+      "key_concepts": [
+        "Cooling: Lowering temperature with water on wood, paper, or cloth fires (never electrical or oil fires).",
+        "Smothering: Cutting off oxygen using sand, a fire blanket, foam, or CO2.",
+        "Starving: Removing fuel by shutting off a gas supply or clearing away burnable items.",
+        "PASS technique: Pull the pin, Aim at the base, Squeeze the handle, Sweep side to side.",
+        "Evacuation: Leave belongings, crawl low under smoke, use clear exits, meet at the assembly point."
+      ],
+      "examples": [
+        "Pouring a bucket of dry sand over a small paper-bin fire smothers the flames by blocking oxygen.",
+        "Shutting off an LPG cylinder regulator during a small cooker flare-up starves the fire of fuel.",
+        "Using a CO2 extinguisher on a sparking computer power strip avoids electric shock and leaves no messy residue.",
+        "Crawling low along a smoky hallway helps learners breathe cleaner air near the floor."
+      ],
+      "guided_learning_activities": [
+        "Role-play the PASS sequence with a teacher-approved mock extinguisher (or rolled cardboard prop) targeting the base of a taped paper target.",
+        "Act out a calm 2-minute classroom evacuation drill to the school assembly point and verify everyone is accounted for.",
+        "Discuss why a fire officer warns learners never to return inside a burning building for textbooks."
+      ],
+      "practical_application": "Locate the nearest fire extinguisher, sand bucket, and emergency exit at school or your local market. Check the label on the extinguisher to note whether it is CO2, dry powder, foam, or water.",
+      "interactive_exercises": [
+        "Order the PASS steps from first action to last action.",
+        "Match each fire scenario (burning paper, sparking socket, cooking pan grease fire) to the safest extinguishing method."
+      ],
+      "summary": "Effective firefighting breaks the fire triangle by cooling, smothering, or starving the flames — always matching the method to the fuel. Use the PASS steps for portable extinguishers on small fires only, never use water on electrical or petrol fires, and evacuate calmly staying low under smoke.",
+      "revision_question_ids": [
+        "JIF-G8-PTS-Q03",
+        "JIF-G8-PTS-Q04",
+        "JIF-G8-PTS-Q08",
+        "JIF-G8-PTS-Q11",
+        "JIF-G8-PTS-Q15"
+      ],
+      "pedagogy_note": "Always emphasize that Grade 8 learners should only tackle very small fires under adult supervision or after training. Safety priority is always: Alert -> Evacuate -> Call emergency services -> Fight only if safe and small.",
+      "extra": {
+        "kasuku_cue": "Kasuku says: P-A-S-S at the base! Pull, Aim, Squeeze, Sweep — and stay low in smoke!",
+        "remediation": "Act out the triangle with three learners standing in a circle; stepping one out breaks the fire.",
+        "extension_challenge": "Draw an accurate evacuation map of your school floor showing two exits and the assembly point.",
+        "visual_aids": [
+          "VIS-G8-PTS-002"
+        ],
+        "core_competencies": [
+          "Critical Thinking and Problem Solving",
+          "Communication and Collaboration"
+        ],
+        "values": [
+          "Responsibility",
+          "Respect"
+        ],
+        "curriculum_mapping_flag": "VERIFIED_OFFICIAL_KICD_PDF_AND_RATIONALIZED_MIRRORS",
+        "sub_strand_id_note": "Left null intentionally until Staging G8 sub_strands UUID/ID is confirmed from DB.",
+        "visual_asset_specs": [
+          {
+            "asset_id": "VIS-G8-PTS-002",
+            "lesson_id": "JIF-G8-PTS-1.1-L02",
+            "title": "PASS Extinguisher Steps & Do-Not-Use-Water Alert",
+            "format": "4-panel horizontal step card (16:9)",
+            "description": "Numbered step card illustrating Pull, Aim at Base, Squeeze, Sweep alongside a clear red warning badge showing water must never be poured on electrical sockets or burning petrol.",
+            "accessibility_alt": "Four-step visual guide showing Pull, Aim, Squeeze, Sweep with a warning against pouring water on electrical or petrol fires."
+          }
+        ]
+      },
+      "batch_id": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "source_reference": "OFFICIAL KICD: https://kicd.ac.ke/wp-content/uploads/2024/01/GRADE.8.PRE-TECHNICAL.STUDIES.pdf (cross-checked with rationalized curriculum design mirrors: https://teachme.co.ke/tools/scheme-of-work/grade-8-pre-technical-studies/ and https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-8-Pretechnical-Studies-Curriculum-Design.pdf)",
+      "display_order": 2,
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-PTS-1.1-L03",
+      "grade_id": "grade-8",
+      "learning_area": "Pre-Technical Studies",
+      "language": "en",
+      "sub_strand_id": null,
+      "title": "Data Threats and Securing Electronic Devices",
+      "theme": "Safety in the Work Environment",
+      "strand": "1.0 Foundations of Pre-Technical Studies",
+      "sub_strand": "1.1 Fire and Data Safety",
+      "kicd_learning_area": "Pre-Technical Studies",
+      "specific_learning_outcomes": [
+        "Analyse common threats to data stored in electronic devices (malware, unauthorized access, phishing, and accidental loss).",
+        "Apply practical control measures to secure electronic data (strong passwords, antivirus software, backups, and device updates).",
+        "Demonstrate responsibility when using shared computers, flash drives, and online accounts."
+      ],
+      "reading_passage": "Amina worked for two weeks on her Grade 8 Pre-Technical Studies project on a school laptop. One evening, she plugged in a borrowed USB flash drive from a friend to copy a diagram. Immediately, strange pop-up windows appeared and several files stopped opening. Fortunately, Amina followed her teacher's advice every Friday: she had backed up her project to a secure cloud folder and kept the laptop's antivirus turned on. The lab technician disconnected the laptop from the internet, scanned and removed the virus, and restored Amina's clean project copy in minutes.",
+      "introduction": "Just as fire can destroy tools and buildings, digital threats can damage or steal valuable schoolwork, business records, and personal details. Whether you use a desktop in a computer lab, a tablet, or a smartphone, learning how to spot threats and lock down your data is an essential modern life skill.",
+      "prerequisite_knowledge": "Basic digital device operation from Upper Primary and Grade 7 Computer Science foundations.",
+      "main_explanation": "Data in electronic devices faces four major threats. Malware (such as viruses, spyware, and ransomware) sneaks in through infected USB drives, unsafe downloads, or suspicious email attachments and damages or locks files. Unauthorized access occurs when someone uses a weak or shared password to open your account or unlocked phone. Phishing tricks users into typing passwords or M-Pesa PINs into fake messages or websites disguised as trusted institutions. Data loss also happens physically through theft, spilled water, power surges, or failing hard drives.\n\nSecuring electronic data uses layered protection. Use strong, unique passwords combining uppercase and lowercase letters, numbers, and symbols — and never reuse the same simple password everywhere. Install and regularly update trusted antivirus software, and scan every external USB drive before opening files. Back up important documents to a second location such as cloud storage or a separate external drive so you can recover them after damage or theft. Finally, keep operating systems updated, lock your screen when stepping away, and avoid clicking suspicious links promising free prizes.",
+      "key_concepts": [
+        "Malware: Harmful software (viruses, spyware, ransomware) that slows devices, steals info, or corrupts files.",
+        "Unauthorized access: Someone reading or changing your data without permission.",
+        "Phishing: Deceptive messages or fake sites asking for passwords, codes, or private details.",
+        "Strong passwords: Long, unique mixes of letters, numbers, and symbols that resist guessing.",
+        "Backups and antivirus: Extra copies recover lost files; updated antivirus detects and removes threats."
+      ],
+      "examples": [
+        "Using 'K@suku2026!Learn' instead of '123456' makes an account far harder for intruders to guess.",
+        "Scanning a friend's flash drive with antivirus software before copying notes stops viruses from spreading.",
+        "Saving a weekly copy of class projects to Google Drive protects work if a laptop hard drive fails.",
+        "Ignoring a text message claiming you won a phone and asking for your account password prevents phishing."
+      ],
+      "guided_learning_activities": [
+        "Compare three sample passwords in pairs and explain which one is strongest and why.",
+        "List three steps a learner should take right after noticing strange pop-ups on a tablet or laptop.",
+        "Design a short '4 Golden Rules of Data Safety' card to stick beside a shared computer at school or home."
+      ],
+      "practical_application": "Review your school portal or family device habits: enable a screen lock PIN, turn on automatic software updates, and ensure at least one important document or photo folder has a recent backup.",
+      "interactive_exercises": [
+        "Decide whether a sample message requesting your password is safe or a phishing attempt.",
+        "Match each data threat (virus, forgotten backup, weak password, unlocked screen) to the best control measure."
+      ],
+      "summary": "Electronic data is threatened by malware, unauthorized access, phishing, and accidental loss. Protect devices by combining strong unique passwords, updated antivirus software, regular backups, cautious USB/link habits, and locking screens when unattended.",
+      "revision_question_ids": [
+        "JIF-G8-PTS-Q05",
+        "JIF-G8-PTS-Q06",
+        "JIF-G8-PTS-Q09",
+        "JIF-G8-PTS-Q13",
+        "JIF-G8-PTS-Q14"
+      ],
+      "pedagogy_note": "Connect data safety to everyday Kenyan contexts such as school portals, mobile banking scams, and shared cybercafe computers. Remind learners never to share real passwords aloud during class discussions.",
+      "extra": {
+        "kasuku_cue": "Kasuku says: Lock it, scan it, back it up! Strong passwords keep your work safe!",
+        "remediation": "Have learners rewrite a weak password ('john123') using a memorable phrase plus a symbol and number.",
+        "extension_challenge": "Explain how a small Kenyan shopkeeper using a phone for records can follow the 3-2-1 backup idea simply.",
+        "visual_aids": [
+          "VIS-G8-PTS-003"
+        ],
+        "core_competencies": [
+          "Digital Literacy",
+          "Critical Thinking and Problem Solving"
+        ],
+        "values": [
+          "Responsibility",
+          "Integrity"
+        ],
+        "curriculum_mapping_flag": "VERIFIED_OFFICIAL_KICD_PDF_AND_RATIONALIZED_MIRRORS",
+        "sub_strand_id_note": "Left null intentionally until Staging G8 sub_strands UUID/ID is confirmed from DB.",
+        "visual_asset_specs": [
+          {
+            "asset_id": "VIS-G8-PTS-003",
+            "lesson_id": "JIF-G8-PTS-1.1-L03",
+            "title": "4 Shields of Electronic Data Safety",
+            "format": "Square educational card (1:1)",
+            "description": "Kasuku pointing to four protective shields around a Kenyan student laptop: Strong Unique Password, Antivirus USB Scan, Cloud/External Backup, and Ignore Phishing Links.",
+            "accessibility_alt": "Mascot Kasuku displaying four data security shields around a laptop: strong passwords, antivirus, backups, and phishing awareness."
+          }
+        ]
+      },
+      "batch_id": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "source_reference": "OFFICIAL KICD: https://kicd.ac.ke/wp-content/uploads/2024/01/GRADE.8.PRE-TECHNICAL.STUDIES.pdf (cross-checked with rationalized curriculum design mirrors: https://teachme.co.ke/tools/scheme-of-work/grade-8-pre-technical-studies/ and https://doyenpublishers.com/wp-content/uploads/2025/04/Grade-8-Pretechnical-Studies-Curriculum-Design.pdf)",
+      "display_order": 3,
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    }
+  ],
+  "questions": [],
+  "practicalResources": [],
+  "visualBriefs": [
+    {
+      "asset_id": "VIS-G8-PTS-001",
+      "lesson_id": "JIF-G8-PTS-1.1-L01",
+      "title": "The Fire Triangle & Workshop Prevention Checklist",
+      "format": "Clean vector infographic (16:9)",
+      "description": "High-contrast diagram showing Fuel, Heat, and Oxygen sides of the fire triangle surrounded by 4 Kenyan workshop prevention icons: sealed flammable cabinet, tidy sawdust bin, intact cable, and clear green exit door.",
+      "accessibility_alt": "Diagram of the three-sided fire triangle labelled Fuel, Heat, and Oxygen with four workshop fire prevention habits."
+    },
+    {
+      "asset_id": "VIS-G8-PTS-002",
+      "lesson_id": "JIF-G8-PTS-1.1-L02",
+      "title": "PASS Extinguisher Steps & Do-Not-Use-Water Alert",
+      "format": "4-panel horizontal step card (16:9)",
+      "description": "Numbered step card illustrating Pull, Aim at Base, Squeeze, Sweep alongside a clear red warning badge showing water must never be poured on electrical sockets or burning petrol.",
+      "accessibility_alt": "Four-step visual guide showing Pull, Aim, Squeeze, Sweep with a warning against pouring water on electrical or petrol fires."
+    },
+    {
+      "asset_id": "VIS-G8-PTS-003",
+      "lesson_id": "JIF-G8-PTS-1.1-L03",
+      "title": "4 Shields of Electronic Data Safety",
+      "format": "Square educational card (1:1)",
+      "description": "Kasuku pointing to four protective shields around a Kenyan student laptop: Strong Unique Password, Antivirus USB Scan, Cloud/External Backup, and Ignore Phishing Links.",
+      "accessibility_alt": "Mascot Kasuku displaying four data security shields around a laptop: strong passwords, antivirus, backups, and phishing awareness."
+    }
+  ]
+}

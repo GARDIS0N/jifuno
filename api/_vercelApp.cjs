@@ -51921,6 +51921,46 @@ var ContentReviewService = class {
 			}
 		};
 	}
+	/**
+	* Bulk publication for ALREADY-APPROVED content only, with mandatory explicit
+	* administrator confirmation and PUBLISH capability. Never auto-approves DRAFT/PENDING items.
+	*/
+	bulkPublishItems(itemIds, actor, confirmedExplicitly) {
+		const perm = canPerformContentReviewAction(actor, "PUBLISH");
+		if (!perm.allowed) return {
+			ok: false,
+			statusCode: perm.statusCode,
+			error: perm.reason
+		};
+		if (confirmedExplicitly !== true) return {
+			ok: false,
+			statusCode: 400,
+			error: "Explicit administrator confirmation (confirmBulkPublish: true) is required for bulk publish."
+		};
+		if (!Array.isArray(itemIds) || itemIds.length === 0) return {
+			ok: false,
+			statusCode: 400,
+			error: "At least one itemId is required for bulk publish."
+		};
+		const publishedIds = [];
+		const blocked = [];
+		for (const id of itemIds) {
+			const res = this.publishItem(id, actor);
+			if (res.ok) publishedIds.push(id);
+			else blocked.push({
+				id,
+				reason: res.error || "Blocked"
+			});
+		}
+		return {
+			ok: true,
+			statusCode: 200,
+			data: {
+				publishedIds,
+				blocked
+			}
+		};
+	}
 	rejectItem(id, actor, reason) {
 		const perm = canPerformContentReviewAction(actor, "REVIEW");
 		if (!perm.allowed) return {
@@ -53527,14 +53567,27 @@ function createContentReviewRouter(service = contentReviewService) {
 	router.post("/items/:id/publish", async (req, res) => {
 		const actor = requireContentReviewCapability(req, res, "PUBLISH");
 		if (!actor) return;
+		await service.hydrateFromSupabase(supabaseServer);
 		const id = strParam$1(req.params.id);
 		const result = service.publishItem(id, actor);
 		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
-		if (result.data && isSupabaseConfigured() && result.data.itemType === "QUESTION") {
-			const persisted = await persistPublishedReviewQuestionToSupabase(result.data);
-			if (!persisted.ok) {
-				service.unpublishItem(id, actor, `Automatic rollback: ${persisted.error}`);
-				return res.status(500).json({ error: persisted.error || "Failed to persist published question to database." });
+		if (result.data && isSupabaseConfigured() && supabaseServer) {
+			if (result.data.itemType === "QUESTION") {
+				const persisted = await persistPublishedReviewQuestionToSupabase(result.data);
+				if (!persisted.ok) {
+					service.unpublishItem(id, actor, `Automatic rollback: ${persisted.error}`);
+					return res.status(500).json({ error: persisted.error || "Failed to persist published question to database." });
+				}
+			} else if (result.data.itemType === "LESSON") {
+				const { error } = await supabaseServer.from("lessons").update({
+					content_status: "PUBLISHED",
+					verification_status: "VERIFIED",
+					updated_at: (/* @__PURE__ */ new Date()).toISOString()
+				}).eq("id", id);
+				if (error) {
+					service.unpublishItem(id, actor, `Automatic rollback: ${error.message}`);
+					return res.status(500).json({ error: error.message || "Failed to persist published lesson to database." });
+				}
 			}
 		}
 		return res.json({
@@ -53542,17 +53595,75 @@ function createContentReviewRouter(service = contentReviewService) {
 			item: result.data
 		});
 	});
+	router.post("/bulk-publish", async (req, res) => {
+		const actor = requireContentReviewCapability(req, res, "PUBLISH");
+		if (!actor) return;
+		await service.hydrateFromSupabase(supabaseServer);
+		const { itemIds, confirmBulkPublish } = req.body || {};
+		const result = service.bulkPublishItems(itemIds, actor, confirmBulkPublish === true);
+		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
+		const persistedIds = [];
+		const blocked = [...result.data?.blocked || []];
+		if (result.data && result.data.publishedIds.length > 0 && isSupabaseConfigured() && supabaseServer) {
+			const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+			for (const id of result.data.publishedIds) {
+				const detail = service.getItemDetail(id);
+				if (!detail) continue;
+				if (detail.item.itemType === "QUESTION") {
+					const persisted = await persistPublishedReviewQuestionToSupabase(detail.item);
+					if (!persisted.ok) {
+						service.unpublishItem(id, actor, `Automatic rollback: ${persisted.error}`);
+						blocked.push({
+							id,
+							reason: persisted.error || "Database persist failed"
+						});
+					} else persistedIds.push(id);
+				} else if (detail.item.itemType === "LESSON") {
+					const { error } = await supabaseServer.from("lessons").update({
+						content_status: "PUBLISHED",
+						verification_status: "VERIFIED",
+						updated_at: nowIso
+					}).eq("id", id);
+					if (error) {
+						service.unpublishItem(id, actor, `Automatic rollback: ${error.message}`);
+						blocked.push({
+							id,
+							reason: error.message || "Database persist failed"
+						});
+					} else persistedIds.push(id);
+				}
+			}
+			return res.json({
+				success: true,
+				publishedIds: persistedIds,
+				blocked
+			});
+		}
+		return res.json({
+			success: true,
+			publishedIds: result.data?.publishedIds || [],
+			blocked
+		});
+	});
 	router.post("/items/:id/unpublish", async (req, res) => {
 		const actor = requireContentReviewCapability(req, res, "UNPUBLISH");
 		if (!actor) return;
+		await service.hydrateFromSupabase(supabaseServer);
 		const id = strParam$1(req.params.id);
 		const { reason } = req.body || {};
 		const result = service.unpublishItem(id, actor, reason);
 		if (!result.ok) return res.status(result.statusCode).json({ error: result.error });
-		if (result.data && isSupabaseConfigured() && result.data.itemType === "QUESTION" && supabaseServer) await supabaseServer.from("questions").update({
-			content_status: "DRAFT",
-			updated_at: (/* @__PURE__ */ new Date()).toISOString()
-		}).eq("id", id);
+		if (result.data && isSupabaseConfigured() && supabaseServer) {
+			const nowIso = (/* @__PURE__ */ new Date()).toISOString();
+			if (result.data.itemType === "QUESTION") await supabaseServer.from("questions").update({
+				content_status: "DRAFT",
+				updated_at: nowIso
+			}).eq("id", id);
+			else if (result.data.itemType === "LESSON") await supabaseServer.from("lessons").update({
+				content_status: "DRAFT",
+				updated_at: nowIso
+			}).eq("id", id);
+		}
 		return res.json({
 			success: true,
 			item: result.data
@@ -54283,23 +54394,74 @@ function setNoStoreGovernanceHeaders(res) {
 	res.setHeader("Pragma", "no-cache");
 	res.setHeader("X-Jifuno-Content-Epoch", String(learnerPublishedContentService.getPublicationEpoch()));
 }
-apiRouter.get("/curriculum/lessons", (req, res) => {
+function mapSupabaseLessonToLearnerDto(row) {
+	return {
+		id: row.id,
+		gradeId: row.grade_id,
+		learningArea: row.learning_area,
+		language: row.language || "en",
+		strand: row.strand || "",
+		subStrandId: row.sub_strand_id || "",
+		subStrand: row.sub_strand || "",
+		title: row.title,
+		theme: row.theme || void 0,
+		learningObjectives: Array.isArray(row.specific_learning_outcomes) ? row.specific_learning_outcomes : [],
+		conceptIntro: row.introduction || "",
+		introduction: row.introduction || "",
+		prerequisiteKnowledge: row.prerequisite_knowledge || "",
+		explanation: row.main_explanation || "",
+		mainExplanation: row.main_explanation || "",
+		keyConcepts: Array.isArray(row.key_concepts) ? row.key_concepts : [],
+		examples: Array.isArray(row.examples) ? row.examples : [],
+		guidedLearningActivities: Array.isArray(row.guided_learning_activities) ? row.guided_learning_activities : [],
+		practicalApplication: row.practical_application || "",
+		interactiveExercises: Array.isArray(row.interactive_exercises) ? row.interactive_exercises : [],
+		summary: row.summary || "",
+		revisionQuestionIds: Array.isArray(row.revision_question_ids) ? row.revision_question_ids : [],
+		pedagogyNote: row.pedagogy_note || "",
+		extra: row.extra && typeof row.extra === "object" ? row.extra : {},
+		batchId: row.batch_id || void 0,
+		displayOrder: typeof row.display_order === "number" ? row.display_order : 1,
+		publishedAt: row.updated_at,
+		governanceOrigin: "SUPABASE_VERIFIED_PUBLISHED"
+	};
+}
+apiRouter.get("/curriculum/lessons", async (req, res) => {
 	setNoStoreGovernanceHeaders(res);
-	const subStrandId = req.query.subStrandId;
-	const gradeId = req.query.gradeId;
+	const subStrandId = typeof req.query.subStrandId === "string" ? req.query.subStrandId.trim() : void 0;
+	const gradeId = typeof req.query.gradeId === "string" ? req.query.gradeId.trim().toLowerCase() : void 0;
+	const learningArea = typeof req.query.learningArea === "string" ? req.query.learningArea.trim().toLowerCase() : void 0;
 	const legacyLessons = cbeDb.getLessons(subStrandId, gradeId).filter((l) => !learnerPublishedContentService.isGovernanceManagedId(l.id)).map((l) => ({
 		...l,
 		governanceOrigin: "LEGACY_GRADES_3_6_GRANDFATHERED"
 	}));
 	const publishedGovLessons = learnerPublishedContentService.listPublishedLessons({
 		gradeId,
+		learningArea,
 		subStrandId
 	});
-	res.json({ lessons: [...legacyLessons, ...publishedGovLessons] });
+	const combined = /* @__PURE__ */ new Map();
+	for (const l of legacyLessons) combined.set(l.id, l);
+	for (const l of publishedGovLessons) combined.set(l.id, l);
+	if (isSupabaseConfigured()) try {
+		let query = supabaseServer.from("lessons").select("id, grade_id, learning_area, language, sub_strand_id, title, theme, strand, sub_strand, specific_learning_outcomes, introduction, prerequisite_knowledge, main_explanation, key_concepts, examples, guided_learning_activities, practical_application, interactive_exercises, summary, revision_question_ids, pedagogy_note, extra, batch_id, display_order, content_status, verification_status, updated_at").eq("content_status", "PUBLISHED").eq("verification_status", "VERIFIED").order("display_order", { ascending: true }).order("id", { ascending: true }).limit(200);
+		if (gradeId) query = query.eq("grade_id", gradeId);
+		if (subStrandId) query = query.eq("sub_strand_id", subStrandId);
+		const { data, error } = await query;
+		if (!error && Array.isArray(data)) for (const row of data) {
+			if (learningArea && !String(row.learning_area || "").toLowerCase().includes(learningArea)) continue;
+			combined.set(row.id, mapSupabaseLessonToLearnerDto(row));
+		}
+	} catch {}
+	res.json({ lessons: Array.from(combined.values()) });
 });
-apiRouter.get("/curriculum/lesson/:id", (req, res) => {
+apiRouter.get("/curriculum/lesson/:id", async (req, res) => {
 	setNoStoreGovernanceHeaders(res);
 	const id = paramStr(req.params.id);
+	if (isSupabaseConfigured()) try {
+		const { data, error } = await supabaseServer.from("lessons").select("id, grade_id, learning_area, language, sub_strand_id, title, theme, strand, sub_strand, specific_learning_outcomes, introduction, prerequisite_knowledge, main_explanation, key_concepts, examples, guided_learning_activities, practical_application, interactive_exercises, summary, revision_question_ids, pedagogy_note, extra, batch_id, display_order, content_status, verification_status, updated_at").eq("id", id).eq("content_status", "PUBLISHED").eq("verification_status", "VERIFIED").maybeSingle();
+		if (!error && data) return res.json({ lesson: mapSupabaseLessonToLearnerDto(data) });
+	} catch {}
 	if (learnerPublishedContentService.isGovernanceManagedId(id)) {
 		const publishedLesson = learnerPublishedContentService.getPublishedLessonById(id);
 		if (publishedLesson) return res.json({ lesson: publishedLesson });

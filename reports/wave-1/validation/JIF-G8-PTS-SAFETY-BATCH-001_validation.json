@@ -1,0 +1,711 @@
+{
+  "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+  "gradeId": "grade-8",
+  "learningArea": "Pre-Technical Studies",
+  "strand": "1.0 Foundations of Pre-Technical Studies",
+  "subStrands": [
+    "1.1 Fire and Data Safety"
+  ],
+  "validatedAt": "2026-12-27T13:05:25.217Z",
+  "stagingProjectRef": "hmbpethyexejjvvizqpo",
+  "checksums": {
+    "jif_g8_pts_safety_batch_001_import_manifest.json": "a06d4f13a2350d718734e04d34509b03b28d06f7e435d689047ec75bf6637a15",
+    "jif_g8_pts_safety_batch_001_lessons.json": "1f1d0e45887722ccbd173cfc8911c6d2c0e02ae678210ac3729c894c677531f0",
+    "jif_g8_pts_safety_batch_001_practical_resources.json": "b452467b79f34674c20b502428cba8d6e290a55d9a58a09385e2f7e5a5c9bba4",
+    "jif_g8_pts_safety_batch_001_questions.json": "1aab573ccabed68ca058ecf81c45b63076bf0a04e824535e6e4b6800f860e138",
+    "jif_g8_pts_safety_batch_001_validation_report.json": "40fc7d79faf0472651637d6af4b689031e9986ad289131a518484eae1467ab1b",
+    "jif_g8_pts_safety_batch_001_visual_asset_brief.json": "9d3e34718c33e83e417c9477649f995f896d56d489b28bc1e60e60ab2e9ddb24"
+  },
+  "totals": {
+    "lessonsTotal": 3,
+    "lessonsEligibleForStaging": 3,
+    "lessonsFailed": 0,
+    "questionsTotal": 15,
+    "questionsPedagogicallyValid": 15,
+    "questionsEligibleForStaging": 0,
+    "questionsBlockedMapping": 15,
+    "questionsFailedContent": 0,
+    "practicalResourcesValid": 0,
+    "visualBriefsValid": 3,
+    "blockers": 15,
+    "errors": 0,
+    "warnings": 3,
+    "normalizations": 34
+  },
+  "normalizations": [
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q01",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q01",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q02",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q02",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q03",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q03",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q04",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q04",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q05",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q05",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q06",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "normalizedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q06",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q07",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "SCENARIO"
+      },
+      "normalizedValue": {
+        "type": "SCENARIO"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q07",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q08",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "SCENARIO"
+      },
+      "normalizedValue": {
+        "type": "SCENARIO"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q08",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q09",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "SCENARIO"
+      },
+      "normalizedValue": {
+        "type": "SCENARIO"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q09",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q10",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "FILL_BLANK"
+      },
+      "normalizedValue": {
+        "type": "FILL_BLANK"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q10",
+      "recordType": "QUESTION",
+      "field": "fill_blank_answers",
+      "originalValue": [
+        "ignition",
+        "Ignition"
+      ],
+      "normalizedValue": [
+        "ignition",
+        "Ignition"
+      ],
+      "reason": "Map acceptable_answers -> fill_blank_answers.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q10",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q11",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "FILL_BLANK"
+      },
+      "normalizedValue": {
+        "type": "FILL_BLANK"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q11",
+      "recordType": "QUESTION",
+      "field": "fill_blank_answers",
+      "originalValue": [
+        "Aim",
+        "aim"
+      ],
+      "normalizedValue": [
+        "Aim",
+        "aim"
+      ],
+      "reason": "Map acceptable_answers -> fill_blank_answers.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q11",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q12",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "TRUE_FALSE"
+      },
+      "normalizedValue": {
+        "type": "TRUE_FALSE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q12",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q13",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "TRUE_FALSE"
+      },
+      "normalizedValue": {
+        "type": "TRUE_FALSE"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q13",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q14",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MATCHING"
+      },
+      "normalizedValue": {
+        "type": "MATCHING"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q14",
+      "recordType": "QUESTION",
+      "field": "matching_pairs",
+      "originalValue": [
+        {
+          "left": "Regular cloud backup",
+          "right": "Permanent data loss after theft or hard drive failure"
+        },
+        {
+          "left": "Updated antivirus scan",
+          "right": "Viruses spreading from an infected USB drive"
+        },
+        {
+          "left": "Strong unique password",
+          "right": "Unauthorized access to personal accounts"
+        },
+        {
+          "left": "Ignoring suspicious SMS links",
+          "right": "Phishing attacks that steal private credentials"
+        }
+      ],
+      "normalizedValue": [
+        {
+          "id": "pair-1",
+          "leftId": "l1",
+          "leftText": "Regular cloud backup",
+          "rightId": "r1",
+          "rightText": "Permanent data loss after theft or hard drive failure"
+        },
+        {
+          "id": "pair-2",
+          "leftId": "l2",
+          "leftText": "Updated antivirus scan",
+          "rightId": "r2",
+          "rightText": "Viruses spreading from an infected USB drive"
+        },
+        {
+          "id": "pair-3",
+          "leftId": "l3",
+          "leftText": "Strong unique password",
+          "rightId": "r3",
+          "rightText": "Unauthorized access to personal accounts"
+        },
+        {
+          "id": "pair-4",
+          "leftId": "l4",
+          "leftText": "Ignoring suspicious SMS links",
+          "rightId": "r4",
+          "rightText": "Phishing attacks that steal private credentials"
+        }
+      ],
+      "reason": "Map pairs -> camelCase matching_pairs for DB trigger.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q14",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q15",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "ORDERING"
+      },
+      "normalizedValue": {
+        "type": "ORDERING"
+      },
+      "reason": "Map question_type -> public.questions.type.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q15",
+      "recordType": "QUESTION",
+      "field": "options",
+      "originalValue": [
+        {
+          "id": "step_squeeze",
+          "text": "Squeeze the handle gently to release the extinguishing agent"
+        },
+        {
+          "id": "step_pull",
+          "text": "Pull the safety pin at the top of the extinguisher"
+        },
+        {
+          "id": "step_sweep",
+          "text": "Sweep the nozzle slowly from side to side across the base"
+        },
+        {
+          "id": "step_aim",
+          "text": "Aim the nozzle low at the base of the fire"
+        }
+      ],
+      "normalizedValue": [
+        {
+          "id": "step_squeeze",
+          "text": "Squeeze the handle gently to release the extinguishing agent"
+        },
+        {
+          "id": "step_pull",
+          "text": "Pull the safety pin at the top of the extinguisher"
+        },
+        {
+          "id": "step_sweep",
+          "text": "Sweep the nozzle slowly from side to side across the base"
+        },
+        {
+          "id": "step_aim",
+          "text": "Aim the nozzle low at the base of the fire"
+        }
+      ],
+      "reason": "Map ORDERING items -> options.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q15",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "normalizedValue": null,
+      "reason": "Blocked pending Staging hierarchy migration for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "mode": "BLOCKED_MISSING_HIERARCHY"
+    }
+  ],
+  "issues": [
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-1.1-L01",
+      "recordType": "LESSON",
+      "field": "sub_strand_id",
+      "severity": "WARNING",
+      "code": "STAGING_SUB_STRAND_UNMAPPED",
+      "message": "No verified Staging sub_strand_id exists for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\". Preserved NULL (public.lessons.sub_strand_id is nullable).",
+      "recommendedAction": "Approve Staging hierarchy migration for this KICD 2024 strand/sub-strand, then backfill sub_strand_id."
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-1.1-L02",
+      "recordType": "LESSON",
+      "field": "sub_strand_id",
+      "severity": "WARNING",
+      "code": "STAGING_SUB_STRAND_UNMAPPED",
+      "message": "No verified Staging sub_strand_id exists for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\". Preserved NULL (public.lessons.sub_strand_id is nullable).",
+      "recommendedAction": "Approve Staging hierarchy migration for this KICD 2024 strand/sub-strand, then backfill sub_strand_id."
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-1.1-L03",
+      "recordType": "LESSON",
+      "field": "sub_strand_id",
+      "severity": "WARNING",
+      "code": "STAGING_SUB_STRAND_UNMAPPED",
+      "message": "No verified Staging sub_strand_id exists for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\". Preserved NULL (public.lessons.sub_strand_id is nullable).",
+      "recommendedAction": "Approve Staging hierarchy migration for this KICD 2024 strand/sub-strand, then backfill sub_strand_id."
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q01",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q02",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q03",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q04",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q05",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q06",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q07",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q08",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q09",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q10",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q11",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q12",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q13",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q14",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    },
+    {
+      "batchId": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "recordId": "JIF-G8-PTS-Q15",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "message": "public.questions.sub_strand_id is NOT NULL and Staging has no verified sub_strand for \"grade-8|Pre-Technical Studies|1.1 Fire and Data Safety\".",
+      "recommendedAction": "Approve Staging hierarchy migration adding this KICD 2024 strand/sub-strand, then re-import."
+    }
+  ]
+}

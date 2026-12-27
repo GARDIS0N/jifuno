@@ -1,0 +1,57 @@
+{
+  "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+  "brand_palette": {
+    "forest_green": "#14532D",
+    "sunshine_yellow": "#FACC15",
+    "warm_cream": "#FFFDF2"
+  },
+  "assets": [
+    {
+      "asset_id": "VIS-G7-SS-001",
+      "grade": "Grade 7",
+      "learning_area": "Social Studies",
+      "lesson_id": "JIF-G7-SS-1.1-L01",
+      "type": "diagram",
+      "aspect_ratio": "16:9",
+      "description": "Mind map centered on a smiling Kenyan Grade 7 learner with three branches labeled 'Natural Talents', 'Strong Interests', and 'Learned Skills', accompanied by Kasuku.",
+      "educational_purpose": "Clarify the distinction between talents, interests, and learned skills.",
+      "required_labels": [
+        "Natural Talents",
+        "Strong Interests",
+        "Learned Skills"
+      ]
+    },
+    {
+      "asset_id": "VIS-G7-SS-002",
+      "grade": "Grade 7",
+      "learning_area": "Social Studies",
+      "lesson_id": "JIF-G7-SS-1.1-L02",
+      "type": "illustration",
+      "aspect_ratio": "4:3",
+      "description": "Four warm flat-style icon cards on #FFFDF2 background showing Integrity, Respect, Empathy, and Responsibility in everyday Kenyan school scenes.",
+      "educational_purpose": "Anchor abstract character values in relatable daily scenes.",
+      "required_labels": [
+        "Integrity",
+        "Respect",
+        "Empathy",
+        "Responsibility"
+      ]
+    },
+    {
+      "asset_id": "VIS-G7-SS-003",
+      "grade": "Grade 7",
+      "learning_area": "Social Studies",
+      "lesson_id": "JIF-G7-SS-1.1-L03",
+      "type": "diagram",
+      "aspect_ratio": "16:9",
+      "description": "4-step upward staircase graphic: 1. Discover → 2. Explore Options → 3. Set Weekly Goal → 4. Review & Adjust, in #14532D and #FACC15.",
+      "educational_purpose": "Visualize the sequential personal growth process.",
+      "required_labels": [
+        "1. Discover",
+        "2. Explore Options",
+        "3. Set Weekly Goal",
+        "4. Review & Adjust"
+      ]
+    }
+  ]
+}
