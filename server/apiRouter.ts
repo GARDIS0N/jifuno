@@ -450,10 +450,44 @@ function setNoStoreGovernanceHeaders(res: Response): void {
   res.setHeader('X-Jifuno-Content-Epoch', String(learnerPublishedContentService.getPublicationEpoch()));
 }
 
-apiRouter.get('/curriculum/lessons', (req: Request, res: Response) => {
+export function mapSupabaseLessonToLearnerDto(row: any) {
+  return {
+    id: row.id,
+    gradeId: row.grade_id,
+    learningArea: row.learning_area,
+    language: row.language || 'en',
+    strand: row.strand || '',
+    subStrandId: row.sub_strand_id || '',
+    subStrand: row.sub_strand || '',
+    title: row.title,
+    theme: row.theme || undefined,
+    learningObjectives: Array.isArray(row.specific_learning_outcomes) ? row.specific_learning_outcomes : [],
+    conceptIntro: row.introduction || '',
+    introduction: row.introduction || '',
+    prerequisiteKnowledge: row.prerequisite_knowledge || '',
+    explanation: row.main_explanation || '',
+    mainExplanation: row.main_explanation || '',
+    keyConcepts: Array.isArray(row.key_concepts) ? row.key_concepts : [],
+    examples: Array.isArray(row.examples) ? row.examples : [],
+    guidedLearningActivities: Array.isArray(row.guided_learning_activities) ? row.guided_learning_activities : [],
+    practicalApplication: row.practical_application || '',
+    interactiveExercises: Array.isArray(row.interactive_exercises) ? row.interactive_exercises : [],
+    summary: row.summary || '',
+    revisionQuestionIds: Array.isArray(row.revision_question_ids) ? row.revision_question_ids : [],
+    pedagogyNote: row.pedagogy_note || '',
+    extra: row.extra && typeof row.extra === 'object' ? row.extra : {},
+    batchId: row.batch_id || undefined,
+    displayOrder: typeof row.display_order === 'number' ? row.display_order : 1,
+    publishedAt: row.updated_at,
+    governanceOrigin: 'SUPABASE_VERIFIED_PUBLISHED' as const
+  };
+}
+
+apiRouter.get('/curriculum/lessons', async (req: Request, res: Response) => {
   setNoStoreGovernanceHeaders(res);
-  const subStrandId = req.query.subStrandId as string | undefined;
-  const gradeId = req.query.gradeId as string | undefined;
+  const subStrandId = typeof req.query.subStrandId === 'string' ? req.query.subStrandId.trim() : undefined;
+  const gradeId = typeof req.query.gradeId === 'string' ? req.query.gradeId.trim().toLowerCase() : undefined;
+  const learningArea = typeof req.query.learningArea === 'string' ? req.query.learningArea.trim().toLowerCase() : undefined;
   // Legacy Grades 3-6 lessons are explicitly tagged as grandfathered; any ID managed by governance
   // must pass the strict PUBLISHED gate (prevents spoofing a legacy ID to bypass unpublish).
   const legacyLessons = cbeDb
@@ -462,14 +496,68 @@ apiRouter.get('/curriculum/lessons', (req: Request, res: Response) => {
     .map(l => ({ ...l, governanceOrigin: 'LEGACY_GRADES_3_6_GRANDFATHERED' as const }));
   const publishedGovLessons = learnerPublishedContentService.listPublishedLessons({
     gradeId,
+    learningArea,
     subStrandId
   });
-  res.json({ lessons: [...legacyLessons, ...publishedGovLessons] });
+
+  const combined = new Map<string, any>();
+  for (const l of legacyLessons) combined.set(l.id, l);
+  for (const l of publishedGovLessons) combined.set(l.id, l);
+
+  if (isSupabaseConfigured()) {
+    try {
+      let query = supabaseServer
+        .from('lessons')
+        .select('id, grade_id, learning_area, language, sub_strand_id, title, theme, strand, sub_strand, specific_learning_outcomes, introduction, prerequisite_knowledge, main_explanation, key_concepts, examples, guided_learning_activities, practical_application, interactive_exercises, summary, revision_question_ids, pedagogy_note, extra, batch_id, display_order, content_status, verification_status, updated_at')
+        .eq('content_status', 'PUBLISHED')
+        .eq('verification_status', 'VERIFIED')
+        .order('display_order', { ascending: true })
+        .order('id', { ascending: true })
+        .limit(200);
+
+      if (gradeId) query = query.eq('grade_id', gradeId);
+      if (subStrandId) query = query.eq('sub_strand_id', subStrandId);
+
+      const { data, error } = await query;
+      if (!error && Array.isArray(data)) {
+        for (const row of data) {
+          if (learningArea && !String(row.learning_area || '').toLowerCase().includes(learningArea)) {
+            continue;
+          }
+          combined.set(row.id, mapSupabaseLessonToLearnerDto(row));
+        }
+      }
+    } catch {
+      // Fallback cleanly to legacy + governance lessons on transient DB failure
+    }
+  }
+
+  res.json({ lessons: Array.from(combined.values()) });
 });
 
-apiRouter.get('/curriculum/lesson/:id', (req: Request, res: Response) => {
+apiRouter.get('/curriculum/lesson/:id', async (req: Request, res: Response) => {
   setNoStoreGovernanceHeaders(res);
   const id = paramStr(req.params.id);
+
+  // Check Supabase relational lessons table first (STRICT PUBLISHED + VERIFIED ONLY)
+  if (isSupabaseConfigured()) {
+    try {
+      const { data, error } = await supabaseServer
+        .from('lessons')
+        .select('id, grade_id, learning_area, language, sub_strand_id, title, theme, strand, sub_strand, specific_learning_outcomes, introduction, prerequisite_knowledge, main_explanation, key_concepts, examples, guided_learning_activities, practical_application, interactive_exercises, summary, revision_question_ids, pedagogy_note, extra, batch_id, display_order, content_status, verification_status, updated_at')
+        .eq('id', id)
+        .eq('content_status', 'PUBLISHED')
+        .eq('verification_status', 'VERIFIED')
+        .maybeSingle();
+
+      if (!error && data) {
+        return res.json({ lesson: mapSupabaseLessonToLearnerDto(data) });
+      }
+    } catch {
+      // Fall through to governance/legacy lookup
+    }
+  }
+
   // If an ID is managed by the governance system, enforce PUBLISHED-only strictly (never fall back to legacy).
   if (learnerPublishedContentService.isGovernanceManagedId(id)) {
     const publishedLesson = learnerPublishedContentService.getPublishedLessonById(id);

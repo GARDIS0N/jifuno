@@ -1,0 +1,556 @@
+{
+  "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+  "table": "public.questions",
+  "difficulty_distribution": {
+    "EASY": 6,
+    "MEDIUM": 6,
+    "HARD": 3
+  },
+  "question_type_distribution": {
+    "MULTIPLE_CHOICE": 6,
+    "SCENARIO": 3,
+    "FILL_BLANK": 2,
+    "TRUE_FALSE": 2,
+    "MATCHING": 1,
+    "ORDERING": 1
+  },
+  "records": [
+    {
+      "id": "JIF-G7-ISCI-Q01",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.1 Introduction to Integrated Science",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Which three branches of science are combined in Integrated Science?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Biology, Chemistry, and Physics"
+        },
+        {
+          "id": "b",
+          "text": "History, Geography, and Music"
+        },
+        {
+          "id": "c",
+          "text": "Algebra, Geometry, and Civics"
+        },
+        {
+          "id": "d",
+          "text": "Literature, Art, and Accounting"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Integrated Science unites Biology (living things), Chemistry (matter), and Physics (energy and forces) to explain everyday life.",
+      "hint": "Think of the three core sciences covering life, matter, and energy.",
+      "swahili_prompt": "Ni matawi gani matatu ya sayansi yanayounganishwa katika Sayansi Jumuishi?",
+      "swahili_explanation": "Sayansi Jumuishi huunganisha Biolojia (viumbe hai), Kemia (maada), na Fizikia (nishati na nguvu) kueleza maisha ya kila siku.",
+      "swahili_hint": "Fikiria matawi matatu yanayohusu viumbe hai, maada, na nishati.",
+      "source_reference": "SRC-G7-ISCI (https://teacher.co.ke/wp-content/uploads/2024/07/GRADE-7-CURRICULUM-DESIGNS-INTEGRATED-SCIENCE-2024-TEACHER.CO_.KE_.pdf) — PARTIALLY_VERIFIED mirror",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-ISCI-Q02",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.1 Introduction to Integrated Science",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Which branch of science focuses mainly on living organisms such as plants and animals?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Physics"
+        },
+        {
+          "id": "b",
+          "text": "Biology"
+        },
+        {
+          "id": "c",
+          "text": "Chemistry"
+        },
+        {
+          "id": "d",
+          "text": "Astronomy"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Biology studies living organisms, including their growth, body systems, health, and interactions with the environment.",
+      "hint": "The prefix 'bio-' means life or living things.",
+      "swahili_prompt": "Ni tawi lipi la sayansi linalochunguza hasa viumbe hai kama mimea na wanyama?",
+      "swahili_explanation": "Biolojia huchunguza viumbe hai, ukuaji wao, afya, na uhusiano wao na mazingira.",
+      "swahili_hint": "Kiambishi 'bio-' kinamaanisha uhai.",
+      "source_reference": "SRC-G7-ISCI (https://teacher.co.ke/wp-content/uploads/2024/07/GRADE-7-CURRICULUM-DESIGNS-INTEGRATED-SCIENCE-2024-TEACHER.CO_.KE_.pdf) — PARTIALLY_VERIFIED mirror",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-ISCI-Q03",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.2 Laboratory Safety",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "A chemical container shows a flame hazard symbol. What does this warn you about?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The liquid is safe to drink"
+        },
+        {
+          "id": "b",
+          "text": "The substance freezes quickly"
+        },
+        {
+          "id": "c",
+          "text": "The substance catches fire easily"
+        },
+        {
+          "id": "d",
+          "text": "The container is made of paper"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "A flame symbol marks a flammable material that ignites easily, so it must stay strictly away from sparks and open flames.",
+      "hint": "Look directly at the picture on the warning label.",
+      "swahili_prompt": "Chupa ya kemikali ina alama ya moto. Alama hii inakuonya kuhusu nini?",
+      "swahili_explanation": "Alama ya moto inaonyesha dutu inayoweza kushika moto kwa urahisi, hivyo inapaswa kuwekwa mbali na cheche na miali.",
+      "swahili_hint": "Angalia picha iliyo kwenye lebo ya tahadhari.",
+      "source_reference": "SRC-G7-ISCI (https://teacher.co.ke/wp-content/uploads/2024/07/GRADE-7-CURRICULUM-DESIGNS-INTEGRATED-SCIENCE-2024-TEACHER.CO_.KE_.pdf) — PARTIALLY_VERIFIED mirror",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-ISCI-Q04",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.2 Laboratory Safety",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "Which warning symbol indicates a substance that can burn skin or destroy metal surfaces?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Flammable"
+        },
+        {
+          "id": "b",
+          "text": "Magnetized"
+        },
+        {
+          "id": "c",
+          "text": "Biodegradable"
+        },
+        {
+          "id": "d",
+          "text": "Corrosive"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Corrosive chemicals damage skin, eyes, clothing, and metal surfaces on contact, so protective gloves and goggles are essential.",
+      "hint": "Think of a word describing a liquid that eats away surfaces.",
+      "swahili_prompt": "Ni alama ipi ya tahadhari inayoonyesha dutu inayoweza kuunguza ngozi au kuharibu chuma?",
+      "swahili_explanation": "Kemikali babuzi (corrosive) huharibu ngozi, macho, na chuma zinapogusana, hivyo glavu na miwani ni muhimu.",
+      "swahili_hint": "Fikiria neno linaloeleza kioevu kinachomomonyoa uso wa kitu.",
+      "source_reference": "SRC-G7-ISCI (https://teacher.co.ke/wp-content/uploads/2024/07/GRADE-7-CURRICULUM-DESIGNS-INTEGRATED-SCIENCE-2024-TEACHER.CO_.KE_.pdf) — PARTIALLY_VERIFIED mirror",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-ISCI-Q05",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.2 Laboratory Safety",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "Why are closed shoes mandatory when working inside a school science laboratory?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To make learners run faster"
+        },
+        {
+          "id": "b",
+          "text": "To protect feet from chemical spills and broken glass"
+        },
+        {
+          "id": "c",
+          "text": "To keep the floor shining"
+        },
+        {
+          "id": "d",
+          "text": "To replace safety goggles"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Closed shoes shield feet against accidental chemical drips, hot liquids, dropped apparatus, and broken glassware shards.",
+      "hint": "Think about what could fall or spill onto the laboratory floor.",
+      "swahili_prompt": "Kwa nini viatu vilivyofunikwa ni lazima katika maabara ya sayansi shuleni?",
+      "swahili_explanation": "Viatu vilivyofunikwa hulinda miguu dhidi ya kemikali zinazomwagika, vipande vya glasi, na vifaa vinavyoweza kuanguka.",
+      "swahili_hint": "Fikiria vitu vinavyoweza kuanguka au kumwagika sakafuni.",
+      "source_reference": "SRC-G7-ISCI (https://teacher.co.ke/wp-content/uploads/2024/07/GRADE-7-CURRICULUM-DESIGNS-INTEGRATED-SCIENCE-2024-TEACHER.CO_.KE_.pdf) — PARTIALLY_VERIFIED mirror",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-ISCI-Q06",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.2 Laboratory Safety",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "What is the safest immediate first-aid action for a minor heat burn on the hand?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Apply thick toothpaste immediately"
+        },
+        {
+          "id": "b",
+          "text": "Rub cooking oil over the skin"
+        },
+        {
+          "id": "c",
+          "text": "Cool gently under clean running water for 10–20 minutes"
+        },
+        {
+          "id": "d",
+          "text": "Pop any blister with a pin"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Clean cool running water removes heat safely and lowers tissue damage; oil, butter, and toothpaste trap heat and raise infection risk.",
+      "hint": "Avoid household myths; use something clean and cool that flows.",
+      "swahili_prompt": "Ni hatua ipi salama ya huduma ya kwanza kwa jeraha dogo la kuungua mkononi?",
+      "swahili_explanation": "Maji safi ya baridi yanayotiririka huondoa joto kwa usalama; mafuta na dawa ya meno hufungia joto na kuongeza hatari ya maambukizi.",
+      "swahili_hint": "Epuka dhana potofu za nyumbani; tumia kitu safi kinachotiririka.",
+      "source_reference": "SRC-G7-ISCI (https://teacher.co.ke/wp-content/uploads/2024/07/GRADE-7-CURRICULUM-DESIGNS-INTEGRATED-SCIENCE-2024-TEACHER.CO_.KE_.pdf) — PARTIALLY_VERIFIED mirror",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-ISCI-Q07",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.1 Introduction to Integrated Science",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "EASY",
+      "story_scenario": "In Nakuru, a school installs solar panels on the roof to light the classroom and power a microscope used to view onion cells.",
+      "swahili_story_scenario": "Huko Nakuru, shule imeweka paneli za jua juu ya paa ili kuwasha taa darasani na kuendesha darubini ya kutazama seli za kitunguu.",
+      "prompt": "Which two branches of Integrated Science are demonstrated by solar panels generating electricity and viewing onion cells?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Physics and Biology"
+        },
+        {
+          "id": "b",
+          "text": "Only Chemistry"
+        },
+        {
+          "id": "c",
+          "text": "History and Geography"
+        },
+        {
+          "id": "d",
+          "text": "Business and Agriculture"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Solar panels converting light energy into electricity apply Physics, while studying plant onion cells applies Biology.",
+      "hint": "Separate electricity/energy from studying living plant cells.",
+      "swahili_prompt": "Ni matawi gani mawili ya Sayansi Jumuishi yanaonekana katika paneli za jua na kutazama seli za kitunguu?",
+      "swahili_explanation": "Paneli za jua kubadili mwanga kuwa umeme ni Fizikia, na kuchunguza seli za mmea wa kitunguu ni Biolojia.",
+      "swahili_hint": "Tenganisha nishati ya umeme na uchunguzi wa seli za mimea.",
+      "source_reference": "SRC-G7-ISCI (https://teacher.co.ke/wp-content/uploads/2024/07/GRADE-7-CURRICULUM-DESIGNS-INTEGRATED-SCIENCE-2024-TEACHER.CO_.KE_.pdf) — PARTIALLY_VERIFIED mirror",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-ISCI-Q08",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.2 Laboratory Safety",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "During a Grade 7 lab lesson in Kisumu, a group finds an unlabeled glass bottle containing a clear colourless liquid beside their bench. One learner suggests tasting a tiny drop to check if it is water.",
+      "swahili_story_scenario": "Wakati wa somo la maabara darasa la 7 huko Kisumu, kundi linapata chupa ya glasi isiyo na lebo yenye kioevu safi kisicho na rangi. Mwanafunzi mmoja anapendekeza kuonja tone dogo kuona kama ni maji.",
+      "prompt": "What is the safest and most responsible decision the group should make?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Taste just one tiny drop on the fingertip"
+        },
+        {
+          "id": "b",
+          "text": "Sniff deeply directly over the open bottle"
+        },
+        {
+          "id": "c",
+          "text": "Leave the bottle untouched and report it to the teacher immediately"
+        },
+        {
+          "id": "d",
+          "text": "Pour it into the sink without telling anyone"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Clear colourless liquids in a lab can be toxic or corrosive acids. Never taste, sniff directly, or dump unknown substances—report immediately.",
+      "hint": "Remember Kasuku's rule: clear does not always mean safe water.",
+      "swahili_prompt": "Ni uamuzi upi ulio salama na wa uwajibikaji zaidi ambao kundi linapaswa kuchukua?",
+      "swahili_explanation": "Vioevu visivyo na rangi maabarani vinaweza kuwa sumu au babuzi. Usionje, usinuse moja kwa moja, wala usimwage—ripoti kwa mwalimu.",
+      "swahili_hint": "Kumbuka: kioevu kisicho na rangi si lazima kiwe maji salama.",
+      "source_reference": "SRC-G7-ISCI (https://teacher.co.ke/wp-content/uploads/2024/07/GRADE-7-CURRICULUM-DESIGNS-INTEGRATED-SCIENCE-2024-TEACHER.CO_.KE_.pdf) — PARTIALLY_VERIFIED mirror",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-ISCI-Q09",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.2 Laboratory Safety",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "A learner accidentally bumps a glass beaker off a stool in the science room and it shatters into sharp fragments across the walkway while other students are still standing.",
+      "swahili_story_scenario": "Mwanafunzi anagonga bika ya glasi kwa bahati mbaya kutoka kwenye stuli na inavunjika vipande vikali kwenye njia ya kutembea.",
+      "prompt": "Which immediate action best prevents further injury?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quickly scoop up the sharp glass with bare hands"
+        },
+        {
+          "id": "b",
+          "text": "Step back, warn classmates to keep clear, and notify the teacher"
+        },
+        {
+          "id": "c",
+          "text": "Kick the fragments quietly under the table"
+        },
+        {
+          "id": "d",
+          "text": "Continue walking across the glass to finish the task"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Warning classmates and keeping everyone away until the teacher clears the glass safely prevents deep cuts and foot injuries.",
+      "hint": "Prevent others from stepping on shards before safe cleanup begins.",
+      "swahili_prompt": "Ni hatua ipi ya haraka inayozuia majeraha zaidi?",
+      "swahili_explanation": "Kuwaonya wanafunzi wenzako na kukaa mbali hadi mwalimu asafishe vipande kwa usalama huzuia kukatwa.",
+      "swahili_hint": "Zuia wengine kukanyaga vipande vya glasi kabla ya usafi salama.",
+      "source_reference": "SRC-G7-ISCI (https://teacher.co.ke/wp-content/uploads/2024/07/GRADE-7-CURRICULUM-DESIGNS-INTEGRATED-SCIENCE-2024-TEACHER.CO_.KE_.pdf) — PARTIALLY_VERIFIED mirror",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-ISCI-Q10",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.1 Introduction to Integrated Science",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "EASY",
+      "prompt": "The branch of Integrated Science that studies matter, its properties, and chemical changes is called ___.",
+      "acceptable_answers": [
+        "Chemistry",
+        "chemistry"
+      ],
+      "explanation": "Chemistry studies what substances are made of, how they behave, and how they change into new substances.",
+      "hint": "It shares its root word with 'chemical'.",
+      "swahili_prompt": "Tawi la Sayansi Jumuishi linalochunguza maada, sifa zake, na mabadiliko ya kikemikali linaitwa ___.",
+      "swahili_explanation": "Kemia huchunguza muundo wa vitu, sifa zake, na jinsi vinavyobadilika kuwa vitu vipya.",
+      "swahili_hint": "Jina lake linafanana na neno 'kemikali'.",
+      "source_reference": "SRC-G7-ISCI (https://teacher.co.ke/wp-content/uploads/2024/07/GRADE-7-CURRICULUM-DESIGNS-INTEGRATED-SCIENCE-2024-TEACHER.CO_.KE_.pdf) — PARTIALLY_VERIFIED mirror",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-ISCI-Q11",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.1 Introduction to Integrated Science",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "MEDIUM",
+      "prompt": "The branch of Integrated Science covering energy, forces, motion, and electricity is called ___.",
+      "acceptable_answers": [
+        "Physics",
+        "physics"
+      ],
+      "explanation": "Physics investigates how energy moves and how forces affect objects—from solar panels to bicycle brakes.",
+      "hint": "Think of the science behind light, sound, and motion.",
+      "swahili_prompt": "Tawi la Sayansi Jumuishi linalohusu nishati, nguvu, mwendo, na umeme linaitwa ___.",
+      "swahili_explanation": "Fizikia huchunguza nishati na jinsi nguvu zinavyoathiri vitu—kuanzia paneli za jua hadi breki za baiskeli.",
+      "swahili_hint": "Fikiria sayansi ya mwanga, sauti, na mwendo.",
+      "source_reference": "SRC-G7-ISCI (https://teacher.co.ke/wp-content/uploads/2024/07/GRADE-7-CURRICULUM-DESIGNS-INTEGRATED-SCIENCE-2024-TEACHER.CO_.KE_.pdf) — PARTIALLY_VERIFIED mirror",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-ISCI-Q12",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.2 Laboratory Safety",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "EASY",
+      "prompt": "True or False: Eating snacks or drinking juice inside the science laboratory is safe as long as you sit neatly.",
+      "correct_boolean": false,
+      "explanation": "False. Food and drinks can easily become contaminated with unseen chemical residues on laboratory benches.",
+      "hint": "Think about invisible chemical traces left on lab tables.",
+      "swahili_prompt": "Kweli au Si kweli: Kula vitafunwa au kunywa juisi ndani ya maabara ni salama ikiwa umekaa vizuri.",
+      "swahili_explanation": "Si kweli. Chakula na vinywaji vinaweza kuchafuliwa na mabaki ya kemikali yasiyoonekana kwenye meza za maabara.",
+      "swahili_hint": "Fikiria mabaki ya kemikali yasiyoonekana mezani.",
+      "source_reference": "SRC-G7-ISCI (https://teacher.co.ke/wp-content/uploads/2024/07/GRADE-7-CURRICULUM-DESIGNS-INTEGRATED-SCIENCE-2024-TEACHER.CO_.KE_.pdf) — PARTIALLY_VERIFIED mirror",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-ISCI-Q13",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.2 Laboratory Safety",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "MEDIUM",
+      "prompt": "True or False: Every chemical spill, minor burn, or broken glass accident must be reported to the teacher immediately.",
+      "correct_boolean": true,
+      "explanation": "True. Prompt reporting lets the supervising adult handle cleanup safely and provide timely first aid.",
+      "hint": "Consider whether hiding a spill helps or hurts classmates.",
+      "swahili_prompt": "Kweli au Si kweli: Kila umwagikaji wa kemikali, kuungua kidogo, au kuvunjika kwa glasi lazima uripotiwe kwa mwalimu mara moja.",
+      "swahili_explanation": "Kweli. Kuripoti haraka humwezesha mwalimu kusafisha kwa usalama na kutoa huduma ya kwanza kwa wakati.",
+      "swahili_hint": "Fikiria kama kuficha ajali kunasaidia au kunaumiza wengine.",
+      "source_reference": "SRC-G7-ISCI (https://teacher.co.ke/wp-content/uploads/2024/07/GRADE-7-CURRICULUM-DESIGNS-INTEGRATED-SCIENCE-2024-TEACHER.CO_.KE_.pdf) — PARTIALLY_VERIFIED mirror",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-ISCI-Q14",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.1 Introduction to Integrated Science",
+      "sub_strand_id": null,
+      "question_type": "MATCHING",
+      "difficulty": "MEDIUM",
+      "prompt": "Match each hazard symbol or science branch with its correct meaning.",
+      "pairs": [
+        {
+          "left_id": "l1",
+          "left_text": "Flammable",
+          "right_id": "r1",
+          "right_text": "Catches fire easily near heat or sparks"
+        },
+        {
+          "left_id": "l2",
+          "left_text": "Corrosive",
+          "right_id": "r2",
+          "right_text": "Can burn skin and damage metals"
+        },
+        {
+          "left_id": "l3",
+          "left_text": "Toxic",
+          "right_id": "r3",
+          "right_text": "Poisonous if swallowed or inhaled"
+        },
+        {
+          "left_id": "l4",
+          "left_text": "Biology",
+          "right_id": "r4",
+          "right_text": "Study of living plants, animals, and health"
+        }
+      ],
+      "explanation": "Flammable warns of fire, Corrosive warns of skin/metal burns, Toxic warns of poison, and Biology studies living things.",
+      "hint": "Match each fire, burn, poison, and living-things clue to its exact term.",
+      "swahili_prompt": "Oanisha kila alama ya tahadhari au tawi la sayansi na maana yake sahihi.",
+      "swahili_explanation": "Flammable huonya moto, Corrosive huonya kuunguza ngozi/chuma, Toxic huonya sumu, na Biolojia huchunguza viumbe hai.",
+      "swahili_hint": "Oanisha vidokezo vya moto, kuungua, sumu, na viumbe hai.",
+      "source_reference": "SRC-G7-ISCI (https://teacher.co.ke/wp-content/uploads/2024/07/GRADE-7-CURRICULUM-DESIGNS-INTEGRATED-SCIENCE-2024-TEACHER.CO_.KE_.pdf) — PARTIALLY_VERIFIED mirror",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-ISCI-Q15",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strand": "1.2 Laboratory Safety",
+      "sub_strand_id": null,
+      "question_type": "ORDERING",
+      "difficulty": "HARD",
+      "prompt": "Arrange the steps of a safe scientific investigation in the correct logical order from first to last.",
+      "items": [
+        {
+          "id": "step_3",
+          "text": "Record honest observations carefully during the test"
+        },
+        {
+          "id": "step_1",
+          "text": "Ask a clear, testable scientific question"
+        },
+        {
+          "id": "step_4",
+          "text": "Draw an evidence-based conclusion"
+        },
+        {
+          "id": "step_2",
+          "text": "Check safety requirements and follow the approved procedure"
+        }
+      ],
+      "correct_order_ids": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ],
+      "explanation": "A safe investigation starts with a question, checks safety and procedure next, records observations honestly, and concludes from evidence.",
+      "hint": "Start with curiosity, confirm safety before acting, and end with your evidence.",
+      "swahili_prompt": "Panga hatua za uchunguzi salama wa kisayansi kwa mpangilio sahihi kuanzia ya kwanza hadi ya mwisho.",
+      "swahili_explanation": "Uchunguzi salama huanza na swali, hukagua usalama na utaratibu, hurekodi uchunguzi kwa uaminifu, na huhitimisha kwa ushahidi.",
+      "swahili_hint": "Anza na swali, hakikisha usalama kabla ya kutenda, na maliza kwa ushahidi.",
+      "source_reference": "SRC-G7-ISCI (https://teacher.co.ke/wp-content/uploads/2024/07/GRADE-7-CURRICULUM-DESIGNS-INTEGRATED-SCIENCE-2024-TEACHER.CO_.KE_.pdf) — PARTIALLY_VERIFIED mirror",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    }
+  ]
+}

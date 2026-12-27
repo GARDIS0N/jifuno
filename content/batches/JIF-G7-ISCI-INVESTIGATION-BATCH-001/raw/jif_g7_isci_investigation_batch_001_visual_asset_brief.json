@@ -1,0 +1,58 @@
+{
+  "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+  "brand_palette": {
+    "forest_green": "#14532D",
+    "sunshine_yellow": "#FACC15",
+    "warm_cream": "#FFFDF2"
+  },
+  "assets": [
+    {
+      "asset_id": "VIS-G7-ISCI-001",
+      "grade": "Grade 7",
+      "learning_area": "Integrated Science",
+      "lesson_id": "JIF-G7-ISCI-1.1-L01",
+      "type": "diagram",
+      "aspect_ratio": "16:9",
+      "description": "Clean 3-circle Venn diagram linking Biology (maize leaf & stethoscope), Chemistry (water filter & flask), and Physics (Olkaria solar/geothermal icon), with Kasuku gesturing warmly at the center overlap labeled 'Integrated Science'.",
+      "educational_purpose": "Visually reinforce how Biology, Chemistry, and Physics combine in real Kenyan contexts.",
+      "required_labels": [
+        "Biology",
+        "Chemistry",
+        "Physics",
+        "Integrated Science"
+      ]
+    },
+    {
+      "asset_id": "VIS-G7-ISCI-002",
+      "grade": "Grade 7",
+      "learning_area": "Integrated Science",
+      "lesson_id": "JIF-G7-ISCI-1.2-L01",
+      "type": "illustration",
+      "aspect_ratio": "4:3",
+      "description": "Four crisp GHS-style laboratory hazard warning cards arranged in a 2x2 grid on warm cream background (#FFFDF2): Flammable, Corrosive, Toxic, and Irritant.",
+      "educational_purpose": "Enable rapid visual recognition of core laboratory hazard symbols.",
+      "required_labels": [
+        "Flammable",
+        "Corrosive",
+        "Toxic",
+        "Irritant"
+      ]
+    },
+    {
+      "asset_id": "VIS-G7-ISCI-003",
+      "grade": "Grade 7",
+      "learning_area": "Integrated Science",
+      "lesson_id": "JIF-G7-ISCI-1.2-L02",
+      "type": "diagram",
+      "aspect_ratio": "16:9",
+      "description": "Horizontal 4-step flowchart showing a safe scientific investigation: 1. Ask Question → 2. Check Safety & Method → 3. Record Observations → 4. Draw Conclusion.",
+      "educational_purpose": "Support learners with sequencing safe inquiry steps.",
+      "required_labels": [
+        "1. Ask Question",
+        "2. Check Safety & Method",
+        "3. Record Observations",
+        "4. Draw Conclusion"
+      ]
+    }
+  ]
+}

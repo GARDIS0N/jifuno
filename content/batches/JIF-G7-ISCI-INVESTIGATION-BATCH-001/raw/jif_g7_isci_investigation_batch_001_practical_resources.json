@@ -1,0 +1,29 @@
+{
+  "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+  "status": "DRAFT",
+  "resources": [
+    {
+      "resource_id": "PRAC-G7-ISCI-001",
+      "lesson_id": "JIF-G7-ISCI-1.2-L02",
+      "title": "Safe Kitchen Dissolving Investigation (Salt & Cool Water)",
+      "hypothesis": "Gentle stirring will make table salt dissolve faster than leaving the cup unstirred.",
+      "materials": [
+        "2 clear drinking cups",
+        "Equal volumes of clean cool drinking water",
+        "1 teaspoon edible table salt",
+        "Clean spoon",
+        "Timer or clock",
+        "Notebook"
+      ],
+      "safety_precautions": "Adult supervision required. Use clean drinking water and edible salt only—never laboratory chemicals.",
+      "observation_table_headers": [
+        "Cup",
+        "Condition",
+        "Time to Dissolve",
+        "Appearance of Water"
+      ],
+      "expected_result": "The stirred cup clears noticeably faster than the unstirred cup.",
+      "conclusion_prompt": "Write one sentence stating whether the recorded evidence supports your hypothesis."
+    }
+  ]
+}

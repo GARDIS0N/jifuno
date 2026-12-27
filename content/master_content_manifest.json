@@ -1,0 +1,41 @@
+{
+  "manifest_version": "1.0.0",
+  "platform": "Jifuno Learning Technologies",
+  "curriculum_framework": "fw-kicd-cbc",
+  "updated_at": "2026-12-27T12:10:00Z",
+  "batches": [
+    {
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "strand": "1.0 Scientific Investigation",
+      "sub_strands": [
+        "1.1 Introduction to Integrated Science",
+        "1.2 Laboratory Safety"
+      ],
+      "staging_sub_strand_id": "substrand-int-sci-g7-scientific-investigation-01",
+      "source_drive_folder_id": "1M62RBGnw72V2tPyUOGKpzwaEgiW1olmD",
+      "local_raw_dir": "content/batches/JIF-G7-ISCI-INVESTIGATION-BATCH-001/raw",
+      "local_validated_dir": "content/batches/JIF-G7-ISCI-INVESTIGATION-BATCH-001/validated",
+      "counts": {
+        "source_lessons": 3,
+        "validated_lessons": 3,
+        "staging_lessons_inserted": 2,
+        "staging_lessons_skipped_collision": 1,
+        "source_questions": 15,
+        "validated_questions": 15,
+        "staging_questions_inserted": 15,
+        "practical_resources": 1,
+        "visual_asset_specs": 3
+      },
+      "staging_environment": "jifuno-staging",
+      "staging_supabase_ref": "hmbpethyexejjvvizqpo",
+      "staging_import_audit_id": "66a12b13-ebb2-4e49-b1ef-686e8f0ef1b1",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED",
+      "production_import_allowed": false,
+      "batch_status": "AWAITING_HUMAN_REVIEW",
+      "notes": "Lesson JIF-G7-ISCI-1.2-L01 skipped via ON CONFLICT DO NOTHING because an older DRAFT record from Batch 04 (JIF-2026-12-21-B04) already occupies that ID in Staging."
+    }
+  ]
+}
