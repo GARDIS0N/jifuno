@@ -1,0 +1,495 @@
+{
+  "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+  "validatedAt": "2026-12-27T12:24:31.362Z",
+  "corrections": [
+    {
+      "recordId": "JIF-G7-SS-1.1-L03",
+      "recordType": "LESSON",
+      "field": "practical_application",
+      "originalValue": "Young learners who review small weekly goals build resilience, manage time better during KCSE/KJSEA preparation years, and approach Senior School pathway choices calmly instead of copying friends.",
+      "proposedValue": "Young learners who review small weekly goals build resilience, manage time better during KJSEA and Senior School preparation years, and approach Senior School pathway choices calmly instead of copying friends.",
+      "reason": "Mentions \"KCSE/KJSEA preparation years\"; under Kenya CBC/CBE, Grade 9 sits KJSEA while KCSE is the outgoing 8-4-4 exam.",
+      "mode": "HUMAN_REVIEW_REQUIRED"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q01",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "proposedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "public.questions uses column name \"type\" rather than \"question_type\".",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q01",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "proposedValue": "substrand-social-g7-personal-dev-01 (PROPOSED — NOT YET IN STAGING DB)",
+      "reason": "Requires owner-approved Staging hierarchy migration for KICD 2024 G7 Social Studies Strand 1.0 Personal Development.",
+      "mode": "BLOCKED_PENDING_HIERARCHY_MIGRATION"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q02",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "proposedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "public.questions uses column name \"type\" rather than \"question_type\".",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q02",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "proposedValue": "substrand-social-g7-personal-dev-01 (PROPOSED — NOT YET IN STAGING DB)",
+      "reason": "Requires owner-approved Staging hierarchy migration for KICD 2024 G7 Social Studies Strand 1.0 Personal Development.",
+      "mode": "BLOCKED_PENDING_HIERARCHY_MIGRATION"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q03",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "proposedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "public.questions uses column name \"type\" rather than \"question_type\".",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q03",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "proposedValue": "substrand-social-g7-personal-dev-01 (PROPOSED — NOT YET IN STAGING DB)",
+      "reason": "Requires owner-approved Staging hierarchy migration for KICD 2024 G7 Social Studies Strand 1.0 Personal Development.",
+      "mode": "BLOCKED_PENDING_HIERARCHY_MIGRATION"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q04",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "proposedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "public.questions uses column name \"type\" rather than \"question_type\".",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q04",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "proposedValue": "substrand-social-g7-personal-dev-01 (PROPOSED — NOT YET IN STAGING DB)",
+      "reason": "Requires owner-approved Staging hierarchy migration for KICD 2024 G7 Social Studies Strand 1.0 Personal Development.",
+      "mode": "BLOCKED_PENDING_HIERARCHY_MIGRATION"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q05",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "proposedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "public.questions uses column name \"type\" rather than \"question_type\".",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q05",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "proposedValue": "substrand-social-g7-personal-dev-01 (PROPOSED — NOT YET IN STAGING DB)",
+      "reason": "Requires owner-approved Staging hierarchy migration for KICD 2024 G7 Social Studies Strand 1.0 Personal Development.",
+      "mode": "BLOCKED_PENDING_HIERARCHY_MIGRATION"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q06",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MULTIPLE_CHOICE"
+      },
+      "proposedValue": {
+        "type": "MULTIPLE_CHOICE"
+      },
+      "reason": "public.questions uses column name \"type\" rather than \"question_type\".",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q06",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "proposedValue": "substrand-social-g7-personal-dev-01 (PROPOSED — NOT YET IN STAGING DB)",
+      "reason": "Requires owner-approved Staging hierarchy migration for KICD 2024 G7 Social Studies Strand 1.0 Personal Development.",
+      "mode": "BLOCKED_PENDING_HIERARCHY_MIGRATION"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q07",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "SCENARIO"
+      },
+      "proposedValue": {
+        "type": "SCENARIO"
+      },
+      "reason": "public.questions uses column name \"type\" rather than \"question_type\".",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q07",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "proposedValue": "substrand-social-g7-personal-dev-01 (PROPOSED — NOT YET IN STAGING DB)",
+      "reason": "Requires owner-approved Staging hierarchy migration for KICD 2024 G7 Social Studies Strand 1.0 Personal Development.",
+      "mode": "BLOCKED_PENDING_HIERARCHY_MIGRATION"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q08",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "SCENARIO"
+      },
+      "proposedValue": {
+        "type": "SCENARIO"
+      },
+      "reason": "public.questions uses column name \"type\" rather than \"question_type\".",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q08",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "proposedValue": "substrand-social-g7-personal-dev-01 (PROPOSED — NOT YET IN STAGING DB)",
+      "reason": "Requires owner-approved Staging hierarchy migration for KICD 2024 G7 Social Studies Strand 1.0 Personal Development.",
+      "mode": "BLOCKED_PENDING_HIERARCHY_MIGRATION"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q09",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "SCENARIO"
+      },
+      "proposedValue": {
+        "type": "SCENARIO"
+      },
+      "reason": "public.questions uses column name \"type\" rather than \"question_type\".",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q09",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "proposedValue": "substrand-social-g7-personal-dev-01 (PROPOSED — NOT YET IN STAGING DB)",
+      "reason": "Requires owner-approved Staging hierarchy migration for KICD 2024 G7 Social Studies Strand 1.0 Personal Development.",
+      "mode": "BLOCKED_PENDING_HIERARCHY_MIGRATION"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q10",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "FILL_BLANK"
+      },
+      "proposedValue": {
+        "type": "FILL_BLANK"
+      },
+      "reason": "public.questions uses column name \"type\" rather than \"question_type\".",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q10",
+      "recordType": "QUESTION",
+      "field": "fill_blank_answers",
+      "originalValue": {
+        "acceptable_answers": [
+          "talent",
+          "Talent"
+        ]
+      },
+      "proposedValue": {
+        "fill_blank_answers": [
+          "talent",
+          "Talent"
+        ]
+      },
+      "reason": "Map acceptable_answers -> fill_blank_answers for chk_fill_blank_answers.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q10",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "proposedValue": "substrand-social-g7-personal-dev-01 (PROPOSED — NOT YET IN STAGING DB)",
+      "reason": "Requires owner-approved Staging hierarchy migration for KICD 2024 G7 Social Studies Strand 1.0 Personal Development.",
+      "mode": "BLOCKED_PENDING_HIERARCHY_MIGRATION"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q11",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "FILL_BLANK"
+      },
+      "proposedValue": {
+        "type": "FILL_BLANK"
+      },
+      "reason": "public.questions uses column name \"type\" rather than \"question_type\".",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q11",
+      "recordType": "QUESTION",
+      "field": "fill_blank_answers",
+      "originalValue": {
+        "acceptable_answers": [
+          "empathy",
+          "Empathy"
+        ]
+      },
+      "proposedValue": {
+        "fill_blank_answers": [
+          "empathy",
+          "Empathy"
+        ]
+      },
+      "reason": "Map acceptable_answers -> fill_blank_answers for chk_fill_blank_answers.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q11",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "proposedValue": "substrand-social-g7-personal-dev-01 (PROPOSED — NOT YET IN STAGING DB)",
+      "reason": "Requires owner-approved Staging hierarchy migration for KICD 2024 G7 Social Studies Strand 1.0 Personal Development.",
+      "mode": "BLOCKED_PENDING_HIERARCHY_MIGRATION"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q12",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "TRUE_FALSE"
+      },
+      "proposedValue": {
+        "type": "TRUE_FALSE"
+      },
+      "reason": "public.questions uses column name \"type\" rather than \"question_type\".",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q12",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "proposedValue": "substrand-social-g7-personal-dev-01 (PROPOSED — NOT YET IN STAGING DB)",
+      "reason": "Requires owner-approved Staging hierarchy migration for KICD 2024 G7 Social Studies Strand 1.0 Personal Development.",
+      "mode": "BLOCKED_PENDING_HIERARCHY_MIGRATION"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q13",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "TRUE_FALSE"
+      },
+      "proposedValue": {
+        "type": "TRUE_FALSE"
+      },
+      "reason": "public.questions uses column name \"type\" rather than \"question_type\".",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q13",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "proposedValue": "substrand-social-g7-personal-dev-01 (PROPOSED — NOT YET IN STAGING DB)",
+      "reason": "Requires owner-approved Staging hierarchy migration for KICD 2024 G7 Social Studies Strand 1.0 Personal Development.",
+      "mode": "BLOCKED_PENDING_HIERARCHY_MIGRATION"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q14",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "MATCHING"
+      },
+      "proposedValue": {
+        "type": "MATCHING"
+      },
+      "reason": "public.questions uses column name \"type\" rather than \"question_type\".",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q14",
+      "recordType": "QUESTION",
+      "field": "matching_pairs",
+      "originalValue": {
+        "pairs": [
+          {
+            "left_id": "l1",
+            "left_text": "Talent",
+            "right_id": "r1",
+            "right_text": "Natural ability picked up easily"
+          },
+          {
+            "left_id": "l2",
+            "left_text": "Interest",
+            "right_id": "r2",
+            "right_text": "Topic or hobby you enjoy exploring"
+          },
+          {
+            "left_id": "l3",
+            "left_text": "Integrity",
+            "right_id": "r3",
+            "right_text": "Doing what is right even when unwatched"
+          },
+          {
+            "left_id": "l4",
+            "left_text": "Mentor",
+            "right_id": "r4",
+            "right_text": "Trusted adult who guides and encourages"
+          }
+        ]
+      },
+      "proposedValue": [
+        {
+          "id": "pair-1",
+          "leftId": "l1",
+          "leftText": "Talent",
+          "rightId": "r1",
+          "rightText": "Natural ability picked up easily"
+        },
+        {
+          "id": "pair-2",
+          "leftId": "l2",
+          "leftText": "Interest",
+          "rightId": "r2",
+          "rightText": "Topic or hobby you enjoy exploring"
+        },
+        {
+          "id": "pair-3",
+          "leftId": "l3",
+          "leftText": "Integrity",
+          "rightId": "r3",
+          "rightText": "Doing what is right even when unwatched"
+        },
+        {
+          "id": "pair-4",
+          "leftId": "l4",
+          "leftText": "Mentor",
+          "rightId": "r4",
+          "rightText": "Trusted adult who guides and encourages"
+        }
+      ],
+      "reason": "Map pairs (left_text/right_text) -> matching_pairs (leftText/rightText) for validate_matching_pairs_integrity() trigger.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q14",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "proposedValue": "substrand-social-g7-personal-dev-01 (PROPOSED — NOT YET IN STAGING DB)",
+      "reason": "Requires owner-approved Staging hierarchy migration for KICD 2024 G7 Social Studies Strand 1.0 Personal Development.",
+      "mode": "BLOCKED_PENDING_HIERARCHY_MIGRATION"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q15",
+      "recordType": "QUESTION",
+      "field": "type",
+      "originalValue": {
+        "question_type": "ORDERING"
+      },
+      "proposedValue": {
+        "type": "ORDERING"
+      },
+      "reason": "public.questions uses column name \"type\" rather than \"question_type\".",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q15",
+      "recordType": "QUESTION",
+      "field": "options",
+      "originalValue": {
+        "items": [
+          {
+            "id": "step_3",
+            "text": "Set one realistic, measurable weekly goal"
+          },
+          {
+            "id": "step_1",
+            "text": "Discover your honest talents, interests, and values"
+          },
+          {
+            "id": "step_4",
+            "text": "Review progress with a mentor and adjust as needed"
+          },
+          {
+            "id": "step_2",
+            "text": "Explore matching clubs, service roles, and career options"
+          }
+        ]
+      },
+      "proposedValue": {
+        "options": [
+          {
+            "id": "step_3",
+            "text": "Set one realistic, measurable weekly goal"
+          },
+          {
+            "id": "step_1",
+            "text": "Discover your honest talents, interests, and values"
+          },
+          {
+            "id": "step_4",
+            "text": "Review progress with a mentor and adjust as needed"
+          },
+          {
+            "id": "step_2",
+            "text": "Explore matching clubs, service roles, and career options"
+          }
+        ]
+      },
+      "reason": "Map ORDERING items -> options column.",
+      "mode": "AUTOMATIC_SAFE"
+    },
+    {
+      "recordId": "JIF-G7-SS-Q15",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "originalValue": null,
+      "proposedValue": "substrand-social-g7-personal-dev-01 (PROPOSED — NOT YET IN STAGING DB)",
+      "reason": "Requires owner-approved Staging hierarchy migration for KICD 2024 G7 Social Studies Strand 1.0 Personal Development.",
+      "mode": "BLOCKED_PENDING_HIERARCHY_MIGRATION"
+    }
+  ]
+}

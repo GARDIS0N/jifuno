@@ -36,6 +36,37 @@
       "production_import_allowed": false,
       "batch_status": "AWAITING_HUMAN_REVIEW",
       "notes": "Lesson JIF-G7-ISCI-1.2-L01 skipped via ON CONFLICT DO NOTHING because an older DRAFT record from Batch 04 (JIF-2026-12-21-B04) already occupies that ID in Staging."
+    },
+    {
+      "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "grade_id": "grade-7",
+      "learning_area": "Social Studies",
+      "strand": "1.0 Personal Development",
+      "sub_strands": [
+        "1.1 Self Exploration"
+      ],
+      "staging_sub_strand_id": null,
+      "source_drive_folder": "JIFUNO_CONTENT_EXPANSION/03_GENERATED_CONTENT/Grade_7/Social_Studies/JIF-G7-SS-PERSONAL-DEV-BATCH-001/",
+      "local_raw_dir": "content/batches/JIF-G7-SS-PERSONAL-DEV-BATCH-001/raw",
+      "local_validated_dir": "content/batches/JIF-G7-SS-PERSONAL-DEV-BATCH-001/validated",
+      "counts": {
+        "source_lessons": 3,
+        "validated_lessons": 3,
+        "staging_lessons_inserted": 3,
+        "source_questions": 15,
+        "pedagogically_valid_questions": 15,
+        "staging_questions_inserted": 0,
+        "staging_questions_blocked_missing_hierarchy": 15,
+        "practical_resources": 1,
+        "visual_asset_specs": 3
+      },
+      "staging_environment": "jifuno-staging",
+      "staging_supabase_ref": "hmbpethyexejjvvizqpo",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED",
+      "production_import_allowed": false,
+      "batch_status": "PARTIALLY_IMPORTED",
+      "notes": "3 eligible lessons imported to Staging with sub_strand_id=NULL (nullable). 15 pedagogically valid questions are quarantined in batch_001_failed_records.json because public.questions.sub_strand_id is NOT NULL and Staging gla-la-social-g7 lacks Strand 1.0 Personal Development / 1.1 Self Exploration. See proposed_staging_hierarchy_migration_g7_ss_personal_dev.sql."
     }
   ]
 }

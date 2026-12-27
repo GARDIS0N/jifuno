@@ -1,0 +1,202 @@
+{
+  "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+  "validatedAt": "2026-12-27T12:24:31.362Z",
+  "targetEnvironment": "STAGING_ONLY",
+  "stagingProjectRef": "hmbpethyexejjvvizqpo",
+  "checksums": {
+    "jif_g7_ss_personal_dev_batch_001_lessons.json": "2ae6257d629b4af04976ad685c8b349b686b54b635189896dd572e593215f157",
+    "jif_g7_ss_personal_dev_batch_001_questions.json": "445478680b4b3d483656b46e5b0c9b1bd425d84736bf56fe4603877b3a9932bf",
+    "jif_g7_ss_personal_dev_batch_001_practical_resources.json": "282e39c73d188359931a2b833b7c148a16d22c2c352afe73bdaa6a8a919be46d",
+    "jif_g7_ss_personal_dev_batch_001_visual_asset_brief.json": "8d4ae48d761384a048a2f60d60f21bc87997031c1eccb652a3a8cf724ca76f9e",
+    "jif_g7_ss_personal_dev_batch_001_validation_report.json": "83ac51dff39130cb54ca86a32acc9edaa814dab396ef29a825f794da891ac5e4",
+    "jif_g7_ss_personal_dev_batch_001_import_manifest.json": "60d8914e82c19eb1e75040f768fed4ce57ca1a201e432548b5c6788f63f4f3ae"
+  },
+  "totals": {
+    "lessonsTotal": 3,
+    "lessonsEligibleForStaging": 3,
+    "lessonsFailedOrBlocked": 0,
+    "questionsTotal": 15,
+    "questionsPedagogicallyValid": 15,
+    "questionsEligibleForStagingNow": 0,
+    "questionsBlockedByMissingCurriculumMapping": 15,
+    "practicalResourcesValid": 1,
+    "visualBriefsValid": 3,
+    "blockersCount": 15,
+    "errorsCount": 0,
+    "warningsCount": 4,
+    "correctionsLogged": 35
+  },
+  "findings": [
+    {
+      "recordId": "JIF-G7-SS-1.1-L01",
+      "recordType": "LESSON",
+      "field": "sub_strand_id",
+      "severity": "WARNING",
+      "code": "STAGING_HIERARCHY_MISSING_PERSONAL_DEV",
+      "reason": "Staging public.strands/public.sub_strands for grade-7 Social Studies (gla-la-social-g7) currently has only 3 strands (Citizenship/Governance, Geography/Environment, People/Population) and does NOT contain \"1.0 Personal Development\" / \"1.1 Self Exploration\". Preserved sub_strand_id = NULL without fabricating a foreign key.",
+      "recommendedAction": "Apply owner-approved Staging hierarchy migration to add strand \"Personal Development\" and sub-strand \"Self Exploration\" under gla-la-social-g7, then backfill sub_strand_id."
+    },
+    {
+      "recordId": "JIF-G7-SS-1.1-L02",
+      "recordType": "LESSON",
+      "field": "sub_strand_id",
+      "severity": "WARNING",
+      "code": "STAGING_HIERARCHY_MISSING_PERSONAL_DEV",
+      "reason": "Staging public.strands/public.sub_strands for grade-7 Social Studies (gla-la-social-g7) currently has only 3 strands (Citizenship/Governance, Geography/Environment, People/Population) and does NOT contain \"1.0 Personal Development\" / \"1.1 Self Exploration\". Preserved sub_strand_id = NULL without fabricating a foreign key.",
+      "recommendedAction": "Apply owner-approved Staging hierarchy migration to add strand \"Personal Development\" and sub-strand \"Self Exploration\" under gla-la-social-g7, then backfill sub_strand_id."
+    },
+    {
+      "recordId": "JIF-G7-SS-1.1-L03",
+      "recordType": "LESSON",
+      "field": "practical_application",
+      "severity": "WARNING",
+      "code": "LEGACY_EXAM_TERM_KCSE",
+      "reason": "Mentions \"KCSE/KJSEA preparation years\"; under Kenya CBC/CBE, Grade 9 sits KJSEA while KCSE is the outgoing 8-4-4 exam.",
+      "recommendedAction": "Human reviewer should consider editing \"KCSE/KJSEA\" to \"KJSEA and Senior School assessment\" during review."
+    },
+    {
+      "recordId": "JIF-G7-SS-1.1-L03",
+      "recordType": "LESSON",
+      "field": "sub_strand_id",
+      "severity": "WARNING",
+      "code": "STAGING_HIERARCHY_MISSING_PERSONAL_DEV",
+      "reason": "Staging public.strands/public.sub_strands for grade-7 Social Studies (gla-la-social-g7) currently has only 3 strands (Citizenship/Governance, Geography/Environment, People/Population) and does NOT contain \"1.0 Personal Development\" / \"1.1 Self Exploration\". Preserved sub_strand_id = NULL without fabricating a foreign key.",
+      "recommendedAction": "Apply owner-approved Staging hierarchy migration to add strand \"Personal Development\" and sub-strand \"Self Exploration\" under gla-la-social-g7, then backfill sub_strand_id."
+    },
+    {
+      "recordId": "JIF-G7-SS-Q01",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "reason": "public.questions.sub_strand_id is NOT NULL, and Staging grade-7 Social Studies (gla-la-social-g7) does not yet contain strand \"1.0 Personal Development\" or sub-strand \"1.1 Self Exploration\". Per non-negotiable safeguards, no fabricated or unrelated sub_strand_id may be assigned.",
+      "recommendedAction": "Approve and apply proposed_staging_hierarchy_migration_g7_ss_personal_dev.sql to Staging, then re-run Staging import for these 15 pedagogically valid questions."
+    },
+    {
+      "recordId": "JIF-G7-SS-Q02",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "reason": "public.questions.sub_strand_id is NOT NULL, and Staging grade-7 Social Studies (gla-la-social-g7) does not yet contain strand \"1.0 Personal Development\" or sub-strand \"1.1 Self Exploration\". Per non-negotiable safeguards, no fabricated or unrelated sub_strand_id may be assigned.",
+      "recommendedAction": "Approve and apply proposed_staging_hierarchy_migration_g7_ss_personal_dev.sql to Staging, then re-run Staging import for these 15 pedagogically valid questions."
+    },
+    {
+      "recordId": "JIF-G7-SS-Q03",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "reason": "public.questions.sub_strand_id is NOT NULL, and Staging grade-7 Social Studies (gla-la-social-g7) does not yet contain strand \"1.0 Personal Development\" or sub-strand \"1.1 Self Exploration\". Per non-negotiable safeguards, no fabricated or unrelated sub_strand_id may be assigned.",
+      "recommendedAction": "Approve and apply proposed_staging_hierarchy_migration_g7_ss_personal_dev.sql to Staging, then re-run Staging import for these 15 pedagogically valid questions."
+    },
+    {
+      "recordId": "JIF-G7-SS-Q04",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "reason": "public.questions.sub_strand_id is NOT NULL, and Staging grade-7 Social Studies (gla-la-social-g7) does not yet contain strand \"1.0 Personal Development\" or sub-strand \"1.1 Self Exploration\". Per non-negotiable safeguards, no fabricated or unrelated sub_strand_id may be assigned.",
+      "recommendedAction": "Approve and apply proposed_staging_hierarchy_migration_g7_ss_personal_dev.sql to Staging, then re-run Staging import for these 15 pedagogically valid questions."
+    },
+    {
+      "recordId": "JIF-G7-SS-Q05",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "reason": "public.questions.sub_strand_id is NOT NULL, and Staging grade-7 Social Studies (gla-la-social-g7) does not yet contain strand \"1.0 Personal Development\" or sub-strand \"1.1 Self Exploration\". Per non-negotiable safeguards, no fabricated or unrelated sub_strand_id may be assigned.",
+      "recommendedAction": "Approve and apply proposed_staging_hierarchy_migration_g7_ss_personal_dev.sql to Staging, then re-run Staging import for these 15 pedagogically valid questions."
+    },
+    {
+      "recordId": "JIF-G7-SS-Q06",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "reason": "public.questions.sub_strand_id is NOT NULL, and Staging grade-7 Social Studies (gla-la-social-g7) does not yet contain strand \"1.0 Personal Development\" or sub-strand \"1.1 Self Exploration\". Per non-negotiable safeguards, no fabricated or unrelated sub_strand_id may be assigned.",
+      "recommendedAction": "Approve and apply proposed_staging_hierarchy_migration_g7_ss_personal_dev.sql to Staging, then re-run Staging import for these 15 pedagogically valid questions."
+    },
+    {
+      "recordId": "JIF-G7-SS-Q07",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "reason": "public.questions.sub_strand_id is NOT NULL, and Staging grade-7 Social Studies (gla-la-social-g7) does not yet contain strand \"1.0 Personal Development\" or sub-strand \"1.1 Self Exploration\". Per non-negotiable safeguards, no fabricated or unrelated sub_strand_id may be assigned.",
+      "recommendedAction": "Approve and apply proposed_staging_hierarchy_migration_g7_ss_personal_dev.sql to Staging, then re-run Staging import for these 15 pedagogically valid questions."
+    },
+    {
+      "recordId": "JIF-G7-SS-Q08",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "reason": "public.questions.sub_strand_id is NOT NULL, and Staging grade-7 Social Studies (gla-la-social-g7) does not yet contain strand \"1.0 Personal Development\" or sub-strand \"1.1 Self Exploration\". Per non-negotiable safeguards, no fabricated or unrelated sub_strand_id may be assigned.",
+      "recommendedAction": "Approve and apply proposed_staging_hierarchy_migration_g7_ss_personal_dev.sql to Staging, then re-run Staging import for these 15 pedagogically valid questions."
+    },
+    {
+      "recordId": "JIF-G7-SS-Q09",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "reason": "public.questions.sub_strand_id is NOT NULL, and Staging grade-7 Social Studies (gla-la-social-g7) does not yet contain strand \"1.0 Personal Development\" or sub-strand \"1.1 Self Exploration\". Per non-negotiable safeguards, no fabricated or unrelated sub_strand_id may be assigned.",
+      "recommendedAction": "Approve and apply proposed_staging_hierarchy_migration_g7_ss_personal_dev.sql to Staging, then re-run Staging import for these 15 pedagogically valid questions."
+    },
+    {
+      "recordId": "JIF-G7-SS-Q10",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "reason": "public.questions.sub_strand_id is NOT NULL, and Staging grade-7 Social Studies (gla-la-social-g7) does not yet contain strand \"1.0 Personal Development\" or sub-strand \"1.1 Self Exploration\". Per non-negotiable safeguards, no fabricated or unrelated sub_strand_id may be assigned.",
+      "recommendedAction": "Approve and apply proposed_staging_hierarchy_migration_g7_ss_personal_dev.sql to Staging, then re-run Staging import for these 15 pedagogically valid questions."
+    },
+    {
+      "recordId": "JIF-G7-SS-Q11",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "reason": "public.questions.sub_strand_id is NOT NULL, and Staging grade-7 Social Studies (gla-la-social-g7) does not yet contain strand \"1.0 Personal Development\" or sub-strand \"1.1 Self Exploration\". Per non-negotiable safeguards, no fabricated or unrelated sub_strand_id may be assigned.",
+      "recommendedAction": "Approve and apply proposed_staging_hierarchy_migration_g7_ss_personal_dev.sql to Staging, then re-run Staging import for these 15 pedagogically valid questions."
+    },
+    {
+      "recordId": "JIF-G7-SS-Q12",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "reason": "public.questions.sub_strand_id is NOT NULL, and Staging grade-7 Social Studies (gla-la-social-g7) does not yet contain strand \"1.0 Personal Development\" or sub-strand \"1.1 Self Exploration\". Per non-negotiable safeguards, no fabricated or unrelated sub_strand_id may be assigned.",
+      "recommendedAction": "Approve and apply proposed_staging_hierarchy_migration_g7_ss_personal_dev.sql to Staging, then re-run Staging import for these 15 pedagogically valid questions."
+    },
+    {
+      "recordId": "JIF-G7-SS-Q13",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "reason": "public.questions.sub_strand_id is NOT NULL, and Staging grade-7 Social Studies (gla-la-social-g7) does not yet contain strand \"1.0 Personal Development\" or sub-strand \"1.1 Self Exploration\". Per non-negotiable safeguards, no fabricated or unrelated sub_strand_id may be assigned.",
+      "recommendedAction": "Approve and apply proposed_staging_hierarchy_migration_g7_ss_personal_dev.sql to Staging, then re-run Staging import for these 15 pedagogically valid questions."
+    },
+    {
+      "recordId": "JIF-G7-SS-Q14",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "reason": "public.questions.sub_strand_id is NOT NULL, and Staging grade-7 Social Studies (gla-la-social-g7) does not yet contain strand \"1.0 Personal Development\" or sub-strand \"1.1 Self Exploration\". Per non-negotiable safeguards, no fabricated or unrelated sub_strand_id may be assigned.",
+      "recommendedAction": "Approve and apply proposed_staging_hierarchy_migration_g7_ss_personal_dev.sql to Staging, then re-run Staging import for these 15 pedagogically valid questions."
+    },
+    {
+      "recordId": "JIF-G7-SS-Q15",
+      "recordType": "QUESTION",
+      "field": "sub_strand_id",
+      "severity": "BLOCKER",
+      "code": "BLOCKED_MISSING_STAGING_SUB_STRAND",
+      "reason": "public.questions.sub_strand_id is NOT NULL, and Staging grade-7 Social Studies (gla-la-social-g7) does not yet contain strand \"1.0 Personal Development\" or sub-strand \"1.1 Self Exploration\". Per non-negotiable safeguards, no fabricated or unrelated sub_strand_id may be assigned.",
+      "recommendedAction": "Approve and apply proposed_staging_hierarchy_migration_g7_ss_personal_dev.sql to Staging, then re-run Staging import for these 15 pedagogically valid questions."
+    }
+  ]
+}

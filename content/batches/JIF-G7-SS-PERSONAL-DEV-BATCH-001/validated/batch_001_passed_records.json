@@ -1,0 +1,512 @@
+{
+  "batchId": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+  "validatedAt": "2026-12-27T12:24:31.362Z",
+  "lessons": [
+    {
+      "id": "JIF-G7-SS-1.1-L01",
+      "grade_id": "grade-7",
+      "learning_area": "Social Studies",
+      "language": "en",
+      "sub_strand_id": null,
+      "title": "Self Exploration: Understanding Strengths, Talents and Interests",
+      "theme": "Personal Development",
+      "strand": "1.0 Personal Development",
+      "sub_strand": "1.1 Self Exploration",
+      "kicd_learning_area": "Social Studies",
+      "specific_learning_outcomes": [
+        "Explain the meaning of self exploration in Junior School personal development.",
+        "Distinguish clearly between personal talents, interests, and learned skills.",
+        "Identify personal strengths that support confident learning and community participation."
+      ],
+      "reading_passage": null,
+      "introduction": "Habari! Kasuku here. Stepping into Grade 7 is an exciting fresh start. Before choosing clubs, study habits, or future pathways, it helps to pause and discover what makes you uniquely strong—that journey is called self exploration.",
+      "prerequisite_knowledge": "Upper Primary Social Studies awareness of personal responsibility, teamwork in group tasks, and participating in home or school duties.",
+      "main_explanation": "Self exploration is the honest, thoughtful process of getting to know who you are—your talents, interests, learned skills, and areas where you still want to grow.\n• Talent: a natural ability you pick up with relative ease, such as sketching accurately, singing in tune, or organizing classmates calmly.\n• Interest: an activity or subject that sparks your curiosity and enjoyment, such as reading Kenyan history, repairing bicycles, or tending a kitchen garden.\n• Learned skill: an ability you deliberately build through practice and coaching, such as typing faster, solving fractions, or speaking politely during debates.\n\nWhy does self exploration matter in Kenya's CBE system? Junior School prepares learners to make thoughtful choices about clubs, hobbies, and Senior School pathways. When you combine natural talents with genuine interests and steady practice, learning becomes purposeful rather than stressful.",
+      "key_concepts": [
+        {
+          "term": "Self exploration",
+          "definition": "The ongoing process of discovering your strengths, talents, interests, values, and growth areas."
+        },
+        {
+          "term": "Talent",
+          "definition": "A natural aptitude or ability that helps you perform an activity well with practice."
+        },
+        {
+          "term": "Interest",
+          "definition": "A topic, hobby, or activity that captures your curiosity and enjoyment."
+        },
+        {
+          "term": "Learned skill",
+          "definition": "A practical ability developed steadily through instruction, effort, and repetition."
+        }
+      ],
+      "examples": [
+        {
+          "problem": "Wanjiku in Nyeri enjoys reading wildlife magazines (hobby), naturally calms nervous classmates during speeches (aptitude), and practiced weekly until she could type 35 words per minute. Classify each item.",
+          "method": "Check whether each item is natural ease (talent), curiosity/enjoyment (interest), or built by repeated training (learned skill).",
+          "steps": [
+            "1. Enjoying wildlife magazines → Interest (curiosity and enjoyment).",
+            "2. Naturally calming classmates → Talent (innate interpersonal aptitude).",
+            "3. Typing 35 words per minute after weekly practice → Learned skill."
+          ],
+          "answer": "Wildlife reading: Interest; calming peers: Talent; typing speed: Learned skill.",
+          "why_it_works": "Separating natural strengths from practiced skills shows that anyone can build new abilities through effort."
+        },
+        {
+          "problem": "Ochieng thinks he has 'zero talent' because he struggles with drawing. How can self exploration help him reframe his strengths?",
+          "method": "Broaden the view of strengths beyond art to include analytical, social, athletic, and practical abilities.",
+          "steps": [
+            "1. Recognize that talent is not limited to drawing or singing.",
+            "2. List moments when Ochieng felt proud—e.g., fixing a loose desk hinge or explaining directions clearly.",
+            "3. Link those strengths to a matching club (e.g., Pre-Technical or Debate Club)."
+          ],
+          "answer": "Explore non-artistic strengths (problem-solving, communication, athletics, or hands-on repair) and test matching clubs.",
+          "why_it_works": "Every learner holds distinct strengths; self exploration replaces discouragement with honest discovery."
+        }
+      ],
+      "guided_learning_activities": [
+        {
+          "title": "Personal Strengths & Interest Map",
+          "materials": [
+            "Notebook page",
+            "Pen",
+            "Coloured pencil"
+          ],
+          "steps": [
+            "Draw a large circle in the center labeled 'Me in Grade 7'.",
+            "Draw three branches around it: 'Natural Talents', 'Strong Interests', and 'Skills I Am Building'.",
+            "Write at least two honest points under each branch."
+          ],
+          "safety_precautions": "Desk-based reflection activity. Sharing personal notes with peers is strictly optional to respect privacy.",
+          "safe_alternative": "Keep the map privately inside your home study folder."
+        },
+        {
+          "title": "Club & Hobby Matching Exercise",
+          "materials": [
+            "Exercise book",
+            "Pen"
+          ],
+          "steps": [
+            "Choose one strength from your map and match it to a school club (e.g., Drama, Agriculture, Science, Debate, or Sports).",
+            "Write two sentences explaining how joining that club could sharpen your skills."
+          ],
+          "safety_precautions": "No physical hazards. Focus on safe, supervised school or community clubs.",
+          "safe_alternative": "Match a fictional Grade 7 learner's strengths to two suitable clubs."
+        }
+      ],
+      "practical_application": "Self exploration guides everyday decisions in Kenya: choosing an enjoyable co-curricular club, building effective study habits before exams, and starting early conversations with parents about Senior School pathways.",
+      "interactive_exercises": [
+        "Classify: 'Learning to swim after two months of lessons' → Learned skill.",
+        "Give one reason why knowing your interests helps you stay motivated in school."
+      ],
+      "summary": "Self exploration helps Grade 7 learners distinguish talents, interests, and learned skills. Recognizing your strengths guides club choices, builds confidence, and prepares you for future pathways.",
+      "revision_question_ids": [
+        "JIF-G7-SS-Q01",
+        "JIF-G7-SS-Q02",
+        "JIF-G7-SS-Q07",
+        "JIF-G7-SS-Q10"
+      ],
+      "pedagogy_note": "Common misconception: Learners often believe talents are fixed and limited to sports or music. Highlight analytical, caring, leadership, and practical problem-solving strengths equally.",
+      "extra": {
+        "kasuku_cue": "Kasuku says: You do not need to copy someone else's strengths—discover and grow your own!",
+        "remediation": "Provide a simple 12-item checklist of everyday strengths so hesitant learners can tick what feels true.",
+        "extension_challenge": "Interview an older sibling or parent about one skill they struggled with at first but improved through steady practice.",
+        "visual_aids": [
+          "VIS-G7-SS-001"
+        ],
+        "curriculum_mapping_flag": "PARTIALLY_VERIFIED_THIRD_PARTY_MIRROR",
+        "sub_strand_id_note": "Left null intentionally until Staging G7 sub_strands UUID/ID is confirmed from DB.",
+        "visual_asset_specs": [
+          {
+            "asset_id": "VIS-G7-SS-001",
+            "grade": "Grade 7",
+            "learning_area": "Social Studies",
+            "lesson_id": "JIF-G7-SS-1.1-L01",
+            "type": "diagram",
+            "aspect_ratio": "16:9",
+            "description": "Mind map centered on a smiling Kenyan Grade 7 learner with three branches labeled 'Natural Talents', 'Strong Interests', and 'Learned Skills', accompanied by Kasuku.",
+            "educational_purpose": "Clarify the distinction between talents, interests, and learned skills.",
+            "required_labels": [
+              "Natural Talents",
+              "Strong Interests",
+              "Learned Skills"
+            ]
+          }
+        ],
+        "staging_mapping_status": "PENDING_G7_SS_PERSONAL_DEV_HIERARCHY_MIGRATION"
+      },
+      "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "source_reference": "SRC-G7-SS (https://mwalimuprime.co.ke/blog/grade-7-social-studies-scheme-of-work-three-terms/) — PARTIALLY_VERIFIED third-party mirror; note edition variance across mirrors",
+      "display_order": 1,
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-SS-1.1-L02",
+      "grade_id": "grade-7",
+      "learning_area": "Social Studies",
+      "language": "en",
+      "sub_strand_id": null,
+      "title": "Personal Values, Self-Esteem and Positive Relationships",
+      "theme": "Personal Development",
+      "strand": "1.0 Personal Development",
+      "sub_strand": "1.1 Self Exploration",
+      "kicd_learning_area": "Social Studies",
+      "specific_learning_outcomes": [
+        "Explain how core personal values guide everyday decisions and character.",
+        "Describe healthy ways to build self-esteem without arrogance or comparison.",
+        "Apply respectful communication when resolving disagreements with peers."
+      ],
+      "reading_passage": null,
+      "introduction": "Talents open doors, but character keeps them open! Kasuku wants you to explore the core values—like honesty, respect, and responsibility—that protect your self-esteem and turn ordinary classmates into trustworthy friends.",
+      "prerequisite_knowledge": "Lesson JIF-G7-SS-1.1-L01 covering personal talents, interests, and learned skills.",
+      "main_explanation": "Personal values are deep guiding beliefs about what is right, fair, and important. In Kenyan communities and schools, key values include integrity (doing the right thing even when no one watches), respect (valuing others' dignity and opinions), responsibility (owning your actions), and empathy (understanding another person's feelings).\n\nClosely linked to values is self-esteem—how fairly and positively you value yourself. Healthy self-esteem means recognizing your worth while still accepting constructive feedback and respecting others. It is built by keeping promises to yourself, celebrating honest effort, choosing supportive friendships, and avoiding unfair comparisons with social media or peers.",
+      "key_concepts": [
+        {
+          "term": "Integrity",
+          "definition": "Being honest and choosing to do what is right even when nobody is watching."
+        },
+        {
+          "term": "Self-esteem",
+          "definition": "A balanced, respectful sense of your own worth and abilities."
+        },
+        {
+          "term": "Empathy",
+          "definition": "The ability to understand and care about how another person feels."
+        },
+        {
+          "term": "Constructive feedback",
+          "definition": "Helpful advice aimed at improving a skill rather than insulting a person."
+        }
+      ],
+      "examples": [
+        {
+          "problem": "Kipchoge finds a classmate's lost geometry set on the desk after break when nobody is nearby. Which value guides his best choice?",
+          "method": "Match the action to honesty when unobserved.",
+          "steps": [
+            "1. Keeping someone else's property is dishonest.",
+            "2. Returning it to the class teacher or owner demonstrates integrity.",
+            "3. Doing the right thing builds self-respect and peer trust."
+          ],
+          "answer": "Integrity — return the geometry set promptly to the owner or teacher.",
+          "why_it_works": "True character shows clearly in small unobserved choices."
+        },
+        {
+          "problem": "A classmate laughs at Amina's pronunciation during English reading. How does a peer showing empathy respond?",
+          "method": "Consider the classmate's feelings and promote dignity.",
+          "steps": [
+            "1. Avoid joining in teasing.",
+            "2. Encourage Amina kindly and offer to practise the new word together respectfully."
+          ],
+          "answer": "Speak respectfully, discourage teasing, and support Amina constructively.",
+          "why_it_works": "Empathy protects classroom confidence and strengthens healthy self-esteem for everyone."
+        }
+      ],
+      "guided_learning_activities": [
+        {
+          "title": "Values-in-Action Dilemma Cards",
+          "materials": [
+            "Notebook",
+            "Pen"
+          ],
+          "steps": [
+            "Write two realistic school dilemmas (e.g., forgetting to finish homework, seeing someone drop litter).",
+            "Next to each dilemma, name the personal value involved and the honest action you would take."
+          ],
+          "safety_precautions": "Respectful classroom or home reflection; never name or embarrass real classmates.",
+          "safe_alternative": "Discuss two printed dilemma prompts orally with a guardian."
+        },
+        {
+          "title": "Positive Self-Talk Rewrite",
+          "materials": [
+            "Exercise book",
+            "Pen"
+          ],
+          "steps": [
+            "Write two discouraging thoughts learners sometimes say (e.g., 'I will never understand maps').",
+            "Rewrite each into a realistic, encouraging growth statement (e.g., 'I can practise compass points for 10 minutes today')."
+          ],
+          "safety_precautions": "Desk-based writing exercise; no hazards.",
+          "safe_alternative": "Practise one encouraging growth statement aloud with a trusted adult."
+        }
+      ],
+      "practical_application": "Strong personal values and healthy self-esteem help Kenyan teenagers handle peer pressure safely, earn trust from parents and teachers, and contribute peacefully in group projects and community life.",
+      "interactive_exercises": [
+        "Which value means doing what is right even when nobody is watching? → Integrity.",
+        "Give one healthy difference between confidence and arrogance."
+      ],
+      "summary": "Integrity, respect, responsibility, and empathy anchor healthy self-esteem. Practising these values builds strong friendships, protects against peer pressure, and supports personal growth.",
+      "revision_question_ids": [
+        "JIF-G7-SS-Q03",
+        "JIF-G7-SS-Q04",
+        "JIF-G7-SS-Q05",
+        "JIF-G7-SS-Q08",
+        "JIF-G7-SS-Q11",
+        "JIF-G7-SS-Q12",
+        "JIF-G7-SS-Q13"
+      ],
+      "pedagogy_note": "Common misconception: Learners sometimes confuse self-esteem with boasting or never admitting mistakes. Emphasize that healthy self-esteem stays humble and welcomes constructive feedback.",
+      "extra": {
+        "kasuku_cue": "Kasuku says: Real confidence lifts your classmates up—it never puts anyone down!",
+        "remediation": "Use simple matching cards pairing 4 value names (Integrity, Respect, Empathy, Responsibility) with 1-line home examples.",
+        "extension_challenge": "Write a 4-line personal 'Code of Conduct' listing the values you want friends to remember you for in Grade 7.",
+        "visual_aids": [
+          "VIS-G7-SS-002"
+        ],
+        "curriculum_mapping_flag": "PARTIALLY_VERIFIED_THIRD_PARTY_MIRROR",
+        "sub_strand_id_note": "Left null intentionally until Staging G7 sub_strands UUID/ID is confirmed from DB.",
+        "visual_asset_specs": [
+          {
+            "asset_id": "VIS-G7-SS-002",
+            "grade": "Grade 7",
+            "learning_area": "Social Studies",
+            "lesson_id": "JIF-G7-SS-1.1-L02",
+            "type": "illustration",
+            "aspect_ratio": "4:3",
+            "description": "Four warm flat-style icon cards on #FFFDF2 background showing Integrity, Respect, Empathy, and Responsibility in everyday Kenyan school scenes.",
+            "educational_purpose": "Anchor abstract character values in relatable daily scenes.",
+            "required_labels": [
+              "Integrity",
+              "Respect",
+              "Empathy",
+              "Responsibility"
+            ]
+          }
+        ],
+        "staging_mapping_status": "PENDING_G7_SS_PERSONAL_DEV_HIERARCHY_MIGRATION"
+      },
+      "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "source_reference": "SRC-G7-SS (https://mwalimuprime.co.ke/blog/grade-7-social-studies-scheme-of-work-three-terms/) — PARTIALLY_VERIFIED third-party mirror; note edition variance across mirrors",
+      "display_order": 2,
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G7-SS-1.1-L03",
+      "grade_id": "grade-7",
+      "learning_area": "Social Studies",
+      "language": "en",
+      "sub_strand_id": null,
+      "title": "From Self Exploration to Goal Setting and Career Pathways",
+      "theme": "Personal Development",
+      "strand": "1.0 Personal Development",
+      "sub_strand": "1.1 Self Exploration",
+      "kicd_learning_area": "Social Studies",
+      "specific_learning_outcomes": [
+        "Sequence practical steps connecting self exploration to personal goal setting.",
+        "Link talents, interests, and values to realistic career fields in Kenya.",
+        "Draft a balanced short-term personal development plan with review checkpoints."
+      ],
+      "reading_passage": null,
+      "introduction": "Now that you know your strengths and values, Kasuku asks: where do you want them to take you? Connecting self exploration to clear short-term goals turns curiosity today into real progress tomorrow.",
+      "prerequisite_knowledge": "Lessons JIF-G7-SS-1.1-L01 and JIF-G7-SS-1.1-L02 on talents, interests, learned skills, values, and self-esteem.",
+      "main_explanation": "Self exploration becomes truly powerful when it guides action. To move from knowing yourself to steady growth, follow a clear four-step personal development sequence:\n1. Discover: honestly identify your current talents, interests, and personal values.\n2. Explore options: connect those strengths to school clubs, community service, and Kenyan careers.\n3. Set a realistic goal: choose one clear, measurable habit you can practise each week.\n4. Review and adjust: check progress honestly, celebrate small wins, and seek mentor feedback.\n\nRemember that careers rarely depend on a single subject. For example, a Kenyan conservation officer combines Biology, Geography, teamwork, and integrity; a software builder blends Mathematics, creativity, and steady problem-solving.",
+      "key_concepts": [
+        {
+          "term": "Personal development plan",
+          "definition": "A written guide outlining the habits, skills, and goals you choose to improve over time."
+        },
+        {
+          "term": "Mentor",
+          "definition": "A trusted parent, teacher, or community elder who offers wise guidance and encouragement."
+        },
+        {
+          "term": "Progress review",
+          "definition": "Checking honestly what worked well and what needs adjustment on your goal."
+        },
+        {
+          "term": "Career awareness",
+          "definition": "Understanding different types of work and the skills and values each one requires."
+        }
+      ],
+      "examples": [
+        {
+          "problem": "Baraka loves solving puzzles, enjoys helping younger siblings with maths, and values patience. Outline one club and one short-term goal that fit him.",
+          "method": "Match strengths to a supervised school activity and translate it into one trackable weekly habit.",
+          "steps": [
+            "1. Strengths: problem-solving, teaching/helping, patience.",
+            "2. Matching club: Mathematics or Peer Tutoring Club.",
+            "3. Short-term goal: Practise two challenging problems every Tuesday and Thursday for 4 weeks."
+          ],
+          "answer": "Mathematics/Peer Tutoring Club; practise 2 problems twice weekly for 4 weeks.",
+          "why_it_works": "Clear, small weekly habits turn broad interests into measurable mastery."
+        },
+        {
+          "problem": "Order these 4 steps logically: (A) Review progress with a mentor, (B) Discover talents & values, (C) Set a realistic weekly goal, (D) Explore matching clubs and careers.",
+          "method": "Sequence from internal self-awareness outward to planning, action, and reflection.",
+          "steps": [
+            "1. (B) Discover talents and values first.",
+            "2. (D) Explore matching clubs and careers next.",
+            "3. (C) Set a realistic weekly goal.",
+            "4. (A) Review progress with a mentor."
+          ],
+          "answer": "B → D → C → A",
+          "why_it_works": "You cannot set meaningful goals until you know yourself and your realistic options."
+        }
+      ],
+      "guided_learning_activities": [
+        {
+          "title": "My 4-Week Growth Plan Card",
+          "materials": [
+            "Index card or notebook page",
+            "Pen"
+          ],
+          "steps": [
+            "Write down one strength you will use more and one habit you will improve over the next 4 weeks.",
+            "List a specific weekly action (day + duration) and name one trusted mentor you can check in with."
+          ],
+          "safety_precautions": "Private reflection; share only with a trusted parent, guardian, or teacher.",
+          "safe_alternative": "Create a sample 4-week growth plan for a fictional Grade 7 student."
+        },
+        {
+          "title": "Community Career Spotlight",
+          "materials": [
+            "Exercise book",
+            "Pen"
+          ],
+          "steps": [
+            "Pick one respected Kenyan profession (e.g., nurse, agronomist, journalist, electrician, teacher).",
+            "Write two values and two school subjects that help someone succeed in that career."
+          ],
+          "safety_precautions": "Desk-based writing activity; no hazards.",
+          "safe_alternative": "Select from a short teacher-supplied list of three careers."
+        }
+      ],
+      "practical_application": "Young learners who review small weekly goals build resilience, manage time better during KCSE/KJSEA preparation years, and approach Senior School pathway choices calmly instead of copying friends.",
+      "interactive_exercises": [
+        "Why is reviewing progress better than abandoning a goal after one missed day? → Reflection lets you adjust and stay consistent.",
+        "Who can serve as a supportive mentor for a Grade 7 learner? → A trusted parent, guardian, or teacher."
+      ],
+      "summary": "Turn self exploration into progress through four steps: discover strengths, explore options, set realistic goals, and review progress with a mentor. Small steady habits build lasting confidence.",
+      "revision_question_ids": [
+        "JIF-G7-SS-Q06",
+        "JIF-G7-SS-Q09",
+        "JIF-G7-SS-Q14",
+        "JIF-G7-SS-Q15"
+      ],
+      "pedagogy_note": "Common misconception: Learners often think career choices must be locked permanently in Grade 7. Reassure them that Junior School is a safe stage for exploration and gradual refinement.",
+      "extra": {
+        "kasuku_cue": "Kasuku says: Big dreams grow one honest weekly habit at a time!",
+        "remediation": "Start with a 1-week habit tracker instead of a 4-week plan so early success builds momentum.",
+        "extension_challenge": "Reflect at the end of Week 1: what made your goal easy or hard, and what small tweak helps Week 2?",
+        "visual_aids": [
+          "VIS-G7-SS-003"
+        ],
+        "curriculum_mapping_flag": "PARTIALLY_VERIFIED_THIRD_PARTY_MIRROR",
+        "sub_strand_id_note": "Left null intentionally until Staging G7 sub_strands UUID/ID is confirmed from DB.",
+        "practical_resources": [
+          {
+            "resource_id": "PRAC-G7-SS-001",
+            "lesson_id": "JIF-G7-SS-1.1-L03",
+            "title": "4-Week Personal Growth Reflection Card",
+            "materials": [
+              "Index card or notebook page",
+              "Pen"
+            ],
+            "safety_precautions": "Keep personal reflection private unless the learner chooses to share with a trusted parent or teacher.",
+            "sections": [
+              "My Top 2 Strengths",
+              "One Habit to Build",
+              "Weekly Check-In Day",
+              "Trusted Mentor"
+            ],
+            "expected_outcome": "A realistic, measurable personal habit tracker reviewed honestly each week."
+          }
+        ],
+        "visual_asset_specs": [
+          {
+            "asset_id": "VIS-G7-SS-003",
+            "grade": "Grade 7",
+            "learning_area": "Social Studies",
+            "lesson_id": "JIF-G7-SS-1.1-L03",
+            "type": "diagram",
+            "aspect_ratio": "16:9",
+            "description": "4-step upward staircase graphic: 1. Discover → 2. Explore Options → 3. Set Weekly Goal → 4. Review & Adjust, in #14532D and #FACC15.",
+            "educational_purpose": "Visualize the sequential personal growth process.",
+            "required_labels": [
+              "1. Discover",
+              "2. Explore Options",
+              "3. Set Weekly Goal",
+              "4. Review & Adjust"
+            ]
+          }
+        ],
+        "staging_mapping_status": "PENDING_G7_SS_PERSONAL_DEV_HIERARCHY_MIGRATION"
+      },
+      "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "source_reference": "SRC-G7-SS (https://mwalimuprime.co.ke/blog/grade-7-social-studies-scheme-of-work-three-terms/) — PARTIALLY_VERIFIED third-party mirror; note edition variance across mirrors",
+      "display_order": 3,
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    }
+  ],
+  "questions": [],
+  "practical_resources": [
+    {
+      "resource_id": "PRAC-G7-SS-001",
+      "lesson_id": "JIF-G7-SS-1.1-L03",
+      "title": "4-Week Personal Growth Reflection Card",
+      "materials": [
+        "Index card or notebook page",
+        "Pen"
+      ],
+      "safety_precautions": "Keep personal reflection private unless the learner chooses to share with a trusted parent or teacher.",
+      "sections": [
+        "My Top 2 Strengths",
+        "One Habit to Build",
+        "Weekly Check-In Day",
+        "Trusted Mentor"
+      ],
+      "expected_outcome": "A realistic, measurable personal habit tracker reviewed honestly each week."
+    }
+  ],
+  "visual_asset_briefs": [
+    {
+      "asset_id": "VIS-G7-SS-001",
+      "grade": "Grade 7",
+      "learning_area": "Social Studies",
+      "lesson_id": "JIF-G7-SS-1.1-L01",
+      "type": "diagram",
+      "aspect_ratio": "16:9",
+      "description": "Mind map centered on a smiling Kenyan Grade 7 learner with three branches labeled 'Natural Talents', 'Strong Interests', and 'Learned Skills', accompanied by Kasuku.",
+      "educational_purpose": "Clarify the distinction between talents, interests, and learned skills.",
+      "required_labels": [
+        "Natural Talents",
+        "Strong Interests",
+        "Learned Skills"
+      ]
+    },
+    {
+      "asset_id": "VIS-G7-SS-002",
+      "grade": "Grade 7",
+      "learning_area": "Social Studies",
+      "lesson_id": "JIF-G7-SS-1.1-L02",
+      "type": "illustration",
+      "aspect_ratio": "4:3",
+      "description": "Four warm flat-style icon cards on #FFFDF2 background showing Integrity, Respect, Empathy, and Responsibility in everyday Kenyan school scenes.",
+      "educational_purpose": "Anchor abstract character values in relatable daily scenes.",
+      "required_labels": [
+        "Integrity",
+        "Respect",
+        "Empathy",
+        "Responsibility"
+      ]
+    },
+    {
+      "asset_id": "VIS-G7-SS-003",
+      "grade": "Grade 7",
+      "learning_area": "Social Studies",
+      "lesson_id": "JIF-G7-SS-1.1-L03",
+      "type": "diagram",
+      "aspect_ratio": "16:9",
+      "description": "4-step upward staircase graphic: 1. Discover → 2. Explore Options → 3. Set Weekly Goal → 4. Review & Adjust, in #14532D and #FACC15.",
+      "educational_purpose": "Visualize the sequential personal growth process.",
+      "required_labels": [
+        "1. Discover",
+        "2. Explore Options",
+        "3. Set Weekly Goal",
+        "4. Review & Adjust"
+      ]
+    }
+  ]
+}
