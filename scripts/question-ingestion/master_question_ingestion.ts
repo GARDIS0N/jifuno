@@ -245,6 +245,7 @@ function sqlJsonb(v: unknown): string {
 export function runMasterQuestionIngestion(options?: {
   stagingSubStrandsStepFile?: string;
   stagingQuestionsStepFile?: string;
+  chunkPrefix?: string;
 }) {
   const root = process.cwd();
   const v1Dir = path.join(root, 'content/question_ingestion_raw/v1');
@@ -253,9 +254,10 @@ export function runMasterQuestionIngestion(options?: {
   fs.mkdirSync(outDir, { recursive: true });
 
   const subStrandsFile = options?.stagingSubStrandsStepFile ||
-    'C:/Users/triple/.gemini/antigravity/brain/c667f193-ea61-4700-9788-bd71e2b9a44b/.system_generated/steps/3549/output.txt';
+    'C:/Users/triple/.gemini/antigravity/brain/c667f193-ea61-4700-9788-bd71e2b9a44b/.system_generated/steps/3750/output.txt';
   const existingQFile = options?.stagingQuestionsStepFile ||
-    'C:/Users/triple/.gemini/antigravity/brain/c667f193-ea61-4700-9788-bd71e2b9a44b/.system_generated/steps/3551/output.txt';
+    'C:/Users/triple/.gemini/antigravity/brain/c667f193-ea61-4700-9788-bd71e2b9a44b/.system_generated/steps/3751/output.txt';
+  const chunkPrefix = options?.chunkPrefix || 'staging_import_remaining_chunk_';
 
   const stagingSubStrands = parseSupabaseStepJson<StagingSubStrand>(subStrandsFile);
   const stagingExistingQuestions = parseSupabaseStepJson<StagingExistingQuestion>(existingQFile);
@@ -568,7 +570,7 @@ export function runMasterQuestionIngestion(options?: {
       );
     }
     lines.push('COMMIT;');
-    const chunkName = `staging_import_chunk_${String(Math.floor(i / chunkSize) + 1).padStart(2, '0')}.sql`;
+    const chunkName = `${chunkPrefix}${String(Math.floor(i / chunkSize) + 1).padStart(2, '0')}.sql`;
     fs.writeFileSync(path.join(outDir, chunkName), lines.join('\n'), 'utf8');
     sqlChunks.push(chunkName);
   }

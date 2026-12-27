@@ -85,10 +85,16 @@ export interface ContentPayload {
   worked_example?: WorkedExamplePayload;
   // Question fields
   prompt?: string;
+  swahili_prompt?: string;
+  story_scenario?: string;
+  swahili_story_scenario?: string;
   options?: Record<string, string>;
   correct_option?: string;
   expected_answer?: string;
   answer_explanation?: string;
+  swahili_explanation?: string;
+  hint?: string;
+  swahili_hint?: string;
   math_spec?: Record<string, unknown>;
 }
 
@@ -130,6 +136,8 @@ export interface ContentReviewItem {
   scopeStatus: 'CROSS_REFERENCED_SCOPE' | 'UNVERIFIED';
   scopeSourceUrls: string[];
   difficulty: string;
+  batchId?: string | null;
+  languageMode?: 'BILINGUAL_EN_SW' | 'EN_ONLY' | 'SW_ONLY';
   status: ContentReviewStatus;
   currentVersion: number;
   publishedVersion: number | null;

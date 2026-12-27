@@ -588,7 +588,7 @@ export class ContentReviewService {
           .limit(500),
         client
           .from('questions')
-          .select('id, grade_id, sub_strand_id, type, prompt, options, correct_option_id, explanation, difficulty, source_reference, content_status, verification_status, created_at, updated_at')
+          .select('id, grade_id, sub_strand_id, type, prompt, swahili_prompt, story_scenario, swahili_story_scenario, options, correct_option_id, explanation, swahili_explanation, hint, swahili_hint, difficulty, source_reference, metadata, content_status, verification_status, created_at, updated_at')
           .in('content_status', ['DRAFT', 'REVIEW'])
           .order('updated_at', { ascending: false })
           .limit(1000),
@@ -698,6 +698,19 @@ export class ContentReviewService {
             ? 'Creative Arts & Sports'
             : 'General';
 
+          const meta = row.metadata && typeof row.metadata === 'object' ? row.metadata : {};
+          const metaBatchId = typeof meta.batch_id === 'string' && meta.batch_id.trim() ? meta.batch_id.trim() : null;
+          const metaArea = typeof meta.learning_area === 'string' && meta.learning_area.trim() ? meta.learning_area.trim() : inferredArea;
+          const metaStrand = typeof meta.strand === 'string' && meta.strand.trim() ? meta.strand.trim() : metaArea;
+          const metaSubStrand = typeof meta.sub_strand === 'string' && meta.sub_strand.trim() ? meta.sub_strand.trim() : subId;
+          const hasSwahili = Boolean(row.swahili_prompt && String(row.swahili_prompt).trim());
+          const languageMode: 'BILINGUAL_EN_SW' | 'EN_ONLY' | 'SW_ONLY' =
+            hasSwahili
+              ? (/kiswahili/i.test(metaArea) && String(row.prompt || '').trim() === String(row.swahili_prompt || '').trim()
+                  ? 'SW_ONLY'
+                  : 'BILINGUAL_EN_SW')
+              : 'EN_ONLY';
+
           const isApproved = row.verification_status === 'VERIFIED';
           const status: ContentReviewStatus = isApproved ? 'APPROVED' : 'PENDING_ADMIN_REVIEW';
           const expl = String(row.explanation || '');
@@ -705,14 +718,16 @@ export class ContentReviewService {
             id: row.id,
             itemType: 'QUESTION',
             gradeId: row.grade_id || 'grade-1',
-            learningArea: inferredArea,
-            strand: inferredArea,
-            subStrand: subId,
+            learningArea: metaArea,
+            strand: metaStrand,
+            subStrand: metaSubStrand,
             topicId: subId,
-            topicTitle: subId,
+            topicTitle: metaSubStrand,
             scopeStatus: row.verification_status === 'VERIFIED' ? 'CROSS_REFERENCED_SCOPE' : 'UNVERIFIED',
             scopeSourceUrls: row.source_reference ? [String(row.source_reference)] : [],
             difficulty: row.difficulty || 'MEDIUM',
+            batchId: metaBatchId,
+            languageMode,
             status,
             currentVersion: 1,
             publishedVersion: null,
@@ -720,10 +735,16 @@ export class ContentReviewService {
             publishedContentHash: null,
             content: {
               prompt: row.prompt || '',
+              swahili_prompt: row.swahili_prompt || undefined,
+              story_scenario: row.story_scenario || undefined,
+              swahili_story_scenario: row.swahili_story_scenario || undefined,
               options: optsObj,
               correct_option: row.correct_option_id ? String(row.correct_option_id).toUpperCase() : '',
               explanation: expl,
-              answer_explanation: expl
+              answer_explanation: expl,
+              swahili_explanation: row.swahili_explanation || undefined,
+              hint: row.hint || undefined,
+              swahili_hint: row.swahili_hint || undefined
             },
             qualityChecks: {
               checks_passed: Boolean(row.prompt && expl.trim().length >= 15),
