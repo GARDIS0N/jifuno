@@ -1,0 +1,839 @@
+{
+  "batches": [
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "filename": "jifuno_batch1_questions_provisional.json",
+      "sha256": "86682abbf9e209e6238d9c4736f73a8fe3b27af81b79deafcad2ae460d984bc4",
+      "question_count": 90,
+      "grades": [
+        "grade-1",
+        "grade-2",
+        "grade-3",
+        "grade-4",
+        "grade-5",
+        "grade-6",
+        "grade-7",
+        "grade-8",
+        "grade-9"
+      ],
+      "learning_areas": [
+        "Mathematics"
+      ],
+      "question_types": {
+        "MCQ_4_OPTION": 45,
+        "TRUE_FALSE": 9,
+        "FILL_IN_THE_BLANK": 11,
+        "SHORT_ANSWER": 16,
+        "APPLICATION_WORD_PROBLEM": 9
+      },
+      "difficulty_distribution": {
+        "EASY": 36,
+        "MEDIUM": 36,
+        "HARD": 18
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "filename": "jifuno_batch2_questions_provisional.json",
+      "sha256": "0e79327b2500c43921b4f244f8257821d61f27d65a0ff82fdaba1d9076d93c7f",
+      "question_count": 90,
+      "grades": [
+        "grade-1",
+        "grade-2",
+        "grade-3",
+        "grade-4",
+        "grade-5",
+        "grade-6",
+        "grade-7",
+        "grade-8",
+        "grade-9"
+      ],
+      "learning_areas": [
+        "English"
+      ],
+      "question_types": {
+        "MCQ_4_OPTION": 45,
+        "TRUE_FALSE": 9,
+        "FILL_IN_THE_BLANK": 15,
+        "SHORT_ANSWER": 21
+      },
+      "difficulty_distribution": {
+        "EASY": 36,
+        "MEDIUM": 36,
+        "HARD": 18
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "filename": "jifuno_batch3_questions_provisional.json",
+      "sha256": "fad0a4ad692fcb2667d03c4c0d52b622d96dcd7e2cf4e09aa72fc37a4aaffae5",
+      "question_count": 90,
+      "grades": [
+        "grade-1",
+        "grade-2",
+        "grade-3",
+        "grade-4",
+        "grade-5",
+        "grade-6",
+        "grade-7",
+        "grade-8",
+        "grade-9"
+      ],
+      "learning_areas": [
+        "Kiswahili"
+      ],
+      "question_types": {
+        "MCQ_4_OPTION": 45,
+        "TRUE_FALSE": 9,
+        "FILL_IN_THE_BLANK": 15,
+        "SHORT_ANSWER": 12,
+        "APPLICATION_WORD_PROBLEM": 9
+      },
+      "difficulty_distribution": {
+        "EASY": 36,
+        "MEDIUM": 36,
+        "HARD": 18
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "filename": "jifuno_batch4_questions_provisional.json",
+      "sha256": "837be3b733cf41f7cbb53ad675a826596b99150c1f8f0e0bf9afd8666997f17f",
+      "question_count": 90,
+      "grades": [
+        "grade-1",
+        "grade-2",
+        "grade-3",
+        "grade-4",
+        "grade-5",
+        "grade-6",
+        "grade-7",
+        "grade-8",
+        "grade-9"
+      ],
+      "learning_areas": [
+        "Environmental Activities",
+        "Integrated Science",
+        "Science and Technology"
+      ],
+      "question_types": {
+        "MCQ_4_OPTION": 45,
+        "TRUE_FALSE": 9,
+        "FILL_IN_THE_BLANK": 17,
+        "SHORT_ANSWER": 10,
+        "APPLICATION_WORD_PROBLEM": 9
+      },
+      "difficulty_distribution": {
+        "EASY": 36,
+        "MEDIUM": 36,
+        "HARD": 18
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "filename": "jifuno_batch5_questions_provisional.json",
+      "sha256": "0256dff9d9653fd4b8ebbfb8d66d23b2a7cf06bfcf53f31a725f2322b92f761e",
+      "question_count": 90,
+      "grades": [
+        "grade-1",
+        "grade-2",
+        "grade-3",
+        "grade-4",
+        "grade-5",
+        "grade-6",
+        "grade-7",
+        "grade-8",
+        "grade-9"
+      ],
+      "learning_areas": [
+        "Agriculture",
+        "Creative Activities",
+        "Social Studies"
+      ],
+      "question_types": {
+        "MCQ_4_OPTION": 45,
+        "TRUE_FALSE": 9,
+        "FILL_IN_THE_BLANK": 18,
+        "SHORT_ANSWER": 9,
+        "APPLICATION_WORD_PROBLEM": 9
+      },
+      "difficulty_distribution": {
+        "EASY": 36,
+        "MEDIUM": 36,
+        "HARD": 18
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "filename": "jifuno_batch6_questions_provisional.json",
+      "sha256": "2e0ce76bc874cf47e0662dd923eb4825d26f8b4c05a1af5f9bf3d861139c0c6c",
+      "question_count": 90,
+      "grades": [
+        "grade-1",
+        "grade-2",
+        "grade-3",
+        "grade-4",
+        "grade-5",
+        "grade-6",
+        "grade-7",
+        "grade-8",
+        "grade-9"
+      ],
+      "learning_areas": [
+        "Agriculture",
+        "Creative Activities",
+        "Social Studies"
+      ],
+      "question_types": {
+        "MCQ_4_OPTION": 45,
+        "TRUE_FALSE": 9,
+        "FILL_IN_THE_BLANK": 18,
+        "SHORT_ANSWER": 9,
+        "APPLICATION_WORD_PROBLEM": 9
+      },
+      "difficulty_distribution": {
+        "EASY": 36,
+        "MEDIUM": 36,
+        "HARD": 18
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "filename": "jif_g1_cre_creation_batch_001_questions.json",
+      "sha256": "60d514be303f4687a76d3965fdca0cfefb1c5a2c7bfdb7f055ca7369bd0b3bae",
+      "question_count": 15,
+      "grades": [
+        "grade-1"
+      ],
+      "learning_areas": [
+        "Christian Religious Education"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 6,
+        "SCENARIO": 3,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 2,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G4-AGRI-CONSERVATION-BATCH-001",
+      "filename": "jif_g4_agri_conservation_batch_001_questions.json",
+      "sha256": "31275f4014c148058863b9c798976672cbe4f611e42111537d32299df5749acb",
+      "question_count": 15,
+      "grades": [
+        "grade-4"
+      ],
+      "learning_areas": [
+        "Agriculture and Nutrition"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 6,
+        "SCENARIO": 3,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 2,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G4-SCITECH-LIVING-BATCH-001",
+      "filename": "jif_g4_scitech_living_batch_001_questions.json",
+      "sha256": "44f38e7f21020cf6fe5eae29367fccf67b48c7948d896f404d4c42db5a48b5cf",
+      "question_count": 15,
+      "grades": [
+        "grade-4"
+      ],
+      "learning_areas": [
+        "Science and Technology"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 6,
+        "SCENARIO": 3,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 2,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G5-ENG-READING-BATCH-001",
+      "filename": "jif_g5_eng_reading_batch_001_questions.json",
+      "sha256": "f2b93364f08f0030b4146813ac71996f2394cdb42d65eef46910bb6d1fc273f1",
+      "question_count": 15,
+      "grades": [
+        "grade-5"
+      ],
+      "learning_areas": [
+        "English"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 6,
+        "SCENARIO": 3,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 2,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G5-KIS-UFAHAMU-BATCH-001",
+      "filename": "jif_g5_kis_ufahamu_batch_001_questions.json",
+      "sha256": "a0acff61411ea17509f4ad66737299a2fc2777f1cc828e9b7431b778af2deff4",
+      "question_count": 15,
+      "grades": [
+        "grade-5"
+      ],
+      "learning_areas": [
+        "Kiswahili"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 6,
+        "SCENARIO": 3,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 2,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G6-MATH-NUMBERS-BATCH-001",
+      "filename": "jif_g6_math_numbers_batch_001_questions.json",
+      "sha256": "266400bc3da0217743a091c446ad544a2bf9f6f831043e09f5feaa8927625561",
+      "question_count": 15,
+      "grades": [
+        "grade-6"
+      ],
+      "learning_areas": [
+        "Mathematics"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 5,
+        "NUMBER_ENTRY": 3,
+        "SCENARIO": 2,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 1,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G6-SCITECH-LIVING-BATCH-001",
+      "filename": "jif_g6_scitech_living_batch_001_questions.json",
+      "sha256": "156ed140050b183c30db509c4de31322bcc51b24c03898d7f07e24b650f9c578",
+      "question_count": 15,
+      "grades": [
+        "grade-6"
+      ],
+      "learning_areas": [
+        "Science and Technology"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 6,
+        "SCENARIO": 3,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 2,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G7-ENG-RESPONSIBILITY-BATCH-001",
+      "filename": "jif_g7_eng_responsibility_batch_001_questions.json",
+      "sha256": "6cf8aeaf2433875bb676132b42f4cce265fcc79d48c8ceafd9269549de727b25",
+      "question_count": 15,
+      "grades": [
+        "grade-7"
+      ],
+      "learning_areas": [
+        "English"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 6,
+        "SCENARIO": 3,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 2,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "filename": "jif_g7_isci_investigation_batch_001_questions.json",
+      "sha256": "3744560d94076865b85ceed2c9aa532aa14ce4073d285ca9c328d90eab4fcefc",
+      "question_count": 15,
+      "grades": [
+        "grade-7"
+      ],
+      "learning_areas": [
+        "Integrated Science"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 6,
+        "SCENARIO": 3,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 2,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G7-KIS-USAFI-BATCH-001",
+      "filename": "jif_g7_kis_usafi_batch_001_questions.json",
+      "sha256": "4c4e45ac231f3383bc21f9bcd3aeda47e3847c5a34ebc48ad2610a2968205262",
+      "question_count": 15,
+      "grades": [
+        "grade-7"
+      ],
+      "learning_areas": [
+        "Kiswahili"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 6,
+        "SCENARIO": 3,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 2,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G7-MATH-NUMBERS-BATCH-001",
+      "filename": "jif_g7_math_numbers_batch_001_questions.json",
+      "sha256": "ca27d12898e62d7e3945e10d591682a0db5199af4d99395cf5f1bbf806ac551b",
+      "question_count": 15,
+      "grades": [
+        "grade-7"
+      ],
+      "learning_areas": [
+        "Mathematics"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 5,
+        "NUMBER_ENTRY": 3,
+        "SCENARIO": 2,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 1,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "filename": "jif_g7_ss_personal_dev_batch_001_questions.json",
+      "sha256": "445478680b4b3d483656b46e5b0c9b1bd425d84736bf56fe4603877b3a9932bf",
+      "question_count": 15,
+      "grades": [
+        "grade-7"
+      ],
+      "learning_areas": [
+        "Social Studies"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 6,
+        "SCENARIO": 3,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 2,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G8-ENG-HUMAN-RIGHTS-BATCH-001",
+      "filename": "jif_g8_eng_human_rights_batch_001_questions.json",
+      "sha256": "41d8975a5e2cf17bb62dbe4d5a1df153bf8ce074ecd23051044a3c8c1e853f84",
+      "question_count": 15,
+      "grades": [
+        "grade-8"
+      ],
+      "learning_areas": [
+        "English"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 6,
+        "SCENARIO": 3,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 2,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G8-ISCI-MIXTURES-BATCH-001",
+      "filename": "jif_g8_isci_mixtures_batch_001_questions.json",
+      "sha256": "746c0af72ac2d48f7872fb1b8d405122627418c55258fdb4ddc591cf4d8415b1",
+      "question_count": 15,
+      "grades": [
+        "grade-8"
+      ],
+      "learning_areas": [
+        "Integrated Science"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 6,
+        "SCENARIO": 3,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 2,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G8-KIS-UMMA-BATCH-001",
+      "filename": "jif_g8_kis_umma_batch_001_questions.json",
+      "sha256": "cba95afe6388e65acf2bca9bf9d8337427959ab5b959a9120b67fb81097634bc",
+      "question_count": 15,
+      "grades": [
+        "grade-8"
+      ],
+      "learning_areas": [
+        "Kiswahili"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 6,
+        "SCENARIO": 3,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 2,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G8-MATH-NUMBERS-BATCH-001",
+      "filename": "jif_g8_math_numbers_batch_001_questions.json",
+      "sha256": "71092bfcaf4a0a1d78587bb0d8ba48ee97a1275c7c2d873cf7f2bfacbdcd13ec",
+      "question_count": 15,
+      "grades": [
+        "grade-8"
+      ],
+      "learning_areas": [
+        "Mathematics"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 5,
+        "NUMBER_ENTRY": 3,
+        "SCENARIO": 2,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 1,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G8-PTS-SAFETY-BATCH-001",
+      "filename": "jif_g8_pts_safety_batch_001_questions.json",
+      "sha256": "1aab573ccabed68ca058ecf81c45b63076bf0a04e824535e6e4b6800f860e138",
+      "question_count": 15,
+      "grades": [
+        "grade-8"
+      ],
+      "learning_areas": [
+        "Pre-Technical Studies"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 6,
+        "SCENARIO": 3,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 2,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G9-CAS-FOUNDATIONS-BATCH-001",
+      "filename": "jif_g9_cas_foundations_batch_001_questions.json",
+      "sha256": "b5e540650d5f3b5dea85f817a2d631c5be0837dd58566c587d892c3d143d389c",
+      "question_count": 15,
+      "grades": [
+        "grade-9"
+      ],
+      "learning_areas": [
+        "Creative Arts and Sports"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 6,
+        "SCENARIO": 3,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 2,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G9-ENG-CITIZENSHIP-BATCH-001",
+      "filename": "jif_g9_eng_citizenship_batch_001_questions.json",
+      "sha256": "094cdc21130c313641030654d79f18f418723c24be802b33a75cd9a0d22d2b84",
+      "question_count": 15,
+      "grades": [
+        "grade-9"
+      ],
+      "learning_areas": [
+        "English"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 6,
+        "SCENARIO": 3,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 2,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G9-ISCI-MIXTURES-BATCH-001",
+      "filename": "jif_g9_isci_mixtures_batch_001_questions.json",
+      "sha256": "7df27769db267709e4b2f5fbbd7366b0a2a1e8dcfbcb8803512b7da9d6746dfe",
+      "question_count": 15,
+      "grades": [
+        "grade-9"
+      ],
+      "learning_areas": [
+        "Integrated Science"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 6,
+        "SCENARIO": 3,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 2,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G9-KIS-MAZINGIRA-BATCH-001",
+      "filename": "jif_g9_kis_mazingira_batch_001_questions.json",
+      "sha256": "034310bd44bb3700042abf91e46b3c2f56af9314be2a72d13b613261df19213f",
+      "question_count": 15,
+      "grades": [
+        "grade-9"
+      ],
+      "learning_areas": [
+        "Kiswahili"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 6,
+        "SCENARIO": 3,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 2,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G9-MATH-NUMBERS-BATCH-001",
+      "filename": "jif_g9_math_numbers_batch_001_questions.json",
+      "sha256": "96d7dd0c417e3e7c5959652e742cd3bbbf17e74ba61e61a63a697805548cc71f",
+      "question_count": 15,
+      "grades": [
+        "grade-9"
+      ],
+      "learning_areas": [
+        "Mathematics"
+      ],
+      "question_types": {
+        "MULTIPLE_CHOICE": 5,
+        "NUMBER_ENTRY": 3,
+        "SCENARIO": 2,
+        "FILL_BLANK": 2,
+        "TRUE_FALSE": 1,
+        "MATCHING": 1,
+        "ORDERING": 1
+      },
+      "difficulty_distribution": {
+        "EASY": 6,
+        "MEDIUM": 6,
+        "HARD": 3
+      },
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    }
+  ]
+}

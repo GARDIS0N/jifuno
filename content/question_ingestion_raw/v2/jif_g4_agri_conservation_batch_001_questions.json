@@ -1,0 +1,550 @@
+{
+  "batch_id": "JIF-G4-AGRI-CONSERVATION-BATCH-001",
+  "table": "public.questions",
+  "difficulty_distribution": {
+    "EASY": 6,
+    "MEDIUM": 6,
+    "HARD": 3
+  },
+  "question_type_distribution": {
+    "MULTIPLE_CHOICE": 6,
+    "SCENARIO": 3,
+    "FILL_BLANK": 2,
+    "TRUE_FALSE": 2,
+    "MATCHING": 1,
+    "ORDERING": 1
+  },
+  "records": [
+    {
+      "id": "JIF-G4-AGRI-Q01",
+      "batch_id": "JIF-G4-AGRI-CONSERVATION-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Agriculture and Nutrition",
+      "strand": "1.0 Conservation of Resources",
+      "sub_strand": "1.1 Soil Conservation",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Which of the following materials is suitable for making compost manure?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Vegetable peelings and dry leaves"
+        },
+        {
+          "id": "B",
+          "text": "Plastic bottle caps"
+        },
+        {
+          "id": "C",
+          "text": "Broken glass pieces"
+        },
+        {
+          "id": "D",
+          "text": "Rusty metal nails"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Organic plant and kitchen wastes like vegetable peelings and dry leaves decay naturally to form nutrient-rich compost manure.",
+      "hint": "Choose the natural material that once came from a living plant and can rot.",
+      "swahili_prompt": "Ni nyenzo ipi kati ya hizi inayofaa kutengeneza mbolea ya mboji?",
+      "swahili_explanation": "Takataka za kikaboni kama maganda ya mboga na majani makavu huoza kwa urahisi na kutengeneza mbolea ya mboji yenye virutubisho.",
+      "swahili_hint": "Chagua nyenzo ya asili iliyotoka kwenye mimea na inayoweza kuoza.",
+      "source_reference": "KICD UPPER PRIMARY INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/) + REVISED 2024 MIRRORS: https://www.eeducationgroup.com/wp-content/uploads/2024/01/GRADE-4-AGRICULTURE-NUTRITION.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-4-agriculture-and-nutrition/ (cross-checked with https://www.scribd.com/document/728031959/GRADE-4-RATIONALISED-AGRICULTURE-NUTRITION)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-AGRI-Q02",
+      "batch_id": "JIF-G4-AGRI-CONSERVATION-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Agriculture and Nutrition",
+      "strand": "1.0 Conservation of Resources",
+      "sub_strand": "1.1 Soil Conservation",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Why are dry twigs placed at the bottom of a compost heap?",
+      "options": [
+        {
+          "id": "A",
+          "text": "To allow air to circulate through the heap"
+        },
+        {
+          "id": "B",
+          "text": "To keep the compost completely dry forever"
+        },
+        {
+          "id": "C",
+          "text": "To stop helpful organisms from entering"
+        },
+        {
+          "id": "D",
+          "text": "To make the heap heavier to carry"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Dry twigs create small gaps at the base so air flows upward through the heap, helping tiny decomposers break down the wastes.",
+      "hint": "Think about what tiny organisms inside the heap need in order to breathe.",
+      "swahili_prompt": "Kwa nini vijiti vikavu huwekwa chini ya rundo la mboji?",
+      "swahili_explanation": "Vijiti vikavu hutengeneza nafasi za hewa kupita chini ya rundo, kusaidia viumbe wadogo kuozesha takataka haraka.",
+      "swahili_hint": "Fikiria kile viumbe wadogo ndani ya rundo wanahitaji ili kupumua.",
+      "source_reference": "KICD UPPER PRIMARY INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/) + REVISED 2024 MIRRORS: https://www.eeducationgroup.com/wp-content/uploads/2024/01/GRADE-4-AGRICULTURE-NUTRITION.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-4-agriculture-and-nutrition/ (cross-checked with https://www.scribd.com/document/728031959/GRADE-4-RATIONALISED-AGRICULTURE-NUTRITION)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-AGRI-Q03",
+      "batch_id": "JIF-G4-AGRI-CONSERVATION-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Agriculture and Nutrition",
+      "strand": "1.0 Conservation of Resources",
+      "sub_strand": "1.2 Water Conservation",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "How does drip irrigation supply water to growing crops?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Slowly, drop by drop, near the plant roots"
+        },
+        {
+          "id": "B",
+          "text": "By spraying high into the air over leaves"
+        },
+        {
+          "id": "C",
+          "text": "By flooding the whole garden path at once"
+        },
+        {
+          "id": "D",
+          "text": "Only after the plants turn completely brown"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Drip irrigation releases water slowly right at the root zone, so almost every drop reaches the plant instead of running away.",
+      "hint": "The clue is in the word 'drip'—where do plants absorb water from?",
+      "swahili_prompt": "Umwagiliaji wa matone huwasilishaje maji kwa mimea inayokua?",
+      "swahili_explanation": "Umwagiliaji wa matone hutoa maji polepole moja kwa moja kwenye mizizi ya mmea ili maji yasipotee ovyo.",
+      "swahili_hint": "Kidokezo kipo kwenye neno 'matone'—mimea hunyonya maji wapi?",
+      "source_reference": "KICD UPPER PRIMARY INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/) + REVISED 2024 MIRRORS: https://www.eeducationgroup.com/wp-content/uploads/2024/01/GRADE-4-AGRICULTURE-NUTRITION.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-4-agriculture-and-nutrition/ (cross-checked with https://www.scribd.com/document/728031959/GRADE-4-RATIONALISED-AGRICULTURE-NUTRITION)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-AGRI-Q04",
+      "batch_id": "JIF-G4-AGRI-CONSERVATION-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Agriculture and Nutrition",
+      "strand": "1.0 Conservation of Resources",
+      "sub_strand": "1.2 Water Conservation",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Which recycled household item can be used to make a simple drip irrigation unit?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Clean plastic water bottle"
+        },
+        {
+          "id": "B",
+          "text": "Cardboard shoe box"
+        },
+        {
+          "id": "C",
+          "text": "Cotton bedsheet"
+        },
+        {
+          "id": "D",
+          "text": "Paper envelope"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Clean plastic bottles hold water without tearing and can have tiny holes punched near the base to release water slowly at the roots.",
+      "hint": "Pick the strong waterproof container that holds water without getting soggy.",
+      "swahili_prompt": "Ni kifaa kipi cha nyumbani kinachoweza kutumika tena kutengeneza umwagiliaji rahisi wa matone?",
+      "swahili_explanation": "Chupa safi za plastiki hushika maji bila kuraruka na zinaweza kutobolewa matundu madogo ili kutoa maji polepole mizizini.",
+      "swahili_hint": "Chagua chombo imara kisicholowa au kuraruka kinaposhika maji.",
+      "source_reference": "KICD UPPER PRIMARY INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/) + REVISED 2024 MIRRORS: https://www.eeducationgroup.com/wp-content/uploads/2024/01/GRADE-4-AGRICULTURE-NUTRITION.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-4-agriculture-and-nutrition/ (cross-checked with https://www.scribd.com/document/728031959/GRADE-4-RATIONALISED-AGRICULTURE-NUTRITION)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-AGRI-Q05",
+      "batch_id": "JIF-G4-AGRI-CONSERVATION-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Agriculture and Nutrition",
+      "strand": "1.0 Conservation of Resources",
+      "sub_strand": "1.3 Fuel Conservation",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Which of these is a common cooking fuel used in Kenyan homes?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Charcoal"
+        },
+        {
+          "id": "B",
+          "text": "Rainwater"
+        },
+        {
+          "id": "C",
+          "text": "Garden soil"
+        },
+        {
+          "id": "D",
+          "text": "Sandpaper"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Charcoal, along with firewood, cooking gas (LPG), and kerosene, is widely used to provide heat for cooking food in Kenyan homes.",
+      "hint": "Think of the black fuel commonly burned inside a metal or ceramic jiko.",
+      "swahili_prompt": "Ni ipi kati ya hizi ni nishati ya kawaida ya kupikia inayotumika katika nyumba za Kenya?",
+      "swahili_explanation": "Makaa, pamoja na kuni, gesi ya kupikia (LPG), na mafuta ya taa, hutumika sana kutoa joto la kupikia nyumbani.",
+      "swahili_hint": "Fikiria nishati nyeusi inayowashwa mara nyingi ndani ya jiko.",
+      "source_reference": "KICD UPPER PRIMARY INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/) + REVISED 2024 MIRRORS: https://www.eeducationgroup.com/wp-content/uploads/2024/01/GRADE-4-AGRICULTURE-NUTRITION.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-4-agriculture-and-nutrition/ (cross-checked with https://www.scribd.com/document/728031959/GRADE-4-RATIONALISED-AGRICULTURE-NUTRITION)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-AGRI-Q06",
+      "batch_id": "JIF-G4-AGRI-CONSERVATION-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Agriculture and Nutrition",
+      "strand": "1.0 Conservation of Resources",
+      "sub_strand": "1.3 Fuel Conservation",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Why should you cover a sufuria with a tight-fitting lid while boiling food?",
+      "options": [
+        {
+          "id": "A",
+          "text": "To trap heat so food cooks faster using less fuel"
+        },
+        {
+          "id": "B",
+          "text": "To make the fire burn out before water boils"
+        },
+        {
+          "id": "C",
+          "text": "To let all the steam escape immediately"
+        },
+        {
+          "id": "D",
+          "text": "To cool the food down while on the stove"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "A tight-fitting lid traps heat and steam inside the sufuria, reducing cooking time and conserving gas, charcoal, or firewood.",
+      "hint": "Think about what happens to hot steam when a pot has no lid.",
+      "swahili_prompt": "Kwa nini sufuria inapaswa kufunikwa kwa mfuniko unaobana wakati wa kuchemsha chakula?",
+      "swahili_explanation": "Mfuniko unaobana huhifadhi joto na mvuke ndani ya sufuria, na kufanya chakula kiive haraka kwa kutumia nishati kidogo.",
+      "swahili_hint": "Fikiria kinachotokea kwa mvuke wa moto sufuria ikiwa haina mfuniko.",
+      "source_reference": "KICD UPPER PRIMARY INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/) + REVISED 2024 MIRRORS: https://www.eeducationgroup.com/wp-content/uploads/2024/01/GRADE-4-AGRICULTURE-NUTRITION.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-4-agriculture-and-nutrition/ (cross-checked with https://www.scribd.com/document/728031959/GRADE-4-RATIONALISED-AGRICULTURE-NUTRITION)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-AGRI-Q07",
+      "batch_id": "JIF-G4-AGRI-CONSERVATION-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Agriculture and Nutrition",
+      "strand": "1.0 Conservation of Resources",
+      "sub_strand": "1.1 Soil Conservation",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "MEDIUM",
+      "story_scenario": "Amina's class collected kitchen scraps, slashed grass, and a plastic juice wrapper from the school compound. She wants to build a compost heap that turns into safe, healthy manure for the vegetable garden.",
+      "swahili_story_scenario": "Darasa la Amina lilikusanya mabaki ya jikoni, nyasi zilizokatwa, na karatasi ya plastiki ya juisi uwanjani. Anataka kutengeneza rundo la mboji litakalogeuka kuwa mbolea salama kwa bustani ya mboga.",
+      "prompt": "Which action should Amina take before adding the collected items to the compost heap?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Remove the plastic wrapper because it does not rot"
+        },
+        {
+          "id": "B",
+          "text": "Bury the plastic wrapper at the very bottom"
+        },
+        {
+          "id": "C",
+          "text": "Shred the plastic wrapper into tiny pieces and mix it in"
+        },
+        {
+          "id": "D",
+          "text": "Throw away the vegetable scraps and keep only the plastic"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Plastic does not decompose naturally and pollutes the soil, so Amina must remove it before composting the organic scraps and grass.",
+      "hint": "Ask yourself which item in Amina's pile is non-biodegradable.",
+      "swahili_prompt": "Amina anapaswa kuchukua hatua ipi kabla ya kuweka vitu vilivyokusanywa kwenye rundo la mboji?",
+      "swahili_explanation": "Plastiki haiozi kiasili na huchafua udongo, kwa hivyo Amina lazima aiondoe kabla ya kuweka mabaki ya mboga na nyasi.",
+      "swahili_hint": "Jiulize ni kitu kipi katika rundo la Amina ambacho hakiozi.",
+      "source_reference": "KICD UPPER PRIMARY INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/) + REVISED 2024 MIRRORS: https://www.eeducationgroup.com/wp-content/uploads/2024/01/GRADE-4-AGRICULTURE-NUTRITION.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-4-agriculture-and-nutrition/ (cross-checked with https://www.scribd.com/document/728031959/GRADE-4-RATIONALISED-AGRICULTURE-NUTRITION)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-AGRI-Q08",
+      "batch_id": "JIF-G4-AGRI-CONSERVATION-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Agriculture and Nutrition",
+      "strand": "1.0 Conservation of Resources",
+      "sub_strand": "1.2 Water Conservation",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "MEDIUM",
+      "story_scenario": "During a hot, dry month in Kitui, David waters his spinach beds every afternoon by splashing buckets of water all over the paths and leaves. Soon the tank runs low and many weeds grow between the rows.",
+      "swahili_story_scenario": "Wakati wa mwezi wa joto na ukame huko Kitui, David humwagilia matuta ya spinachi kila mchana kwa kumwaga ndoo za maji kwenye njia na majani yote. Muda si mrefu tanki linapungua maji na magugu mengi yanaota katikati ya mistari.",
+      "prompt": "Which change will BEST conserve water and reduce weeds in David's garden?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Switch to bottle drip irrigation at the base of each plant"
+        },
+        {
+          "id": "B",
+          "text": "Splash twice as much water every afternoon"
+        },
+        {
+          "id": "C",
+          "text": "Water only the bare footpath between the rows"
+        },
+        {
+          "id": "D",
+          "text": "Pour water directly on top of the tallest leaves"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Drip irrigation sends water directly to spinach roots, cutting evaporation and keeping bare paths dry so fewer weeds grow.",
+      "hint": "Think of a watering method that feeds the roots without wetting the paths.",
+      "swahili_prompt": "Mabadiliko yapi yatahifadhi maji VIZURI ZAIDI na kupunguza magugu katika bustani ya David?",
+      "swahili_explanation": "Umwagiliaji wa matone hupeleka maji moja kwa moja mizizini, ukipunguza uvukizi na kuzuia magugu kuota kwenye njia kavu.",
+      "swahili_hint": "Fikiria njia ya kumwagilia inayolisha mizizi bila kulowesha njia.",
+      "source_reference": "KICD UPPER PRIMARY INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/) + REVISED 2024 MIRRORS: https://www.eeducationgroup.com/wp-content/uploads/2024/01/GRADE-4-AGRICULTURE-NUTRITION.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-4-agriculture-and-nutrition/ (cross-checked with https://www.scribd.com/document/728031959/GRADE-4-RATIONALISED-AGRICULTURE-NUTRITION)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-AGRI-Q09",
+      "batch_id": "JIF-G4-AGRI-CONSERVATION-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Agriculture and Nutrition",
+      "strand": "1.0 Conservation of Resources",
+      "sub_strand": "1.3 Fuel Conservation",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "Faith's family wants to cut their monthly charcoal cost. They usually light the jiko first, then go to pick vegetables from the garden, peel onions, and boil unsoaked dry beans with an uncovered sufuria.",
+      "swahili_story_scenario": "Familia ya Faith inataka kupunguza gharama ya makaa kila mwezi. Kwa kawaida huwasha jiko kwanza, kisha huenda kuchuma mboga bustanini, kumenya vitunguu, na kuchemsha maharagwe makavu bila kuloweka na bila mfuniko.",
+      "prompt": "Which combined set of actions will save the MOST charcoal during cooking?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Soak beans early, prepare ingredients before lighting, and cover the sufuria"
+        },
+        {
+          "id": "B",
+          "text": "Light the jiko earlier and keep the sufuria uncovered"
+        },
+        {
+          "id": "C",
+          "text": "Leave the fire burning brightly after removing the food"
+        },
+        {
+          "id": "D",
+          "text": "Use smaller pots without lids for dry beans"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Soaking dry beans shortens boiling time, preparing ingredients first avoids idle burning, and a lid traps heat to save charcoal.",
+      "hint": "Combine the three habits that shorten total burning time on the jiko.",
+      "swahili_prompt": "Ni mchanganyiko upi wa hatua utakao-okoa makaa MENGI ZAIDI wakati wa kupika?",
+      "swahili_explanation": "Kuloweka maharagwe mapema hupunguza muda wa kuchemsha, kuandaa viungo kabla ya kuwasha huzuia upotevu, na mfuniko huhifadhi joto.",
+      "swahili_hint": "Unganisha tabia tatu zinazopunguza muda ambao jiko linawaka.",
+      "source_reference": "KICD UPPER PRIMARY INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/) + REVISED 2024 MIRRORS: https://www.eeducationgroup.com/wp-content/uploads/2024/01/GRADE-4-AGRICULTURE-NUTRITION.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-4-agriculture-and-nutrition/ (cross-checked with https://www.scribd.com/document/728031959/GRADE-4-RATIONALISED-AGRICULTURE-NUTRITION)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-AGRI-Q10",
+      "batch_id": "JIF-G4-AGRI-CONSERVATION-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Agriculture and Nutrition",
+      "strand": "1.0 Conservation of Resources",
+      "sub_strand": "1.1 Soil Conservation",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "MEDIUM",
+      "prompt": "The decayed organic matter made from kitchen scraps and plant wastes to enrich soil is called ______ manure.",
+      "acceptable_answers": [
+        "compost",
+        "Compost",
+        "COMPOST"
+      ],
+      "explanation": "Compost manure forms when microorganisms break down moist and dry plant wastes into rich, dark soil conditioner.",
+      "hint": "It starts with 'c' and is prepared using the heap method.",
+      "swahili_prompt": "Viumbe hai vilivyooza kutoka mabaki ya jikoni na mimea vinavyorutubisha udongo huitwa mbolea ya ______.",
+      "swahili_explanation": "Mbolea ya mboji huundwa vijidudu vinapoozesha mabaki ya mimea kuwa rutuba nyeusi kwa ajili ya udongo.",
+      "swahili_hint": "Neno hili linaanza na herufi 'm' na hutengenezwa kwa njia ya rundo.",
+      "source_reference": "KICD UPPER PRIMARY INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/) + REVISED 2024 MIRRORS: https://www.eeducationgroup.com/wp-content/uploads/2024/01/GRADE-4-AGRICULTURE-NUTRITION.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-4-agriculture-and-nutrition/ (cross-checked with https://www.scribd.com/document/728031959/GRADE-4-RATIONALISED-AGRICULTURE-NUTRITION)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-AGRI-Q11",
+      "batch_id": "JIF-G4-AGRI-CONSERVATION-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Agriculture and Nutrition",
+      "strand": "1.0 Conservation of Resources",
+      "sub_strand": "1.3 Fuel Conservation",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "MEDIUM",
+      "prompt": "To avoid breathing dangerous smoke and fumes when using charcoal or kerosene, always cook in a well-______ room.",
+      "acceptable_answers": [
+        "ventilated",
+        "Ventilated",
+        "VENTILATED"
+      ],
+      "explanation": "Good ventilation lets fresh air enter and carries harmful smoke or gases safely out of the cooking area.",
+      "hint": "This word describes a room with open windows or air vents letting fresh air flow.",
+      "swahili_prompt": "Ili kuepuka kuvuta moshi hatari unapotumia makaa au mafuta ya taa, pika kila wakati katika chumba chenye ______ ya kutosha.",
+      "swahili_explanation": "Hewa ya kutosha huruhusu hewa safi kuingia na kutoa moshi au gesi hatari nje ya jiko kwa usalama.",
+      "swahili_hint": "Hiki ni kitu tunachopumua kinachoingia kupitia madirisha yaliyo wazi.",
+      "source_reference": "KICD UPPER PRIMARY INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/) + REVISED 2024 MIRRORS: https://www.eeducationgroup.com/wp-content/uploads/2024/01/GRADE-4-AGRICULTURE-NUTRITION.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-4-agriculture-and-nutrition/ (cross-checked with https://www.scribd.com/document/728031959/GRADE-4-RATIONALISED-AGRICULTURE-NUTRITION)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-AGRI-Q12",
+      "batch_id": "JIF-G4-AGRI-CONSERVATION-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Agriculture and Nutrition",
+      "strand": "1.0 Conservation of Resources",
+      "sub_strand": "1.2 Water Conservation",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "MEDIUM",
+      "prompt": "True or False: Drip irrigation reduces water loss from evaporation because water enters the soil near plant roots.",
+      "correct_boolean": true,
+      "explanation": "True. Releasing water slowly beneath or right beside the base of plants prevents hot sunshine from evaporating it off wide surfaces.",
+      "hint": "Compare water hidden in cool soil with water sitting openly in the hot sun.",
+      "swahili_prompt": "Kweli au Si kweli: Umwagiliaji wa matone hupunguza upotevu wa maji kwa uvukizi kwa sababu maji huingia udongoni karibu na mizizi.",
+      "swahili_explanation": "Kweli. Kutoa maji polepole karibu na mizizi huzuia jua kali kuvukiza maji kutoka kwenye uso mpana wa ardhi.",
+      "swahili_hint": "Linganisha maji yaliyofichwa kwenye udongo na yaliyo wazi juani.",
+      "source_reference": "KICD UPPER PRIMARY INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/) + REVISED 2024 MIRRORS: https://www.eeducationgroup.com/wp-content/uploads/2024/01/GRADE-4-AGRICULTURE-NUTRITION.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-4-agriculture-and-nutrition/ (cross-checked with https://www.scribd.com/document/728031959/GRADE-4-RATIONALISED-AGRICULTURE-NUTRITION)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-AGRI-Q13",
+      "batch_id": "JIF-G4-AGRI-CONSERVATION-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Agriculture and Nutrition",
+      "strand": "1.0 Conservation of Resources",
+      "sub_strand": "1.3 Fuel Conservation",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "MEDIUM",
+      "prompt": "True or False: Leaving a cooking fire burning after food is ready is a good way to conserve firewood.",
+      "correct_boolean": false,
+      "explanation": "False. Letting a fire keep burning wastes firewood and increases burn or house-fire risks. Always put it out safely when done.",
+      "hint": "Does an empty stove burning firewood save fuel or waste it?",
+      "swahili_prompt": "Kweli au Si kweli: Kuacha moto wa kupikia ukiwaka baada ya chakula kuiva ni njia nzuri ya kuhifadhi kuni.",
+      "swahili_explanation": "Si kweli. Kuacha moto ukiwaka hupoteza kuni na huongeza hatari ya moto. Zima moto kwa usalama mara tu baada ya kupika.",
+      "swahili_hint": "Je, jiko tupu linalowaka linaokoa kuni au linazipoteza?",
+      "source_reference": "KICD UPPER PRIMARY INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/) + REVISED 2024 MIRRORS: https://www.eeducationgroup.com/wp-content/uploads/2024/01/GRADE-4-AGRICULTURE-NUTRITION.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-4-agriculture-and-nutrition/ (cross-checked with https://www.scribd.com/document/728031959/GRADE-4-RATIONALISED-AGRICULTURE-NUTRITION)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-AGRI-Q14",
+      "batch_id": "JIF-G4-AGRI-CONSERVATION-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Agriculture and Nutrition",
+      "strand": "1.0 Conservation of Resources",
+      "sub_strand": "1.2 Water Conservation",
+      "sub_strand_id": null,
+      "question_type": "MATCHING",
+      "difficulty": "HARD",
+      "prompt": "Match each conservation practice with the exact resource it primarily helps conserve or protect.",
+      "pairs": [
+        {
+          "left": "Making compost manure",
+          "right": "Soil fertility"
+        },
+        {
+          "left": "Bottle drip irrigation",
+          "right": "Water supply"
+        },
+        {
+          "left": "Covering a boiling sufuria",
+          "right": "Cooking fuel"
+        },
+        {
+          "left": "Removing plastics before composting",
+          "right": "Clean environment"
+        }
+      ],
+      "explanation": "Compost enriches soil, drip irrigation saves water, pot lids conserve cooking fuel, and sorting out plastics keeps the environment clean.",
+      "hint": "Link each action directly to the resource (soil, water, fuel, or environment) it protects.",
+      "swahili_prompt": "Oanisha kila mbinu ya uhifadhi na rasilimali kuu inayosaidia kuihifadhi au kuilinda.",
+      "swahili_explanation": "Mboji hurutubisha udongo, umwagiliaji wa matone huokoa maji, mfuniko huhifadhi nishati, na kuondoa plastiki huweka mazingira safi.",
+      "swahili_hint": "Unganisha kila kitendo na rasilimali yake (udongo, maji, nishati, au mazingira).",
+      "source_reference": "KICD UPPER PRIMARY INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/) + REVISED 2024 MIRRORS: https://www.eeducationgroup.com/wp-content/uploads/2024/01/GRADE-4-AGRICULTURE-NUTRITION.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-4-agriculture-and-nutrition/ (cross-checked with https://www.scribd.com/document/728031959/GRADE-4-RATIONALISED-AGRICULTURE-NUTRITION)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-AGRI-Q15",
+      "batch_id": "JIF-G4-AGRI-CONSERVATION-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Agriculture and Nutrition",
+      "strand": "1.0 Conservation of Resources",
+      "sub_strand": "1.1 Soil Conservation",
+      "sub_strand_id": null,
+      "question_type": "ORDERING",
+      "difficulty": "HARD",
+      "prompt": "Arrange the steps for preparing compost manure using the heap method in the correct order from FIRST to LAST.",
+      "items": [
+        {
+          "id": "S1",
+          "text": "Lay dry twigs at the bottom of a shady spot for air flow"
+        },
+        {
+          "id": "S2",
+          "text": "Add layers of kitchen wastes, dry leaves, and thin topsoil"
+        },
+        {
+          "id": "S3",
+          "text": "Sprinkle water to keep the heap damp and turn it regularly"
+        },
+        {
+          "id": "S4",
+          "text": "Harvest dark, crumbly compost manure for the garden"
+        }
+      ],
+      "correct_order_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "explanation": "You start with dry twigs for air, layer wastes and soil, keep the heap damp and turned, and harvest mature dark compost last.",
+      "hint": "Begin with the base layer for air and end when the manure is ready for the garden.",
+      "swahili_prompt": "Panga hatua za kutengeneza mbolea ya mboji kwa njia ya rundo kuanzia ya KWANZA hadi ya MWISHO.",
+      "swahili_explanation": "Unaanza na vijiti vikavu kwa hewa, unaweka tabaka za mabaki na udongo, unanyunyiza maji na kugeuza, kisha unavuna mboji.",
+      "swahili_hint": "Anza na safu ya chini ya hewa na umalizie mbolea ikiwa tayari kwa bustani.",
+      "source_reference": "KICD UPPER PRIMARY INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/) + REVISED 2024 MIRRORS: https://www.eeducationgroup.com/wp-content/uploads/2024/01/GRADE-4-AGRICULTURE-NUTRITION.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-4-agriculture-and-nutrition/ (cross-checked with https://www.scribd.com/document/728031959/GRADE-4-RATIONALISED-AGRICULTURE-NUTRITION)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    }
+  ]
+}

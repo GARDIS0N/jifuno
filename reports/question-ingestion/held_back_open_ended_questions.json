@@ -1,0 +1,1225 @@
+{
+  "total": 122,
+  "questions": [
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G1-07",
+      "grade_id": "grade-1",
+      "learning_area": "Mathematics",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Start at 25 and count backward by 1s three times. What number do you land on?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G1-10",
+      "grade_id": "grade-1",
+      "learning_area": "Mathematics",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Njeri has 12 bottle tops. 7 are red and the rest are blue. How many bottle tops are blue?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G2-07",
+      "grade_id": "grade-2",
+      "learning_area": "Mathematics",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Write the number 'nineteen' in symbols.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G2-10",
+      "grade_id": "grade-2",
+      "learning_area": "Mathematics",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "A farmer in Nyeri packs 10 oranges in each bag. She has 5 full bags and 6 loose oranges. How many oranges are there altogether?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G3-07",
+      "grade_id": "grade-3",
+      "learning_area": "Mathematics",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Find the missing number: 850, 860, __, 880.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G3-08",
+      "grade_id": "grade-3",
+      "learning_area": "Mathematics",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "How many runners are ahead of the 12th runner in a line?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G3-10",
+      "grade_id": "grade-3",
+      "learning_area": "Mathematics",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "A school library in Kisumu has 400 English books and 300 Kiswahili books. How many books are there in total?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G4-07",
+      "grade_id": "grade-4",
+      "learning_area": "Mathematics",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "How many factors does the number 12 have?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G4-08",
+      "grade_id": "grade-4",
+      "learning_area": "Mathematics",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Find the sum of the total values of 3 and 7 in 34,712.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G4-10",
+      "grade_id": "grade-4",
+      "learning_area": "Mathematics",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "What is the largest whole number that rounds to 650 when rounded to the nearest ten?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G5-07",
+      "grade_id": "grade-5",
+      "learning_area": "Mathematics",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Find the missing total value: 245,810 = 200,000 + __ + 5,000 + 800 + 10.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G5-08",
+      "grade_id": "grade-5",
+      "learning_area": "Mathematics",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "What is the total value of 6 minus the total value of 2 in 63,290?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G5-10",
+      "grade_id": "grade-5",
+      "learning_area": "Mathematics",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Using the digits 3, 0, 7, 5, 1, 9 once each, write the smallest 6-digit number possible.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G6-07",
+      "grade_id": "grade-6",
+      "learning_area": "Mathematics",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "A square garden in Nakuru has an area of 169 m². What is the length of one side in metres?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G6-08",
+      "grade_id": "grade-6",
+      "learning_area": "Mathematics",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "In 5,200,400, what is the sum of the total values of 5 and 4?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G6-10",
+      "grade_id": "grade-6",
+      "learning_area": "Mathematics",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "A square plot has an area of 400 m². What is the perimeter of the plot in metres?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G7-07",
+      "grade_id": "grade-7",
+      "learning_area": "Mathematics",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "What is the next number in the sequence: 3, 7, 15, 31, __?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G7-08",
+      "grade_id": "grade-7",
+      "learning_area": "Mathematics",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Find the total value of 5 in 154,000,200.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G7-10",
+      "grade_id": "grade-7",
+      "learning_area": "Mathematics",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Find the sum of all prime numbers between 10 and 20.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G8-07",
+      "grade_id": "grade-8",
+      "learning_area": "Mathematics",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "The temperature on Mount Kenya was $-4^\\circ$C at midnight and rose to $9^\\circ$C by noon. What was the temperature rise in °C?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G8-08",
+      "grade_id": "grade-8",
+      "learning_area": "Mathematics",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Evaluate $-12 - (-19) + (-5)$.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G8-10",
+      "grade_id": "grade-8",
+      "learning_area": "Mathematics",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "A diver starts 2 m above water, drops 14 m down, then climbs back up 5 m. What is the diver's position relative to the water surface (in metres)?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G9-07",
+      "grade_id": "grade-9",
+      "learning_area": "Mathematics",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Evaluate $\\frac{-18 - (-6)}{-3}$.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G9-08",
+      "grade_id": "grade-9",
+      "learning_area": "Mathematics",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "A cold-room starts at $-5^\\circ$C. It warms by $2^\\circ$C per hour for 4 hours, then cools by $3^\\circ$C. What is its final temperature in °C?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G9-10",
+      "grade_id": "grade-9",
+      "learning_area": "Mathematics",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "A shopkeeper's M-Pesa balance is KES 350. She pays two bills of KES 420 each, receives a payment of KES 600, and pays a fee of KES 35. What is her final balance in KES?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G1-E07",
+      "grade_id": "grade-1",
+      "learning_area": "English",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "If your friend asks, 'How are you?', write a polite three-word answer.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G1-E10",
+      "grade_id": "grade-1",
+      "learning_area": "English",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Write one short sentence introducing yourself using the word 'am'.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G2-E07",
+      "grade_id": "grade-2",
+      "learning_area": "English",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "In 'The Blue School Bag', where does Kamau sit at break time?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G2-E10",
+      "grade_id": "grade-2",
+      "learning_area": "English",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Rewrite this sentence correctly: 'kamau has a ruler'",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G3-E07",
+      "grade_id": "grade-3",
+      "learning_area": "English",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "In which Kenyan town is Grandmother's shamba located?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G3-E10",
+      "grade_id": "grade-3",
+      "learning_area": "English",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Write a complete sentence using the word 'clean' and the word 'home'.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G4-E07",
+      "grade_id": "grade-4",
+      "learning_area": "English",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "What do we call relatives such as grandparents, aunts, uncles, and cousins?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G4-E10",
+      "grade_id": "grade-4",
+      "learning_area": "English",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Correct the two article errors: 'I ate a apple under an mango tree.'",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G5-E07",
+      "grade_id": "grade-5",
+      "learning_area": "English",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "List any two rights mentioned in 'Every Child Matters'.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G5-E10",
+      "grade_id": "grade-5",
+      "learning_area": "English",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Rewrite in the plural form: 'That desk is broken.'",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G6-E07",
+      "grade_id": "grade-6",
+      "learning_area": "English",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Who spoke to Samuel's guardian to help him return to school?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G6-E08",
+      "grade_id": "grade-6",
+      "learning_area": "English",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "What does the proverb 'All work and no play makes Jack a dull boy' advise?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G6-E10",
+      "grade_id": "grade-6",
+      "learning_area": "English",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Convert the metaphor 'The runner is a cheetah' into a simile.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G7-E07",
+      "grade_id": "grade-7",
+      "learning_area": "English",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Name two common nouns found in the passage 'The Lost Revision Book'.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G7-E08",
+      "grade_id": "grade-7",
+      "learning_area": "English",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Write a polite one-sentence apology for accidentally losing a classmate's pen.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G7-E10",
+      "grade_id": "grade-7",
+      "learning_area": "English",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Change the adjective 'responsible' into its abstract noun form.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G8-E07",
+      "grade_id": "grade-8",
+      "learning_area": "English",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Is 'sports committee' an open, closed, or hyphenated compound noun?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G8-E10",
+      "grade_id": "grade-8",
+      "learning_area": "English",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Correct the error: 'Neither the coach nor the players was late for the match.'",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G9-E07",
+      "grade_id": "grade-9",
+      "learning_area": "English",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Rewrite in active voice: 'A misleading message was forwarded by a student.'",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G9-E08",
+      "grade_id": "grade-9",
+      "learning_area": "English",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Give a clear synonym for 'credible' or 'trusted' as used in evaluating news sources.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G9-E10",
+      "grade_id": "grade-9",
+      "learning_area": "English",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "In one formal sentence (12–25 words), state the core thesis of 'Verify Before You Share'.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G1-K07",
+      "grade_id": "grade-1",
+      "learning_area": "Kiswahili",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Mwalimu akiwauliza wanafunzi wote 'Hamjambo?', watajibu nini?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G1-K10",
+      "grade_id": "grade-1",
+      "learning_area": "Kiswahili",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Tunga sentensi moja fupi ukianza na neno 'Sisi'.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G2-K07",
+      "grade_id": "grade-2",
+      "learning_area": "Kiswahili",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Kengele ya mapumziko inalia saa ngapi katika kifungu?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G2-K10",
+      "grade_id": "grade-2",
+      "learning_area": "Kiswahili",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Andika sentensi moja inayotumia neno 'Wao' na 'shuleni'.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G3-K07",
+      "grade_id": "grade-3",
+      "learning_area": "Kiswahili",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Neno 'kupalilia' shambani linamaanisha kufanya nini?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G3-K10",
+      "grade_id": "grade-3",
+      "learning_area": "Kiswahili",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Sahihisha sentensi hii: 'mwalimu wetu yuko wapi'",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G4-K07",
+      "grade_id": "grade-4",
+      "learning_area": "Kiswahili",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Bibi katika ufahamu anaishi katika kijiji gani?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G4-K10",
+      "grade_id": "grade-4",
+      "learning_area": "Kiswahili",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Andika sentensi moja yenye nomino ya pekee moja na nomino ya kawaida moja, kisha uzitaje.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G5-K07",
+      "grade_id": "grade-5",
+      "learning_area": "Kiswahili",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Shule iliyotajwa katika 'Maktaba Yetu Mpya' iko mji gani?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G5-K10",
+      "grade_id": "grade-5",
+      "learning_area": "Kiswahili",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Andika sentensi ya umoja ukianza na 'Kitabu' kisha uibadilishe iwe katika wingi.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G6-K07",
+      "grade_id": "grade-6",
+      "learning_area": "Kiswahili",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Kampeni ya kupanda miti ilifanyika katika kijiji gani?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G6-K08",
+      "grade_id": "grade-6",
+      "learning_area": "Kiswahili",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Andika vivumishi viwili vya sifa kutoka kwa kifungu 'Tupande Miti Leo'.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G6-K10",
+      "grade_id": "grade-6",
+      "learning_area": "Kiswahili",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Andika sentensi moja inayoonyesha jinsi methali 'Umoja ni nguvu' inavyotumika shuleni.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G7-K07",
+      "grade_id": "grade-7",
+      "learning_area": "Kiswahili",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Kulingana na afisa wa afya, usafi wa kibinafsi unawakinga wanafunzi dhidi ya nini?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G7-K08",
+      "grade_id": "grade-7",
+      "learning_area": "Kiswahili",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Akifisha sentensi hii: 'zawadi alinawa mikono uso na miguu'",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G7-K10",
+      "grade_id": "grade-7",
+      "learning_area": "Kiswahili",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Andika nomino ya dhahania inayotokana na kivumishi 'safi' na uitumie katika sentensi.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G8-K07",
+      "grade_id": "grade-8",
+      "learning_area": "Kiswahili",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Taja matokeo mawili ya kusafisha soko kuu mjini Mombasa.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G8-K10",
+      "grade_id": "grade-8",
+      "learning_area": "Kiswahili",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Tunga sentensi moja yenye alama ya hisi (!) na neno moja lenye ritifaa (').",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G9-K07",
+      "grade_id": "grade-9",
+      "learning_area": "Kiswahili",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Taja faida moja ya majukwaa ya kidijitali kwa mwanafunzi aliye mashambani.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G9-K08",
+      "grade_id": "grade-9",
+      "learning_area": "Kiswahili",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Badilisha kitenzi 'watajijengea' kuwa katika hali timilifu (-me-).",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G9-K10",
+      "grade_id": "grade-9",
+      "learning_area": "Kiswahili",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Fupisha wazo kuu la 'Teknolojia Katika Elimu ya Kisasa' kwa sentensi moja sanifu (maneno 10–25).",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G1-S07",
+      "grade_id": "grade-1",
+      "learning_area": "Environmental Activities",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "If you see a bottle of strong cleaning liquid on the floor, what should you do?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G1-S10",
+      "grade_id": "grade-1",
+      "learning_area": "Environmental Activities",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Give one reason why keeping your home clean helps your family stay healthy.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G2-S07",
+      "grade_id": "grade-2",
+      "learning_area": "Environmental Activities",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "What kind of weather is shown by a dark cloud with falling lines underneath?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G2-S10",
+      "grade_id": "grade-2",
+      "learning_area": "Environmental Activities",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "It is cold and rainy as Otieno walks to school. Name two things he should wear or carry to stay warm and dry.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G3-S07",
+      "grade_id": "grade-3",
+      "learning_area": "Environmental Activities",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Name one thing you should do to your bedding right after waking up.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G3-S10",
+      "grade_id": "grade-3",
+      "learning_area": "Environmental Activities",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Why should wet bedding be dried completely in the sun before placing it back on the bed?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G4-S07",
+      "grade_id": "grade-4",
+      "learning_area": "Science and Technology",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "When watering a potted plant, which part of the soil should receive the water and why?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G4-S10",
+      "grade_id": "grade-4",
+      "learning_area": "Science and Technology",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Why does a tall mango tree rarely fall over during strong winds in Kericho?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G5-S07",
+      "grade_id": "grade-5",
+      "learning_area": "Science and Technology",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "How do ferns differ from mango trees in how they reproduce?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G5-S10",
+      "grade_id": "grade-5",
+      "learning_area": "Science and Technology",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "A learner says maize is non-flowering because it does not have bright red petals. Explain why the learner is incorrect.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G6-S07",
+      "grade_id": "grade-6",
+      "learning_area": "Science and Technology",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Name one invertebrate that helps pollinate coffee and fruit crops in Kenya.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G6-S10",
+      "grade_id": "grade-6",
+      "learning_area": "Science and Technology",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Explain two ways invertebrates can be BOTH helpful and harmful to human beings in Kenya.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G7-S07",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Why should learners with long hair tie it back before entering a science laboratory?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G7-S08",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Name one household product in Kenya that carries a warning label and should be kept away from small children.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G7-S10",
+      "grade_id": "grade-7",
+      "learning_area": "Integrated Science",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "A learner gets a small drop of irritating liquid on their hand during a supervised demo. State two safe steps that should be taken.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G8-S07",
+      "grade_id": "grade-8",
+      "learning_area": "Integrated Science",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "State one key difference between an element and a compound.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G8-S10",
+      "grade_id": "grade-8",
+      "learning_area": "Integrated Science",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "A fortified maize flour label lists Iron (Fe) and Calcium (Ca). Explain why writing `FE` instead of `Fe` is chemically incorrect.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G9-S07",
+      "grade_id": "grade-9",
+      "learning_area": "Integrated Science",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "An atom has 7 protons and 7 neutrons. What is its mass number (A)?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G9-S10",
+      "grade_id": "grade-9",
+      "learning_area": "Integrated Science",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Aluminium has atomic number 13 and mass number 27. State the exact numbers of protons, neutrons, and electrons in a neutral aluminium atom.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-1",
+      "learning_area": "Creative Activities",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Name one safe tool you can use at home to draw lines on paper.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-1",
+      "learning_area": "Creative Activities",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Amina draws a house using a rectangle for the wall, a triangle for the roof, and a circle for the sun. How many different shapes did she use?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-2",
+      "learning_area": "Creative Activities",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Name two ways you can create rhythm using your body without buying an instrument.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-2",
+      "learning_area": "Creative Activities",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Brian draws a red circle, blue triangle, red circle, blue triangle. If he wants to draw a pattern of 8 shapes total, how many red circles will he draw?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-3",
+      "learning_area": "Creative Activities",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Why should learners wash their paintbrush immediately after painting?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-3",
+      "learning_area": "Creative Activities",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Wanjiku wants to paint a Kenyan tea farm picture showing green tea bushes and purple flowers, but she only has red, yellow, and blue paint. Which mixes should she make?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-4",
+      "learning_area": "Social Studies",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Name one group of workers in Kenya who rely on a compass for travel.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-4",
+      "learning_area": "Social Studies",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Juma stands in the schoolyard facing East during morning assembly. Which cardinal direction is directly to his left?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-5",
+      "learning_area": "Agriculture",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Name one reason farmers place light shading over young vegetable nursery seedlings.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-5",
+      "learning_area": "Agriculture",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "A gardener gives Pot A (bare soil) and Pot B (mulched soil) 500 mL of water each. After two sunny days, Pot B still feels damp while Pot A is dry. Explain the main reason.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-6",
+      "learning_area": "Social Studies",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Name the two countries that border Kenya to the north.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-6",
+      "learning_area": "Social Studies",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "A trader in Kigali (Rwanda) needs to import machinery by sea through Eastern Africa. Why is cooperation with Kenya or Tanzania essential?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-7",
+      "learning_area": "Agriculture",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Give one safe alternative to throwing vegetable peelings and dry maize stalks into a rubbish dump.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-7",
+      "learning_area": "Agriculture",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "A school compound drains soapy, oily laundry wastewater directly across its vegetable patch every week, and yields start dropping. Identify the problem and propose one corrective action.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-8",
+      "learning_area": "Social Studies",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "What does the 'T' stand for in SMART goals?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-8",
+      "learning_area": "Social Studies",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Kevin says, 'I want to improve my punctuality this term.' Rewrite Kevin's wish into a complete SMART goal.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-9",
+      "learning_area": "Agriculture",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "What is meant by 'diversification' on a smallholder farm?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-9",
+      "learning_area": "Agriculture",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "A farmer in Murang'a grows only maize and earns KES 0 during a season when maize prices fall sharply. How would adding dairy goats and kitchen vegetables change both the farm's income risk and input costs?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-1",
+      "learning_area": "Creative Activities",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Name one body part you can use to keep a steady beat in a singing game.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-1",
+      "learning_area": "Creative Activities",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Six children play a singing game. Each child gets 1 minute to be the leader before switching. How many minutes does it take for all six children to lead once?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-2",
+      "learning_area": "Creative Activities",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Why is it helpful to use three different colours of yarn when learning to plait?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-2",
+      "learning_area": "Creative Activities",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Faith wants to make 3 matching plaited friendship bands. Each band needs 3 yarn strands. How many yarn strands does she need altogether?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-3",
+      "learning_area": "Creative Activities",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Name one Kenyan traditional string instrument played with a bow.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-3",
+      "learning_area": "Creative Activities",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "David builds a cardboard guitar with 3 bands: thin, medium, and thick. If he wants to play a melody that goes from the lowest sound to the highest sound, in what order should he pluck them?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-4",
+      "learning_area": "Agriculture",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "What hygiene step must you follow right after touching garden soil or compost?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-4",
+      "learning_area": "Agriculture",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "A school sorts 6 items: banana peels, dry grass, spinach stalks, broken glass, plastic wrapper, and maize stalks. How many of those 6 items are safe for the compost heap?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-5",
+      "learning_area": "Social Studies",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Name one Kenyan town located near the Equator line.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-5",
+      "learning_area": "Social Studies",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "A cargo ship arrives at Mombasa from overseas carrying goods meant for Kampala, Uganda. In which general compass direction will trucks travel from Mombasa toward Uganda?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-6",
+      "learning_area": "Agriculture",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Why should farmers plough across a slope (contour ploughing) rather than straight downhill?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-6",
+      "learning_area": "Agriculture",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "A farmer on a steep bare hillside notices small channels forming after every storm. Name that type of erosion and recommend two control measures.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-7",
+      "learning_area": "Social Studies",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Give one example of a school club that could match a learner interested in gardening and food security.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-7",
+      "learning_area": "Social Studies",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "Mary is naturally good at public speaking (talent), enjoys reading Kenyan history (interest), and values honesty (value). Suggest one career or school role where all three fit together.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-8",
+      "learning_area": "Agriculture",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Name one semi-arid Kenyan county where farmers commonly use sand dams or zai pits to harvest rainwater.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-8",
+      "learning_area": "Agriculture",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "A school harvests 1,000 litres of rainwater in a covered tank and uses 50 litres each day to water seedlings. For how many full days will the tank supply the seedlings?",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-9",
+      "learning_area": "Social Studies",
+      "question_type": "SHORT_ANSWER",
+      "prompt": "Name two careers that strongly use Social Studies communication, research, and civic awareness skills.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-9",
+      "learning_area": "Social Studies",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "prompt": "A Grade 9 student excels in English debates, loves researching Kenyan governance, and wants to advocate for community rights. Identify the most fitting Senior School pathway and two possible future careers.",
+      "reason": "Open-ended question type not supported by automated grading; preserved for manual review."
+    }
+  ]
+}

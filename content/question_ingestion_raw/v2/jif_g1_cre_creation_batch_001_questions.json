@@ -1,0 +1,557 @@
+{
+  "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+  "table": "public.questions",
+  "difficulty_distribution": {
+    "EASY": 6,
+    "MEDIUM": 6,
+    "HARD": 3
+  },
+  "question_type_distribution": {
+    "MULTIPLE_CHOICE": 6,
+    "SCENARIO": 3,
+    "FILL_BLANK": 2,
+    "TRUE_FALSE": 2,
+    "MATCHING": 1,
+    "ORDERING": 1
+  },
+  "records": [
+    {
+      "id": "JIF-G1-CRE-Q01",
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "grade_id": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "strand": "1.0 Creation",
+      "sub_strand": "1.1 Self-Awareness",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "According to the Bible, who created you special and unique?",
+      "options": [
+        {
+          "id": "a",
+          "text": "God"
+        },
+        {
+          "id": "b",
+          "text": "A matatu"
+        },
+        {
+          "id": "c",
+          "text": "A tree"
+        },
+        {
+          "id": "d",
+          "text": "A book"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Genesis 1:27 teaches that God created every boy and girl in His own image, making each child special and loved.",
+      "hint": "Think about who made the whole world and all people.",
+      "swahili_prompt": "Kulingana na Biblia, ni nani aliyekuumba ukiwa maalum na wa kipekee?",
+      "swahili_explanation": "Mwanzo 1:27 inafundisha kwamba Mungu alimuumba kila mvulana na msichana kwa mfano wake, akiwapenda wote.",
+      "swahili_hint": "Fikiria ni nani aliyeumba ulimwengu wote na watu.",
+      "source_reference": "OFFICIAL KICD: https://kicd.ac.ke/wp-content/uploads/2017/10/Volume-3-curriculum-designs-September-2017.pdf (cross-checked with 2024 rationalized mirror: https://teachersupdates.co.ke/curriculum-designs/grade-1/christian-religious-education)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G1-CRE-Q02",
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "grade_id": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "strand": "1.0 Creation",
+      "sub_strand": "1.1 Self-Awareness",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "What does Isaiah 43:1 tell us that God knows about every child?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only their shoe size"
+        },
+        {
+          "id": "b",
+          "text": "Their name"
+        },
+        {
+          "id": "c",
+          "text": "Only their bag colour"
+        },
+        {
+          "id": "d",
+          "text": "Nothing at all"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Isaiah 43:1 reminds us that God knows every child personally and calls each one by name with love.",
+      "hint": "Think of the special word people use when greeting you.",
+      "swahili_prompt": "Isaya 43:1 inatuambia Mungu anajua nini kumhusu kila mtoto?",
+      "swahili_explanation": "Isaya 43:1 inatukumbusha kuwa Mungu anamjua kila mtoto na kumwita kwa jina lake kwa upendo.",
+      "swahili_hint": "Fikiria neno watu hutumia wanapokusalimia.",
+      "source_reference": "OFFICIAL KICD: https://kicd.ac.ke/wp-content/uploads/2017/10/Volume-3-curriculum-designs-September-2017.pdf (cross-checked with 2024 rationalized mirror: https://teachersupdates.co.ke/curriculum-designs/grade-1/christian-religious-education)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G1-CRE-Q03",
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "grade_id": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "strand": "1.0 Creation",
+      "sub_strand": "1.2 My Family",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Which group shows people who belong to a family?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chairs, cups, and spoons"
+        },
+        {
+          "id": "b",
+          "text": "Stones, grass, and sticks"
+        },
+        {
+          "id": "c",
+          "text": "Mother, father, and children"
+        },
+        {
+          "id": "d",
+          "text": "Books, pens, and bags"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "A family is made of loving people—such as mother, father, guardians, grandparents, and children—who care for each other.",
+      "hint": "Choose the answer that names real people who live together.",
+      "swahili_prompt": "Ni kundi lipi linaonyesha watu wa familia?",
+      "swahili_explanation": "Familia ni watu wanaopendana na kutunzana kama mama, baba, walezi, babu, nyanya, na watoto.",
+      "swahili_hint": "Chagua jibu linalotaja watu halisi wanaoishi pamoja.",
+      "source_reference": "OFFICIAL KICD: https://kicd.ac.ke/wp-content/uploads/2017/10/Volume-3-curriculum-designs-September-2017.pdf (cross-checked with 2024 rationalized mirror: https://teachersupdates.co.ke/curriculum-designs/grade-1/christian-religious-education)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G1-CRE-Q04",
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "grade_id": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "strand": "1.0 Creation",
+      "sub_strand": "1.2 My Family",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "Why do families pray together at home?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To make loud noise"
+        },
+        {
+          "id": "b",
+          "text": "To break plates"
+        },
+        {
+          "id": "c",
+          "text": "To skip bedtime"
+        },
+        {
+          "id": "d",
+          "text": "To thank God and grow in unity"
+        }
+      ],
+      "correct_option_id": "d",
+      "explanation": "Praying together lets families thank God, ask for peace, and build strong love and unity inside the home.",
+      "hint": "Think about what brings peace and togetherness at home.",
+      "swahili_prompt": "Kwa nini familia husali pamoja nyumbani?",
+      "swahili_explanation": "Kusali pamoja huwezesha familia kumshukuru Mungu, kuomba amani, na kujenga umoja nyumbani.",
+      "swahili_hint": "Fikiria kinacholeta amani na umoja nyumbani.",
+      "source_reference": "OFFICIAL KICD: https://kicd.ac.ke/wp-content/uploads/2017/10/Volume-3-curriculum-designs-September-2017.pdf (cross-checked with 2024 rationalized mirror: https://teachersupdates.co.ke/curriculum-designs/grade-1/christian-religious-education)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G1-CRE-Q05",
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "grade_id": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "strand": "1.0 Creation",
+      "sub_strand": "1.3 Creation of Plants and Animals",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "Which of these is a plant created by God?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Goat"
+        },
+        {
+          "id": "b",
+          "text": "Mango tree"
+        },
+        {
+          "id": "c",
+          "text": "Chicken"
+        },
+        {
+          "id": "d",
+          "text": "Cow"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "A mango tree grows in the soil with green leaves and gives us sweet fruit. Goats, chickens, and cows are animals.",
+      "hint": "Pick the living thing that grows in soil and gives fruit.",
+      "swahili_prompt": "Ni kipi kati ya hivi ni mmea ulioumbwa na Mungu?",
+      "swahili_explanation": "Mwembe hukua udongoni na majani mabichi na kutupa maembe matamu. Mbuzi, kuku, na ng'ombe ni wanyama.",
+      "swahili_hint": "Chagua kiumbe kinachokua udongoni na kutoa matunda.",
+      "source_reference": "OFFICIAL KICD: https://kicd.ac.ke/wp-content/uploads/2017/10/Volume-3-curriculum-designs-September-2017.pdf (cross-checked with 2024 rationalized mirror: https://teachersupdates.co.ke/curriculum-designs/grade-1/christian-religious-education)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G1-CRE-Q06",
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "grade_id": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "strand": "1.0 Creation",
+      "sub_strand": "1.3 Creation of Plants and Animals",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "Which action shows that a child cares for God's creation at home?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Throwing wrappers on the grass"
+        },
+        {
+          "id": "b",
+          "text": "Chasing chickens with stones"
+        },
+        {
+          "id": "c",
+          "text": "Watering a young plant gently"
+        },
+        {
+          "id": "d",
+          "text": "Breaking small tree branches"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Watering plants gently helps them stay green and healthy, showing love and care for God's creation.",
+      "hint": "Look for the kind action that helps a living thing grow.",
+      "swahili_prompt": "Ni kitendo kipi kinaonyesha mtoto anajali uumbaji wa Mungu nyumbani?",
+      "swahili_explanation": "Kumwagilia mmea mdogo kwa upole kunausaidia kukua vyema na kuonyesha upendo kwa uumbaji wa Mungu.",
+      "swahili_hint": "Tafuta kitendo chema kinachosaidia kiumbe kukua.",
+      "source_reference": "OFFICIAL KICD: https://kicd.ac.ke/wp-content/uploads/2017/10/Volume-3-curriculum-designs-September-2017.pdf (cross-checked with 2024 rationalized mirror: https://teachersupdates.co.ke/curriculum-designs/grade-1/christian-religious-education)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G1-CRE-Q07",
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "grade_id": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "strand": "1.0 Creation",
+      "sub_strand": "1.1 Self-Awareness",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "EASY",
+      "story_scenario": "At break time in Eldoret, some children give a new boy a mean nickname instead of using his real name, Kiprop.",
+      "swahili_story_scenario": "Wakati wa mapumziko huko Eldoret, watoto fulani wanampa mvulana mpya jina la kejeli badala ya kutumia jina lake halisi, Kiprop.",
+      "prompt": "What is the kindest thing to do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Call him kindly by his real name, Kiprop"
+        },
+        {
+          "id": "b",
+          "text": "Laugh at the mean nickname"
+        },
+        {
+          "id": "c",
+          "text": "Refuse to play with him"
+        },
+        {
+          "id": "d",
+          "text": "Hide his drawing book"
+        }
+      ],
+      "correct_option_id": "a",
+      "explanation": "God knows Kiprop by his real name. Using a friend's name kindly shows love, respect, and helps everyone feel welcome.",
+      "hint": "Remember that God knows every child by their real name.",
+      "swahili_prompt": "Ni jambo lipi jema zaidi la kufanya?",
+      "swahili_explanation": "Mungu anamjua Kiprop kwa jina lake halisi. Kumwita rafiki kwa jina lake kwa upole huonyesha heshima na upendo.",
+      "swahili_hint": "Kumbuka Mungu anamjua kila mtoto kwa jina lake halisi.",
+      "source_reference": "OFFICIAL KICD: https://kicd.ac.ke/wp-content/uploads/2017/10/Volume-3-curriculum-designs-September-2017.pdf (cross-checked with 2024 rationalized mirror: https://teachersupdates.co.ke/curriculum-designs/grade-1/christian-religious-education)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G1-CRE-Q08",
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "grade_id": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "strand": "1.0 Creation",
+      "sub_strand": "1.2 My Family",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "Evening falls in Kisumu. Mother sets warm chapatis and beans on the table for the family. Everyone is hungry and ready to eat.",
+      "swahili_story_scenario": "Jioni imefika huko Kisumu. Mama anaweka chapati za moto na maharagwe mezani kwa ajili ya familia. Kila mtu ana njaa.",
+      "prompt": "Which choice best shows family unity and thankfulness before eating?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Grab the biggest chapati and run away"
+        },
+        {
+          "id": "b",
+          "text": "Start fighting over the cups"
+        },
+        {
+          "id": "c",
+          "text": "Say a short thank-you prayer together and share the food kindly"
+        },
+        {
+          "id": "d",
+          "text": "Hide the beans from little brother"
+        }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Praying together to thank God and sharing the meal kindly shows love, unity, and gratitude in the family.",
+      "hint": "Choose the loving action that brings the whole family together.",
+      "swahili_prompt": "Ni chaguo lipi linaonyesha vyema umoja wa familia na shukrani kabla ya kula?",
+      "swahili_explanation": "Kusali pamoja kumshukuru Mungu na kushiriki chakula kwa upole huonyesha upendo na umoja katika familia.",
+      "swahili_hint": "Chagua kitendo cha upendo kinacholeta familia pamoja.",
+      "source_reference": "OFFICIAL KICD: https://kicd.ac.ke/wp-content/uploads/2017/10/Volume-3-curriculum-designs-September-2017.pdf (cross-checked with 2024 rationalized mirror: https://teachersupdates.co.ke/curriculum-designs/grade-1/christian-religious-education)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G1-CRE-Q09",
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "grade_id": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "strand": "1.0 Creation",
+      "sub_strand": "1.3 Creation of Plants and Animals",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "After eating a sweet mango at home, Talia sees a paper wrapper on the compound grass and a dry little flower next to the door.",
+      "swahili_story_scenario": "Baada ya kula embe tamu nyumbani, Talia anaona karatasi juu ya nyasi na ua dogo kavu karibu na mlango.",
+      "prompt": "Which two kind steps help care for God's creation right away?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Throw more paper on the grass and kick the flower"
+        },
+        {
+          "id": "b",
+          "text": "Put the wrapper in a bin and water the flower gently with a grown-up"
+        },
+        {
+          "id": "c",
+          "text": "Leave everything dirty and pull off the leaves"
+        },
+        {
+          "id": "d",
+          "text": "Step on the little flower pot"
+        }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Putting litter in a bin keeps the home clean, and gently watering the flower helps God's plant grow strong.",
+      "hint": "Think how to make the compound clean and help the flower live.",
+      "swahili_prompt": "Ni hatua zipi mbili njema zinazosaidia kutunza uumbaji wa Mungu mara moja?",
+      "swahili_explanation": "Kuweka takataka kwenye pipa huweka nyumba safi, na kumwagilia ua kwa upole kunasaidia mmea kukua.",
+      "swahili_hint": "Fikiria jinsi ya kusafisha uwanja na kusaidia ua kukua.",
+      "source_reference": "OFFICIAL KICD: https://kicd.ac.ke/wp-content/uploads/2017/10/Volume-3-curriculum-designs-September-2017.pdf (cross-checked with 2024 rationalized mirror: https://teachersupdates.co.ke/curriculum-designs/grade-1/christian-religious-education)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G1-CRE-Q10",
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "grade_id": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "strand": "1.0 Creation",
+      "sub_strand": "1.1 Self-Awareness",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "EASY",
+      "prompt": "In Genesis 1:27, God created human beings as boys and ___.",
+      "acceptable_answers": [
+        "girls",
+        "Girls"
+      ],
+      "explanation": "Genesis 1:27 teaches that God created both male and female—boys and girls—in His own image.",
+      "hint": "Who goes together with boys in your class?",
+      "swahili_prompt": "Katika Mwanzo 1:27, Mungu aliumba binadamu wakiwa wavulana na ___.",
+      "swahili_explanation": "Mwanzo 1:27 inafundisha kwamba Mungu aliumba wavulana na wasichana wote kwa mfano wake.",
+      "swahili_hint": "Nani wanakuwa pamoja na wavulana darasani?",
+      "source_reference": "OFFICIAL KICD: https://kicd.ac.ke/wp-content/uploads/2017/10/Volume-3-curriculum-designs-September-2017.pdf (cross-checked with 2024 rationalized mirror: https://teachersupdates.co.ke/curriculum-designs/grade-1/christian-religious-education)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G1-CRE-Q11",
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "grade_id": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "strand": "1.0 Creation",
+      "sub_strand": "1.2 My Family",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "MEDIUM",
+      "prompt": "Talking to God to say thank you or ask for help is called ___.",
+      "acceptable_answers": [
+        "prayer",
+        "Prayer",
+        "praying"
+      ],
+      "explanation": "Prayer is how we talk to God every day, alone or together with our loving family.",
+      "hint": "Starts with 'p' and families do it before meals or sleep.",
+      "swahili_prompt": "Kuzungumza na Mungu kumshukuru au kuomba msaada kunaitwa ___.",
+      "swahili_explanation": "Maombi ni njia ya kuzungumza na Mungu kila siku, peke yetu au pamoja na familia yetu.",
+      "swahili_hint": "Kwa Kiingereza huanza na herufi 'p'.",
+      "source_reference": "OFFICIAL KICD: https://kicd.ac.ke/wp-content/uploads/2017/10/Volume-3-curriculum-designs-September-2017.pdf (cross-checked with 2024 rationalized mirror: https://teachersupdates.co.ke/curriculum-designs/grade-1/christian-religious-education)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G1-CRE-Q12",
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "grade_id": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "strand": "1.0 Creation",
+      "sub_strand": "1.1 Self-Awareness",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "EASY",
+      "prompt": "True or False: God knows every child by their name.",
+      "correct_boolean": true,
+      "explanation": "True. Isaiah 43:1 teaches that God calls each of us personally by name because we are special to Him.",
+      "hint": "Remember the Bible verse in Isaiah 43:1 from Lesson 1.",
+      "swahili_prompt": "Kweli au Si kweli: Mungu anamjua kila mtoto kwa jina lake.",
+      "swahili_explanation": "Kweli. Isaya 43:1 inafundisha kuwa Mungu humwita kila mmoja wetu kwa jina lake kwa sababu sisi ni maalum.",
+      "swahili_hint": "Kumbuka mstari wa Biblia wa Isaya 43:1 kutoka Somo la 1.",
+      "source_reference": "OFFICIAL KICD: https://kicd.ac.ke/wp-content/uploads/2017/10/Volume-3-curriculum-designs-September-2017.pdf (cross-checked with 2024 rationalized mirror: https://teachersupdates.co.ke/curriculum-designs/grade-1/christian-religious-education)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G1-CRE-Q13",
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "grade_id": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "strand": "1.0 Creation",
+      "sub_strand": "1.2 My Family",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "MEDIUM",
+      "prompt": "True or False: Sharing food and toys at home causes fights inside a family.",
+      "correct_boolean": false,
+      "explanation": "False. Sharing food, books, and toys kindly builds peace, love, and unity inside the family.",
+      "hint": "Think how your family feels when you share happily.",
+      "swahili_prompt": "Kweli au Si kweli: Kushiriki chakula na vichezeo nyumbani husababisha ugomvi katika familia.",
+      "swahili_explanation": "Si kweli. Kushiriki chakula, vitabu, na vichezeo kwa upole hujenga amani, upendo, na umoja katika familia.",
+      "swahili_hint": "Fikiria jinsi familia inavyohisi mnaposhiriki kwa furaha.",
+      "source_reference": "OFFICIAL KICD: https://kicd.ac.ke/wp-content/uploads/2017/10/Volume-3-curriculum-designs-September-2017.pdf (cross-checked with 2024 rationalized mirror: https://teachersupdates.co.ke/curriculum-designs/grade-1/christian-religious-education)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G1-CRE-Q14",
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "grade_id": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "strand": "1.0 Creation",
+      "sub_strand": "1.3 Creation of Plants and Animals",
+      "sub_strand_id": null,
+      "question_type": "MATCHING",
+      "difficulty": "MEDIUM",
+      "prompt": "Match each item from God's creation to the right group or use.",
+      "pairs": [
+        {
+          "left_id": "l1",
+          "left_text": "Maize plant",
+          "right_id": "r1",
+          "right_text": "Plant that gives us food"
+        },
+        {
+          "left_id": "l2",
+          "left_text": "Cow",
+          "right_id": "r2",
+          "right_text": "Animal that gives us milk"
+        },
+        {
+          "left_id": "l3",
+          "left_text": "Litter bin",
+          "right_id": "r3",
+          "right_text": "Helps keep our home clean"
+        },
+        {
+          "left_id": "l4",
+          "left_text": "Family prayer",
+          "right_id": "r4",
+          "right_text": "Brings unity and thanks God"
+        }
+      ],
+      "explanation": "Maize gives food, cows give milk, bins keep our compound clean, and prayer unites our family before God.",
+      "hint": "Pair each plant, animal, bin, and prayer with what it does.",
+      "swahili_prompt": "Oanisha kila kitu cha uumbaji wa Mungu na kundi au kazi yake sahihi.",
+      "swahili_explanation": "Mahindi hutupa chakula, ng'ombe hutupa maziwa, pipa huweka nyumba safi, na maombi huunganisha familia.",
+      "swahili_hint": "Oanisha kila mmea, mnyama, pipa, na maombi na kazi yake.",
+      "source_reference": "OFFICIAL KICD: https://kicd.ac.ke/wp-content/uploads/2017/10/Volume-3-curriculum-designs-September-2017.pdf (cross-checked with 2024 rationalized mirror: https://teachersupdates.co.ke/curriculum-designs/grade-1/christian-religious-education)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G1-CRE-Q15",
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "grade_id": "grade-1",
+      "learning_area": "Christian Religious Education",
+      "strand": "1.0 Creation",
+      "sub_strand": "1.3 Creation of Plants and Animals",
+      "sub_strand_id": null,
+      "question_type": "ORDERING",
+      "difficulty": "HARD",
+      "prompt": "Put these steps for caring for a small home plant in the right order from first to last.",
+      "items": [
+        {
+          "id": "step_3",
+          "text": "Water the plant gently with a small cup"
+        },
+        {
+          "id": "step_1",
+          "text": "Find the dry little plant with a grown-up"
+        },
+        {
+          "id": "step_4",
+          "text": "Wash your hands with soap and clean water"
+        },
+        {
+          "id": "step_2",
+          "text": "Fill a small cup with clean water"
+        }
+      ],
+      "correct_order_ids": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ],
+      "explanation": "First find the plant with an adult, fill a cup, water gently, and always finish by washing hands with soap and water.",
+      "hint": "Start by spotting the plant, and finish with clean hands.",
+      "swahili_prompt": "Panga hatua hizi za kutunza mmea mdogo nyumbani kwa mpangilio sahihi kuanzia ya kwanza hadi ya mwisho.",
+      "swahili_explanation": "Kwanza muone mmea na mtu mzima, jaza kikombe maji, mwagilia kwa upole, na maliza kwa kunawa mikono.",
+      "swahili_hint": "Anza kwa kuona mmea na maliza kwa mikono safi.",
+      "source_reference": "OFFICIAL KICD: https://kicd.ac.ke/wp-content/uploads/2017/10/Volume-3-curriculum-designs-September-2017.pdf (cross-checked with 2024 rationalized mirror: https://teachersupdates.co.ke/curriculum-designs/grade-1/christian-religious-education)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    }
+  ]
+}

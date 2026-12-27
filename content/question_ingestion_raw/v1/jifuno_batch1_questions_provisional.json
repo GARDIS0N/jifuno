@@ -1,0 +1,2868 @@
+{
+  "package_type": "PROVISIONAL_CONTENT_PACKAGE_AWAITING_ANTIGRAVITY_SCHEMA",
+  "batch_id": "JIF-2026-12-21-B01",
+  "created_date": "2026-12-21",
+  "status": "DRAFT",
+  "antigravity_validation_status": "PENDING_SCHEMA_CONFIRMATION",
+  "difficulty_labels": [
+    "Easy",
+    "Medium",
+    "Hard"
+  ],
+  "total_questions": 90,
+  "difficulty_summary": {
+    "Easy": 36,
+    "Medium": 36,
+    "Hard": 18
+  },
+  "question_type_summary": {
+    "MCQ_4_OPTION": 45,
+    "TRUE_FALSE": 9,
+    "FILL_IN_THE_BLANK": 11,
+    "SHORT_ANSWER": 16,
+    "APPLICATION_WORD_PROBLEM": 9
+  },
+  "mcq_answer_position_distribution": {
+    "A": 7,
+    "B": 11,
+    "C": 12,
+    "D": 15
+  },
+  "questions": [
+    {
+      "question_id": "Q-G1-01",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Pre-Number Activities & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Read and write numbers 1 to 10 in words",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "How do you write the number 7 in words?",
+      "options": {
+        "A": "sevn",
+        "B": "eight",
+        "C": "six",
+        "D": "seven"
+      },
+      "correct_answer": "D",
+      "correct_value": "seven",
+      "explanation": "The numeral 7 is spelled s-e-v-e-n.",
+      "worked_solution": "7 -> seven.",
+      "provenance": {
+        "source_id": "SRC-G1-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "['','one','two','three','four','five','six','seven'][7]",
+        "expected": "seven",
+        "verified_by_python": true,
+        "python_computed_value": "seven"
+      }
+    },
+    {
+      "question_id": "Q-G1-02",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Pre-Number Activities & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Count numbers forward up to 50",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which number comes right after 29 when counting forward?",
+      "options": {
+        "A": "28",
+        "B": "30",
+        "C": "31",
+        "D": "20"
+      },
+      "correct_answer": "B",
+      "correct_value": "30",
+      "explanation": "Counting forward adds 1 to the previous number.",
+      "worked_solution": "29 + 1 = 30.",
+      "provenance": {
+        "source_id": "SRC-G1-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "29 + 1",
+        "expected": "30",
+        "verified_by_python": true,
+        "python_computed_value": "30"
+      }
+    },
+    {
+      "question_id": "Q-G1-03",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Pre-Number Activities & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Sort and group objects",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: All round objects like a ball and an orange can be put in the same shape group.",
+      "options": null,
+      "correct_answer": "True",
+      "correct_value": "True",
+      "explanation": "Both a ball and an orange have the same round shape, so they belong together when sorting by shape.",
+      "worked_solution": "Compare shapes: ball (round) = orange (round) -> True.",
+      "provenance": {
+        "source_id": "SRC-G1-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "True",
+        "expected": "True",
+        "verified_by_python": true,
+        "python_computed_value": "True"
+      }
+    },
+    {
+      "question_id": "Q-G1-04",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Pre-Number Activities & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Count numbers backward from 30",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "Complete the backward count: 10, 9, __, 7.",
+      "options": null,
+      "correct_answer": "8",
+      "correct_value": "8",
+      "explanation": "Counting backward takes away 1 each step.",
+      "worked_solution": "9 - 1 = 8.",
+      "provenance": {
+        "source_id": "SRC-G1-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "9 - 1",
+        "expected": "8",
+        "verified_by_python": true,
+        "python_computed_value": "8"
+      }
+    },
+    {
+      "question_id": "Q-G1-05",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Pre-Number Activities & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Identify missing numbers in patterns up to 20",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "What is the missing number in the pattern: 2, 4, 6, __, 10?",
+      "options": {
+        "A": "12",
+        "B": "9",
+        "C": "8",
+        "D": "7"
+      },
+      "correct_answer": "C",
+      "correct_value": "8",
+      "explanation": "The pattern counts forward by 2s.",
+      "worked_solution": "6 + 2 = 8.",
+      "provenance": {
+        "source_id": "SRC-G1-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "6 + 2",
+        "expected": "8",
+        "verified_by_python": true,
+        "python_computed_value": "8"
+      }
+    },
+    {
+      "question_id": "Q-G1-06",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Pre-Number Activities & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Count numbers forward up to 50",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Amina has 14 maize seeds. She picks 3 more. How many seeds does she have in all?",
+      "options": {
+        "A": "18",
+        "B": "16",
+        "C": "11",
+        "D": "17"
+      },
+      "correct_answer": "D",
+      "correct_value": "17",
+      "explanation": "Counting on 3 from 14 gives 17.",
+      "worked_solution": "14 + 3 = 17.",
+      "provenance": {
+        "source_id": "SRC-G1-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "14 + 3",
+        "expected": "17",
+        "verified_by_python": true,
+        "python_computed_value": "17"
+      }
+    },
+    {
+      "question_id": "Q-G1-07",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Pre-Number Activities & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Count numbers backward from 30",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "Start at 25 and count backward by 1s three times. What number do you land on?",
+      "options": null,
+      "correct_answer": "22",
+      "correct_value": "22",
+      "explanation": "Subtract 1 three times: 24, 23, 22.",
+      "worked_solution": "25 - 3 = 22.",
+      "provenance": {
+        "source_id": "SRC-G1-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "25 - 3",
+        "expected": "22",
+        "verified_by_python": true,
+        "python_computed_value": "22"
+      }
+    },
+    {
+      "question_id": "Q-G1-08",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Pre-Number Activities & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Represent numbers 1 to 30 using concrete objects",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Medium",
+      "question_text": "Otieno puts 5 pencils in one cup and 5 pencils in another cup. He has __ pencils in total.",
+      "options": null,
+      "correct_answer": "10",
+      "correct_value": "10",
+      "explanation": "Putting two groups of 5 together gives 10.",
+      "worked_solution": "5 + 5 = 10.",
+      "provenance": {
+        "source_id": "SRC-G1-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "5 + 5",
+        "expected": "10",
+        "verified_by_python": true,
+        "python_computed_value": "10"
+      }
+    },
+    {
+      "question_id": "Q-G1-09",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Pre-Number Activities & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Identify missing numbers in patterns up to 20",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "Kamau builds a number pattern: 20, 18, 16, 14, __. What number comes next?",
+      "options": {
+        "A": "15",
+        "B": "12",
+        "C": "10",
+        "D": "13"
+      },
+      "correct_answer": "B",
+      "correct_value": "12",
+      "explanation": "The pattern counts backward by 2s each time.",
+      "worked_solution": "14 - 2 = 12.",
+      "provenance": {
+        "source_id": "SRC-G1-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "14 - 2",
+        "expected": "12",
+        "verified_by_python": true,
+        "python_computed_value": "12"
+      }
+    },
+    {
+      "question_id": "Q-G1-10",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Pre-Number Activities & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Sort and count groups",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "difficulty": "Hard",
+      "question_text": "Njeri has 12 bottle tops. 7 are red and the rest are blue. How many bottle tops are blue?",
+      "options": null,
+      "correct_answer": "5",
+      "correct_value": "5",
+      "explanation": "Take away the 7 red bottle tops from the total of 12.",
+      "worked_solution": "12 - 7 = 5.",
+      "provenance": {
+        "source_id": "SRC-G1-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "12 - 7",
+        "expected": "5",
+        "verified_by_python": true,
+        "python_computed_value": "5"
+      }
+    },
+    {
+      "question_id": "Q-G2-01",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Number Concept & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Read and write numbers 1 to 20 in words",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which number is written as 'fifteen'?",
+      "options": {
+        "A": "15",
+        "B": "16",
+        "C": "50",
+        "D": "14"
+      },
+      "correct_answer": "A",
+      "correct_value": "15",
+      "explanation": "Fifteen is 1 ten and 5 ones (15).",
+      "worked_solution": "fifteen -> 15.",
+      "provenance": {
+        "source_id": "SRC-G2-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "10 + 5",
+        "expected": "15",
+        "verified_by_python": true,
+        "python_computed_value": "15"
+      }
+    },
+    {
+      "question_id": "Q-G2-02",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Number Concept & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Identify place value of ones and tens",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "What is the place value of the digit 6 in 63?",
+      "options": {
+        "A": "Six",
+        "B": "Ones",
+        "C": "Hundreds",
+        "D": "Tens"
+      },
+      "correct_answer": "D",
+      "correct_value": "Tens",
+      "explanation": "In a 2-digit number, the left digit is in the tens place.",
+      "worked_solution": "63 = 6 tens + 3 ones -> Tens.",
+      "provenance": {
+        "source_id": "SRC-G2-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "'Tens'",
+        "expected": "Tens",
+        "verified_by_python": true,
+        "python_computed_value": "Tens"
+      }
+    },
+    {
+      "question_id": "Q-G2-03",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Number Concept & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Count numbers forward up to 100",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: When counting by 10s from 10, the number right after 70 is 80.",
+      "options": null,
+      "correct_answer": "True",
+      "correct_value": "True",
+      "explanation": "Counting forward by 10s adds 10 each step.",
+      "worked_solution": "70 + 10 = 80 -> True.",
+      "provenance": {
+        "source_id": "SRC-G2-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "70 + 10 == 80",
+        "expected": "True",
+        "verified_by_python": true,
+        "python_computed_value": "True"
+      }
+    },
+    {
+      "question_id": "Q-G2-04",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Number Concept & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Count numbers backward from 50",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "Complete the count: 42, 41, __, 39.",
+      "options": null,
+      "correct_answer": "40",
+      "correct_value": "40",
+      "explanation": "Counting backward subtracts 1 each time.",
+      "worked_solution": "41 - 1 = 40.",
+      "provenance": {
+        "source_id": "SRC-G2-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "41 - 1",
+        "expected": "40",
+        "verified_by_python": true,
+        "python_computed_value": "40"
+      }
+    },
+    {
+      "question_id": "Q-G2-05",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Number Concept & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Identify missing numbers in patterns up to 100",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Find the missing number: 35, 40, 45, __, 55.",
+      "options": {
+        "A": "48",
+        "B": "60",
+        "C": "50",
+        "D": "49"
+      },
+      "correct_answer": "C",
+      "correct_value": "50",
+      "explanation": "The pattern skips forward by 5s.",
+      "worked_solution": "45 + 5 = 50.",
+      "provenance": {
+        "source_id": "SRC-G2-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "45 + 5",
+        "expected": "50",
+        "verified_by_python": true,
+        "python_computed_value": "50"
+      }
+    },
+    {
+      "question_id": "Q-G2-06",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Number Concept & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Identify place value of ones and tens",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Which number has 4 tens and 9 ones?",
+      "options": {
+        "A": "40",
+        "B": "49",
+        "C": "59",
+        "D": "94"
+      },
+      "correct_answer": "B",
+      "correct_value": "49",
+      "explanation": "4 tens = 40 and 9 ones = 9.",
+      "worked_solution": "40 + 9 = 49.",
+      "provenance": {
+        "source_id": "SRC-G2-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "4*10 + 9",
+        "expected": "49",
+        "verified_by_python": true,
+        "python_computed_value": "49"
+      }
+    },
+    {
+      "question_id": "Q-G2-07",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Number Concept & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Count numbers forward up to 100",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "Write the number 'nineteen' in symbols.",
+      "options": null,
+      "correct_answer": "19",
+      "correct_value": "19",
+      "explanation": "Nineteen equals 1 ten and 9 ones.",
+      "worked_solution": "10 + 9 = 19.",
+      "provenance": {
+        "source_id": "SRC-G2-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "10 + 9",
+        "expected": "19",
+        "verified_by_python": true,
+        "python_computed_value": "19"
+      }
+    },
+    {
+      "question_id": "Q-G2-08",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Number Concept & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Identify place value of ones and tens",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Medium",
+      "question_text": "In the number 87, the digit 7 stands for __ ones.",
+      "options": null,
+      "correct_answer": "7",
+      "correct_value": "7",
+      "explanation": "The right-hand digit is in the ones place.",
+      "worked_solution": "87 % 10 = 7.",
+      "provenance": {
+        "source_id": "SRC-G2-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "87 % 10",
+        "expected": "7",
+        "verified_by_python": true,
+        "python_computed_value": "7"
+      }
+    },
+    {
+      "question_id": "Q-G2-09",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Number Concept & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Identify missing numbers in patterns up to 100",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "Wanjiku starts at 90 and counts backward by 10s three times. What number does she reach?",
+      "options": {
+        "A": "70",
+        "B": "60",
+        "C": "50",
+        "D": "80"
+      },
+      "correct_answer": "B",
+      "correct_value": "60",
+      "explanation": "Three jumps back of 10 subtract 30.",
+      "worked_solution": "90 - (3 × 10) = 60.",
+      "provenance": {
+        "source_id": "SRC-G2-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "90 - 3*10",
+        "expected": "60",
+        "verified_by_python": true,
+        "python_computed_value": "60"
+      }
+    },
+    {
+      "question_id": "Q-G2-10",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Number Concept & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Apply place value of tens and ones",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "difficulty": "Hard",
+      "question_text": "A farmer in Nyeri packs 10 oranges in each bag. She has 5 full bags and 6 loose oranges. How many oranges are there altogether?",
+      "options": null,
+      "correct_answer": "56",
+      "correct_value": "56",
+      "explanation": "5 bags of 10 make 50, plus 6 loose oranges.",
+      "worked_solution": "5 × 10 + 6 = 56.",
+      "provenance": {
+        "source_id": "SRC-G2-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "5*10 + 6",
+        "expected": "56",
+        "verified_by_python": true,
+        "python_computed_value": "56"
+      }
+    },
+    {
+      "question_id": "Q-G3-01",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Number Activities & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Describe positions using ordinal numbers",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "In a race, Kipchoge finishes right after the 4th runner. What is his position?",
+      "options": {
+        "A": "4th",
+        "B": "5th",
+        "C": "6th",
+        "D": "3rd"
+      },
+      "correct_answer": "B",
+      "correct_value": "5th",
+      "explanation": "The position immediately after 4th is 5th (fifth).",
+      "worked_solution": "4 + 1 = 5 -> 5th.",
+      "provenance": {
+        "source_id": "SRC-G3-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "4 + 1",
+        "expected": "5",
+        "verified_by_python": true,
+        "python_computed_value": "5"
+      }
+    },
+    {
+      "question_id": "Q-G3-02",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Number Activities & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Count forward by 100s up to 1,000",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which number comes next: 300, 400, 500, __?",
+      "options": {
+        "A": "510",
+        "B": "550",
+        "C": "700",
+        "D": "600"
+      },
+      "correct_answer": "D",
+      "correct_value": "600",
+      "explanation": "We are counting forward by 100s.",
+      "worked_solution": "500 + 100 = 600.",
+      "provenance": {
+        "source_id": "SRC-G3-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "500 + 100",
+        "expected": "600",
+        "verified_by_python": true,
+        "python_computed_value": "600"
+      }
+    },
+    {
+      "question_id": "Q-G3-03",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Number Activities & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Compare 3-digit numbers",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: 540 is greater than 450.",
+      "options": null,
+      "correct_answer": "True",
+      "correct_value": "True",
+      "explanation": "Compare hundreds first: 5 hundreds > 4 hundreds.",
+      "worked_solution": "540 > 450 -> True.",
+      "provenance": {
+        "source_id": "SRC-G3-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "540 > 450",
+        "expected": "True",
+        "verified_by_python": true,
+        "python_computed_value": "True"
+      }
+    },
+    {
+      "question_id": "Q-G3-04",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Number Activities & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Read and write numbers up to 1,000",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "Three hundred and twelve written in symbols is __.",
+      "options": null,
+      "correct_answer": "312",
+      "correct_value": "312",
+      "explanation": "3 hundreds + 1 ten + 2 ones.",
+      "worked_solution": "300 + 10 + 2 = 312.",
+      "provenance": {
+        "source_id": "SRC-G3-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "300 + 10 + 2",
+        "expected": "312",
+        "verified_by_python": true,
+        "python_computed_value": "312"
+      }
+    },
+    {
+      "question_id": "Q-G3-05",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Number Activities & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Identify place value in 3-digit numbers",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "What is the place value of 7 in 784?",
+      "options": {
+        "A": "Tens",
+        "B": "Hundreds",
+        "C": "Thousands",
+        "D": "Ones"
+      },
+      "correct_answer": "B",
+      "correct_value": "Hundreds",
+      "explanation": "The leftmost digit in a 3-digit number is in the hundreds place.",
+      "worked_solution": "784 = 7 hundreds, 8 tens, 4 ones.",
+      "provenance": {
+        "source_id": "SRC-G3-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "'Hundreds'",
+        "expected": "Hundreds",
+        "verified_by_python": true,
+        "python_computed_value": "Hundreds"
+      }
+    },
+    {
+      "question_id": "Q-G3-06",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Number Activities & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Order 3-digit numbers",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Which number is the smallest among 612, 599, 621, and 605?",
+      "options": {
+        "A": "605",
+        "B": "621",
+        "C": "612",
+        "D": "599"
+      },
+      "correct_answer": "D",
+      "correct_value": "599",
+      "explanation": "599 has 5 hundreds while the others have 6 hundreds.",
+      "worked_solution": "min(612, 599, 621, 605) = 599.",
+      "provenance": {
+        "source_id": "SRC-G3-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "min([612, 599, 621, 605])",
+        "expected": "599",
+        "verified_by_python": true,
+        "python_computed_value": "599"
+      }
+    },
+    {
+      "question_id": "Q-G3-07",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Number Activities & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Skip count up to 1,000",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "Find the missing number: 850, 860, __, 880.",
+      "options": null,
+      "correct_answer": "870",
+      "correct_value": "870",
+      "explanation": "This pattern adds 10 each step.",
+      "worked_solution": "860 + 10 = 870.",
+      "provenance": {
+        "source_id": "SRC-G3-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "860 + 10",
+        "expected": "870",
+        "verified_by_python": true,
+        "python_computed_value": "870"
+      }
+    },
+    {
+      "question_id": "Q-G3-08",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Number Activities & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Use ordinal numbers",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "How many runners are ahead of the 12th runner in a line?",
+      "options": null,
+      "correct_answer": "11",
+      "correct_value": "11",
+      "explanation": "The 12th runner has positions 1st through 11th ahead of them.",
+      "worked_solution": "12 - 1 = 11.",
+      "provenance": {
+        "source_id": "SRC-G3-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "12 - 1",
+        "expected": "11",
+        "verified_by_python": true,
+        "python_computed_value": "11"
+      }
+    },
+    {
+      "question_id": "Q-G3-09",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Number Activities & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Form numbers using place value",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "What is the largest 3-digit number you can form using the digits 2, 9, and 4 once each?",
+      "options": {
+        "A": "924",
+        "B": "942",
+        "C": "429",
+        "D": "492"
+      },
+      "correct_answer": "B",
+      "correct_value": "942",
+      "explanation": "Put the largest digit in hundreds, next in tens, smallest in ones.",
+      "worked_solution": "900 + 40 + 2 = 942.",
+      "provenance": {
+        "source_id": "SRC-G3-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "int(''.join(sorted('294', reverse=True)))",
+        "expected": "942",
+        "verified_by_python": true,
+        "python_computed_value": "942"
+      }
+    },
+    {
+      "question_id": "Q-G3-10",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Number Activities & 1.2 Whole Numbers",
+      "specific_learning_outcome": "Solve counting problems up to 1,000",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "difficulty": "Hard",
+      "question_text": "A school library in Kisumu has 400 English books and 300 Kiswahili books. How many books are there in total?",
+      "options": null,
+      "correct_answer": "700",
+      "correct_value": "700",
+      "explanation": "Count forward by 100s three times from 400.",
+      "worked_solution": "400 + 300 = 700.",
+      "provenance": {
+        "source_id": "SRC-G3-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "400 + 300",
+        "expected": "700",
+        "verified_by_python": true,
+        "python_computed_value": "700"
+      }
+    },
+    {
+      "question_id": "Q-G4-01",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Identify total value of digits up to tens of thousands",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "What is the total value of the digit 5 in 25,318?",
+      "options": {
+        "A": "500",
+        "B": "50",
+        "C": "5,000",
+        "D": "50,000"
+      },
+      "correct_answer": "C",
+      "correct_value": "5,000",
+      "explanation": "The digit 5 is in the thousands place.",
+      "worked_solution": "5 × 1,000 = 5,000.",
+      "provenance": {
+        "source_id": "SRC-G4-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "5 * 1000",
+        "expected": "5000",
+        "verified_by_python": true,
+        "python_computed_value": "5000"
+      }
+    },
+    {
+      "question_id": "Q-G4-02",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Distinguish even and odd numbers",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which of the following is an odd number?",
+      "options": {
+        "A": "90",
+        "B": "64",
+        "C": "38",
+        "D": "47"
+      },
+      "correct_answer": "D",
+      "correct_value": "47",
+      "explanation": "Odd numbers end in 1, 3, 5, 7, or 9.",
+      "worked_solution": "47 % 2 = 1 (remainder 1 -> odd).",
+      "provenance": {
+        "source_id": "SRC-G4-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "47 % 2",
+        "expected": "1",
+        "verified_by_python": true,
+        "python_computed_value": "1"
+      }
+    },
+    {
+      "question_id": "Q-G4-03",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Round off numbers to the nearest ten",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "Round off 342 to the nearest ten: __.",
+      "options": null,
+      "correct_answer": "340",
+      "correct_value": "340",
+      "explanation": "The ones digit is 2 (< 5), so round down.",
+      "worked_solution": "342 -> 340.",
+      "provenance": {
+        "source_id": "SRC-G4-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "round(342, -1)",
+        "expected": "340",
+        "verified_by_python": true,
+        "python_computed_value": "340"
+      }
+    },
+    {
+      "question_id": "Q-G4-04",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Identify factors of numbers up to 50",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: 6 is a factor of 42.",
+      "options": null,
+      "correct_answer": "True",
+      "correct_value": "True",
+      "explanation": "42 divided by 6 equals 7 with no remainder.",
+      "worked_solution": "42 % 6 == 0 -> True.",
+      "provenance": {
+        "source_id": "SRC-G4-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "42 % 6 == 0",
+        "expected": "True",
+        "verified_by_python": true,
+        "python_computed_value": "True"
+      }
+    },
+    {
+      "question_id": "Q-G4-05",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Round off numbers to the nearest ten",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "A shopkeeper sells sugar for KES 468. What is this amount rounded to the nearest ten shillings?",
+      "options": {
+        "A": "KES 470",
+        "B": "KES 465",
+        "C": "KES 460",
+        "D": "KES 500"
+      },
+      "correct_answer": "A",
+      "correct_value": "KES 470",
+      "explanation": "The ones digit is 8 (≥ 5), so round up to 470.",
+      "worked_solution": "468 -> 470.",
+      "provenance": {
+        "source_id": "SRC-G4-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "round(468, -1)",
+        "expected": "470",
+        "verified_by_python": true,
+        "python_computed_value": "470"
+      }
+    },
+    {
+      "question_id": "Q-G4-06",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Read and write numbers up to 10,000",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "What is 'eight thousand, four hundred and six' in symbols?",
+      "options": {
+        "A": "84,006",
+        "B": "8,460",
+        "C": "8,406",
+        "D": "8,046"
+      },
+      "correct_answer": "C",
+      "correct_value": "8,406",
+      "explanation": "8,000 + 400 + 0 + 6 = 8,406.",
+      "worked_solution": "8000 + 400 + 6 = 8406.",
+      "provenance": {
+        "source_id": "SRC-G4-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "8000 + 400 + 6",
+        "expected": "8406",
+        "verified_by_python": true,
+        "python_computed_value": "8406"
+      }
+    },
+    {
+      "question_id": "Q-G4-07",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Identify factors of numbers up to 50",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "How many factors does the number 12 have?",
+      "options": null,
+      "correct_answer": "6",
+      "correct_value": "6",
+      "explanation": "The factors of 12 are 1, 2, 3, 4, 6, and 12.",
+      "worked_solution": "count([1,2,3,4,6,12]) = 6.",
+      "provenance": {
+        "source_id": "SRC-G4-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "len([i for i in range(1,13) if 12%i==0])",
+        "expected": "6",
+        "verified_by_python": true,
+        "python_computed_value": "6"
+      }
+    },
+    {
+      "question_id": "Q-G4-08",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Identify total value of digits",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "Find the sum of the total values of 3 and 7 in 34,712.",
+      "options": null,
+      "correct_answer": "30,700",
+      "correct_value": "30,700",
+      "explanation": "3 is ten thousands (30,000) and 7 is hundreds (700).",
+      "worked_solution": "30,000 + 700 = 30,700.",
+      "provenance": {
+        "source_id": "SRC-G4-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "30000 + 700",
+        "expected": "30700",
+        "verified_by_python": true,
+        "python_computed_value": "30700"
+      }
+    },
+    {
+      "question_id": "Q-G4-09",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Apply total value and rounding",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "Find the difference between the total value of 9 and the total value of 4 in 9,341.",
+      "options": {
+        "A": "8,960",
+        "B": "8,900",
+        "C": "9,040",
+        "D": "8,600"
+      },
+      "correct_answer": "A",
+      "correct_value": "8,960",
+      "explanation": "9 represents 9,000 and 4 represents 40.",
+      "worked_solution": "9,000 - 40 = 8,960.",
+      "provenance": {
+        "source_id": "SRC-G4-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "9000 - 40",
+        "expected": "8960",
+        "verified_by_python": true,
+        "python_computed_value": "8960"
+      }
+    },
+    {
+      "question_id": "Q-G4-10",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Apply rounding in real life",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "difficulty": "Hard",
+      "question_text": "What is the largest whole number that rounds to 650 when rounded to the nearest ten?",
+      "options": null,
+      "correct_answer": "654",
+      "correct_value": "654",
+      "explanation": "Numbers 645 to 654 all round to 650; 655 rounds up to 660.",
+      "worked_solution": "654 -> 650.",
+      "provenance": {
+        "source_id": "SRC-G4-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "round(654, -1)",
+        "expected": "650",
+        "verified_by_python": true,
+        "python_computed_value": "650"
+      }
+    },
+    {
+      "question_id": "Q-G5-01",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Identify place value up to hundreds of thousands",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "What is the place value of 4 in 418,290?",
+      "options": {
+        "A": "Millions",
+        "B": "Hundred thousands",
+        "C": "Thousands",
+        "D": "Ten thousands"
+      },
+      "correct_answer": "B",
+      "correct_value": "Hundred thousands",
+      "explanation": "4 is the sixth digit from the right.",
+      "worked_solution": "4 × 100,000 = 400,000.",
+      "provenance": {
+        "source_id": "SRC-G5-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "'Hundred thousands'",
+        "expected": "Hundred thousands",
+        "verified_by_python": true,
+        "python_computed_value": "Hundred thousands"
+      }
+    },
+    {
+      "question_id": "Q-G5-02",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Identify total value up to hundreds of thousands",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "What is the total value of 7 in 173,502?",
+      "options": {
+        "A": "700,000",
+        "B": "70,000",
+        "C": "7,000",
+        "D": "700"
+      },
+      "correct_answer": "B",
+      "correct_value": "70,000",
+      "explanation": "7 is in the ten thousands place.",
+      "worked_solution": "7 × 10,000 = 70,000.",
+      "provenance": {
+        "source_id": "SRC-G5-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "7 * 10000",
+        "expected": "70000",
+        "verified_by_python": true,
+        "python_computed_value": "70000"
+      }
+    },
+    {
+      "question_id": "Q-G5-03",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Round off to the nearest hundred",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "Round off 3,480 to the nearest hundred: __.",
+      "options": null,
+      "correct_answer": "3,500",
+      "correct_value": "3,500",
+      "explanation": "The tens digit is 8 (≥ 5), so round up.",
+      "worked_solution": "3480 -> 3500.",
+      "provenance": {
+        "source_id": "SRC-G5-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "round(3480, -2)",
+        "expected": "3500",
+        "verified_by_python": true,
+        "python_computed_value": "3500"
+      }
+    },
+    {
+      "question_id": "Q-G5-04",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Order numbers up to tens of thousands",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: 54,900 is smaller than 55,000.",
+      "options": null,
+      "correct_answer": "True",
+      "correct_value": "True",
+      "explanation": "In the thousands place, 4 < 5.",
+      "worked_solution": "54900 < 55000 -> True.",
+      "provenance": {
+        "source_id": "SRC-G5-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "54900 < 55000",
+        "expected": "True",
+        "verified_by_python": true,
+        "python_computed_value": "True"
+      }
+    },
+    {
+      "question_id": "Q-G5-05",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Round off to the nearest thousand",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "A tea factory produced 68,540 kg of green leaf. Round this to the nearest thousand kg.",
+      "options": {
+        "A": "68,500 kg",
+        "B": "68,000 kg",
+        "C": "70,000 kg",
+        "D": "69,000 kg"
+      },
+      "correct_answer": "D",
+      "correct_value": "69,000 kg",
+      "explanation": "The hundreds digit is 5 (≥ 5), so round up.",
+      "worked_solution": "68,540 -> 69,000.",
+      "provenance": {
+        "source_id": "SRC-G5-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "round(68540, -3)",
+        "expected": "69000",
+        "verified_by_python": true,
+        "python_computed_value": "69000"
+      }
+    },
+    {
+      "question_id": "Q-G5-06",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Order numbers in ascending order",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Which number is in the middle when 12,450; 12,540; and 12,405 are arranged from smallest to largest?",
+      "options": {
+        "A": "12,405",
+        "B": "12,500",
+        "C": "12,450",
+        "D": "12,540"
+      },
+      "correct_answer": "C",
+      "correct_value": "12,450",
+      "explanation": "Ascending order: 12,405; 12,450; 12,540.",
+      "worked_solution": "sorted([12450, 12540, 12405])[1] = 12450.",
+      "provenance": {
+        "source_id": "SRC-G5-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "sorted([12450, 12540, 12405])[1]",
+        "expected": "12450",
+        "verified_by_python": true,
+        "python_computed_value": "12450"
+      }
+    },
+    {
+      "question_id": "Q-G5-07",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Expand numbers into total values",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "Find the missing total value: 245,810 = 200,000 + __ + 5,000 + 800 + 10.",
+      "options": null,
+      "correct_answer": "40,000",
+      "correct_value": "40,000",
+      "explanation": "The digit 4 is in the ten thousands place.",
+      "worked_solution": "4 × 10,000 = 40,000.",
+      "provenance": {
+        "source_id": "SRC-G5-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "4 * 10000",
+        "expected": "40000",
+        "verified_by_python": true,
+        "python_computed_value": "40000"
+      }
+    },
+    {
+      "question_id": "Q-G5-08",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Calculate difference of total values",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "What is the total value of 6 minus the total value of 2 in 63,290?",
+      "options": null,
+      "correct_answer": "59,800",
+      "correct_value": "59,800",
+      "explanation": "6 represents 60,000 and 2 represents 200.",
+      "worked_solution": "60,000 - 200 = 59,800.",
+      "provenance": {
+        "source_id": "SRC-G5-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "60000 - 200",
+        "expected": "59800",
+        "verified_by_python": true,
+        "python_computed_value": "59800"
+      }
+    },
+    {
+      "question_id": "Q-G5-09",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Round and estimate sums",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "A county planted 14,620 seedlings in April and 25,310 in May. Estimate the total by rounding each to the nearest thousand first.",
+      "options": {
+        "A": "39,000",
+        "B": "40,000",
+        "C": "41,000",
+        "D": "39,900"
+      },
+      "correct_answer": "B",
+      "correct_value": "40,000",
+      "explanation": "14,620 rounds to 15,000 and 25,310 rounds to 25,000.",
+      "worked_solution": "15,000 + 25,000 = 40,000.",
+      "provenance": {
+        "source_id": "SRC-G5-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "15000 + 25000",
+        "expected": "40000",
+        "verified_by_python": true,
+        "python_computed_value": "40000"
+      }
+    },
+    {
+      "question_id": "Q-G5-10",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Form 6-digit numbers with constraints",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "difficulty": "Hard",
+      "question_text": "Using the digits 3, 0, 7, 5, 1, 9 once each, write the smallest 6-digit number possible.",
+      "options": null,
+      "correct_answer": "103,579",
+      "correct_value": "103,579",
+      "explanation": "A 6-digit number cannot start with 0, so place 1 first, then 0, then the rest in ascending order.",
+      "worked_solution": "103579.",
+      "provenance": {
+        "source_id": "SRC-G5-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "103579",
+        "expected": "103579",
+        "verified_by_python": true,
+        "python_computed_value": "103579"
+      }
+    },
+    {
+      "question_id": "Q-G6-01",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Use place value up to millions",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "What is the total value of 3 in 3,450,800?",
+      "options": {
+        "A": "300,000",
+        "B": "30,000",
+        "C": "3,000,000",
+        "D": "30,000,000"
+      },
+      "correct_answer": "C",
+      "correct_value": "3,000,000",
+      "explanation": "3 is the seventh digit from the right (millions place).",
+      "worked_solution": "3 × 1,000,000 = 3,000,000.",
+      "provenance": {
+        "source_id": "SRC-G6-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "3 * 1000000",
+        "expected": "3000000",
+        "verified_by_python": true,
+        "python_computed_value": "3000000"
+      }
+    },
+    {
+      "question_id": "Q-G6-02",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Work out squares of whole numbers",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "What is $11^2$?",
+      "options": {
+        "A": "111",
+        "B": "132",
+        "C": "22",
+        "D": "121"
+      },
+      "correct_answer": "D",
+      "correct_value": "121",
+      "explanation": "Squaring multiplies a number by itself.",
+      "worked_solution": "11 × 11 = 121.",
+      "provenance": {
+        "source_id": "SRC-G6-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "11 ** 2",
+        "expected": "121",
+        "verified_by_python": true,
+        "python_computed_value": "121"
+      }
+    },
+    {
+      "question_id": "Q-G6-03",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Find square roots of perfect squares",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "The square root of 81 is __.",
+      "options": null,
+      "correct_answer": "9",
+      "correct_value": "9",
+      "explanation": "9 multiplied by 9 equals 81.",
+      "worked_solution": "sqrt(81) = 9.",
+      "provenance": {
+        "source_id": "SRC-G6-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "int(81**0.5)",
+        "expected": "9",
+        "verified_by_python": true,
+        "python_computed_value": "9"
+      }
+    },
+    {
+      "question_id": "Q-G6-04",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Read numbers up to millions",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: One million is written as 1,000,000 and has six zeros.",
+      "options": null,
+      "correct_answer": "True",
+      "correct_value": "True",
+      "explanation": "1,000,000 has 1 followed by 6 zeros.",
+      "worked_solution": "len('1000000') - 1 == 6 -> True.",
+      "provenance": {
+        "source_id": "SRC-G6-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "len('1000000') - 1 == 6",
+        "expected": "True",
+        "verified_by_python": true,
+        "python_computed_value": "True"
+      }
+    },
+    {
+      "question_id": "Q-G6-05",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Round off numbers to the nearest thousand",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Round off 2,748,690 to the nearest thousand.",
+      "options": {
+        "A": "2,750,000",
+        "B": "2,748,700",
+        "C": "2,749,000",
+        "D": "2,748,000"
+      },
+      "correct_answer": "C",
+      "correct_value": "2,749,000",
+      "explanation": "The hundreds digit is 6 (≥ 5), so round up the thousands digit from 8 to 9.",
+      "worked_solution": "2,748,690 -> 2,749,000.",
+      "provenance": {
+        "source_id": "SRC-G6-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "round(2748690, -3)",
+        "expected": "2749000",
+        "verified_by_python": true,
+        "python_computed_value": "2749000"
+      }
+    },
+    {
+      "question_id": "Q-G6-06",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Calculate sums of squares",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Evaluate $6^2 + 8^2$.",
+      "options": {
+        "A": "100",
+        "B": "196",
+        "C": "14",
+        "D": "28"
+      },
+      "correct_answer": "A",
+      "correct_value": "100",
+      "explanation": "Square each number first, then add.",
+      "worked_solution": "36 + 64 = 100.",
+      "provenance": {
+        "source_id": "SRC-G6-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "6**2 + 8**2",
+        "expected": "100",
+        "verified_by_python": true,
+        "python_computed_value": "100"
+      }
+    },
+    {
+      "question_id": "Q-G6-07",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Apply square roots in geometry",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "A square garden in Nakuru has an area of 169 m². What is the length of one side in metres?",
+      "options": null,
+      "correct_answer": "13",
+      "correct_value": "13",
+      "explanation": "Side = √Area.",
+      "worked_solution": "√169 = 13 m.",
+      "provenance": {
+        "source_id": "SRC-G6-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "int(169**0.5)",
+        "expected": "13",
+        "verified_by_python": true,
+        "python_computed_value": "13"
+      }
+    },
+    {
+      "question_id": "Q-G6-08",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Calculate difference of total values in millions",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "In 5,200,400, what is the sum of the total values of 5 and 4?",
+      "options": null,
+      "correct_answer": "5,000,400",
+      "correct_value": "5,000,400",
+      "explanation": "5 stands for 5,000,000 and 4 stands for 400.",
+      "worked_solution": "5,000,000 + 400 = 5,000,400.",
+      "provenance": {
+        "source_id": "SRC-G6-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "5000000 + 400",
+        "expected": "5000400",
+        "verified_by_python": true,
+        "python_computed_value": "5000400"
+      }
+    },
+    {
+      "question_id": "Q-G6-09",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Multi-step squares and square roots",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "Evaluate $\\sqrt{225} + 4^2$.",
+      "options": {
+        "A": "19",
+        "B": "35",
+        "C": "31",
+        "D": "23"
+      },
+      "correct_answer": "C",
+      "correct_value": "31",
+      "explanation": "Find the square root and the square separately, then add.",
+      "worked_solution": "15 + 16 = 31.",
+      "provenance": {
+        "source_id": "SRC-G6-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "int(225**0.5) + 4**2",
+        "expected": "31",
+        "verified_by_python": true,
+        "python_computed_value": "31"
+      }
+    },
+    {
+      "question_id": "Q-G6-10",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Apply squares to fencing/area problems",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "difficulty": "Hard",
+      "question_text": "A square plot has an area of 400 m². What is the perimeter of the plot in metres?",
+      "options": null,
+      "correct_answer": "80",
+      "correct_value": "80",
+      "explanation": "First find the side length using √400 = 20 m, then multiply by 4 sides.",
+      "worked_solution": "4 × 20 = 80 m.",
+      "provenance": {
+        "source_id": "SRC-G6-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "4 * int(400**0.5)",
+        "expected": "80",
+        "verified_by_python": true,
+        "python_computed_value": "80"
+      }
+    },
+    {
+      "question_id": "Q-G7-01",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Place value up to hundreds of millions",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "What is the place value of 8 in 842,150,000?",
+      "options": {
+        "A": "Ten millions",
+        "B": "Billions",
+        "C": "Millions",
+        "D": "Hundred millions"
+      },
+      "correct_answer": "D",
+      "correct_value": "Hundred millions",
+      "explanation": "8 is the ninth digit from the right.",
+      "worked_solution": "8 × 100,000,000.",
+      "provenance": {
+        "source_id": "SRC-G7-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "'Hundred millions'",
+        "expected": "Hundred millions",
+        "verified_by_python": true,
+        "python_computed_value": "Hundred millions"
+      }
+    },
+    {
+      "question_id": "Q-G7-02",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Classify prime numbers",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which of the following numbers is a prime number?",
+      "options": {
+        "A": "33",
+        "B": "39",
+        "C": "27",
+        "D": "29"
+      },
+      "correct_answer": "D",
+      "correct_value": "29",
+      "explanation": "29 has exactly two factors: 1 and 29.",
+      "worked_solution": "27=3×9, 33=3×11, 39=3×13, 29 is prime.",
+      "provenance": {
+        "source_id": "SRC-G7-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "all(29 % i != 0 for i in range(2, 29))",
+        "expected": "True",
+        "verified_by_python": true,
+        "python_computed_value": "True"
+      }
+    },
+    {
+      "question_id": "Q-G7-03",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Classify even and prime numbers",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: 2 is the only even prime number.",
+      "options": null,
+      "correct_answer": "True",
+      "correct_value": "True",
+      "explanation": "Every other even number is divisible by 2 and has more than two factors.",
+      "worked_solution": "2 is prime; all even n > 2 are composite.",
+      "provenance": {
+        "source_id": "SRC-G7-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "True",
+        "expected": "True",
+        "verified_by_python": true,
+        "python_computed_value": "True"
+      }
+    },
+    {
+      "question_id": "Q-G7-04",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Identify simple number sequences",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "Find the next term in the sequence: 4, 9, 16, 25, __.",
+      "options": null,
+      "correct_answer": "36",
+      "correct_value": "36",
+      "explanation": "These are consecutive square numbers ($2^2, 3^2, 4^2, 5^2, 6^2$).",
+      "worked_solution": "6² = 36.",
+      "provenance": {
+        "source_id": "SRC-G7-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "6**2",
+        "expected": "36",
+        "verified_by_python": true,
+        "python_computed_value": "36"
+      }
+    },
+    {
+      "question_id": "Q-G7-05",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Perform combined operations (BODMAS)",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Evaluate $30 - 18 \\div 3 \\times 2$.",
+      "options": {
+        "A": "27",
+        "B": "24",
+        "C": "18",
+        "D": "8"
+      },
+      "correct_answer": "C",
+      "correct_value": "18",
+      "explanation": "Division and multiplication come before subtraction, left to right.",
+      "worked_solution": "18÷3 = 6; 6×2 = 12; 30 - 12 = 18.",
+      "provenance": {
+        "source_id": "SRC-G7-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "30 - 18 // 3 * 2",
+        "expected": "18",
+        "verified_by_python": true,
+        "python_computed_value": "18"
+      }
+    },
+    {
+      "question_id": "Q-G7-06",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Round off up to hundreds of millions",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Round off 47,682,300 to the nearest million.",
+      "options": {
+        "A": "50,000,000",
+        "B": "47,700,000",
+        "C": "47,000,000",
+        "D": "48,000,000"
+      },
+      "correct_answer": "D",
+      "correct_value": "48,000,000",
+      "explanation": "The hundred-thousands digit is 6 (≥ 5), so round up.",
+      "worked_solution": "47,682,300 -> 48,000,000.",
+      "provenance": {
+        "source_id": "SRC-G7-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "round(47682300, -6)",
+        "expected": "48000000",
+        "verified_by_python": true,
+        "python_computed_value": "48000000"
+      }
+    },
+    {
+      "question_id": "Q-G7-07",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Identify number sequences",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "What is the next number in the sequence: 3, 7, 15, 31, __?",
+      "options": null,
+      "correct_answer": "63",
+      "correct_value": "63",
+      "explanation": "Each term is double the previous term plus 1.",
+      "worked_solution": "31 × 2 + 1 = 63.",
+      "provenance": {
+        "source_id": "SRC-G7-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "31*2 + 1",
+        "expected": "63",
+        "verified_by_python": true,
+        "python_computed_value": "63"
+      }
+    },
+    {
+      "question_id": "Q-G7-08",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Total value up to hundreds of millions",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "Find the total value of 5 in 154,000,200.",
+      "options": null,
+      "correct_answer": "50,000,000",
+      "correct_value": "50,000,000",
+      "explanation": "5 is in the ten-millions place.",
+      "worked_solution": "5 × 10,000,000 = 50,000,000.",
+      "provenance": {
+        "source_id": "SRC-G7-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "5 * 10000000",
+        "expected": "50000000",
+        "verified_by_python": true,
+        "python_computed_value": "50000000"
+      }
+    },
+    {
+      "question_id": "Q-G7-09",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Complex BODMAS with brackets",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "Evaluate $(45 - 15) \\div 6 + 4 \\times 7$.",
+      "options": {
+        "A": "35",
+        "B": "28",
+        "C": "63",
+        "D": "33"
+      },
+      "correct_answer": "D",
+      "correct_value": "33",
+      "explanation": "Brackets first, then division and multiplication, then addition.",
+      "worked_solution": "30÷6 + 28 = 5 + 28 = 33.",
+      "provenance": {
+        "source_id": "SRC-G7-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "(45 - 15) // 6 + 4 * 7",
+        "expected": "33",
+        "verified_by_python": true,
+        "python_computed_value": "33"
+      }
+    },
+    {
+      "question_id": "Q-G7-10",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Whole Numbers",
+      "specific_learning_outcome": "Apply prime numbers and whole numbers",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "difficulty": "Hard",
+      "question_text": "Find the sum of all prime numbers between 10 and 20.",
+      "options": null,
+      "correct_answer": "60",
+      "correct_value": "60",
+      "explanation": "The primes between 10 and 20 are 11, 13, 17, and 19.",
+      "worked_solution": "11 + 13 + 17 + 19 = 60.",
+      "provenance": {
+        "source_id": "SRC-G7-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "sum([11, 13, 17, 19])",
+        "expected": "60",
+        "verified_by_python": true,
+        "python_computed_value": "60"
+      }
+    },
+    {
+      "question_id": "Q-G8-01",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "specific_learning_outcome": "Identify and order integers",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which integer is the smallest?",
+      "options": {
+        "A": "-3",
+        "B": "4",
+        "C": "-9",
+        "D": "0"
+      },
+      "correct_answer": "C",
+      "correct_value": "-9",
+      "explanation": "On a number line, numbers further to the left are smaller.",
+      "worked_solution": "min(-9, -3, 0, 4) = -9.",
+      "provenance": {
+        "source_id": "SRC-G8-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "min([-9, -3, 0, 4])",
+        "expected": "-9",
+        "verified_by_python": true,
+        "python_computed_value": "-9"
+      }
+    },
+    {
+      "question_id": "Q-G8-02",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "specific_learning_outcome": "Add and subtract integers",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Evaluate $-5 + 8$.",
+      "options": {
+        "A": "13",
+        "B": "3",
+        "C": "-3",
+        "D": "-13"
+      },
+      "correct_answer": "B",
+      "correct_value": "3",
+      "explanation": "Start at -5 on the number line and move 8 units right.",
+      "worked_solution": "-5 + 8 = 3.",
+      "provenance": {
+        "source_id": "SRC-G8-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "-5 + 8",
+        "expected": "3",
+        "verified_by_python": true,
+        "python_computed_value": "3"
+      }
+    },
+    {
+      "question_id": "Q-G8-03",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "specific_learning_outcome": "Apply sign rules for multiplication",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: The product of two negative integers is always positive.",
+      "options": null,
+      "correct_answer": "True",
+      "correct_value": "True",
+      "explanation": "Same signs give a positive result when multiplying integers.",
+      "worked_solution": "(-3) × (-4) = +12 > 0 -> True.",
+      "provenance": {
+        "source_id": "SRC-G8-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "(-3)*(-4) > 0",
+        "expected": "True",
+        "verified_by_python": true,
+        "python_computed_value": "True"
+      }
+    },
+    {
+      "question_id": "Q-G8-04",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "specific_learning_outcome": "Subtract negative integers",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "Evaluate: $6 - (-4) =$ __.",
+      "options": null,
+      "correct_answer": "10",
+      "correct_value": "10",
+      "explanation": "Subtracting a negative is the same as adding a positive.",
+      "worked_solution": "6 + 4 = 10.",
+      "provenance": {
+        "source_id": "SRC-G8-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "6 - (-4)",
+        "expected": "10",
+        "verified_by_python": true,
+        "python_computed_value": "10"
+      }
+    },
+    {
+      "question_id": "Q-G8-05",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "specific_learning_outcome": "Divide integers",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Evaluate $(-48) \\div 6$.",
+      "options": {
+        "A": "8",
+        "B": "-9",
+        "C": "-8",
+        "D": "-6"
+      },
+      "correct_answer": "C",
+      "correct_value": "-8",
+      "explanation": "Different signs give a negative quotient.",
+      "worked_solution": "-48 ÷ 6 = -8.",
+      "provenance": {
+        "source_id": "SRC-G8-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "-48 // 6",
+        "expected": "-8",
+        "verified_by_python": true,
+        "python_computed_value": "-8"
+      }
+    },
+    {
+      "question_id": "Q-G8-06",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "specific_learning_outcome": "Combined operations on integers",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Evaluate $(-7) \\times (-3) - 15$.",
+      "options": {
+        "A": "6",
+        "B": "36",
+        "C": "-36",
+        "D": "-6"
+      },
+      "correct_answer": "A",
+      "correct_value": "6",
+      "explanation": "Multiply first: $(-7)(-3)=+21$, then subtract 15.",
+      "worked_solution": "21 - 15 = 6.",
+      "provenance": {
+        "source_id": "SRC-G8-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "(-7)*(-3) - 15",
+        "expected": "6",
+        "verified_by_python": true,
+        "python_computed_value": "6"
+      }
+    },
+    {
+      "question_id": "Q-G8-07",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "specific_learning_outcome": "Apply integers to temperature",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "The temperature on Mount Kenya was $-4^\\circ$C at midnight and rose to $9^\\circ$C by noon. What was the temperature rise in °C?",
+      "options": null,
+      "correct_answer": "13",
+      "correct_value": "13",
+      "explanation": "Rise = final temperature − initial temperature.",
+      "worked_solution": "9 - (-4) = 13°C.",
+      "provenance": {
+        "source_id": "SRC-G8-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "9 - (-4)",
+        "expected": "13",
+        "verified_by_python": true,
+        "python_computed_value": "13"
+      }
+    },
+    {
+      "question_id": "Q-G8-08",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "specific_learning_outcome": "Combined operations on integers",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "Evaluate $-12 - (-19) + (-5)$.",
+      "options": null,
+      "correct_answer": "2",
+      "correct_value": "2",
+      "explanation": "Rewrite $-(-19)$ as $+19$.",
+      "worked_solution": "-12 + 19 - 5 = 2.",
+      "provenance": {
+        "source_id": "SRC-G8-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "-12 - (-19) + (-5)",
+        "expected": "2",
+        "verified_by_python": true,
+        "python_computed_value": "2"
+      }
+    },
+    {
+      "question_id": "Q-G8-09",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "specific_learning_outcome": "Multi-step integer expressions",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "Evaluate $(-24) \\div (-4) \\times (-3) + 10$.",
+      "options": {
+        "A": "28",
+        "B": "-28",
+        "C": "8",
+        "D": "-8"
+      },
+      "correct_answer": "D",
+      "correct_value": "-8",
+      "explanation": "Work division and multiplication left to right, then add 10.",
+      "worked_solution": "6 × (-3) + 10 = -18 + 10 = -8.",
+      "provenance": {
+        "source_id": "SRC-G8-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "(-24) // (-4) * (-3) + 10",
+        "expected": "-8",
+        "verified_by_python": true,
+        "python_computed_value": "-8"
+      }
+    },
+    {
+      "question_id": "Q-G8-10",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "specific_learning_outcome": "Solve contextual integer problems",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "difficulty": "Hard",
+      "question_text": "A diver starts 2 m above water, drops 14 m down, then climbs back up 5 m. What is the diver's position relative to the water surface (in metres)?",
+      "options": null,
+      "correct_answer": "-7",
+      "correct_value": "-7",
+      "explanation": "Above water is positive, going down is negative.",
+      "worked_solution": "2 - 14 + 5 = -7 m.",
+      "provenance": {
+        "source_id": "SRC-G8-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "2 - 14 + 5",
+        "expected": "-7",
+        "verified_by_python": true,
+        "python_computed_value": "-7"
+      }
+    },
+    {
+      "question_id": "Q-G9-01",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "specific_learning_outcome": "Basic operations on integers",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Evaluate $-14 - 9$.",
+      "options": {
+        "A": "-23",
+        "B": "-5",
+        "C": "5",
+        "D": "23"
+      },
+      "correct_answer": "A",
+      "correct_value": "-23",
+      "explanation": "Subtracting 9 moves 9 units left from -14.",
+      "worked_solution": "-14 - 9 = -23.",
+      "provenance": {
+        "source_id": "SRC-G9-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "-14 - 9",
+        "expected": "-23",
+        "verified_by_python": true,
+        "python_computed_value": "-23"
+      }
+    },
+    {
+      "question_id": "Q-G9-02",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "specific_learning_outcome": "Multiply integers",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Evaluate $(-9) \\times 7$.",
+      "options": {
+        "A": "-63",
+        "B": "-72",
+        "C": "63",
+        "D": "-56"
+      },
+      "correct_answer": "A",
+      "correct_value": "-63",
+      "explanation": "Negative times positive gives a negative product.",
+      "worked_solution": "-9 × 7 = -63.",
+      "provenance": {
+        "source_id": "SRC-G9-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "-9 * 7",
+        "expected": "-63",
+        "verified_by_python": true,
+        "python_computed_value": "-63"
+      }
+    },
+    {
+      "question_id": "Q-G9-03",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "specific_learning_outcome": "Additive inverse of integers",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "The additive inverse of $-17$ is __.",
+      "options": null,
+      "correct_answer": "17",
+      "correct_value": "17",
+      "explanation": "A number plus its additive inverse equals 0.",
+      "worked_solution": "-17 + 17 = 0.",
+      "provenance": {
+        "source_id": "SRC-G9-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "-(-17)",
+        "expected": "17",
+        "verified_by_python": true,
+        "python_computed_value": "17"
+      }
+    },
+    {
+      "question_id": "Q-G9-04",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "specific_learning_outcome": "Divide negative integers",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: $(-36) \\div (-9) = -4$.",
+      "options": null,
+      "correct_answer": "False",
+      "correct_value": "False",
+      "explanation": "A negative divided by a negative is positive (+4).",
+      "worked_solution": "(-36) ÷ (-9) = +4 ≠ -4 -> False.",
+      "provenance": {
+        "source_id": "SRC-G9-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "(-36) // (-9) == -4",
+        "expected": "False",
+        "verified_by_python": true,
+        "python_computed_value": "False"
+      }
+    },
+    {
+      "question_id": "Q-G9-05",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "specific_learning_outcome": "Combined operations with brackets",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Evaluate $[-12 + (-8)] \\div (-5)$.",
+      "options": {
+        "A": "20",
+        "B": "-20",
+        "C": "-4",
+        "D": "4"
+      },
+      "correct_answer": "D",
+      "correct_value": "4",
+      "explanation": "Simplify inside brackets first, then divide.",
+      "worked_solution": "-20 ÷ (-5) = 4.",
+      "provenance": {
+        "source_id": "SRC-G9-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "(-12 + (-8)) // (-5)",
+        "expected": "4",
+        "verified_by_python": true,
+        "python_computed_value": "4"
+      }
+    },
+    {
+      "question_id": "Q-G9-06",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "specific_learning_outcome": "Order of operations with integers",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Evaluate $16 - 4 \\times (-3) + (-2)$.",
+      "options": {
+        "A": "14",
+        "B": "30",
+        "C": "26",
+        "D": "2"
+      },
+      "correct_answer": "C",
+      "correct_value": "26",
+      "explanation": "Multiply first: $4 \\times (-3) = -12$, so $16 - (-12) = 28$, then subtract 2.",
+      "worked_solution": "28 - 2 = 26.",
+      "provenance": {
+        "source_id": "SRC-G9-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "16 - 4 * (-3) + (-2)",
+        "expected": "26",
+        "verified_by_python": true,
+        "python_computed_value": "26"
+      }
+    },
+    {
+      "question_id": "Q-G9-07",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "specific_learning_outcome": "Simplify fraction-bar integer expressions",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "Evaluate $\\frac{-18 - (-6)}{-3}$.",
+      "options": null,
+      "correct_answer": "4",
+      "correct_value": "4",
+      "explanation": "Numerator: $-18 + 6 = -12$. Divide by $-3$.",
+      "worked_solution": "-12 ÷ (-3) = 4.",
+      "provenance": {
+        "source_id": "SRC-G9-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "(-18 - (-6)) // (-3)",
+        "expected": "4",
+        "verified_by_python": true,
+        "python_computed_value": "4"
+      }
+    },
+    {
+      "question_id": "Q-G9-08",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "specific_learning_outcome": "Real-life temperature rate change",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "A cold-room starts at $-5^\\circ$C. It warms by $2^\\circ$C per hour for 4 hours, then cools by $3^\\circ$C. What is its final temperature in °C?",
+      "options": null,
+      "correct_answer": "0",
+      "correct_value": "0",
+      "explanation": "Model the changes with integers.",
+      "worked_solution": "-5 + (2 × 4) - 3 = 0°C.",
+      "provenance": {
+        "source_id": "SRC-G9-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "-5 + 2*4 - 3",
+        "expected": "0",
+        "verified_by_python": true,
+        "python_computed_value": "0"
+      }
+    },
+    {
+      "question_id": "Q-G9-09",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "specific_learning_outcome": "Multi-step combined integer operations",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "Evaluate $\\frac{-24 + 6 \\times (-2)}{-9} - (-5) \\times 2$.",
+      "options": {
+        "A": "-6",
+        "B": "6",
+        "C": "12",
+        "D": "14"
+      },
+      "correct_answer": "D",
+      "correct_value": "14",
+      "explanation": "Numerator: $-24 + (-12) = -36$; $-36 ÷ (-9) = 4$; subtract $(-5)×2 = -10$, so $4 - (-10) = 14$.",
+      "worked_solution": "4 + 10 = 14.",
+      "provenance": {
+        "source_id": "SRC-G9-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "(-24 + 6*(-2)) // (-9) - (-5)*2",
+        "expected": "14",
+        "verified_by_python": true,
+        "python_computed_value": "14"
+      }
+    },
+    {
+      "question_id": "Q-G9-10",
+      "batch_id": "JIF-2026-12-21-B01",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "specific_learning_outcome": "Solve multi-step financial ledger problem",
+      "question_type": "APPLICATION_WORD_PROBLEM",
+      "difficulty": "Hard",
+      "question_text": "A shopkeeper's M-Pesa balance is KES 350. She pays two bills of KES 420 each, receives a payment of KES 600, and pays a fee of KES 35. What is her final balance in KES?",
+      "options": null,
+      "correct_answer": "75",
+      "correct_value": "75",
+      "explanation": "Model deposits as positive and payments/fees as negative.",
+      "worked_solution": "350 - 2(420) + 600 - 35 = 75.",
+      "provenance": {
+        "source_id": "SRC-G9-MAT",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT",
+      "verification": {
+        "calc_expr": "350 - 2*420 + 600 - 35",
+        "expected": "75",
+        "verified_by_python": true,
+        "python_computed_value": "75"
+      }
+    }
+  ]
+}

@@ -1,0 +1,3469 @@
+{
+  "total": 433,
+  "duplicates": [
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G1-01",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g1-01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G1-02",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g1-02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G1-03",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g1-03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G1-04",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g1-04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G1-05",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g1-05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G1-06",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g1-06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G1-08",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g1-08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G1-09",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g1-09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G2-01",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g2-01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G2-02",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g2-02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G2-03",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g2-03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G2-04",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g2-04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G2-05",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g2-05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G2-06",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g2-06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G2-08",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g2-08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G2-09",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g2-09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G3-01",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g3-01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G3-02",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g3-02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G3-03",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g3-03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G3-04",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g3-04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G3-05",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g3-05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G3-06",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g3-06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G3-09",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g3-09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G4-01",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g4-01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G4-02",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g4-02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G4-03",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g4-03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G4-04",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g4-04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G4-05",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g4-05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G4-06",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g4-06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G4-09",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g4-09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G5-01",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g5-01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G5-02",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g5-02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G5-03",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g5-03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G5-04",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g5-04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G5-05",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g5-05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G5-06",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g5-06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G5-09",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g5-09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G6-01",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g6-01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G6-02",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g6-02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G6-03",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g6-03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G6-04",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g6-04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G6-05",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g6-05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G6-06",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g6-06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G6-09",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g6-09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G7-01",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g7-01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G7-02",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g7-02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G7-03",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g7-03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G7-04",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g7-04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G7-05",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g7-05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G7-06",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g7-06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G7-09",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g7-09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G8-01",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g8-01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G8-02",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g8-02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G8-03",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g8-03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G8-04",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g8-04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G8-05",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g8-05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G8-06",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g8-06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G8-09",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g8-09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G9-01",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g9-01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G9-02",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g9-02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G9-03",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g9-03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G9-04",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g9-04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G9-05",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g9-05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G9-06",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g9-06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B01",
+      "question_id": "Q-G9-09",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b01-q-g9-09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G1-E01",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g1-e01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G1-E02",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g1-e02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G1-E03",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g1-e03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G1-E04",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g1-e04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G1-E05",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g1-e05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G1-E06",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g1-e06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G1-E08",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g1-e08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G1-E09",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g1-e09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G2-E01",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g2-e01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G2-E02",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g2-e02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G2-E03",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g2-e03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G2-E04",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g2-e04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G2-E05",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g2-e05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G2-E06",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g2-e06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G2-E08",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g2-e08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G2-E09",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g2-e09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G3-E01",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g3-e01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G3-E02",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g3-e02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G3-E03",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g3-e03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G3-E04",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g3-e04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G3-E05",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g3-e05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G3-E06",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g3-e06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G3-E08",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g3-e08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G3-E09",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g3-e09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G4-E01",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g4-e01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G4-E02",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g4-e02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G4-E03",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g4-e03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G4-E04",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g4-e04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G4-E05",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g4-e05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G4-E06",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g4-e06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G4-E08",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g4-e08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G4-E09",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g4-e09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G5-E01",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g5-e01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G5-E02",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g5-e02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G5-E03",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g5-e03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G5-E04",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g5-e04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G5-E05",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g5-e05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G5-E06",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g5-e06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G5-E08",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g5-e08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G5-E09",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g5-e09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G6-E01",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g6-e01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G6-E02",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g6-e02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G6-E03",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g6-e03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G6-E04",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g6-e04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G6-E05",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g6-e05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G6-E06",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g6-e06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G6-E09",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g6-e09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G7-E01",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g7-e01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G7-E02",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g7-e02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G7-E03",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g7-e03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G7-E04",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g7-e04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G7-E05",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g7-e05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G7-E06",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g7-e06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G7-E09",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g7-e09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G8-E01",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g8-e01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G8-E02",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g8-e02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G8-E03",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g8-e03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G8-E04",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g8-e04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G8-E05",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g8-e05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G8-E06",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g8-e06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G8-E08",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g8-e08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G8-E09",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g8-e09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G9-E01",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g9-e01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G9-E02",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g9-e02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G9-E03",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g9-e03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G9-E04",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g9-e04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G9-E05",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g9-e05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G9-E06",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g9-e06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B02",
+      "question_id": "Q-G9-E09",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b02-q-g9-e09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G1-K01",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g1-k01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G1-K02",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g1-k02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G1-K03",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g1-k03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G1-K04",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g1-k04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G1-K05",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g1-k05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G1-K06",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g1-k06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G1-K08",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g1-k08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G1-K09",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g1-k09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G2-K01",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g2-k01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G2-K02",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g2-k02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G2-K03",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g2-k03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G2-K04",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g2-k04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G2-K05",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g2-k05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G2-K06",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g2-k06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G2-K08",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g2-k08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G2-K09",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g2-k09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G3-K01",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g3-k01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G3-K02",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g3-k02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G3-K03",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g3-k03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G3-K04",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g3-k04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G3-K05",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g3-k05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G3-K06",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g3-k06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G3-K08",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g3-k08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G3-K09",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g3-k09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G4-K01",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g4-k01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G4-K02",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g4-k02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G4-K03",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g4-k03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G4-K04",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g4-k04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G4-K05",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g4-k05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G4-K06",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g4-k06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G4-K08",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g4-k08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G4-K09",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g4-k09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G5-K01",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g5-k01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G5-K02",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g5-k02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G5-K03",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g5-k03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G5-K04",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g5-k04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G5-K05",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g5-k05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G5-K06",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g5-k06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G5-K08",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g5-k08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G5-K09",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g5-k09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G6-K01",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g6-k01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G6-K02",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g6-k02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G6-K03",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g6-k03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G6-K04",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g6-k04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G6-K05",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g6-k05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G6-K06",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g6-k06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G6-K09",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g6-k09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G7-K01",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g7-k01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G7-K02",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g7-k02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G7-K03",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g7-k03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G7-K04",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g7-k04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G7-K05",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g7-k05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G7-K06",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g7-k06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G7-K09",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g7-k09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G8-K01",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g8-k01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G8-K02",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g8-k02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G8-K03",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g8-k03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G8-K04",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g8-k04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G8-K05",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g8-k05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G8-K06",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g8-k06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G8-K08",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g8-k08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G8-K09",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g8-k09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G9-K01",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g9-k01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G9-K02",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g9-k02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G9-K03",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g9-k03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G9-K04",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g9-k04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G9-K05",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g9-k05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G9-K06",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g9-k06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B03",
+      "question_id": "Q-G9-K09",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "gemini-b03-q-g9-k09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G1-S01",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g1-b04-s01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G1-S02",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g1-b04-s02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G1-S03",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g1-b04-s03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G1-S04",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g1-b04-s04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G1-S05",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g1-b04-s05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G1-S06",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g1-b04-s06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G1-S08",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g1-b04-s08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G1-S09",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g1-b04-s09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G2-S01",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g2-b04-s01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G2-S02",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g2-b04-s02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G2-S03",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g2-b04-s03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G2-S04",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g2-b04-s04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G2-S05",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g2-b04-s05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G2-S06",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g2-b04-s06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G2-S08",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g2-b04-s08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G2-S09",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g2-b04-s09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G3-S01",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g3-b04-s01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G3-S02",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g3-b04-s02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G3-S03",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g3-b04-s03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G3-S04",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g3-b04-s04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G3-S05",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g3-b04-s05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G3-S06",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g3-b04-s06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G3-S08",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g3-b04-s08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G3-S09",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-env-g3-b04-s09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G4-S01",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g4-b04-s01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G4-S02",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g4-b04-s02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G4-S03",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g4-b04-s03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G4-S04",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g4-b04-s04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G4-S05",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g4-b04-s05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G4-S06",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g4-b04-s06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G4-S08",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g4-b04-s08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G4-S09",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g4-b04-s09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G5-S01",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g5-b04-s01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G5-S02",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g5-b04-s02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G5-S03",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g5-b04-s03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G5-S04",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g5-b04-s04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G5-S05",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g5-b04-s05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G5-S06",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g5-b04-s06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G5-S08",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g5-b04-s08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G5-S09",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g5-b04-s09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G6-S01",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g6-b04-s01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G6-S02",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g6-b04-s02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G6-S03",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g6-b04-s03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G6-S04",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g6-b04-s04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G6-S05",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g6-b04-s05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G6-S06",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g6-b04-s06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G6-S08",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g6-b04-s08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G6-S09",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-sci-g6-b04-s09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G7-S01",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g7-b04-s01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G7-S02",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g7-b04-s02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G7-S03",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g7-b04-s03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G7-S04",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g7-b04-s04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G7-S05",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g7-b04-s05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G7-S06",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g7-b04-s06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G7-S09",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g7-b04-s09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G8-S01",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g8-b04-s01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G8-S02",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g8-b04-s02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G8-S03",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g8-b04-s03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G8-S04",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g8-b04-s04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G8-S05",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g8-b04-s05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G8-S06",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g8-b04-s06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G8-S08",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g8-b04-s08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G8-S09",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g8-b04-s09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G9-S01",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g9-b04-s01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G9-S02",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g9-b04-s02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G9-S03",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g9-b04-s03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G9-S04",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g9-b04-s04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G9-S05",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g9-b04-s05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G9-S06",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g9-b04-s06"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G9-S08",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g9-b04-s08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B04",
+      "question_id": "Q-G9-S09",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-int-sci-g9-b04-s09"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g1-b05-q01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g1-b05-q02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g1-b05-q03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g1-b05-q04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g1-b05-q05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g1-b05-q07"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g1-b05-q08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g1-b05-q10"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g2-b05-q01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g2-b05-q02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g2-b05-q03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g2-b05-q04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g2-b05-q05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g2-b05-q07"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g2-b05-q08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g2-b05-q10"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g3-b05-q01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g3-b05-q02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g3-b05-q03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g3-b05-q04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g3-b05-q05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g3-b05-q07"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g3-b05-q08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g3-b05-q10"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g4-b05-q01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g4-b05-q02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g4-b05-q03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g4-b05-q04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g4-b05-q05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g4-b05-q07"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g4-b05-q08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g4-b05-q10"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g5-b05-q01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g5-b05-q02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g5-b05-q03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g5-b05-q04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g5-b05-q05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g5-b05-q07"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g5-b05-q08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g5-b05-q10"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g6-b05-q01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g6-b05-q02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g6-b05-q03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g6-b05-q04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g6-b05-q05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g6-b05-q07"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g6-b05-q08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g6-b05-q10"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g7-b05-q01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g7-b05-q02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g7-b05-q03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g7-b05-q04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g7-b05-q05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g7-b05-q07"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g7-b05-q08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g7-b05-q10"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g8-b05-q01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g8-b05-q02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g8-b05-q03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g8-b05-q04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g8-b05-q05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g8-b05-q07"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g8-b05-q08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g8-b05-q10"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g9-b05-q01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g9-b05-q02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g9-b05-q03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g9-b05-q04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g9-b05-q05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g9-b05-q07"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g9-b05-q08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B05",
+      "question_id": "",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g9-b05-q10"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g1-b06-q01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g1-b06-q02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g1-b06-q03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g1-b06-q04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g1-b06-q05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g1-b06-q07"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g1-b06-q08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-1",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g1-b06-q10"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g2-b06-q01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g2-b06-q02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g2-b06-q03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g2-b06-q04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g2-b06-q05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g2-b06-q07"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g2-b06-q08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-2",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g2-b06-q10"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g3-b06-q01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g3-b06-q02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g3-b06-q03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g3-b06-q04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g3-b06-q05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g3-b06-q07"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g3-b06-q08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-3",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-creative-g3-b06-q10"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g4-b06-q01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g4-b06-q02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g4-b06-q03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g4-b06-q04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g4-b06-q05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g4-b06-q07"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g4-b06-q08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-4",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g4-b06-q10"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g5-b06-q01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g5-b06-q02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g5-b06-q03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g5-b06-q04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g5-b06-q05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g5-b06-q07"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g5-b06-q08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-5",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g5-b06-q10"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g6-b06-q01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g6-b06-q02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g6-b06-q03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g6-b06-q04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g6-b06-q05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g6-b06-q07"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g6-b06-q08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-6",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g6-b06-q10"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g7-b06-q01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g7-b06-q02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g7-b06-q03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g7-b06-q04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g7-b06-q05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g7-b06-q07"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g7-b06-q08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g7-b06-q10"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g8-b06-q01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g8-b06-q02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g8-b06-q03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g8-b06-q04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g8-b06-q05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g8-b06-q07"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g8-b06-q08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-8",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-agri-g8-b06-q10"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g9-b06-q01"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g9-b06-q02"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g9-b06-q03"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g9-b06-q04"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g9-b06-q05"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g9-b06-q07"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g9-b06-q08"
+    },
+    {
+      "track": "v1",
+      "batch_id": "JIF-2026-12-21-B06",
+      "question_id": "",
+      "grade_id": "grade-9",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_NORMALIZED_PROMPT",
+      "existing_id": "q-social-g9-b06-q10"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "question_id": "JIF-G7-ISCI-Q01",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_ID",
+      "existing_id": "JIF-G7-ISCI-Q01"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "question_id": "JIF-G7-ISCI-Q02",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_ID",
+      "existing_id": "JIF-G7-ISCI-Q02"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "question_id": "JIF-G7-ISCI-Q03",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_ID",
+      "existing_id": "JIF-G7-ISCI-Q03"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "question_id": "JIF-G7-ISCI-Q04",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_ID",
+      "existing_id": "JIF-G7-ISCI-Q04"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "question_id": "JIF-G7-ISCI-Q05",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_ID",
+      "existing_id": "JIF-G7-ISCI-Q05"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "question_id": "JIF-G7-ISCI-Q06",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_ID",
+      "existing_id": "JIF-G7-ISCI-Q06"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "question_id": "JIF-G7-ISCI-Q07",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_ID",
+      "existing_id": "JIF-G7-ISCI-Q07"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "question_id": "JIF-G7-ISCI-Q08",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_ID",
+      "existing_id": "JIF-G7-ISCI-Q08"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "question_id": "JIF-G7-ISCI-Q09",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_ID",
+      "existing_id": "JIF-G7-ISCI-Q09"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "question_id": "JIF-G7-ISCI-Q10",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_ID",
+      "existing_id": "JIF-G7-ISCI-Q10"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "question_id": "JIF-G7-ISCI-Q11",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_ID",
+      "existing_id": "JIF-G7-ISCI-Q11"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "question_id": "JIF-G7-ISCI-Q12",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_ID",
+      "existing_id": "JIF-G7-ISCI-Q12"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "question_id": "JIF-G7-ISCI-Q13",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_ID",
+      "existing_id": "JIF-G7-ISCI-Q13"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "question_id": "JIF-G7-ISCI-Q14",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_ID",
+      "existing_id": "JIF-G7-ISCI-Q14"
+    },
+    {
+      "track": "v2",
+      "batch_id": "JIF-G7-ISCI-INVESTIGATION-BATCH-001",
+      "question_id": "JIF-G7-ISCI-Q15",
+      "grade_id": "grade-7",
+      "duplicate_type": "ALREADY_IN_STAGING_BY_ID",
+      "existing_id": "JIF-G7-ISCI-Q15"
+    }
+  ]
+}

@@ -1,0 +1,548 @@
+{
+  "batch_id": "JIF-G9-KIS-MAZINGIRA-BATCH-001",
+  "table": "public.questions",
+  "difficulty_distribution": {
+    "EASY": 6,
+    "MEDIUM": 6,
+    "HARD": 3
+  },
+  "question_type_distribution": {
+    "MULTIPLE_CHOICE": 6,
+    "SCENARIO": 3,
+    "FILL_BLANK": 2,
+    "TRUE_FALSE": 2,
+    "MATCHING": 1,
+    "ORDERING": 1
+  },
+  "records": [
+    {
+      "id": "JIF-G9-KIS-Q01",
+      "batch_id": "JIF-G9-KIS-MAZINGIRA-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Kiswahili",
+      "strand": "1.1 Kusikiliza na Kuzungumza",
+      "sub_strand": "1.1.1 Kusikiliza na Kujibu: Mjadala",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Katika mjadala rasmi, ni nani anayeongoza zamu za wazungumzaji na kusimamia muda uliopangwa?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mwenyekiti"
+        },
+        {
+          "id": "B",
+          "text": "Mtazamaji pekee"
+        },
+        {
+          "id": "C",
+          "text": "Mpiga picha"
+        },
+        {
+          "id": "D",
+          "text": "Mgeni asiyeshiriki"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mwenyekiti huendesha mjadala rasmi kwa kutoa zamu za kuzungumza, kusimamia nidhamu ya muda, na kuhakikisha utaratibu unaheshimiwa.",
+      "hint": "Fikiria kiongozi anayeitwa 'Mheshimiwa...' mwanzoni mwa hotuba ya mjadala.",
+      "swahili_prompt": "Katika mjadala rasmi, ni nani anayeongoza zamu za wazungumzaji na kusimamia muda uliopangwa?",
+      "swahili_explanation": "Mwenyekiti huendesha mjadala rasmi kwa kutoa zamu za kuzungumza, kusimamia nidhamu ya muda, na kuhakikisha utaratibu unaheshimiwa.",
+      "swahili_hint": "Fikiria kiongozi anayeitwa 'Mheshimiwa...' mwanzoni mwa hotuba ya mjadala.",
+      "source_reference": "Grade 9 Kiswahili Curriculum Design (2024): https://teacherscentre.co.ke/wp-content/uploads/2025/05/Kiswahili-Grade-9.pdf (cross-checked with https://teachersupdates.co.ke/curriculum-designs/grade-9/kiswahili, https://opiq.co.ke/Kit/Details/170, and https://www.scribd.com/document/820324806/GRADE-9-KISWAHILI-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-KIS-Q02",
+      "batch_id": "JIF-G9-KIS-MAZINGIRA-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Kiswahili",
+      "strand": "1.1 Kusikiliza na Kuzungumza",
+      "sub_strand": "1.1.1 Kusikiliza na Kujibu: Mjadala",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Ni kauli ipi inayoonyesha kupinga hoja kwa ADABU wakati wa mjadala?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Nawaheshimu wenzangu, lakini ushahidi unaonyesha tofauti."
+        },
+        {
+          "id": "B",
+          "text": "Hoja yako haina akili hata kidogo!"
+        },
+        {
+          "id": "C",
+          "text": "Kaa chini, hupaswi kuzungumza tena."
+        },
+        {
+          "id": "D",
+          "text": "Wote wanaokuunga mkono wanakosea kabisa."
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Kauli inayomheshimu mzungumzaji kwanza kabla ya kuleta ushahidi tofauti hudumisha adabu ya mjadala na huimarisha ushawishi wa hoja.",
+      "hint": "Tafuta chaguo linalojibu hoja kwa ushahidi badala ya kumshambulia mtu.",
+      "swahili_prompt": "Ni kauli ipi inayoonyesha kupinga hoja kwa ADABU wakati wa mjadala?",
+      "swahili_explanation": "Kauli inayomheshimu mzungumzaji kwanza kabla ya kuleta ushahidi tofauti hudumisha adabu ya mjadala na huimarisha ushawishi wa hoja.",
+      "swahili_hint": "Tafuta chaguo linalojibu hoja kwa ushahidi badala ya kumshambulia mtu.",
+      "source_reference": "Grade 9 Kiswahili Curriculum Design (2024): https://teacherscentre.co.ke/wp-content/uploads/2025/05/Kiswahili-Grade-9.pdf (cross-checked with https://teachersupdates.co.ke/curriculum-designs/grade-9/kiswahili, https://opiq.co.ke/Kit/Details/170, and https://www.scribd.com/document/820324806/GRADE-9-KISWAHILI-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-KIS-Q03",
+      "batch_id": "JIF-G9-KIS-MAZINGIRA-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Kiswahili",
+      "strand": "1.2 Kusoma",
+      "sub_strand": "1.2.1 Kusoma kwa Ufahamu: Kifungu cha Simulizi",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Neno 'dhamira' katika uchambuzi wa kifungu cha ufahamu linamaanisha nini?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Lengo au wazo kuu ambalo mwandishi anakusudia kufikisha"
+        },
+        {
+          "id": "B",
+          "text": "Idadi ya aya zote kwenye ukurasa"
+        },
+        {
+          "id": "C",
+          "text": "Rangi ya wino uliotumika kuchapisha"
+        },
+        {
+          "id": "D",
+          "text": "Tarehe ya kuchapishwa kwa gazeti"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Dhamira ni lengo kuu au funzo ambalo mwandishi analenga kumfikishia msomaji kupitia matukio na wahusika wa kifungu.",
+      "hint": "Jiulize: kwa nini mwandishi aliamua kuandika kifungu hiki?",
+      "swahili_prompt": "Neno 'dhamira' katika uchambuzi wa kifungu cha ufahamu linamaanisha nini?",
+      "swahili_explanation": "Dhamira ni lengo kuu au funzo ambalo mwandishi analenga kumfikishia msomaji kupitia matukio na wahusika wa kifungu.",
+      "swahili_hint": "Jiulize: kwa nini mwandishi aliamua kuandika kifungu hiki?",
+      "source_reference": "Grade 9 Kiswahili Curriculum Design (2024): https://teacherscentre.co.ke/wp-content/uploads/2025/05/Kiswahili-Grade-9.pdf (cross-checked with https://teachersupdates.co.ke/curriculum-designs/grade-9/kiswahili, https://opiq.co.ke/Kit/Details/170, and https://www.scribd.com/document/820324806/GRADE-9-KISWAHILI-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-KIS-Q04",
+      "batch_id": "JIF-G9-KIS-MAZINGIRA-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Kiswahili",
+      "strand": "1.4 Sarufi",
+      "sub_strand": "1.4.1 Vihusishi vya Mahali na vya Wakati",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Ni chaguo lipi lenye KIHUSISHI CHA MAHALI?",
+      "options": [
+        {
+          "id": "A",
+          "text": "nyuma ya"
+        },
+        {
+          "id": "B",
+          "text": "kabla ya"
+        },
+        {
+          "id": "C",
+          "text": "baada ya"
+        },
+        {
+          "id": "D",
+          "text": "wakati wa"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "'Nyuma ya' hujibu swali la 'wapi?' na kuonyesha eneo au mkao, hivyo ni kihusishi cha mahali. Chaguo zingine zote ni za wakati.",
+      "hint": "Tumia jaribio la haraka: ni kipi kinachojibu swali la 'wapi?'",
+      "swahili_prompt": "Ni chaguo lipi lenye KIHUSISHI CHA MAHALI?",
+      "swahili_explanation": "'Nyuma ya' hujibu swali la 'wapi?' na kuonyesha eneo au mkao, hivyo ni kihusishi cha mahali. Chaguo zingine zote ni za wakati.",
+      "swahili_hint": "Tumia jaribio la haraka: ni kipi kinachojibu swali la 'wapi?'",
+      "source_reference": "Grade 9 Kiswahili Curriculum Design (2024): https://teacherscentre.co.ke/wp-content/uploads/2025/05/Kiswahili-Grade-9.pdf (cross-checked with https://teachersupdates.co.ke/curriculum-designs/grade-9/kiswahili, https://opiq.co.ke/Kit/Details/170, and https://www.scribd.com/document/820324806/GRADE-9-KISWAHILI-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-KIS-Q05",
+      "batch_id": "JIF-G9-KIS-MAZINGIRA-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Kiswahili",
+      "strand": "1.4 Sarufi",
+      "sub_strand": "1.4.1 Vihusishi vya Mahali na vya Wakati",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "Katika sentensi 'Kabla ya saa mbili asubuhi, wanafunzi walikusanyika mbele ya maabara', ni vihusishi vipi vilivyotumika mtawalia?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Cha wakati, kisha cha mahali"
+        },
+        {
+          "id": "B",
+          "text": "Cha mahali, kisha cha wakati"
+        },
+        {
+          "id": "C",
+          "text": "Vyote viwili ni vya wakati"
+        },
+        {
+          "id": "D",
+          "text": "Vyote viwili ni vya mahali"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "'Kabla ya' huonyesha muda (kihusishi cha wakati), na 'mbele ya' huonyesha eneo (kihusishi cha mahali) walipokusanyika wanafunzi.",
+      "hint": "Tathmini kwanza 'kabla ya saa mbili' (lini?), kisha 'mbele ya maabara' (wapi?).",
+      "swahili_prompt": "Katika sentensi 'Kabla ya saa mbili asubuhi, wanafunzi walikusanyika mbele ya maabara', ni vihusishi vipi vilivyotumika mtawalia?",
+      "swahili_explanation": "'Kabla ya' huonyesha muda (kihusishi cha wakati), na 'mbele ya' huonyesha eneo (kihusishi cha mahali) walipokusanyika wanafunzi.",
+      "swahili_hint": "Tathmini kwanza 'kabla ya saa mbili' (lini?), kisha 'mbele ya maabara' (wapi?).",
+      "source_reference": "Grade 9 Kiswahili Curriculum Design (2024): https://teacherscentre.co.ke/wp-content/uploads/2025/05/Kiswahili-Grade-9.pdf (cross-checked with https://teachersupdates.co.ke/curriculum-designs/grade-9/kiswahili, https://opiq.co.ke/Kit/Details/170, and https://www.scribd.com/document/820324806/GRADE-9-KISWAHILI-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-KIS-Q06",
+      "batch_id": "JIF-G9-KIS-MAZINGIRA-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Kiswahili",
+      "strand": "1.1 Kusikiliza na Kuzungumza",
+      "sub_strand": "1.1.1 Kusikiliza na Kujibu: Mjadala",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "Kwa nini hoja zenye ushahidi wa kweli ni muhimu zaidi kuliko hisia pekee katika mjadala?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Zinaongeza uaminifu na kuwashawishi waamuzi kwa mantiki"
+        },
+        {
+          "id": "B",
+          "text": "Zinaruhusu msemaji kupiga kelele kwa muda mrefu"
+        },
+        {
+          "id": "C",
+          "text": "Zinazuia upande pinzani usipewe nafasi"
+        },
+        {
+          "id": "D",
+          "text": "Zinafanya mada ya mjadala ibadilike bila sababu"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Hoja zinazotegemea ushahidi halisi na mifano iliyo wazi hujenga uaminifu, hupunguza mabishano ya kihisia, na huwashawishi waamuzi kwa mantiki.",
+      "hint": "Fikiria kile kinachomfanya mwamuzi aamini hoja yako kuwa thabiti.",
+      "swahili_prompt": "Kwa nini hoja zenye ushahidi wa kweli ni muhimu zaidi kuliko hisia pekee katika mjadala?",
+      "swahili_explanation": "Hoja zinazotegemea ushahidi halisi na mifano iliyo wazi hujenga uaminifu, hupunguza mabishano ya kihisia, na huwashawishi waamuzi kwa mantiki.",
+      "swahili_hint": "Fikiria kile kinachomfanya mwamuzi aamini hoja yako kuwa thabiti.",
+      "source_reference": "Grade 9 Kiswahili Curriculum Design (2024): https://teacherscentre.co.ke/wp-content/uploads/2025/05/Kiswahili-Grade-9.pdf (cross-checked with https://teachersupdates.co.ke/curriculum-designs/grade-9/kiswahili, https://opiq.co.ke/Kit/Details/170, and https://www.scribd.com/document/820324806/GRADE-9-KISWAHILI-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-KIS-Q07",
+      "batch_id": "JIF-G9-KIS-MAZINGIRA-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Kiswahili",
+      "strand": "1.2 Kusoma",
+      "sub_strand": "1.2.1 Kusoma kwa Ufahamu: Kifungu cha Simulizi",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "MEDIUM",
+      "story_scenario": "Katika mtaa wa Kitale, takataka za plastiki zilikuwa zikiziba mifereji ya maji ya mvua. Kila mvua kubwa iliponyesha, barabara zilifurika maji machafu na maduka yalifungwa. Mwishowe, klabu ya mazingira ya vijana ilipanga siku ya usafi kila Jumamosi ya mwisho wa mwezi na kuweka vizuizi vya wavu kukamata plastiki kabla ya kuingia kwenye mifereji.",
+      "swahili_story_scenario": "Katika mtaa wa Kitale, takataka za plastiki zilikuwa zikiziba mifereji ya maji ya mvua. Kila mvua kubwa iliponyesha, barabara zilifurika maji machafu na maduka yalifungwa. Mwishowe, klabu ya mazingira ya vijana ilipanga siku ya usafi kila Jumamosi ya mwisho wa mwezi na kuweka vizuizi vya wavu kukamata plastiki kabla ya kuingia kwenye mifereji.",
+      "prompt": "Kulingana na kifungu, ni sababu ipi iliyosababisha barabara kufurika wakati wa mvua?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Takataka za plastiki ziliziba mifereji ya maji ya mvua"
+        },
+        {
+          "id": "B",
+          "text": "Maduka yalifunguliwa mapema mno asubuhi"
+        },
+        {
+          "id": "C",
+          "text": "Vizuizi vya wavu viliondoa mvua yote"
+        },
+        {
+          "id": "D",
+          "text": "Vijana hawakupenda siku ya Jumamosi"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Sentensi ya kwanza na ya pili zinabainisha wazi kuwa plastiki iliyoziba mifereji ndiyo iliyosababisha mafuriko ya maji machafu barabarani.",
+      "hint": "Soma sentensi mbili za mwanzo kutambua chanzo cha mafuriko.",
+      "swahili_prompt": "Kulingana na kifungu, ni sababu ipi iliyosababisha barabara kufurika wakati wa mvua?",
+      "swahili_explanation": "Sentensi ya kwanza na ya pili zinabainisha wazi kuwa plastiki iliyoziba mifereji ndiyo iliyosababisha mafuriko ya maji machafu barabarani.",
+      "swahili_hint": "Soma sentensi mbili za mwanzo kutambua chanzo cha mafuriko.",
+      "source_reference": "Grade 9 Kiswahili Curriculum Design (2024): https://teacherscentre.co.ke/wp-content/uploads/2025/05/Kiswahili-Grade-9.pdf (cross-checked with https://teachersupdates.co.ke/curriculum-designs/grade-9/kiswahili, https://opiq.co.ke/Kit/Details/170, and https://www.scribd.com/document/820324806/GRADE-9-KISWAHILI-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-KIS-Q08",
+      "batch_id": "JIF-G9-KIS-MAZINGIRA-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Kiswahili",
+      "strand": "1.2 Kusoma",
+      "sub_strand": "1.2.1 Kusoma kwa Ufahamu: Kifungu cha Simulizi",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "Shule mbili zilikuwa na tatizo la taka uwanjani. Shule ya kwanza ilitegemea walinzi pekee kusafisha kila jioni, hivyo wanafunzi waliendelea kutupa karatasi ovyo. Shule ya pili iliwashirikisha wanafunzi kupanga ratiba ya usafi, kuchakata karatasi kuwa mafaili, na kutoa tuzo kwa darasa nadhifu zaidi. Ndani ya muhula mmoja, shule ya pili ilikuwa safi kabisa.",
+      "swahili_story_scenario": "Shule mbili zilikuwa na tatizo la taka uwanjani. Shule ya kwanza ilitegemea walinzi pekee kusafisha kila jioni, hivyo wanafunzi waliendelea kutupa karatasi ovyo. Shule ya pili iliwashirikisha wanafunzi kupanga ratiba ya usafi, kuchakata karatasi kuwa mafaili, na kutoa tuzo kwa darasa nadhifu zaidi. Ndani ya muhula mmoja, shule ya pili ilikuwa safi kabisa.",
+      "prompt": "Ni hitimisho lipi BORA zaidi linalotokana na ulinganisho wa shule hizi mbili?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ushirikishaji wa wanafunzi, kuchakata taka na motisha huleta usafi wa kudumu"
+        },
+        {
+          "id": "B",
+          "text": "Walinzi pekee wanaweza kubadili tabia za wanafunzi wote"
+        },
+        {
+          "id": "C",
+          "text": "Kuchakata karatasi kunaongeza taka nyingi uwanjani"
+        },
+        {
+          "id": "D",
+          "text": "Ratiba ya usafi haisaidii shule yoyote"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Shule ya pili ilipata usafi wa kudumu kwa sababu iliwashirikisha wanafunzi wenyewe, ikatumia mbinu ya kuchakata taka, na kutoa motisha ya tuzo.",
+      "hint": "Linganisha matokeo ya shule iliyotegemea walinzi na ile iliyoshirikisha wanafunzi.",
+      "swahili_prompt": "Ni hitimisho lipi BORA zaidi linalotokana na ulinganisho wa shule hizi mbili?",
+      "swahili_explanation": "Shule ya pili ilipata usafi wa kudumu kwa sababu iliwashirikisha wanafunzi wenyewe, ikatumia mbinu ya kuchakata taka, na kutoa motisha ya tuzo.",
+      "swahili_hint": "Linganisha matokeo ya shule iliyotegemea walinzi na ile iliyoshirikisha wanafunzi.",
+      "source_reference": "Grade 9 Kiswahili Curriculum Design (2024): https://teacherscentre.co.ke/wp-content/uploads/2025/05/Kiswahili-Grade-9.pdf (cross-checked with https://teachersupdates.co.ke/curriculum-designs/grade-9/kiswahili, https://opiq.co.ke/Kit/Details/170, and https://www.scribd.com/document/820324806/GRADE-9-KISWAHILI-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-KIS-Q09",
+      "batch_id": "JIF-G9-KIS-MAZINGIRA-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Kiswahili",
+      "strand": "1.2 Kusoma",
+      "sub_strand": "1.2.1 Kusoma kwa Ufahamu: Kifungu cha Simulizi",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "Soma kifungu hiki: 'Baada ya maji machafu kumwagwa mtoni kwa miezi mingi, samaki walianza kutoweka na ndege wa majini wakahama eneo hilo. Hali hiyo ilionyesha hatari ya kutojali usafi wa vyanzo vya maji.'",
+      "swahili_story_scenario": "Soma kifungu hiki: 'Baada ya maji machafu kumwagwa mtoni kwa miezi mingi, samaki walianza kutoweka na ndege wa majini wakahama eneo hilo. Hali hiyo ilionyesha hatari ya kutojali usafi wa vyanzo vya maji.'",
+      "prompt": "Kulingana na muktadha wa kifungu, neno 'kutoweka' lina maana gani?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Kupotea kabisa kutoka eneo hilo"
+        },
+        {
+          "id": "B",
+          "text": "Kuongezeka kwa wingi mkubwa"
+        },
+        {
+          "id": "C",
+          "text": "Kuota mabawa mapya"
+        },
+        {
+          "id": "D",
+          "text": "Kukaa kwenye mapipa ya taka"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Maji machafu yaliharibu makazi ya samaki na kusababisha ndege wahame, hivyo 'kutoweka' linamaanisha kupotea kabisa kutoka mtoni.",
+      "hint": "Husisha hali ya maji machafu na kuondoka kwa ndege wa majini.",
+      "swahili_prompt": "Kulingana na muktadha wa kifungu, neno 'kutoweka' lina maana gani?",
+      "swahili_explanation": "Maji machafu yaliharibu makazi ya samaki na kusababisha ndege wahame, hivyo 'kutoweka' linamaanisha kupotea kabisa kutoka mtoni.",
+      "swahili_hint": "Husisha hali ya maji machafu na kuondoka kwa ndege wa majini.",
+      "source_reference": "Grade 9 Kiswahili Curriculum Design (2024): https://teacherscentre.co.ke/wp-content/uploads/2025/05/Kiswahili-Grade-9.pdf (cross-checked with https://teachersupdates.co.ke/curriculum-designs/grade-9/kiswahili, https://opiq.co.ke/Kit/Details/170, and https://www.scribd.com/document/820324806/GRADE-9-KISWAHILI-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-KIS-Q10",
+      "batch_id": "JIF-G9-KIS-MAZINGIRA-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Kiswahili",
+      "strand": "1.4 Sarufi",
+      "sub_strand": "1.4.1 Vihusishi vya Mahali na vya Wakati",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "EASY",
+      "prompt": "Kamilisha sentensi kwa kihusishi cha wakati kinachoanza na 'b': '_____ ya mvua kunyesha, tulifagia majani yaliyokuwa uwanjani.'",
+      "acceptable_answers": [
+        "Baada",
+        "baada"
+      ],
+      "explanation": "'Baada ya' ni kihusishi cha wakati kinachoonyesha tukio la kufagia lilitokea muda uliofuata mvua kunyesha.",
+      "hint": "Fikiria kinyume cha kihusishi cha wakati 'kabla ya'.",
+      "swahili_prompt": "Kamilisha sentensi kwa kihusishi cha wakati kinachoanza na 'b': '_____ ya mvua kunyesha, tulifagia majani yaliyokuwa uwanjani.'",
+      "swahili_explanation": "'Baada ya' ni kihusishi cha wakati kinachoonyesha tukio la kufagia lilitokea muda uliofuata mvua kunyesha.",
+      "swahili_hint": "Fikiria kinyume cha kihusishi cha wakati 'kabla ya'.",
+      "source_reference": "Grade 9 Kiswahili Curriculum Design (2024): https://teacherscentre.co.ke/wp-content/uploads/2025/05/Kiswahili-Grade-9.pdf (cross-checked with https://teachersupdates.co.ke/curriculum-designs/grade-9/kiswahili, https://opiq.co.ke/Kit/Details/170, and https://www.scribd.com/document/820324806/GRADE-9-KISWAHILI-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-KIS-Q11",
+      "batch_id": "JIF-G9-KIS-MAZINGIRA-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Kiswahili",
+      "strand": "1.4 Sarufi",
+      "sub_strand": "1.4.1 Vihusishi vya Mahali na vya Wakati",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "MEDIUM",
+      "prompt": "Kamilisha sentensi kwa kihusishi sahihi cha mahali (kinyume cha 'nje ya'): 'Tupa chupa za plastiki _____ ya pipa la buluu.'",
+      "acceptable_answers": [
+        "ndani",
+        "Ndani"
+      ],
+      "explanation": "'Ndani ya' ni kihusishi cha mahali kinachoeleza kuweka taka katika nafasi iliyofungwa ya pipa la buluu.",
+      "hint": "Andika neno moja la kinyume cha 'nje' linalofuatwa na 'ya'.",
+      "swahili_prompt": "Kamilisha sentensi kwa kihusishi sahihi cha mahali (kinyume cha 'nje ya'): 'Tupa chupa za plastiki _____ ya pipa la buluu.'",
+      "swahili_explanation": "'Ndani ya' ni kihusishi cha mahali kinachoeleza kuweka taka katika nafasi iliyofungwa ya pipa la buluu.",
+      "swahili_hint": "Andika neno moja la kinyume cha 'nje' linalofuatwa na 'ya'.",
+      "source_reference": "Grade 9 Kiswahili Curriculum Design (2024): https://teacherscentre.co.ke/wp-content/uploads/2025/05/Kiswahili-Grade-9.pdf (cross-checked with https://teachersupdates.co.ke/curriculum-designs/grade-9/kiswahili, https://opiq.co.ke/Kit/Details/170, and https://www.scribd.com/document/820324806/GRADE-9-KISWAHILI-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-KIS-Q12",
+      "batch_id": "JIF-G9-KIS-MAZINGIRA-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Kiswahili",
+      "strand": "1.1 Kusikiliza na Kuzungumza",
+      "sub_strand": "1.1.1 Kusikiliza na Kujibu: Mjadala",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "EASY",
+      "prompt": "Kweli au Si Kweli: Katika mjadala, mshiriki anapaswa kuheshimu maoni ya upande pinzani hata kama hakubaliani nayo.",
+      "correct_boolean": true,
+      "explanation": "Kuheshimu maoni tofauti hujenga mazingira salama ya kujifunza na humruhusu mshiriki kujibu hoja kwa hoja bila kumkosea mtu heshima.",
+      "hint": "Kumbuka kanuni za adabu na umoja katika mjadala wa shule.",
+      "swahili_prompt": "Kweli au Si Kweli: Katika mjadala, mshiriki anapaswa kuheshimu maoni ya upande pinzani hata kama hakubaliani nayo.",
+      "swahili_explanation": "Kuheshimu maoni tofauti hujenga mazingira salama ya kujifunza na humruhusu mshiriki kujibu hoja kwa hoja bila kumkosea mtu heshima.",
+      "swahili_hint": "Kumbuka kanuni za adabu na umoja katika mjadala wa shule.",
+      "source_reference": "Grade 9 Kiswahili Curriculum Design (2024): https://teacherscentre.co.ke/wp-content/uploads/2025/05/Kiswahili-Grade-9.pdf (cross-checked with https://teachersupdates.co.ke/curriculum-designs/grade-9/kiswahili, https://opiq.co.ke/Kit/Details/170, and https://www.scribd.com/document/820324806/GRADE-9-KISWAHILI-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-KIS-Q13",
+      "batch_id": "JIF-G9-KIS-MAZINGIRA-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Kiswahili",
+      "strand": "1.2 Kusoma",
+      "sub_strand": "1.2.1 Kusoma kwa Ufahamu: Kifungu cha Simulizi",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "MEDIUM",
+      "prompt": "Kweli au Si Kweli: Kupanda miti na mianzi kando ya mto husaidia kulinda ukingo wa mto dhidi ya mmomonyoko na uchafuzi.",
+      "correct_boolean": true,
+      "explanation": "Mizizi ya miti na mianzi hushikilia udongo wa ukingo wa mto na kusaidia kuchuja uchafu mdogo unaotoka mashambani.",
+      "hint": "Fikiria jukumu la mizizi ya mimea kando ya kingo za mito.",
+      "swahili_prompt": "Kweli au Si Kweli: Kupanda miti na mianzi kando ya mto husaidia kulinda ukingo wa mto dhidi ya mmomonyoko na uchafuzi.",
+      "swahili_explanation": "Mizizi ya miti na mianzi hushikilia udongo wa ukingo wa mto na kusaidia kuchuja uchafu mdogo unaotoka mashambani.",
+      "swahili_hint": "Fikiria jukumu la mizizi ya mimea kando ya kingo za mito.",
+      "source_reference": "Grade 9 Kiswahili Curriculum Design (2024): https://teacherscentre.co.ke/wp-content/uploads/2025/05/Kiswahili-Grade-9.pdf (cross-checked with https://teachersupdates.co.ke/curriculum-designs/grade-9/kiswahili, https://opiq.co.ke/Kit/Details/170, and https://www.scribd.com/document/820324806/GRADE-9-KISWAHILI-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-KIS-Q14",
+      "batch_id": "JIF-G9-KIS-MAZINGIRA-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Kiswahili",
+      "strand": "1.4 Sarufi",
+      "sub_strand": "1.4.1 Vihusishi vya Mahali na vya Wakati",
+      "sub_strand_id": null,
+      "question_type": "MATCHING",
+      "difficulty": "MEDIUM",
+      "prompt": "Oanisha kila kihusishi upande wa kushoto na aina yake sahihi upande wa kulia.",
+      "pairs": [
+        {
+          "left": "kando ya",
+          "right": "Kihusishi cha mahali (pembeni)"
+        },
+        {
+          "left": "kabla ya",
+          "right": "Kihusishi cha wakati (muda uliotangulia)"
+        },
+        {
+          "left": "chini ya",
+          "right": "Kihusishi cha mahali (upande wa chini)"
+        },
+        {
+          "left": "hadi",
+          "right": "Kihusishi cha wakati (kikomo cha muda)"
+        }
+      ],
+      "explanation": "'Kando ya' na 'chini ya' hueleza mahali (wapi), ilhali 'kabla ya' na 'hadi' hueleza wakati na kikomo cha muda (lini).",
+      "hint": "Pima kila kihusishi kwa maswali mawili: 'wapi?' au 'lini?'.",
+      "swahili_prompt": "Oanisha kila kihusishi upande wa kushoto na aina yake sahihi upande wa kulia.",
+      "swahili_explanation": "'Kando ya' na 'chini ya' hueleza mahali (wapi), ilhali 'kabla ya' na 'hadi' hueleza wakati na kikomo cha muda (lini).",
+      "swahili_hint": "Pima kila kihusishi kwa maswali mawili: 'wapi?' au 'lini?'.",
+      "source_reference": "Grade 9 Kiswahili Curriculum Design (2024): https://teacherscentre.co.ke/wp-content/uploads/2025/05/Kiswahili-Grade-9.pdf (cross-checked with https://teachersupdates.co.ke/curriculum-designs/grade-9/kiswahili, https://opiq.co.ke/Kit/Details/170, and https://www.scribd.com/document/820324806/GRADE-9-KISWAHILI-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-KIS-Q15",
+      "batch_id": "JIF-G9-KIS-MAZINGIRA-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Kiswahili",
+      "strand": "1.1 Kusikiliza na Kuzungumza",
+      "sub_strand": "1.1.1 Kusikiliza na Kujibu: Mjadala",
+      "sub_strand_id": null,
+      "question_type": "ORDERING",
+      "difficulty": "HARD",
+      "prompt": "Panga hatua hizi nne kwa MTIRIRIKO BORA wa kutoa hoja ya heshima katika mjadala wa Gredi ya 9.",
+      "items": [
+        {
+          "id": "S1",
+          "text": "Msalimie mwenyekiti na washiriki wa mjadala kwa adabu."
+        },
+        {
+          "id": "S2",
+          "text": "Rejelea kwa heshima hoja ya msemaji aliyetangulia."
+        },
+        {
+          "id": "S3",
+          "text": "Wasilisha hoja yako kuu pamoja na ushahidi wa kweli."
+        },
+        {
+          "id": "S4",
+          "text": "Hitimisha msimamo wako kwa ufupi ndani ya muda uliopangwa."
+        }
+      ],
+      "correct_order_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "explanation": "Hotuba bora ya mjadala huanza na salamu kwa mwenyekiti, hurejelea hoja iliyotangulia, hutoa ushahidi thabiti, na kumaliza kwa hitimisho fupi.",
+      "hint": "Anza na salamu za ufunguzi na umalizie kwa hitimisho la msimamo wako.",
+      "swahili_prompt": "Panga hatua hizi nne kwa MTIRIRIKO BORA wa kutoa hoja ya heshima katika mjadala wa Gredi ya 9.",
+      "swahili_explanation": "Hotuba bora ya mjadala huanza na salamu kwa mwenyekiti, hurejelea hoja iliyotangulia, hutoa ushahidi thabiti, na kumaliza kwa hitimisho fupi.",
+      "swahili_hint": "Anza na salamu za ufunguzi na umalizie kwa hitimisho la msimamo wako.",
+      "source_reference": "Grade 9 Kiswahili Curriculum Design (2024): https://teacherscentre.co.ke/wp-content/uploads/2025/05/Kiswahili-Grade-9.pdf (cross-checked with https://teachersupdates.co.ke/curriculum-designs/grade-9/kiswahili, https://opiq.co.ke/Kit/Details/170, and https://www.scribd.com/document/820324806/GRADE-9-KISWAHILI-CURRICULUM-DESIGN-compressed)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    }
+  ]
+}

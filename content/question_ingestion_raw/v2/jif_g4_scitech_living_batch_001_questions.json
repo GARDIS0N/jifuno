@@ -1,0 +1,552 @@
+{
+  "batch_id": "JIF-G4-SCITECH-LIVING-BATCH-001",
+  "table": "public.questions",
+  "difficulty_distribution": {
+    "EASY": 6,
+    "MEDIUM": 6,
+    "HARD": 3
+  },
+  "question_type_distribution": {
+    "MULTIPLE_CHOICE": 6,
+    "SCENARIO": 3,
+    "FILL_BLANK": 2,
+    "TRUE_FALSE": 2,
+    "MATCHING": 1,
+    "ORDERING": 1
+  },
+  "records": [
+    {
+      "id": "JIF-G4-SCITECH-Q01",
+      "batch_id": "JIF-G4-SCITECH-LIVING-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and Their Environment",
+      "sub_strand": "1.1 Plants",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Which external part of a plant anchors it firmly in the soil and absorbs water?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Roots"
+        },
+        {
+          "id": "B",
+          "text": "Flowers"
+        },
+        {
+          "id": "C",
+          "text": "Fruits"
+        },
+        {
+          "id": "D",
+          "text": "Petals"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Roots grow down into the soil to hold the plant firmly in place and absorb water and mineral salts needed for growth.",
+      "hint": "Think of the part of a maize or bean plant that grows underground.",
+      "swahili_prompt": "Ni sehemu ipi ya nje ya mmea inayoushikilia ardhini kwa uthabiti na kunyonya maji?",
+      "swahili_explanation": "Mizizi huota chini ardhini ili kuushikilia mmea kwa nguvu na kunyonya maji na chumvi za madini zinazohitajika kwa ukuaji.",
+      "swahili_hint": "Fikiria sehemu ya mmea wa mahindi au maharagwe inayokua chini ya udongo.",
+      "source_reference": "KICD REVISED 2024 MIRRORS (ISBN 978-9914-43-020-2): https://cbcelimu.com/wp-content/uploads/2024/12/GRADE.4.SCIENCE.pdf and https://elimukitke.co.ke/schemes-of-work/grade-4/science-and-technology/ (cross-checked with https://mwalimufocus.co.ke/lesson-notes/1779/grade-4-science-and-technology-rationalized-notes-term-1-2-and-3/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-SCITECH-Q02",
+      "batch_id": "JIF-G4-SCITECH-LIVING-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and Their Environment",
+      "sub_strand": "1.1 Plants",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Which external part of a plant makes food using sunlight, water, and air?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Leaves"
+        },
+        {
+          "id": "B",
+          "text": "Roots"
+        },
+        {
+          "id": "C",
+          "text": "Bark"
+        },
+        {
+          "id": "D",
+          "text": "Seeds"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Green leaves act like tiny food factories, using sunlight, water from roots, and air to produce food for the whole plant.",
+      "hint": "Look for the flat green parts that catch sunlight every day.",
+      "swahili_prompt": "Ni sehemu ipi ya nje ya mmea inayotengeneza chakula kwa kutumia mwanga wa jua, maji, na hewa?",
+      "swahili_explanation": "Majani ya kijani hutumika kama kiwanda cha chakula, yakitumia jua, maji kutoka mizizini, na hewa kutengeneza chakula cha mmea.",
+      "swahili_hint": "Tafuta sehemu bapa za kijani zinazopokea mwanga wa jua kila siku.",
+      "source_reference": "KICD REVISED 2024 MIRRORS (ISBN 978-9914-43-020-2): https://cbcelimu.com/wp-content/uploads/2024/12/GRADE.4.SCIENCE.pdf and https://elimukitke.co.ke/schemes-of-work/grade-4/science-and-technology/ (cross-checked with https://mwalimufocus.co.ke/lesson-notes/1779/grade-4-science-and-technology-rationalized-notes-term-1-2-and-3/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-SCITECH-Q03",
+      "batch_id": "JIF-G4-SCITECH-LIVING-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and Their Environment",
+      "sub_strand": "1.2 Animals",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Which of the following Kenyan animals is a VERTEBRATE (has a backbone)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Cow"
+        },
+        {
+          "id": "B",
+          "text": "Snail"
+        },
+        {
+          "id": "C",
+          "text": "Ant"
+        },
+        {
+          "id": "D",
+          "text": "Butterfly"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "A cow has a strong internal backbone (spine), making it a vertebrate. Snails, ants, and butterflies lack backbones and are invertebrates.",
+      "hint": "Pick the large farm animal that has bones and a spine inside its body.",
+      "swahili_prompt": "Ni mnyama yupi kati ya hawa wa Kenya aliye na uti wa mgongo (VERTEBRATE)?",
+      "swahili_explanation": "Ng'ombe ana uti wa mgongo ndani ya mwili wake, hivyo ni vertebrate. Konokono, sisimizi, na kipepeo hawana uti wa mgongo.",
+      "swahili_hint": "Chagua mnyama mkubwa wa nyumbani aliye na mifupa na uti wa mgongo.",
+      "source_reference": "KICD REVISED 2024 MIRRORS (ISBN 978-9914-43-020-2): https://cbcelimu.com/wp-content/uploads/2024/12/GRADE.4.SCIENCE.pdf and https://elimukitke.co.ke/schemes-of-work/grade-4/science-and-technology/ (cross-checked with https://mwalimufocus.co.ke/lesson-notes/1779/grade-4-science-and-technology-rationalized-notes-term-1-2-and-3/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-SCITECH-Q04",
+      "batch_id": "JIF-G4-SCITECH-LIVING-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and Their Environment",
+      "sub_strand": "1.2 Animals",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "Which of the following groups contains ONLY invertebrates (animals without a backbone)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Grasshopper, earthworm, snail"
+        },
+        {
+          "id": "B",
+          "text": "Tilapia, bee, ant"
+        },
+        {
+          "id": "C",
+          "text": "Frog, lizard, spider"
+        },
+        {
+          "id": "D",
+          "text": "Hen, butterfly, goat"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Grasshoppers, earthworms, and snails all lack a backbone. Tilapia, frogs, lizards, hens, and goats are vertebrates with backbones.",
+      "hint": "Eliminate any group that includes a fish, frog, bird, lizard, or mammal.",
+      "swahili_prompt": "Ni kundi lipi kati ya haya lina wanyama wasio na uti wa mgongo (invertebrates) PEKEE?",
+      "swahili_explanation": "Panzi, nyungunyungu, na konokono wote hawana uti wa mgongo. Samaki, chura, mjusi, kuku, na mbuzi wana uti wa mgongo.",
+      "swahili_hint": "Ondoa kundi lolote lenye samaki, chura, ndege, mjusi, au mamalia.",
+      "source_reference": "KICD REVISED 2024 MIRRORS (ISBN 978-9914-43-020-2): https://cbcelimu.com/wp-content/uploads/2024/12/GRADE.4.SCIENCE.pdf and https://elimukitke.co.ke/schemes-of-work/grade-4/science-and-technology/ (cross-checked with https://mwalimufocus.co.ke/lesson-notes/1779/grade-4-science-and-technology-rationalized-notes-term-1-2-and-3/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-SCITECH-Q05",
+      "batch_id": "JIF-G4-SCITECH-LIVING-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and Their Environment",
+      "sub_strand": "1.3 Human Digestive System",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "In which part of the human digestive system are most nutrients absorbed into the blood?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Small intestine"
+        },
+        {
+          "id": "B",
+          "text": "Mouth"
+        },
+        {
+          "id": "C",
+          "text": "Gullet"
+        },
+        {
+          "id": "D",
+          "text": "Anus"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "After food is chewed in the mouth and churned in the stomach, the small intestine finishes digestion and absorbs nutrients into the bloodstream.",
+      "hint": "This long coiled tube comes right after the stomach.",
+      "swahili_prompt": "Katika sehemu ipi ya mfumo wa mmeng'enyo wa chakula virutubisho vingi hufyonzwa kuingia kwenye damu?",
+      "swahili_explanation": "Baada ya chakula kutafunwa mdomoni na kuchanganywa tumboni, utumbo mdogo hukamilisha mmeng'enyo na kufyonza virutubisho kwenye damu.",
+      "swahili_hint": "Mrija huu mrefu uliokunjwa huja mara baada ya tumbo.",
+      "source_reference": "KICD REVISED 2024 MIRRORS (ISBN 978-9914-43-020-2): https://cbcelimu.com/wp-content/uploads/2024/12/GRADE.4.SCIENCE.pdf and https://elimukitke.co.ke/schemes-of-work/grade-4/science-and-technology/ (cross-checked with https://mwalimufocus.co.ke/lesson-notes/1779/grade-4-science-and-technology-rationalized-notes-term-1-2-and-3/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-SCITECH-Q06",
+      "batch_id": "JIF-G4-SCITECH-LIVING-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and Their Environment",
+      "sub_strand": "1.3 Human Digestive System",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "What is the main job of the large intestine during digestion?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Absorbing water from undigested food"
+        },
+        {
+          "id": "B",
+          "text": "Chewing solid food with teeth"
+        },
+        {
+          "id": "C",
+          "text": "Carrying food from mouth to stomach"
+        },
+        {
+          "id": "D",
+          "text": "Producing saliva"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The large intestine absorbs remaining water from undigested material before solid waste moves to the rectum and exits through the anus.",
+      "hint": "Remember what the large intestine saves for the body before waste leaves.",
+      "swahili_prompt": "Ni ipi kazi kuu ya utumbo mpana wakati wa mmeng'enyo wa chakula?",
+      "swahili_explanation": "Utumbo mpana hufyonza maji yaliyobaki kutoka mabaki ya chakula kabla uchafu haujasogezwa kwenye puru na kutolewa nje.",
+      "swahili_hint": "Kumbuka kitu ambacho utumbo mpana huokoa kwa ajili ya mwili kabla uchafu haujatoka.",
+      "source_reference": "KICD REVISED 2024 MIRRORS (ISBN 978-9914-43-020-2): https://cbcelimu.com/wp-content/uploads/2024/12/GRADE.4.SCIENCE.pdf and https://elimukitke.co.ke/schemes-of-work/grade-4/science-and-technology/ (cross-checked with https://mwalimufocus.co.ke/lesson-notes/1779/grade-4-science-and-technology-rationalized-notes-term-1-2-and-3/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-SCITECH-Q07",
+      "batch_id": "JIF-G4-SCITECH-LIVING-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and Their Environment",
+      "sub_strand": "1.1 Plants",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "MEDIUM",
+      "story_scenario": "During a Grade 4 nature walk, Musa sees an unfamiliar wild shrub with bright red berries and thick white sap oozing from a snapped twig. His friend asks if they should taste a berry.",
+      "swahili_story_scenario": "Wakati wa matembezi ya masomo, Musa anaona kichaka cha mwitu kisichojulikana chenye matunda mekundu na utomvu mweupe mzito. Rafiki yake anauliza kama waonje tunda moja.",
+      "prompt": "What is the safest action Musa should take?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Do not touch or taste it; warn his friend and alert the teacher"
+        },
+        {
+          "id": "B",
+          "text": "Taste just one tiny berry to check if it is sweet"
+        },
+        {
+          "id": "C",
+          "text": "Rub the white sap onto his arm to test it"
+        },
+        {
+          "id": "D",
+          "text": "Break more twigs and put them inside his lunchbox"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Unfamiliar plants with milky sap or bright berries can be poisonous or irritate skin. Leaving them untouched and telling the teacher keeps everyone safe.",
+      "hint": "Never taste or touch unknown wild plants or sap during a school walk.",
+      "swahili_prompt": "Ni hatua ipi salama zaidi ambayo Musa anapaswa kuchukua?",
+      "swahili_explanation": "Mimea isiyojulikana yenye utomvu mweupe au matunda makali inaweza kuwa na sumu. Kuiacha bila kuigusa na kumjulisha mwalimu hulinda kila mtu.",
+      "swahili_hint": "Usionje wala kugusa mimea ya mwitu isiyojulikana wakati wa matembezi ya shule.",
+      "source_reference": "KICD REVISED 2024 MIRRORS (ISBN 978-9914-43-020-2): https://cbcelimu.com/wp-content/uploads/2024/12/GRADE.4.SCIENCE.pdf and https://elimukitke.co.ke/schemes-of-work/grade-4/science-and-technology/ (cross-checked with https://mwalimufocus.co.ke/lesson-notes/1779/grade-4-science-and-technology-rationalized-notes-term-1-2-and-3/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-SCITECH-Q08",
+      "batch_id": "JIF-G4-SCITECH-LIVING-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and Their Environment",
+      "sub_strand": "1.2 Animals",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "On Uncle Juma's farm in Nakuru, learners saw a tilapia in the fish pond, a lizard on a rock, and a snail under damp kale leaves. One learner says the fish is an invertebrate because it has no legs.",
+      "swahili_story_scenario": "Shambani mwa Mjomba Juma huko Nakuru, wanafunzi waliona samaki wa tilapya bwawani, mjusi juu ya jiwe, na konokono chini ya majani. Mwanafunzi mmoja anasema samaki ni invertebrate kwa sababu hana miguu.",
+      "prompt": "How should the group politely correct this misconception?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Tilapia is a vertebrate because it has a backbone inside; legs do not decide the group"
+        },
+        {
+          "id": "B",
+          "text": "Tilapia is an invertebrate because all water animals lack bones"
+        },
+        {
+          "id": "C",
+          "text": "Lizard is an invertebrate because it crawls near rocks"
+        },
+        {
+          "id": "D",
+          "text": "Snail is a vertebrate because it carries a hard shell outside"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Having a backbone — not legs — separates vertebrates from invertebrates. A tilapia has an internal backbone, so it is a vertebrate; a snail's shell is not a spine.",
+      "hint": "Check which animal actually has a backbone inside its body, regardless of legs.",
+      "swahili_prompt": "Kundi linapaswa kusahihisha vipi dhana hii potofu kwa heshima?",
+      "swahili_explanation": "Uti wa mgongo — si miguu — ndio hutofautisha vertebrate na invertebrate. Samaki wa tilapya ana uti wa mgongo ndani, hivyo ni vertebrate.",
+      "swahili_hint": "Angalia ni mnyama yupi aliye na uti wa mgongo ndani ya mwili wake, bila kujali miguu.",
+      "source_reference": "KICD REVISED 2024 MIRRORS (ISBN 978-9914-43-020-2): https://cbcelimu.com/wp-content/uploads/2024/12/GRADE.4.SCIENCE.pdf and https://elimukitke.co.ke/schemes-of-work/grade-4/science-and-technology/ (cross-checked with https://mwalimufocus.co.ke/lesson-notes/1779/grade-4-science-and-technology-rationalized-notes-term-1-2-and-3/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-SCITECH-Q09",
+      "batch_id": "JIF-G4-SCITECH-LIVING-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and Their Environment",
+      "sub_strand": "1.3 Human Digestive System",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "Neema eats only white bread and sweet soda every lunch, rarely drinks clean water, and sometimes skips washing her hands after playing football before eating.",
+      "swahili_story_scenario": "Neema anakula mkate mweupe na soda tamu pekee kila mchana, hanywi maji safi mara nyingi, na wakati mwingine husahau kunawa mikono baada ya kucheza mpira kabla ya kula.",
+      "prompt": "Which pair of healthy habits will BEST improve Neema's digestive health?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Wash hands with soap, drink clean water, and eat fruits, vegetables, and fibre"
+        },
+        {
+          "id": "B",
+          "text": "Skip lunch daily and chew sweet gum all afternoon"
+        },
+        {
+          "id": "C",
+          "text": "Drink double soda so food washes down faster"
+        },
+        {
+          "id": "D",
+          "text": "Swallow food whole without chewing to save time"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Handwashing stops harmful germs from entering the digestive tract, while clean water and fibre-rich fruits and vegetables keep bowel movements soft and healthy.",
+      "hint": "Choose the habit pair that stops germs AND helps food move smoothly through intestines.",
+      "swahili_prompt": "Ni jozi ipi ya tabia nzuri itakayoboresha ZAIDI afya ya mfumo wa mmeng'enyo wa Neema?",
+      "swahili_explanation": "Kunawa mikono kwa sabuni huzuia vijidudu, ilhali maji safi na matunda au mboga zenye nyuzinyuzi (fibre) husaidia mmeng'enyo kufanya kazi vyema.",
+      "swahili_hint": "Chagua tabia zinazozuia vijidudu NA kusaidia chakula kusonga kwa urahisi tumboni.",
+      "source_reference": "KICD REVISED 2024 MIRRORS (ISBN 978-9914-43-020-2): https://cbcelimu.com/wp-content/uploads/2024/12/GRADE.4.SCIENCE.pdf and https://elimukitke.co.ke/schemes-of-work/grade-4/science-and-technology/ (cross-checked with https://mwalimufocus.co.ke/lesson-notes/1779/grade-4-science-and-technology-rationalized-notes-term-1-2-and-3/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-SCITECH-Q10",
+      "batch_id": "JIF-G4-SCITECH-LIVING-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and Their Environment",
+      "sub_strand": "1.1 Plants",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "MEDIUM",
+      "prompt": "The ________ supports a plant's leaves and flowers and transports water upward from the roots.",
+      "acceptable_answers": [
+        "stem",
+        "Stem",
+        "STEM"
+      ],
+      "explanation": "The stem holds leaves up toward sunlight and carries water and mineral salts from the roots to the rest of the plant.",
+      "hint": "This central upright part sits between the roots and the leaves.",
+      "swahili_prompt": "________ hushikilia majani na maua ya mmea na kusafirisha maji kutoka mizizini (andika kwa Kiingereza).",
+      "swahili_explanation": "Shina (stem) hushikilia majani kuelekea jua na kusafirisha maji na madini kutoka mizizini hadi sehemu nyingine za mmea.",
+      "swahili_hint": "Sehemu hii ya kati iko kati ya mizizi na majani.",
+      "source_reference": "KICD REVISED 2024 MIRRORS (ISBN 978-9914-43-020-2): https://cbcelimu.com/wp-content/uploads/2024/12/GRADE.4.SCIENCE.pdf and https://elimukitke.co.ke/schemes-of-work/grade-4/science-and-technology/ (cross-checked with https://mwalimufocus.co.ke/lesson-notes/1779/grade-4-science-and-technology-rationalized-notes-term-1-2-and-3/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-SCITECH-Q11",
+      "batch_id": "JIF-G4-SCITECH-LIVING-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and Their Environment",
+      "sub_strand": "1.3 Human Digestive System",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "MEDIUM",
+      "prompt": "The muscular tube that carries chewed food from the mouth down into the stomach is called the ________.",
+      "acceptable_answers": [
+        "gullet",
+        "Gullet",
+        "oesophagus",
+        "Oesophagus",
+        "esophagus"
+      ],
+      "explanation": "The gullet (also known as the oesophagus) pushes swallowed food smoothly from the mouth downward into the stomach.",
+      "hint": "This 6-letter tube word starts with 'g' and connects mouth to stomach.",
+      "swahili_prompt": "Mrija unaopeleka chakula kilichotafunwa kutoka mdomoni hadi tumboni huitwa ________ (andika kwa Kiingereza).",
+      "swahili_explanation": "Gullet (umio / oesophagus) husukuma chakula kilichomezwa kutoka mdomoni hadi tumboni kwa utaratibu.",
+      "swahili_hint": "Neno hili la Kiingereza linaanza na 'g' na huunganisha mdomo na tumbo.",
+      "source_reference": "KICD REVISED 2024 MIRRORS (ISBN 978-9914-43-020-2): https://cbcelimu.com/wp-content/uploads/2024/12/GRADE.4.SCIENCE.pdf and https://elimukitke.co.ke/schemes-of-work/grade-4/science-and-technology/ (cross-checked with https://mwalimufocus.co.ke/lesson-notes/1779/grade-4-science-and-technology-rationalized-notes-term-1-2-and-3/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-SCITECH-Q12",
+      "batch_id": "JIF-G4-SCITECH-LIVING-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and Their Environment",
+      "sub_strand": "1.2 Animals",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "EASY",
+      "prompt": "True or False: Animals are living things because they feed, move, grow, breathe, reproduce, and eventually die.",
+      "correct_boolean": true,
+      "explanation": "True. Animals display all the defining characteristics of living things including feeding, moving, growing, breathing, reproducing, and dying.",
+      "hint": "Check if a goat or bird eats, breathes, grows, and has young ones.",
+      "swahili_prompt": "Kweli au Si kweli: Wanyama ni viumbe hai kwa sababu hula, husogea, hukua, hupumua, huzaana, na hatimaye hufa.",
+      "swahili_explanation": "Kweli. Wanyama huonyesha sifa zote za viumbe hai ikiwa ni pamoja na kula, kusogea, kukua, kupumua, kuzaana, na kufa.",
+      "swahili_hint": "Angalia kama mbuzi au ndege hula, hupumua, hukua, na kuzaa.",
+      "source_reference": "KICD REVISED 2024 MIRRORS (ISBN 978-9914-43-020-2): https://cbcelimu.com/wp-content/uploads/2024/12/GRADE.4.SCIENCE.pdf and https://elimukitke.co.ke/schemes-of-work/grade-4/science-and-technology/ (cross-checked with https://mwalimufocus.co.ke/lesson-notes/1779/grade-4-science-and-technology-rationalized-notes-term-1-2-and-3/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-SCITECH-Q13",
+      "batch_id": "JIF-G4-SCITECH-LIVING-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and Their Environment",
+      "sub_strand": "1.2 Animals",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "EASY",
+      "prompt": "True or False: A snail is classified as a vertebrate because it has a hard outer shell.",
+      "correct_boolean": false,
+      "explanation": "False. A snail's hard shell is an outer covering, NOT an internal backbone. Without a backbone, a snail is an invertebrate.",
+      "hint": "Remember that a shell on the outside is not the same as a spine inside.",
+      "swahili_prompt": "Kweli au Si kweli: Konokono ni vertebrate kwa sababu ana gamba gumu la nje.",
+      "swahili_explanation": "Si kweli. Gamba gumu la konokono ni kifuniko cha nje, SI uti wa mgongo wa ndani. Bila uti wa mgongo, konokono ni invertebrate.",
+      "swahili_hint": "Kumbuka kuwa gamba la nje si sawa na uti wa mgongo wa ndani.",
+      "source_reference": "KICD REVISED 2024 MIRRORS (ISBN 978-9914-43-020-2): https://cbcelimu.com/wp-content/uploads/2024/12/GRADE.4.SCIENCE.pdf and https://elimukitke.co.ke/schemes-of-work/grade-4/science-and-technology/ (cross-checked with https://mwalimufocus.co.ke/lesson-notes/1779/grade-4-science-and-technology-rationalized-notes-term-1-2-and-3/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-SCITECH-Q14",
+      "batch_id": "JIF-G4-SCITECH-LIVING-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and Their Environment",
+      "sub_strand": "1.1 Plants",
+      "sub_strand_id": null,
+      "question_type": "MATCHING",
+      "difficulty": "MEDIUM",
+      "prompt": "Match each external plant part on the left with its primary function on the right.",
+      "pairs": [
+        {
+          "left": "Roots",
+          "right": "Anchor the plant and absorb water"
+        },
+        {
+          "left": "Stem",
+          "right": "Support the plant and transport water"
+        },
+        {
+          "left": "Leaves",
+          "right": "Make food using sunlight"
+        },
+        {
+          "left": "Flowers",
+          "right": "Help form fruits and seeds"
+        }
+      ],
+      "explanation": "Every external plant part performs a specialized role: roots absorb, stems transport, leaves make food, and flowers produce fruits and seeds.",
+      "hint": "Pair each plant part from the bottom up with its main daily job.",
+      "swahili_prompt": "Oanisha kila sehemu ya nje ya mmea kushoto na kazi yake kuu kulia.",
+      "swahili_explanation": "Kila sehemu ya mmea ina kazi maalum: mizizi hunyonya maji, shina husafirisha, majani hutengeneza chakula, na maua huzaa matunda na mbegu.",
+      "swahili_hint": "Linganisha kila sehemu kuanzia chini kwenda juu na kazi yake kuu.",
+      "source_reference": "KICD REVISED 2024 MIRRORS (ISBN 978-9914-43-020-2): https://cbcelimu.com/wp-content/uploads/2024/12/GRADE.4.SCIENCE.pdf and https://elimukitke.co.ke/schemes-of-work/grade-4/science-and-technology/ (cross-checked with https://mwalimufocus.co.ke/lesson-notes/1779/grade-4-science-and-technology-rationalized-notes-term-1-2-and-3/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G4-SCITECH-Q15",
+      "batch_id": "JIF-G4-SCITECH-LIVING-BATCH-001",
+      "grade_id": "grade-4",
+      "learning_area": "Science and Technology",
+      "strand": "1.0 Living Things and Their Environment",
+      "sub_strand": "1.3 Human Digestive System",
+      "sub_strand_id": null,
+      "question_type": "ORDERING",
+      "difficulty": "HARD",
+      "prompt": "Arrange the main parts of the human digestive system in the exact order that food travels through them.",
+      "items": [
+        {
+          "id": "d_small",
+          "text": "Small intestine (absorbs nutrients)"
+        },
+        {
+          "id": "d_mouth",
+          "text": "Mouth (chews food with saliva)"
+        },
+        {
+          "id": "d_large",
+          "text": "Large intestine (absorbs water)"
+        },
+        {
+          "id": "d_stomach",
+          "text": "Stomach (churns food with juices)"
+        }
+      ],
+      "correct_order_ids": [
+        "d_mouth",
+        "d_stomach",
+        "d_small",
+        "d_large"
+      ],
+      "explanation": "Food moves along the digestive tract starting in the Mouth, then (via the gullet) into the Stomach, Small intestine, and Large intestine before leaving as waste.",
+      "hint": "Start where teeth chew your lunch and end where water is absorbed from waste.",
+      "swahili_prompt": "Panga sehemu kuu za mfumo wa mmeng'enyo wa chakula kwa mpangilio sahihi ambao chakula hupita.",
+      "swahili_explanation": "Chakula hupita kuanzia Mdomoni, kisha (kupitia umio) hadi Tumboni, Utumbo mdogo, na Utumbo mpana kabla ya uchafu kutoka.",
+      "swahili_hint": "Anza mahali meno yanapotafuna chakula na maliza mahali maji yanapofyonzwa.",
+      "source_reference": "KICD REVISED 2024 MIRRORS (ISBN 978-9914-43-020-2): https://cbcelimu.com/wp-content/uploads/2024/12/GRADE.4.SCIENCE.pdf and https://elimukitke.co.ke/schemes-of-work/grade-4/science-and-technology/ (cross-checked with https://mwalimufocus.co.ke/lesson-notes/1779/grade-4-science-and-technology-rationalized-notes-term-1-2-and-3/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    }
+  ]
+}

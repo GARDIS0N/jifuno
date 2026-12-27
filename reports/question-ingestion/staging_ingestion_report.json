@@ -1,0 +1,110 @@
+{
+  "generated_at": "2026-12-27T16:40:00Z",
+  "ingestion_run_id": "JIF-MASTER-QUESTION-INGESTION-2026-12-27",
+  "curriculum_import_batch_uuid": "8ae051c4-44e7-4f9b-b6aa-70a8795c6099",
+  "curriculum_import_batch_status": "STAGED",
+  "environment": {
+    "target_name": "jifuno-staging",
+    "target_project_ref": "hmbpethyexejjvvizqpo",
+    "region": "eu-west-1",
+    "postgres_version": "17.11.0.018",
+    "production_project_ref": "gvddvgscydjzpqffwxrn",
+    "production_modified": false,
+    "production_ingested_by_this_run": 0,
+    "production_total_questions_read_only_check": 13558
+  },
+  "reconciliation_pipeline": {
+    "generated_reported": 870,
+    "discovered_batches": 28,
+    "discovered_questions": 870,
+    "read_questions": 870,
+    "open_ended_held_back": 122,
+    "duplicates_skipped": 433,
+    "structurally_valid_new": 315,
+    "curriculum_mapped_eligible": 285,
+    "rejected_missing_staging_hierarchy": 30,
+    "imported_staging": 285,
+    "reviewed": 0,
+    "verified": 0,
+    "published": 0
+  },
+  "database_counts": {
+    "staging_questions_before": 4887,
+    "staging_questions_inserted": 285,
+    "staging_questions_after": 5172,
+    "strictly_draft_unverified_review": 285,
+    "auto_published_or_verified_count": 0,
+    "valid_number_entry_count": 12,
+    "orphan_fk_count": 0
+  },
+  "idempotency_verification": {
+    "mechanism": "ON CONFLICT (id) DO NOTHING",
+    "replay_probe_id": "JIF-G9-MATH-Q01",
+    "duplicate_rows_inserted_on_replay": 0,
+    "status": "PASS"
+  },
+  "security_verification": {
+    "questions_rls_enabled": true,
+    "lessons_rls_enabled": true,
+    "curriculum_import_batches_rls_enabled": true,
+    "anon_can_select_questions": false,
+    "learner_visible_new_questions": 0,
+    "active_question_triggers": [
+      "trg_guard_question_publication",
+      "trg_validate_matching_pairs",
+      "trg_validate_question_integrity"
+    ]
+  },
+  "inserted_batches": [
+    { "chunk": 1, "grade_id": "grade-4", "batch_id": "JIF-G4-AGRI-CONSERVATION-BATCH-001", "inserted_count": 15 },
+    { "chunk": 2, "grade_id": "grade-4", "batch_id": "JIF-G4-SCITECH-LIVING-BATCH-001", "inserted_count": 15 },
+    { "chunk": 3, "grade_id": "grade-5", "batch_id": "JIF-G5-ENG-READING-BATCH-001", "inserted_count": 15 },
+    { "chunk": 4, "grade_id": "grade-5", "batch_id": "JIF-G5-KIS-UFAHAMU-BATCH-001", "inserted_count": 15 },
+    { "chunk": 5, "grade_id": "grade-6", "batch_id": "JIF-G6-MATH-NUMBERS-BATCH-001", "inserted_count": 15 },
+    { "chunk": 6, "grade_id": "grade-6", "batch_id": "JIF-G6-SCITECH-LIVING-BATCH-001", "inserted_count": 15 },
+    { "chunk": 7, "grade_id": "grade-7", "batch_id": "JIF-G7-ENG-RESPONSIBILITY-BATCH-001", "inserted_count": 15 },
+    { "chunk": 8, "grade_id": "grade-7", "batch_id": "JIF-G7-KIS-USAFI-BATCH-001", "inserted_count": 15 },
+    { "chunk": 9, "grade_id": "grade-7", "batch_id": "JIF-G7-MATH-NUMBERS-BATCH-001", "inserted_count": 15 },
+    { "chunk": 10, "grade_id": "grade-8", "batch_id": "JIF-G8-ENG-HUMAN-RIGHTS-BATCH-001", "inserted_count": 15 },
+    { "chunk": 11, "grade_id": "grade-8", "batch_id": "JIF-G8-ISCI-MIXTURES-BATCH-001", "inserted_count": 15 },
+    { "chunk": 12, "grade_id": "grade-8", "batch_id": "JIF-G8-KIS-UMMA-BATCH-001", "inserted_count": 15 },
+    { "chunk": 13, "grade_id": "grade-8", "batch_id": "JIF-G8-MATH-NUMBERS-BATCH-001", "inserted_count": 15 },
+    { "chunk": 14, "grade_id": "grade-8", "batch_id": "JIF-G8-PTS-SAFETY-BATCH-001", "inserted_count": 15 },
+    { "chunk": 15, "grade_id": "grade-9", "batch_id": "JIF-G9-CAS-FOUNDATIONS-BATCH-001", "inserted_count": 15 },
+    { "chunk": 16, "grade_id": "grade-9", "batch_id": "JIF-G9-ENG-CITIZENSHIP-BATCH-001", "inserted_count": 15 },
+    { "chunk": 17, "grade_id": "grade-9", "batch_id": "JIF-G9-ISCI-MIXTURES-BATCH-001", "inserted_count": 15 },
+    { "chunk": 18, "grade_id": "grade-9", "batch_id": "JIF-G9-KIS-MAZINGIRA-BATCH-001", "inserted_count": 15 },
+    { "chunk": 19, "grade_id": "grade-9", "batch_id": "JIF-G9-MATH-NUMBERS-BATCH-001", "inserted_count": 15 }
+  ],
+  "quarantined_batches": [
+    {
+      "batch_id": "JIF-G1-CRE-CREATION-BATCH-001",
+      "grade_id": "grade-1",
+      "question_count": 15,
+      "reason": "Staging public.sub_strands has 0 CRE sub-strands for grade-1; zero fabricated UUIDs policy enforced."
+    },
+    {
+      "batch_id": "JIF-G7-SS-PERSONAL-DEV-BATCH-001",
+      "grade_id": "grade-7",
+      "question_count": 15,
+      "reason": "Staging public.sub_strands for grade-7 Social Studies lacks 1.0 Personal Development / 1.1 Self Exploration; zero fabricated UUIDs policy enforced."
+    }
+  ],
+  "inserted_by_type_and_difficulty": [
+    { "type": "FILL_BLANK", "difficulty": "EASY", "count": 10 },
+    { "type": "FILL_BLANK", "difficulty": "MEDIUM", "count": 28 },
+    { "type": "MATCHING", "difficulty": "MEDIUM", "count": 13 },
+    { "type": "MATCHING", "difficulty": "HARD", "count": 6 },
+    { "type": "MULTIPLE_CHOICE", "difficulty": "EASY", "count": 84 },
+    { "type": "MULTIPLE_CHOICE", "difficulty": "MEDIUM", "count": 26 },
+    { "type": "NUMBER_ENTRY", "difficulty": "EASY", "count": 1 },
+    { "type": "NUMBER_ENTRY", "difficulty": "MEDIUM", "count": 7 },
+    { "type": "NUMBER_ENTRY", "difficulty": "HARD", "count": 4 },
+    { "type": "ORDERING", "difficulty": "MEDIUM", "count": 2 },
+    { "type": "ORDERING", "difficulty": "HARD", "count": 17 },
+    { "type": "SCENARIO", "difficulty": "MEDIUM", "count": 23 },
+    { "type": "SCENARIO", "difficulty": "HARD", "count": 30 },
+    { "type": "TRUE_FALSE", "difficulty": "EASY", "count": 19 },
+    { "type": "TRUE_FALSE", "difficulty": "MEDIUM", "count": 15 }
+  ]
+}

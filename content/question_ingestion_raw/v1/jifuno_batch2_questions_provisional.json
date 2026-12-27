@@ -1,0 +1,2237 @@
+{
+  "package_type": "PROVISIONAL_CONTENT_PACKAGE_AWAITING_ANTIGRAVITY_SCHEMA",
+  "batch_id": "JIF-2026-12-21-B02",
+  "created_date": "2026-12-21",
+  "status": "DRAFT",
+  "antigravity_validation_status": "PENDING_SCHEMA_CONFIRMATION",
+  "difficulty_labels": [
+    "Easy",
+    "Medium",
+    "Hard"
+  ],
+  "total_questions": 90,
+  "difficulty_summary": {
+    "Easy": 36,
+    "Medium": 36,
+    "Hard": 18
+  },
+  "question_type_summary": {
+    "MCQ_4_OPTION": 45,
+    "TRUE_FALSE": 9,
+    "FILL_IN_THE_BLANK": 15,
+    "SHORT_ANSWER": 21
+  },
+  "mcq_answer_position_distribution": {
+    "A": 6,
+    "B": 11,
+    "C": 13,
+    "D": 15
+  },
+  "questions": [
+    {
+      "question_id": "Q-G1-E01",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "English",
+      "strand": "Listening, Speaking, Reading & Language Use",
+      "sub_strand": "Theme 1.0: Greetings",
+      "specific_learning_outcome": "Use appropriate greetings by time of day",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "What greeting do you say when you meet your teacher at 7:30 a.m.?",
+      "options": {
+        "A": "Good night",
+        "B": "Good evening",
+        "C": "Good morning",
+        "D": "Goodbye"
+      },
+      "correct_answer": "C",
+      "correct_value": "Good morning",
+      "explanation": "We say 'Good morning' early in the day before lunchtime.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G1-E02",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "English",
+      "strand": "Listening, Speaking, Reading & Language Use",
+      "sub_strand": "Theme 1.0: Greetings",
+      "specific_learning_outcome": "Use 'am', 'is', and 'are' correctly",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Complete the sentence: 'I ___ fine, thank you.'",
+      "options": {
+        "A": "are",
+        "B": "am",
+        "C": "be",
+        "D": "is"
+      },
+      "correct_answer": "B",
+      "correct_value": "am",
+      "explanation": "With the word 'I', we always say 'I am'.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G1-E03",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "English",
+      "strand": "Listening, Speaking, Reading & Language Use",
+      "sub_strand": "Theme 1.0: Greetings",
+      "specific_learning_outcome": "Read simple greeting story",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "Based on 'Morning at the Gate': True or False — Amina sees Teacher Wanjiku at the school gate.",
+      "options": null,
+      "correct_answer": "True",
+      "correct_value": "True",
+      "explanation": "The story says Amina walks to the school gate and sees Teacher Wanjiku.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G1-E04",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "English",
+      "strand": "Listening, Speaking, Reading & Language Use",
+      "sub_strand": "Theme 1.0: Greetings",
+      "specific_learning_outcome": "Spell greeting words",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "Fill in the missing letter to spell a greeting: h_llo.",
+      "options": null,
+      "correct_answer": "e",
+      "correct_value": "e",
+      "explanation": "The word is spelled h-e-l-l-o.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G1-E05",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "English",
+      "strand": "Listening, Speaking, Reading & Language Use",
+      "sub_strand": "Theme 1.0: Greetings",
+      "specific_learning_outcome": "Use 'am', 'is', and 'are' correctly",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Choose the best word: 'We ___ early today.'",
+      "options": {
+        "A": "am",
+        "B": "is",
+        "C": "are",
+        "D": "was"
+      },
+      "correct_answer": "C",
+      "correct_value": "are",
+      "explanation": "When talking about 'we' (more than one person), we use 'are'.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G1-E06",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "English",
+      "strand": "Listening, Speaking, Reading & Language Use",
+      "sub_strand": "Theme 1.0: Greetings",
+      "specific_learning_outcome": "Comprehend short greeting story",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "In 'Morning at the Gate', who waves and says hello to Amina?",
+      "options": {
+        "A": "Teacher Wanjiku",
+        "B": "Otieno",
+        "C": "Mother",
+        "D": "Juma"
+      },
+      "correct_answer": "B",
+      "correct_value": "Otieno",
+      "explanation": "The passage says her friend Otieno waves and says, 'Hello, Amina!'",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G1-E07",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "English",
+      "strand": "Listening, Speaking, Reading & Language Use",
+      "sub_strand": "Theme 1.0: Greetings",
+      "specific_learning_outcome": "Respond politely to greetings",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "If your friend asks, 'How are you?', write a polite three-word answer.",
+      "options": null,
+      "correct_answer": "I am fine",
+      "correct_value": "I am fine",
+      "explanation": "A polite everyday reply is 'I am fine' (or 'I am well').",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G1-E08",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "English",
+      "strand": "Listening, Speaking, Reading & Language Use",
+      "sub_strand": "Theme 1.0: Greetings",
+      "specific_learning_outcome": "Use 'am', 'is', and 'are' correctly",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Medium",
+      "question_text": "Fill in the blank: 'She ___ my best friend.'",
+      "options": null,
+      "correct_answer": "is",
+      "correct_value": "is",
+      "explanation": "With 'she' (one person), we use 'is'.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G1-E09",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "English",
+      "strand": "Listening, Speaking, Reading & Language Use",
+      "sub_strand": "Theme 1.0: Greetings",
+      "specific_learning_outcome": "Infer meaning in greeting context",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "Why does Amina smile when she talks to Teacher Wanjiku?",
+      "options": {
+        "A": "She is going to sleep",
+        "B": "She lost her bag",
+        "C": "She is happy and polite",
+        "D": "She is crying"
+      },
+      "correct_answer": "C",
+      "correct_value": "She is happy and polite",
+      "explanation": "Smiling while greeting shows happiness and politeness.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G1-E10",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 1",
+      "grade_id": "G1",
+      "learning_area": "English",
+      "strand": "Listening, Speaking, Reading & Language Use",
+      "sub_strand": "Theme 1.0: Greetings",
+      "specific_learning_outcome": "Construct a polite sentence",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Hard",
+      "question_text": "Write one short sentence introducing yourself using the word 'am'.",
+      "options": null,
+      "correct_answer": "I am [name]. (Accept any valid 'I am ...' sentence.)",
+      "correct_value": "I am [name]. (Accept any valid 'I am ...' sentence.)",
+      "explanation": "Learners demonstrate personal introduction using 'I am' with a capital letter and full stop.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G2-E01",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "English",
+      "strand": "Reading, Language Use & Writing",
+      "sub_strand": "Theme: School",
+      "specific_learning_outcome": "Locate direct details in a story",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "In 'The Blue School Bag', what colour is Kamau's bag?",
+      "options": {
+        "A": "Yellow",
+        "B": "Green",
+        "C": "Red",
+        "D": "Blue"
+      },
+      "correct_answer": "D",
+      "correct_value": "Blue",
+      "explanation": "The first sentence says Kamau has a neat blue school bag.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G2-E02",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "English",
+      "strand": "Reading, Language Use & Writing",
+      "sub_strand": "Theme: School",
+      "specific_learning_outcome": "Use question marks and full stops",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which mark belongs at the end of 'Where is my pencil__'",
+      "options": {
+        "A": "!",
+        "B": "?",
+        "C": ",",
+        "D": "."
+      },
+      "correct_answer": "B",
+      "correct_value": "?",
+      "explanation": "Asking sentences always end with a question mark (?).",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G2-E03",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "English",
+      "strand": "Reading, Language Use & Writing",
+      "sub_strand": "Theme: School",
+      "specific_learning_outcome": "Comprehend short story details",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "Based on 'The Blue School Bag': True or False — Kamau shares his banana with Chebet.",
+      "options": null,
+      "correct_answer": "True",
+      "correct_value": "True",
+      "explanation": "The story states he shares his yellow banana with his friend Chebet.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G2-E04",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "English",
+      "strand": "Reading, Language Use & Writing",
+      "sub_strand": "Theme: School",
+      "specific_learning_outcome": "Spell school vocabulary",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "Fill in the missing letter for a classroom item: p_ncil.",
+      "options": null,
+      "correct_answer": "e",
+      "correct_value": "e",
+      "explanation": "The word is spelled p-e-n-c-i-l.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G2-E05",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "English",
+      "strand": "Reading, Language Use & Writing",
+      "sub_strand": "Theme: School",
+      "specific_learning_outcome": "Locate specific items in passage",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Which item is NOT inside Kamau's school bag?",
+      "options": {
+        "A": "Two storybooks",
+        "B": "A small ruler",
+        "C": "A pencil",
+        "D": "A ball"
+      },
+      "correct_answer": "D",
+      "correct_value": "A ball",
+      "explanation": "The passage mentions two storybooks, a pencil, and a small ruler—not a ball.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G2-E06",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "English",
+      "strand": "Reading, Language Use & Writing",
+      "sub_strand": "Theme: School",
+      "specific_learning_outcome": "Use capital letters accurately",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Which sentence is written correctly?",
+      "options": {
+        "A": "Chebet walks to school.",
+        "B": "chebet walks to school.",
+        "C": "Chebet walks to school",
+        "D": "chebet Walks to school."
+      },
+      "correct_answer": "A",
+      "correct_value": "Chebet walks to school.",
+      "explanation": "A sentence starts with a capital letter and ends with a full stop.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G2-E07",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "English",
+      "strand": "Reading, Language Use & Writing",
+      "sub_strand": "Theme: School",
+      "specific_learning_outcome": "Recall setting from story",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "In 'The Blue School Bag', where does Kamau sit at break time?",
+      "options": null,
+      "correct_answer": "Under the mango tree",
+      "correct_value": "Under the mango tree",
+      "explanation": "The passage says he sits under the mango tree in the school compound.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G2-E08",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "English",
+      "strand": "Reading, Language Use & Writing",
+      "sub_strand": "Theme: School",
+      "specific_learning_outcome": "Spell common school words",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Medium",
+      "question_text": "Complete the word for a place with desks and a chalkboard: class__.",
+      "options": null,
+      "correct_answer": "room",
+      "correct_value": "room",
+      "explanation": "The full word is 'classroom'.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G2-E09",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "English",
+      "strand": "Reading, Language Use & Writing",
+      "sub_strand": "Theme: School",
+      "specific_learning_outcome": "Sequence events from a story",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "What tells Kamau and Chebet it is time to return to class?",
+      "options": {
+        "A": "It starts to rain",
+        "B": "The bell rings",
+        "C": "They finish all books",
+        "D": "The sun goes down"
+      },
+      "correct_answer": "B",
+      "correct_value": "The bell rings",
+      "explanation": "The final sentence says they walk back quietly when the bell rings.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G2-E10",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 2",
+      "grade_id": "G2",
+      "learning_area": "English",
+      "strand": "Reading, Language Use & Writing",
+      "sub_strand": "Theme: School",
+      "specific_learning_outcome": "Write simple punctuated sentence",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Hard",
+      "question_text": "Rewrite this sentence correctly: 'kamau has a ruler'",
+      "options": null,
+      "correct_answer": "Kamau has a ruler.",
+      "correct_value": "Kamau has a ruler.",
+      "explanation": "Names and sentence openings need a capital letter, and telling sentences end with a full stop.",
+      "provenance": {
+        "source_id": "SRC-G1-3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G3-E01",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "English",
+      "strand": "Listening, Reading, Language Use & Writing",
+      "sub_strand": "Theme 1.0: Activities at Home and School",
+      "specific_learning_outcome": "Identify characters in a story",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "In 'Saturday Garden Work', who helps Grandmother at the shamba?",
+      "options": {
+        "A": "Only Njeri",
+        "B": "Amina and Otieno",
+        "C": "Only Juma",
+        "D": "Njeri and Juma"
+      },
+      "correct_answer": "D",
+      "correct_value": "Njeri and Juma",
+      "explanation": "The first sentence introduces Njeri and her brother Juma helping Grandmother.",
+      "provenance": {
+        "source_id": "SRC-G3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G3-E02",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "English",
+      "strand": "Listening, Reading, Language Use & Writing",
+      "sub_strand": "Theme 1.0: Activities at Home and School",
+      "specific_learning_outcome": "Recognise target letter blends",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which word begins with the 'cl' blend?",
+      "options": {
+        "A": "chair",
+        "B": "broom",
+        "C": "chicks",
+        "D": "clean"
+      },
+      "correct_answer": "D",
+      "correct_value": "clean",
+      "explanation": "'clean' begins with the consonant blend 'cl'.",
+      "provenance": {
+        "source_id": "SRC-G3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G3-E03",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "English",
+      "strand": "Listening, Reading, Language Use & Writing",
+      "sub_strand": "Theme 1.0: Activities at Home and School",
+      "specific_learning_outcome": "Identify story setting",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "Based on 'Saturday Garden Work': True or False — The story takes place on a Sunday afternoon.",
+      "options": null,
+      "correct_answer": "False",
+      "correct_value": "False",
+      "explanation": "The story happens on Saturday morning in Nyeri.",
+      "provenance": {
+        "source_id": "SRC-G3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G3-E04",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "English",
+      "strand": "Listening, Reading, Language Use & Writing",
+      "sub_strand": "Theme 1.0: Activities at Home and School",
+      "specific_learning_outcome": "Spell theme vocabulary",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "Fill in the blend at the start of the word for a sweeping tool: __oom.",
+      "options": null,
+      "correct_answer": "br",
+      "correct_value": "br",
+      "explanation": "The word is spelled b-r-o-o-m.",
+      "provenance": {
+        "source_id": "SRC-G3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G3-E05",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "English",
+      "strand": "Listening, Reading, Language Use & Writing",
+      "sub_strand": "Theme 1.0: Activities at Home and School",
+      "specific_learning_outcome": "Recall story details",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "What does Juma do while Njeri sweeps the dry leaves?",
+      "options": {
+        "A": "He cooks uji",
+        "B": "He picks mangoes",
+        "C": "He buys buckets",
+        "D": "He feeds the chicks"
+      },
+      "correct_answer": "D",
+      "correct_value": "He feeds the chicks",
+      "explanation": "The passage says Juma feeds the chicks.",
+      "provenance": {
+        "source_id": "SRC-G3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G3-E06",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "English",
+      "strand": "Listening, Reading, Language Use & Writing",
+      "sub_strand": "Theme 1.0: Activities at Home and School",
+      "specific_learning_outcome": "Use context clues for vocabulary",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "In the story, 'chores' most likely means:",
+      "options": {
+        "A": "long journeys",
+        "B": "games played at school",
+        "C": "kinds of vegetables",
+        "D": "helpful tasks done at home"
+      },
+      "correct_answer": "D",
+      "correct_value": "helpful tasks done at home",
+      "explanation": "Watering plants, sweeping, and feeding chicks are all helpful household tasks.",
+      "provenance": {
+        "source_id": "SRC-G3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G3-E07",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "English",
+      "strand": "Listening, Reading, Language Use & Writing",
+      "sub_strand": "Theme 1.0: Activities at Home and School",
+      "specific_learning_outcome": "Identify story setting",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "In which Kenyan town is Grandmother's shamba located?",
+      "options": null,
+      "correct_answer": "Nyeri",
+      "correct_value": "Nyeri",
+      "explanation": "The passage directly states 'at her shamba in Nyeri'.",
+      "provenance": {
+        "source_id": "SRC-G3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G3-E08",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "English",
+      "strand": "Listening, Reading, Language Use & Writing",
+      "sub_strand": "Theme 1.0: Activities at Home and School",
+      "specific_learning_outcome": "Complete sentences with blends",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Medium",
+      "question_text": "Njeri watered the young spinach __ants.",
+      "options": null,
+      "correct_answer": "pl",
+      "correct_value": "pl",
+      "explanation": "The word is 'plants', starting with the 'pl' blend.",
+      "provenance": {
+        "source_id": "SRC-G3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G3-E09",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "English",
+      "strand": "Listening, Reading, Language Use & Writing",
+      "sub_strand": "Theme 1.0: Activities at Home and School",
+      "specific_learning_outcome": "Infer character feelings",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "Why do Njeri and Juma feel proud at the end of the story?",
+      "options": {
+        "A": "They broke a plastic bucket",
+        "B": "They worked together to help their family",
+        "C": "They skipped all their work",
+        "D": "They watched cartoons all day"
+      },
+      "correct_answer": "B",
+      "correct_value": "They worked together to help their family",
+      "explanation": "Completing useful chores for their grandmother made them feel proud.",
+      "provenance": {
+        "source_id": "SRC-G3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G3-E10",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 3",
+      "grade_id": "G3",
+      "learning_area": "English",
+      "strand": "Listening, Reading, Language Use & Writing",
+      "sub_strand": "Theme 1.0: Activities at Home and School",
+      "specific_learning_outcome": "Write simple sentences about chores",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Hard",
+      "question_text": "Write a complete sentence using the word 'clean' and the word 'home'.",
+      "options": null,
+      "correct_answer": "Sample: I help keep our home clean. (Accept any grammatically correct sentence.)",
+      "correct_value": "Sample: I help keep our home clean. (Accept any grammatically correct sentence.)",
+      "explanation": "Checks ability to combine theme vocabulary into a punctuated sentence.",
+      "provenance": {
+        "source_id": "SRC-G3-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G4-E01",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0–2.0: Family & Family Celebrations",
+      "specific_learning_outcome": "Use indefinite articles 'a' and 'an'",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Choose the correct article: 'Aunt Beatrice brought ___ umbrella.'",
+      "options": {
+        "A": "the",
+        "B": "a",
+        "C": "an",
+        "D": "no article"
+      },
+      "correct_answer": "C",
+      "correct_value": "an",
+      "explanation": "'umbrella' starts with a vowel sound, so we use 'an'.",
+      "provenance": {
+        "source_id": "SRC-G4-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G4-E02",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0–2.0: Family & Family Celebrations",
+      "specific_learning_outcome": "Locate details in passage",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Near which lake did Grandfather's birthday take place?",
+      "options": {
+        "A": "Lake Nakuru",
+        "B": "Lake Naivasha",
+        "C": "Lake Turkana",
+        "D": "Lake Victoria"
+      },
+      "correct_answer": "D",
+      "correct_value": "Lake Victoria",
+      "explanation": "The passage says the house is near Lake Victoria in Kisumu.",
+      "provenance": {
+        "source_id": "SRC-G4-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G4-E03",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0–2.0: Family & Family Celebrations",
+      "specific_learning_outcome": "Use 'a' and 'an' correctly",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: We say 'a ribbon' because 'ribbon' starts with a consonant sound.",
+      "options": null,
+      "correct_answer": "True",
+      "correct_value": "True",
+      "explanation": "'r' is a consonant sound, so 'a ribbon' is correct.",
+      "provenance": {
+        "source_id": "SRC-G4-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G4-E04",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0–2.0: Family & Family Celebrations",
+      "specific_learning_outcome": "Recall passage vocabulary",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "Fill in the article: 'Aunt Beatrice baked ___ delicious cake.'",
+      "options": null,
+      "correct_answer": "a",
+      "correct_value": "a",
+      "explanation": "'delicious' begins with the consonant sound /d/.",
+      "provenance": {
+        "source_id": "SRC-G4-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G4-E05",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0–2.0: Family & Family Celebrations",
+      "specific_learning_outcome": "Use definite article 'the'",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Complete: 'It was ___ happiest celebration of the year.'",
+      "options": {
+        "A": "some",
+        "B": "an",
+        "C": "the",
+        "D": "a"
+      },
+      "correct_answer": "C",
+      "correct_value": "the",
+      "explanation": "Superlative adjectives like 'happiest' take the definite article 'the'.",
+      "provenance": {
+        "source_id": "SRC-G4-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G4-E06",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0–2.0: Family & Family Celebrations",
+      "specific_learning_outcome": "Infer meaning from context",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Why did Aunt Beatrice bring an umbrella?",
+      "options": {
+        "A": "She forgot her shoes",
+        "B": "She wanted to hide the cake",
+        "C": "Dark clouds showed it might rain",
+        "D": "It was snowing in Kisumu"
+      },
+      "correct_answer": "C",
+      "correct_value": "Dark clouds showed it might rain",
+      "explanation": "Dark clouds are a clue that rain is likely.",
+      "provenance": {
+        "source_id": "SRC-G4-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G4-E07",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0–2.0: Family & Family Celebrations",
+      "specific_learning_outcome": "Identify family vocabulary",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "What do we call relatives such as grandparents, aunts, uncles, and cousins?",
+      "options": null,
+      "correct_answer": "Extended family",
+      "correct_value": "Extended family",
+      "explanation": "The passage uses 'extended family' to describe relatives gathering together.",
+      "provenance": {
+        "source_id": "SRC-G4-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G4-E08",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0–2.0: Family & Family Celebrations",
+      "specific_learning_outcome": "Choose correct article with sound rule",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Medium",
+      "question_text": "Use 'a' or 'an': 'He waited for ___ hour outside the house.'",
+      "options": null,
+      "correct_answer": "an",
+      "correct_value": "an",
+      "explanation": "'hour' starts with a silent 'h', so the opening sound is a vowel sound (/aʊ/).",
+      "provenance": {
+        "source_id": "SRC-G4-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G4-E09",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0–2.0: Family & Family Celebrations",
+      "specific_learning_outcome": "Identify main idea of paragraph",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "What is the main message of 'Grandfather's Birthday in Kisumu'?",
+      "options": {
+        "A": "Always bake cake in rainy weather",
+        "B": "Kisumu is always dry",
+        "C": "Family gatherings build love and unity",
+        "D": "Decorations cost too much money"
+      },
+      "correct_answer": "C",
+      "correct_value": "Family gatherings build love and unity",
+      "explanation": "Grandfather specifically thanked everyone for their love and unity.",
+      "provenance": {
+        "source_id": "SRC-G4-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G4-E10",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 4",
+      "grade_id": "G4",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0–2.0: Family & Family Celebrations",
+      "specific_learning_outcome": "Edit sentences for articles",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Hard",
+      "question_text": "Correct the two article errors: 'I ate a apple under an mango tree.'",
+      "options": null,
+      "correct_answer": "I ate an apple under a mango tree.",
+      "correct_value": "I ate an apple under a mango tree.",
+      "explanation": "'apple' takes 'an' (vowel sound) and 'mango' takes 'a' (consonant sound).",
+      "provenance": {
+        "source_id": "SRC-G4-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G5-E01",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0: Child Rights and Responsibilities",
+      "specific_learning_outcome": "Use demonstrative determiners",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Choose the best word: '___ book in my hands belongs to the library.'",
+      "options": {
+        "A": "These",
+        "B": "That",
+        "C": "Those",
+        "D": "This"
+      },
+      "correct_answer": "D",
+      "correct_value": "This",
+      "explanation": "'book' is singular and held close ('in my hands'), so use 'This'.",
+      "provenance": {
+        "source_id": "SRC-G5-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G5-E02",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0: Child Rights and Responsibilities",
+      "specific_learning_outcome": "Recall facts from passage",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "In 'Every Child Matters', in which town did the school debate take place?",
+      "options": {
+        "A": "Mombasa",
+        "B": "Nakuru",
+        "C": "Eldoret",
+        "D": "Kisii"
+      },
+      "correct_answer": "C",
+      "correct_value": "Eldoret",
+      "explanation": "The passage says 'During a school debate in Eldoret'.",
+      "provenance": {
+        "source_id": "SRC-G5-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G5-E03",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0: Child Rights and Responsibilities",
+      "specific_learning_outcome": "Distinguish rights and responsibilities",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: Keeping school books clean is a responsibility.",
+      "options": null,
+      "correct_answer": "True",
+      "correct_value": "True",
+      "explanation": "Education is a right; taking care of learning materials is a matching responsibility.",
+      "provenance": {
+        "source_id": "SRC-G5-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G5-E04",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0: Child Rights and Responsibilities",
+      "specific_learning_outcome": "Use plural demonstrative determiners",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "Fill in the blank for plural items near you: '___ pencils on my desk are sharp.'",
+      "options": null,
+      "correct_answer": "These",
+      "correct_value": "These",
+      "explanation": "'pencils' is plural and close ('on my desk'), so use 'These'.",
+      "provenance": {
+        "source_id": "SRC-G5-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G5-E05",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0: Child Rights and Responsibilities",
+      "specific_learning_outcome": "Choose distant plural determiner",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Complete: '___ mountains far away are covered in mist.'",
+      "options": {
+        "A": "This",
+        "B": "Those",
+        "C": "These",
+        "D": "That"
+      },
+      "correct_answer": "B",
+      "correct_value": "Those",
+      "explanation": "'mountains' is plural and distant ('far away'), so use 'Those'.",
+      "provenance": {
+        "source_id": "SRC-G5-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G5-E06",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0: Child Rights and Responsibilities",
+      "specific_learning_outcome": "Interpret meaning of phrase",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "What does Hassan mean by 'rights always walk hand in hand with responsibilities'?",
+      "options": {
+        "A": "Books must be carried in both hands",
+        "B": "Only adults have responsibilities",
+        "C": "Children should never hold hands",
+        "D": "Every right comes with duties we must fulfil"
+      },
+      "correct_answer": "D",
+      "correct_value": "Every right comes with duties we must fulfil",
+      "explanation": "The idiom means rights and duties go closely together.",
+      "provenance": {
+        "source_id": "SRC-G5-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G5-E07",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0: Child Rights and Responsibilities",
+      "specific_learning_outcome": "Recall rights named in text",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "List any two rights mentioned in 'Every Child Matters'.",
+      "options": null,
+      "correct_answer": "Any two of: quality education, clean water, healthcare, protection from harm.",
+      "correct_value": "Any two of: quality education, clean water, healthcare, protection from harm.",
+      "explanation": "All four rights are directly stated in the opening sentence.",
+      "provenance": {
+        "source_id": "SRC-G5-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G5-E08",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0: Child Rights and Responsibilities",
+      "specific_learning_outcome": "Apply singular distant determiner",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Medium",
+      "question_text": "Look across the field. '___ tree over there gives us shade.'",
+      "options": null,
+      "correct_answer": "That",
+      "correct_value": "That",
+      "explanation": "'tree' is singular and far ('over there'), so use 'That'.",
+      "provenance": {
+        "source_id": "SRC-G5-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G5-E09",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0: Child Rights and Responsibilities",
+      "specific_learning_outcome": "Evaluate responsibility scenario",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "Which action BEST matches the right to clean water?",
+      "options": {
+        "A": "Leaving taps running after washing",
+        "B": "Throwing wrappers near a borehole",
+        "C": "Closing taps tightly so water is not wasted",
+        "D": "Refusing to share clean water"
+      },
+      "correct_answer": "C",
+      "correct_value": "Closing taps tightly so water is not wasted",
+      "explanation": "Conserving and protecting clean water sources is a key civic responsibility.",
+      "provenance": {
+        "source_id": "SRC-G5-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G5-E10",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 5",
+      "grade_id": "G5",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0: Child Rights and Responsibilities",
+      "specific_learning_outcome": "Convert singular determiner sentence to plural",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Hard",
+      "question_text": "Rewrite in the plural form: 'That desk is broken.'",
+      "options": null,
+      "correct_answer": "Those desks are broken.",
+      "correct_value": "Those desks are broken.",
+      "explanation": "'That' -> 'Those', 'desk' -> 'desks', 'is' -> 'are'.",
+      "provenance": {
+        "source_id": "SRC-G5-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G6-E01",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0: Child Labour",
+      "specific_learning_outcome": "Identify a simile",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which sentence contains a simile?",
+      "options": {
+        "A": "Education is the key.",
+        "B": "Samuel walked to school.",
+        "C": "He became a shining star.",
+        "D": "He felt as tired as a donkey."
+      },
+      "correct_answer": "D",
+      "correct_value": "He felt as tired as a donkey.",
+      "explanation": "A simile compares using 'like' or 'as'.",
+      "provenance": {
+        "source_id": "SRC-G6-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G6-E02",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0: Child Labour",
+      "specific_learning_outcome": "Recall facts from passage",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "How old was Samuel in 'Back to the Classroom'?",
+      "options": {
+        "A": "Sixteen years old",
+        "B": "Twelve years old",
+        "C": "Eight years old",
+        "D": "Ten years old"
+      },
+      "correct_answer": "B",
+      "correct_value": "Twelve years old",
+      "explanation": "The passage opens with 'Twelve-year-old Samuel'.",
+      "provenance": {
+        "source_id": "SRC-G6-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G6-E03",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0: Child Labour",
+      "specific_learning_outcome": "Recognise child rights law context",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: Forcing an underage child to work ten hours a day instead of schooling violates Kenyan law.",
+      "options": null,
+      "correct_answer": "True",
+      "correct_value": "True",
+      "explanation": "The passage notes this violates Kenyan law protecting children.",
+      "provenance": {
+        "source_id": "SRC-G6-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G6-E04",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0: Child Labour",
+      "specific_learning_outcome": "Identify a metaphor",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "Fill in the figure of speech name: Saying 'He became a shining star' is a ___.",
+      "options": null,
+      "correct_answer": "metaphor",
+      "correct_value": "metaphor",
+      "explanation": "A metaphor compares directly without using 'like' or 'as'.",
+      "provenance": {
+        "source_id": "SRC-G6-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G6-E05",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0: Child Labour",
+      "specific_learning_outcome": "Interpret metaphor meaning",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "What does 'he became a shining star in Mathematics' mean?",
+      "options": {
+        "A": "He stopped doing homework",
+        "B": "He worked at night",
+        "C": "He turned into a bright planet",
+        "D": "He performed very well in Mathematics"
+      },
+      "correct_answer": "D",
+      "correct_value": "He performed very well in Mathematics",
+      "explanation": "It figuratively highlights his outstanding academic success.",
+      "provenance": {
+        "source_id": "SRC-G6-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G6-E06",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0: Child Labour",
+      "specific_learning_outcome": "Infer character/vocabulary meaning",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "In the passage, 'exhausting' most closely means:",
+      "options": {
+        "A": "very exciting",
+        "B": "extremely tiring",
+        "C": "bright and colourful",
+        "D": "short and easy"
+      },
+      "correct_answer": "B",
+      "correct_value": "extremely tiring",
+      "explanation": "Carrying heavy crates for ten hours left Samuel completely drained of energy.",
+      "provenance": {
+        "source_id": "SRC-G6-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G6-E07",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0: Child Labour",
+      "specific_learning_outcome": "Recall intervention in passage",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "Who spoke to Samuel's guardian to help him return to school?",
+      "options": null,
+      "correct_answer": "A community social worker",
+      "correct_value": "A community social worker",
+      "explanation": "The text states 'a community social worker spoke kindly to his guardian'.",
+      "provenance": {
+        "source_id": "SRC-G6-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G6-E08",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0: Child Labour",
+      "specific_learning_outcome": "Explain proverb meaning",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "What does the proverb 'All work and no play makes Jack a dull boy' advise?",
+      "options": null,
+      "correct_answer": "People need a balance of work/study and rest or play.",
+      "correct_value": "People need a balance of work/study and rest or play.",
+      "explanation": "The proverb highlights that balance keeps learners healthy and sharp.",
+      "provenance": {
+        "source_id": "SRC-G6-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G6-E09",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0: Child Labour",
+      "specific_learning_outcome": "Analyse author's purpose",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "What is the author's primary purpose in writing 'Back to the Classroom'?",
+      "options": {
+        "A": "To complain about Mathematics exams",
+        "B": "To describe donkey farming",
+        "C": "To show that stopping child labour restores a child's future",
+        "D": "To advertise market crates"
+      },
+      "correct_answer": "C",
+      "correct_value": "To show that stopping child labour restores a child's future",
+      "explanation": "The narrative contrasts hard labour with the success of returning to school.",
+      "provenance": {
+        "source_id": "SRC-G6-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G6-E10",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 6",
+      "grade_id": "G6",
+      "learning_area": "English",
+      "strand": "Reading, Grammar & Writing",
+      "sub_strand": "Theme 1.0: Child Labour",
+      "specific_learning_outcome": "Write an original simile",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Hard",
+      "question_text": "Convert the metaphor 'The runner is a cheetah' into a simile.",
+      "options": null,
+      "correct_answer": "The runner is as fast as a cheetah. (Or: runs like a cheetah.)",
+      "correct_value": "The runner is as fast as a cheetah. (Or: runs like a cheetah.)",
+      "explanation": "Adding 'as...as' or 'like' converts a metaphor into a simile.",
+      "provenance": {
+        "source_id": "SRC-G6-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G7-E01",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Theme 1.0: Personal Responsibility",
+      "specific_learning_outcome": "Identify proper nouns",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which word from 'The Lost Revision Book' is a proper noun?",
+      "options": {
+        "A": "Nakuru",
+        "B": "juice",
+        "C": "shelf",
+        "D": "library"
+      },
+      "correct_answer": "A",
+      "correct_value": "Nakuru",
+      "explanation": "Nakuru is the specific name of a city and is capitalized.",
+      "provenance": {
+        "source_id": "SRC-G7-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G7-E02",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Theme 1.0: Personal Responsibility",
+      "specific_learning_outcome": "Identify abstract nouns",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which of the following is an abstract noun?",
+      "options": {
+        "A": "librarian",
+        "B": "textbook",
+        "C": "desk",
+        "D": "honesty"
+      },
+      "correct_answer": "D",
+      "correct_value": "honesty",
+      "explanation": "'honesty' is a quality/value that cannot be physically touched.",
+      "provenance": {
+        "source_id": "SRC-G7-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G7-E03",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Theme 1.0: Personal Responsibility",
+      "specific_learning_outcome": "Comprehend passage events",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: Faith hid the damaged book on the shelf without telling anyone.",
+      "options": null,
+      "correct_answer": "False",
+      "correct_value": "False",
+      "explanation": "She felt tempted briefly but chose to tell Mr. Odhiambo honestly.",
+      "provenance": {
+        "source_id": "SRC-G7-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G7-E04",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Theme 1.0: Personal Responsibility",
+      "specific_learning_outcome": "Use noun capitalization rules",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "Choose the correct capitalization: On ___ (monday/Monday), we visit the library.",
+      "options": null,
+      "correct_answer": "Monday",
+      "correct_value": "Monday",
+      "explanation": "Days of the week are proper nouns and must begin with a capital letter.",
+      "provenance": {
+        "source_id": "SRC-G7-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G7-E05",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Theme 1.0: Personal Responsibility",
+      "specific_learning_outcome": "Interpret vocabulary in context",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "What does 'cornerstone' mean in 'honesty is the cornerstone of personal responsibility'?",
+      "options": {
+        "A": "the essential foundation",
+        "B": "an unimportant detail",
+        "C": "a decorative roof tile",
+        "D": "a secret doorway"
+      },
+      "correct_answer": "A",
+      "correct_value": "the essential foundation",
+      "explanation": "Just as a cornerstone holds up a building, honesty supports responsibility.",
+      "provenance": {
+        "source_id": "SRC-G7-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G7-E06",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Theme 1.0: Personal Responsibility",
+      "specific_learning_outcome": "Infer character traits",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Which word BEST describes Faith's action when she approached Mr. Odhiambo?",
+      "options": {
+        "A": "Selfish",
+        "B": "Dishonest",
+        "C": "Accountable",
+        "D": "Careless"
+      },
+      "correct_answer": "C",
+      "correct_value": "Accountable",
+      "explanation": "Owning up to a mistake and offering to fix it shows accountability.",
+      "provenance": {
+        "source_id": "SRC-G7-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G7-E07",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Theme 1.0: Personal Responsibility",
+      "specific_learning_outcome": "Identify common nouns",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "Name two common nouns found in the passage 'The Lost Revision Book'.",
+      "options": null,
+      "correct_answer": "Any two of: book, textbook, juice, library, shelf, cover, exams, afternoon.",
+      "correct_value": "Any two of: book, textbook, juice, library, shelf, cover, exams, afternoon.",
+      "explanation": "Common nouns name general items/places without capitalization.",
+      "provenance": {
+        "source_id": "SRC-G7-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G7-E08",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Theme 1.0: Personal Responsibility",
+      "specific_learning_outcome": "Use polite language",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "Write a polite one-sentence apology for accidentally losing a classmate's pen.",
+      "options": null,
+      "correct_answer": "Sample: I am very sorry for losing your pen; I will replace it tomorrow.",
+      "correct_value": "Sample: I am very sorry for losing your pen; I will replace it tomorrow.",
+      "explanation": "Polite apologies express regret and take responsibility.",
+      "provenance": {
+        "source_id": "SRC-G7-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G7-E09",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Theme 1.0: Personal Responsibility",
+      "specific_learning_outcome": "Predict logical consequences",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "What would MOST likely have happened if Faith had returned the damaged book silently?",
+      "options": {
+        "A": "She would win an integrity award",
+        "B": "Trust would be broken once the damage was discovered",
+        "C": "The library would stop lending books forever",
+        "D": "The juice stain would disappear"
+      },
+      "correct_answer": "B",
+      "correct_value": "Trust would be broken once the damage was discovered",
+      "explanation": "Hiding a mistake undermines trust and could lead to stricter consequences.",
+      "provenance": {
+        "source_id": "SRC-G7-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G7-E10",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 7",
+      "grade_id": "G7",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Theme 1.0: Personal Responsibility",
+      "specific_learning_outcome": "Form abstract nouns from adjectives",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Hard",
+      "question_text": "Change the adjective 'responsible' into its abstract noun form.",
+      "options": null,
+      "correct_answer": "responsibility",
+      "correct_value": "responsibility",
+      "explanation": "Suffix '-ity' converts the adjective 'responsible' to the noun 'responsibility'.",
+      "provenance": {
+        "source_id": "SRC-G7-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G8-E01",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Theme 1.0: Human Rights",
+      "specific_learning_outcome": "Identify closed compound nouns",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which of the following is a closed compound noun?",
+      "options": {
+        "A": "teamwork",
+        "B": "well-prepared",
+        "C": "sports committee",
+        "D": "human rights"
+      },
+      "correct_answer": "A",
+      "correct_value": "teamwork",
+      "explanation": "'teamwork' joins two words directly with no space or hyphen.",
+      "provenance": {
+        "source_id": "SRC-G8-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G8-E02",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Theme 1.0: Human Rights",
+      "specific_learning_outcome": "Apply subject-verb agreement",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Choose the correct verb: 'The girls ___ a meeting with the chairperson.'",
+      "options": {
+        "A": "requesting",
+        "B": "requests",
+        "C": "request",
+        "D": "was requesting"
+      },
+      "correct_answer": "C",
+      "correct_value": "request",
+      "explanation": "Plural subject 'girls' takes the plural base verb 'request'.",
+      "provenance": {
+        "source_id": "SRC-G8-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G8-E03",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Theme 1.0: Human Rights",
+      "specific_learning_outcome": "Identify passage facts",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: The tournament committee refused to allow any girls' teams to play.",
+      "options": null,
+      "correct_answer": "False",
+      "correct_value": "False",
+      "explanation": "After the presentation, four girls' teams kicked off on Saturday morning.",
+      "provenance": {
+        "source_id": "SRC-G8-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G8-E04",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Theme 1.0: Human Rights",
+      "specific_learning_outcome": "Apply hyphenated compound adjective/noun",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "Fill in the hyphenated modifier from the story: 'Their ___-prepared presentation convinced the committee.'",
+      "options": null,
+      "correct_answer": "well",
+      "correct_value": "well",
+      "explanation": "The phrase is 'well-prepared'.",
+      "provenance": {
+        "source_id": "SRC-G8-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G8-E05",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Theme 1.0: Human Rights",
+      "specific_learning_outcome": "Apply agreement with indefinite pronouns",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Choose the correct verb: 'Each of the players ___ a clean jersey.'",
+      "options": {
+        "A": "were having",
+        "B": "has",
+        "C": "are having",
+        "D": "have"
+      },
+      "correct_answer": "B",
+      "correct_value": "has",
+      "explanation": "'Each' is singular and requires the singular verb 'has'.",
+      "provenance": {
+        "source_id": "SRC-G8-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G8-E06",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Theme 1.0: Human Rights",
+      "specific_learning_outcome": "Identify persuasive strategy",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Why did the girls succeed in convincing the sports committee?",
+      "options": {
+        "A": "They ignored the school rules",
+        "B": "They shouted loudly until everyone left",
+        "C": "They cancelled the boys' matches",
+        "D": "They presented calm, evidence-based arguments"
+      },
+      "correct_answer": "D",
+      "correct_value": "They presented calm, evidence-based arguments",
+      "explanation": "Referencing the school constitution politely proved persuasive.",
+      "provenance": {
+        "source_id": "SRC-G8-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G8-E07",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Theme 1.0: Human Rights",
+      "specific_learning_outcome": "Classify compound noun types",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "Is 'sports committee' an open, closed, or hyphenated compound noun?",
+      "options": null,
+      "correct_answer": "Open compound noun",
+      "correct_value": "Open compound noun",
+      "explanation": "It is written as two separate words acting as one naming unit.",
+      "provenance": {
+        "source_id": "SRC-G8-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G8-E08",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Theme 1.0: Human Rights",
+      "specific_learning_outcome": "Apply collective noun agreement",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Medium",
+      "question_text": "Complete: 'The committee ___ (agree/agrees) to include girls' teams.'",
+      "options": null,
+      "correct_answer": "agrees",
+      "correct_value": "agrees",
+      "explanation": "When acting as a single unit, 'committee' takes the singular verb 'agrees'.",
+      "provenance": {
+        "source_id": "SRC-G8-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G8-E09",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Theme 1.0: Human Rights",
+      "specific_learning_outcome": "Evaluate tone of passage",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "Which word BEST describes the overall tone of 'A Fair Chance on the Field'?",
+      "options": {
+        "A": "Sarcastic and mocking",
+        "B": "Fearful and hopeless",
+        "C": "Angry and bitter",
+        "D": "Respectful and encouraging"
+      },
+      "correct_answer": "D",
+      "correct_value": "Respectful and encouraging",
+      "explanation": "The story celebrates polite advocacy, equality, and community cheering.",
+      "provenance": {
+        "source_id": "SRC-G8-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G8-E10",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 8",
+      "grade_id": "G8",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Theme 1.0: Human Rights",
+      "specific_learning_outcome": "Correct complex subject-verb agreement",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Hard",
+      "question_text": "Correct the error: 'Neither the coach nor the players was late for the match.'",
+      "options": null,
+      "correct_answer": "Neither the coach nor the players were late for the match.",
+      "correct_value": "Neither the coach nor the players were late for the match.",
+      "explanation": "With 'neither...nor', the verb agrees with the closer subject ('players' -> 'were').",
+      "provenance": {
+        "source_id": "SRC-G8-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G9-E01",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Digital Citizenship & Voice",
+      "specific_learning_outcome": "Identify active vs passive voice",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "Which sentence is written in the PASSIVE voice?",
+      "options": {
+        "A": "The learners verified the news.",
+        "B": "We check official notices.",
+        "C": "Smartphones help students study.",
+        "D": "The news was verified by the learners."
+      },
+      "correct_answer": "D",
+      "correct_value": "The news was verified by the learners.",
+      "explanation": "Passive voice uses 'be + past participle' ('was verified').",
+      "provenance": {
+        "source_id": "SRC-G9-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G9-E02",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Digital Citizenship & Voice",
+      "specific_learning_outcome": "Recall main idea from passage",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Easy",
+      "question_text": "What does 'Verify Before You Share' advise users to do before forwarding a message?",
+      "options": {
+        "A": "Cross-check claims against trusted primary sources",
+        "B": "Add extra rumours to make it exciting",
+        "C": "Delete all apps from smartphones",
+        "D": "Forward immediately to warn friends"
+      },
+      "correct_answer": "A",
+      "correct_value": "Cross-check claims against trusted primary sources",
+      "explanation": "The passage explicitly stresses verifying against official or reputable sources.",
+      "provenance": {
+        "source_id": "SRC-G9-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G9-E03",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Digital Citizenship & Voice",
+      "specific_learning_outcome": "Evaluate digital safety claim",
+      "question_type": "TRUE_FALSE",
+      "difficulty": "Easy",
+      "question_text": "True or False: Misleading messages forwarded quickly can harm someone's reputation.",
+      "options": null,
+      "correct_answer": "True",
+      "correct_value": "True",
+      "explanation": "The passage notes unverified forwards can spark panic or damage reputations within minutes.",
+      "provenance": {
+        "source_id": "SRC-G9-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G9-E04",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Digital Citizenship & Voice",
+      "specific_learning_outcome": "Form passive past participle",
+      "question_type": "FILL_IN_THE_BLANK",
+      "difficulty": "Easy",
+      "question_text": "Complete the passive sentence: 'The notice was ___ (send) by the principal.'",
+      "options": null,
+      "correct_answer": "sent",
+      "correct_value": "sent",
+      "explanation": "The past participle of 'send' is 'sent'.",
+      "provenance": {
+        "source_id": "SRC-G9-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G9-E05",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Digital Citizenship & Voice",
+      "specific_learning_outcome": "Convert active to passive voice",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "Convert to passive voice: 'Responsible users cross-check claims.'",
+      "options": {
+        "A": "Responsible users are cross-checked by claims.",
+        "B": "Claims are cross-checking responsible users.",
+        "C": "Claims are cross-checked by responsible users.",
+        "D": "Claims were cross-checked by responsible users."
+      },
+      "correct_answer": "C",
+      "correct_value": "Claims are cross-checked by responsible users.",
+      "explanation": "Preserve present simple tense: 'are cross-checked'.",
+      "provenance": {
+        "source_id": "SRC-G9-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G9-E06",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Digital Citizenship & Voice",
+      "specific_learning_outcome": "Interpret metaphor in informational text",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Medium",
+      "question_text": "In 'critical thinking is a civic shield', the metaphor suggests that critical thinking:",
+      "options": {
+        "A": "is made of heavy steel",
+        "B": "protects society from harmful misinformation",
+        "C": "prevents people from using phones",
+        "D": "should only be used in History exams"
+      },
+      "correct_answer": "B",
+      "correct_value": "protects society from harmful misinformation",
+      "explanation": "A shield defends; similarly, critical thinking defends communities against falsehoods.",
+      "provenance": {
+        "source_id": "SRC-G9-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G9-E07",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Digital Citizenship & Voice",
+      "specific_learning_outcome": "Convert passive to active voice",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "Rewrite in active voice: 'A misleading message was forwarded by a student.'",
+      "options": null,
+      "correct_answer": "A student forwarded a misleading message.",
+      "correct_value": "A student forwarded a misleading message.",
+      "explanation": "Make the doer ('a student') the subject with past simple verb 'forwarded'.",
+      "provenance": {
+        "source_id": "SRC-G9-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G9-E08",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Digital Citizenship & Voice",
+      "specific_learning_outcome": "Identify vocabulary meaning",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Medium",
+      "question_text": "Give a clear synonym for 'credible' or 'trusted' as used in evaluating news sources.",
+      "options": null,
+      "correct_answer": "Reliable (Accept: reputable, trustworthy, believable.)",
+      "correct_value": "Reliable (Accept: reputable, trustworthy, believable.)",
+      "explanation": "Primary official notices and reputable journalists are described as trusted/reliable.",
+      "provenance": {
+        "source_id": "SRC-G9-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G9-E09",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Digital Citizenship & Voice",
+      "specific_learning_outcome": "Identify rhetorical contrast",
+      "question_type": "MCQ_4_OPTION",
+      "difficulty": "Hard",
+      "question_text": "Why does the writer say 'not merely an academic skill; it is a civic shield'?",
+      "options": {
+        "A": "To show critical thinking matters in public life beyond classrooms",
+        "B": "To suggest only politicians need logic",
+        "C": "To claim digital phones cause illiteracy",
+        "D": "To argue students should ignore school subjects"
+      },
+      "correct_answer": "A",
+      "correct_value": "To show critical thinking matters in public life beyond classrooms",
+      "explanation": "The contrast elevates media literacy from exam skill to community protection.",
+      "provenance": {
+        "source_id": "SRC-G9-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    },
+    {
+      "question_id": "Q-G9-E10",
+      "batch_id": "JIF-2026-12-21-B02",
+      "grade": "Grade 9",
+      "grade_id": "G9",
+      "learning_area": "English",
+      "strand": "Reading, Grammar in Use & Writing",
+      "sub_strand": "Digital Citizenship & Voice",
+      "specific_learning_outcome": "Synthesise formal summary sentence",
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "Hard",
+      "question_text": "In one formal sentence (12–25 words), state the core thesis of 'Verify Before You Share'.",
+      "options": null,
+      "correct_answer": "Sample: Responsible digital citizens verify claims using trusted sources before sharing to prevent panic and reputational harm.",
+      "correct_value": "Sample: Responsible digital citizens verify claims using trusted sources before sharing to prevent panic and reputational harm.",
+      "explanation": "Assesses concise formal synthesis capturing both action (verify) and purpose (prevent harm).",
+      "provenance": {
+        "source_id": "SRC-G9-ENG",
+        "authored_by": "Jifuno AI Content Factory"
+      },
+      "status": "DRAFT"
+    }
+  ]
+}

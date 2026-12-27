@@ -1,0 +1,548 @@
+{
+  "batch_id": "JIF-G8-KIS-UMMA-BATCH-001",
+  "table": "public.questions",
+  "difficulty_distribution": {
+    "EASY": 6,
+    "MEDIUM": 6,
+    "HARD": 3
+  },
+  "question_type_distribution": {
+    "MULTIPLE_CHOICE": 6,
+    "SCENARIO": 3,
+    "FILL_BLANK": 2,
+    "TRUE_FALSE": 2,
+    "MATCHING": 1,
+    "ORDERING": 1
+  },
+  "records": [
+    {
+      "id": "JIF-G8-KIS-Q01",
+      "batch_id": "JIF-G8-KIS-UMMA-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "Kiswahili",
+      "strand": "1.1 Kusikiliza na Kuzungumza",
+      "sub_strand": "1.1.1 Kusikiliza na Kujibu: Mahojiano",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Katika mahojiano, mtu anayeongoza mazungumzo kwa kuuliza maswali huitwa nani?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mhoji"
+        },
+        {
+          "id": "B",
+          "text": "Mhojiwa"
+        },
+        {
+          "id": "C",
+          "text": "Mwandishi wa habari tu"
+        },
+        {
+          "id": "D",
+          "text": "Mgeni rasmi"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Mhoji ndiye anayeongoza mahojiano kwa kuuliza maswali yaliyopangwa, ilhali mhojiwa ni yule anayesikiliza na kutoa majibu.",
+      "hint": "Tofautisha kati ya anayeuliza maswali na anayetoa majibu kwenye mahojiano.",
+      "swahili_prompt": "Katika mahojiano, mtu anayeongoza mazungumzo kwa kuuliza maswali huitwa nani?",
+      "swahili_explanation": "Mhoji ndiye anayeongoza mahojiano kwa kuuliza maswali yaliyopangwa, ilhali mhojiwa ni yule anayesikiliza na kutoa majibu.",
+      "swahili_hint": "Tofautisha kati ya anayeuliza maswali na anayetoa majibu kwenye mahojiano.",
+      "source_reference": "KICD Grade 8 Kiswahili Curriculum Design: https://kicd.ac.ke/wp-content/uploads/2023/03/Kiswahili-Grade-8-Curriculum-Design-1.pdf (cross-checked with 2024 Rationalized mirrors: https://www.scribd.com/document/820327201/GRADE-8-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/curriculum-designs/7048/grade-8-rationalized-kiswahili-curriculum-design/, and https://elimu254.co.ke/catalog/grade-8-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-KIS-Q02",
+      "batch_id": "JIF-G8-KIS-UMMA-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "Kiswahili",
+      "strand": "1.1 Kusikiliza na Kuzungumza",
+      "sub_strand": "1.1.1 Kusikiliza na Kujibu: Mahojiano",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Ni sifa ipi kati ya hizi inafaa katika jibu la mhojiwa?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Sahihi, fupi kiasi, la heshima na linalohusiana na swali"
+        },
+        {
+          "id": "B",
+          "text": "Refu mno na lisilohusiana na mada"
+        },
+        {
+          "id": "C",
+          "text": "Lenye dharau na kubuni habari zisizo za kweli"
+        },
+        {
+          "id": "D",
+          "text": "La kukatiza mhoji kabla hajamaliza kuuliza"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Jibu bora la mahojiano hujibu swali lililoulizwa moja kwa moja kwa usahihi, ufupi unaofaa, mifano halisi, na lugha ya heshima.",
+      "hint": "Chagua jibu linalomheshimu mhoji na kutoa ukweli wa moja kwa moja.",
+      "swahili_prompt": "Ni sifa ipi kati ya hizi inafaa katika jibu la mhojiwa?",
+      "swahili_explanation": "Jibu bora la mahojiano hujibu swali lililoulizwa moja kwa moja kwa usahihi, ufupi unaofaa, mifano halisi, na lugha ya heshima.",
+      "swahili_hint": "Chagua jibu linalomheshimu mhoji na kutoa ukweli wa moja kwa moja.",
+      "source_reference": "KICD Grade 8 Kiswahili Curriculum Design: https://kicd.ac.ke/wp-content/uploads/2023/03/Kiswahili-Grade-8-Curriculum-Design-1.pdf (cross-checked with 2024 Rationalized mirrors: https://www.scribd.com/document/820327201/GRADE-8-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/curriculum-designs/7048/grade-8-rationalized-kiswahili-curriculum-design/, and https://elimu254.co.ke/catalog/grade-8-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-KIS-Q03",
+      "batch_id": "JIF-G8-KIS-UMMA-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "Kiswahili",
+      "strand": "1.2 Kusoma",
+      "sub_strand": "1.2.1 Kusoma kwa Ufahamu: Kifungu cha Simulizi",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Ni hatua ipi nzuri ya kutafuta maana ya neno geni unaposoma kifungu cha ufahamu?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Kuchunguza muktadha wa sentensi inayozunguka neno hilo"
+        },
+        {
+          "id": "B",
+          "text": "Kuacha kusoma kifungu chote"
+        },
+        {
+          "id": "C",
+          "text": "Kufumba macho na kubashiri"
+        },
+        {
+          "id": "D",
+          "text": "Kuandika neno hilo mara kumi tu"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Kuchunguza muktadha wa sentensi husaidia msomaji kugundua maana ya neno geni kwa kutumia maneno mengine yanayolizunguka.",
+      "hint": "Fikiria dalili zilizomo ndani ya sentensi yenyewe inayobeba neno hilo.",
+      "swahili_prompt": "Ni hatua ipi nzuri ya kutafuta maana ya neno geni unaposoma kifungu cha ufahamu?",
+      "swahili_explanation": "Kuchunguza muktadha wa sentensi husaidia msomaji kugundua maana ya neno geni kwa kutumia maneno mengine yanayolizunguka.",
+      "swahili_hint": "Fikiria dalili zilizomo ndani ya sentensi yenyewe inayobeba neno hilo.",
+      "source_reference": "KICD Grade 8 Kiswahili Curriculum Design: https://kicd.ac.ke/wp-content/uploads/2023/03/Kiswahili-Grade-8-Curriculum-Design-1.pdf (cross-checked with 2024 Rationalized mirrors: https://www.scribd.com/document/820327201/GRADE-8-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/curriculum-designs/7048/grade-8-rationalized-kiswahili-curriculum-design/, and https://elimu254.co.ke/catalog/grade-8-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-KIS-Q04",
+      "batch_id": "JIF-G8-KIS-UMMA-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "Kiswahili",
+      "strand": "1.3 Sarufi",
+      "sub_strand": "1.3.1 Viwakilishi: Nafsi, Vionyeshi na Idadi",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Ni neno lipi kati ya yafuatayo ni KIWAKILISHI CHA NAFSI?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Sisi"
+        },
+        {
+          "id": "B",
+          "text": "Wengi"
+        },
+        {
+          "id": "C",
+          "text": "Hiki"
+        },
+        {
+          "id": "D",
+          "text": "Sabuni"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "'Sisi' ni kiwakilishi cha nafsi ya kwanza wingi kinachosimama badala ya watu wanaozungumza. 'Wengi' ni idadi na 'hiki' ni kionyeshi.",
+      "hint": "Chagua neno linalotaja nafsi ya watu wanaozungumza pamoja.",
+      "swahili_prompt": "Ni neno lipi kati ya yafuatayo ni KIWAKILISHI CHA NAFSI?",
+      "swahili_explanation": "'Sisi' ni kiwakilishi cha nafsi ya kwanza wingi kinachosimama badala ya watu wanaozungumza. 'Wengi' ni idadi na 'hiki' ni kionyeshi.",
+      "swahili_hint": "Chagua neno linalotaja nafsi ya watu wanaozungumza pamoja.",
+      "source_reference": "KICD Grade 8 Kiswahili Curriculum Design: https://kicd.ac.ke/wp-content/uploads/2023/03/Kiswahili-Grade-8-Curriculum-Design-1.pdf (cross-checked with 2024 Rationalized mirrors: https://www.scribd.com/document/820327201/GRADE-8-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/curriculum-designs/7048/grade-8-rationalized-kiswahili-curriculum-design/, and https://elimu254.co.ke/catalog/grade-8-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-KIS-Q05",
+      "batch_id": "JIF-G8-KIS-UMMA-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "Kiswahili",
+      "strand": "1.3 Sarufi",
+      "sub_strand": "1.3.1 Viwakilishi: Nafsi, Vionyeshi na Idadi",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "Katika sentensi 'Wengi walishiriki katika usafi wa bustani ya umma', neno 'Wengi' ni aina gani ya kiwakilishi?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Kiwakilishi cha idadi"
+        },
+        {
+          "id": "B",
+          "text": "Kiwakilishi cha nafsi"
+        },
+        {
+          "id": "C",
+          "text": "Kiwakilishi kionyeshi"
+        },
+        {
+          "id": "D",
+          "text": "Nomino ya pekee"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "'Wengi' kinasimama peke yake badala ya nomino 'wananchi/watu' na kinataja kiasi kisichotajwa kwa tarakimu, hivyo ni kiwakilishi cha idadi.",
+      "hint": "Jiulize kama neno hilo linaonyesha mahali, nafsi, au kiasi cha watu.",
+      "swahili_prompt": "Katika sentensi 'Wengi walishiriki katika usafi wa bustani ya umma', neno 'Wengi' ni aina gani ya kiwakilishi?",
+      "swahili_explanation": "'Wengi' kinasimama peke yake badala ya nomino 'wananchi/watu' na kinataja kiasi kisichotajwa kwa tarakimu, hivyo ni kiwakilishi cha idadi.",
+      "swahili_hint": "Jiulize kama neno hilo linaonyesha mahali, nafsi, au kiasi cha watu.",
+      "source_reference": "KICD Grade 8 Kiswahili Curriculum Design: https://kicd.ac.ke/wp-content/uploads/2023/03/Kiswahili-Grade-8-Curriculum-Design-1.pdf (cross-checked with 2024 Rationalized mirrors: https://www.scribd.com/document/820327201/GRADE-8-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/curriculum-designs/7048/grade-8-rationalized-kiswahili-curriculum-design/, and https://elimu254.co.ke/catalog/grade-8-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-KIS-Q06",
+      "batch_id": "JIF-G8-KIS-UMMA-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "Kiswahili",
+      "strand": "1.1 Kusikiliza na Kuzungumza",
+      "sub_strand": "1.1.1 Kusikiliza na Kujibu: Mahojiano",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "Kwa nini mhojiwa anapaswa kusubiri swali likamilike kabla ya kuanza kujibu?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ili kuelewa swali lote na kutoa jibu sahihi linalolingana na suala lengwa"
+        },
+        {
+          "id": "B",
+          "text": "Ili kuonyesha hasira kwa mhoji"
+        },
+        {
+          "id": "C",
+          "text": "Ili kuepuka kujibu swali lolote"
+        },
+        {
+          "id": "D",
+          "text": "Ili kubadilisha mada ya mahojiano"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Kusubiri swali likamilike huzuia kumkatiza mhoji na kumsaidia mhojiwa kubaini habari halisi inayotafutwa kabla ya kujibu.",
+      "hint": "Fikiria kosa linaloweza kutokea ukijibu kabla hujasikia nusu ya pili ya swali.",
+      "swahili_prompt": "Kwa nini mhojiwa anapaswa kusubiri swali likamilike kabla ya kuanza kujibu?",
+      "swahili_explanation": "Kusubiri swali likamilike huzuia kumkatiza mhoji na kumsaidia mhojiwa kubaini habari halisi inayotafutwa kabla ya kujibu.",
+      "swahili_hint": "Fikiria kosa linaloweza kutokea ukijibu kabla hujasikia nusu ya pili ya swali.",
+      "source_reference": "KICD Grade 8 Kiswahili Curriculum Design: https://kicd.ac.ke/wp-content/uploads/2023/03/Kiswahili-Grade-8-Curriculum-Design-1.pdf (cross-checked with 2024 Rationalized mirrors: https://www.scribd.com/document/820327201/GRADE-8-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/curriculum-designs/7048/grade-8-rationalized-kiswahili-curriculum-design/, and https://elimu254.co.ke/catalog/grade-8-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-KIS-Q07",
+      "batch_id": "JIF-G8-KIS-UMMA-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "Kiswahili",
+      "strand": "1.2 Kusoma",
+      "sub_strand": "1.2.1 Kusoma kwa Ufahamu: Kifungu cha Simulizi",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "MEDIUM",
+      "story_scenario": "Kituo cha mabasi cha Kisii kilikuwa na matatizo ya taka zilizotupwa na abiria nje ya mapipa. Siku moja, klabu ya mazingira ya shule ya jirani iliandaa kampeni ya usafi na kuweka mabango yenye ujumbe wa kuhimiza matumizi ya mapipa. Wauzaji na madereva walijiunga nao, wakasafisha mifereji, na ndani ya mwezi mmoja kituo kikawa safi na cha kuvutia.",
+      "swahili_story_scenario": "Kituo cha mabasi cha Kisii kilikuwa na matatizo ya taka zilizotupwa na abiria nje ya mapipa. Siku moja, klabu ya mazingira ya shule ya jirani iliandaa kampeni ya usafi na kuweka mabango yenye ujumbe wa kuhimiza matumizi ya mapipa. Wauzaji na madereva walijiunga nao, wakasafisha mifereji, na ndani ya mwezi mmoja kituo kikawa safi na cha kuvutia.",
+      "prompt": "Kulingana na kifungu hiki, ni hatua ipi iliyobadilisha hali ya kituo cha mabasi cha Kisii?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Kampeni ya pamoja ya usafi, mabango ya uhamasishaji na kusafisha mifereji"
+        },
+        {
+          "id": "B",
+          "text": "Kufunga kituo cha mabasi kwa mwaka mzima"
+        },
+        {
+          "id": "C",
+          "text": "Kuwapiga abiria faini kubwa bila kuwaelimisha"
+        },
+        {
+          "id": "D",
+          "text": "Kuondoa mapipa yote ya taka kituoni"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Kifungu kinabainisha wazi kuwa kampeni ya klabu ya mazingira, mabango, na ushirikiano wa wauzaji na madereva vilibadilisha kituo kuwa safi.",
+      "hint": "Tafuta matendo yaliyofanywa na klabu ya mazingira, wauzaji na madereva.",
+      "swahili_prompt": "Kulingana na kifungu hiki, ni hatua ipi iliyobadilisha hali ya kituo cha mabasi cha Kisii?",
+      "swahili_explanation": "Kifungu kinabainisha wazi kuwa kampeni ya klabu ya mazingira, mabango, na ushirikiano wa wauzaji na madereva vilibadilisha kituo kuwa safi.",
+      "swahili_hint": "Tafuta matendo yaliyofanywa na klabu ya mazingira, wauzaji na madereva.",
+      "source_reference": "KICD Grade 8 Kiswahili Curriculum Design: https://kicd.ac.ke/wp-content/uploads/2023/03/Kiswahili-Grade-8-Curriculum-Design-1.pdf (cross-checked with 2024 Rationalized mirrors: https://www.scribd.com/document/820327201/GRADE-8-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/curriculum-designs/7048/grade-8-rationalized-kiswahili-curriculum-design/, and https://elimu254.co.ke/catalog/grade-8-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-KIS-Q08",
+      "batch_id": "JIF-G8-KIS-UMMA-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "Kiswahili",
+      "strand": "1.2 Kusoma",
+      "sub_strand": "1.2.1 Kusoma kwa Ufahamu: Kifungu cha Simulizi",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "Soma kifungu hiki: 'Katika soko la Machakos, mapipa ya rangi ya kijani hutumika kwa taka zinazooza kama maganda ya ndizi, ilhali mapipa ya rangi ya buluu hutumika kwa chupa za plastiki. Kutenganisha taka huko kumerahisisha utengenezaji wa mbolea na urejelezaji.' Matokeo yake, kiasi cha taka zinazorundikwa dampo kimepungua sana.",
+      "swahili_story_scenario": "Soma kifungu hiki: 'Katika soko la Machakos, mapipa ya rangi ya kijani hutumika kwa taka zinazooza kama maganda ya ndizi, ilhali mapipa ya rangi ya buluu hutumika kwa chupa za plastiki. Kutenganisha taka huko kumerahisisha utengenezaji wa mbolea na urejelezaji.' Matokeo yake, kiasi cha taka zinazorundikwa dampo kimepungua sana.",
+      "prompt": "Ni hitimisho lipi BORA zaidi linaloungwa mkono na kifungu hiki?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Kutenganisha taka kwenye chanzo hupunguza taka za dampo na kuwezesha mbolea na urejelezaji"
+        },
+        {
+          "id": "B",
+          "text": "Maganda ya ndizi yanapaswa kuchanganywa na plastiki kila wakati"
+        },
+        {
+          "id": "C",
+          "text": "Mapipa ya rangi ya buluu ni ya kuwekea vyakula vilivyoiva"
+        },
+        {
+          "id": "D",
+          "text": "Urejelezaji huongeza taka zinazorundikwa sokoni"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Kifungu kinaonyesha kuwa kutenganisha taka zinazooza (mbolea) na plastiki (urejelezaji) kumepunguza sana taka zinazopelekwa dampo.",
+      "hint": "Unganisha kazi ya mapipa mawili na matokeo yaliyotajwa mwishoni mwa kifungu.",
+      "swahili_prompt": "Ni hitimisho lipi BORA zaidi linaloungwa mkono na kifungu hiki?",
+      "swahili_explanation": "Kifungu kinaonyesha kuwa kutenganisha taka zinazooza (mbolea) na plastiki (urejelezaji) kumepunguza sana taka zinazopelekwa dampo.",
+      "swahili_hint": "Unganisha kazi ya mapipa mawili na matokeo yaliyotajwa mwishoni mwa kifungu.",
+      "source_reference": "KICD Grade 8 Kiswahili Curriculum Design: https://kicd.ac.ke/wp-content/uploads/2023/03/Kiswahili-Grade-8-Curriculum-Design-1.pdf (cross-checked with 2024 Rationalized mirrors: https://www.scribd.com/document/820327201/GRADE-8-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/curriculum-designs/7048/grade-8-rationalized-kiswahili-curriculum-design/, and https://elimu254.co.ke/catalog/grade-8-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-KIS-Q09",
+      "batch_id": "JIF-G8-KIS-UMMA-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "Kiswahili",
+      "strand": "1.2 Kusoma",
+      "sub_strand": "1.2.1 Kusoma kwa Ufahamu: Kifungu cha Simulizi",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "Katika ufahamu wa soko: 'Kabla ya kampeni ya usafi, takataka zilikuwa zikizagaa barabarani na maji machafu yalikwama kwenye mifereji. Hali hiyo ilisababisha harufu mbaya iliyowakera wapita njia.'",
+      "swahili_story_scenario": "Katika ufahamu wa soko: 'Kabla ya kampeni ya usafi, takataka zilikuwa zikizagaa barabarani na maji machafu yalikwama kwenye mifereji. Hali hiyo ilisababisha harufu mbaya iliyowakera wapita njia.'",
+      "prompt": "Kulingana na muktadha wa kifungu, neno 'zikizagaa' lina maana gani?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Zikiwa zimetapakaa ovyo bila mpangilio"
+        },
+        {
+          "id": "B",
+          "text": "Zikiwa zimehifadhiwa vizuri ndani ya mifuko"
+        },
+        {
+          "id": "C",
+          "text": "Zikiwa zimeuzwa kwa bei nafuu"
+        },
+        {
+          "id": "D",
+          "text": "Zikiwa zimesafishwa kwa sabuni"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Kwa kuwa takataka zilisababisha harufu mbaya barabarani kabla ya kampeni ya usafi, 'zikizagaa' inamaanisha zikiwa zimetapakaa ovyo.",
+      "hint": "Fikiria hali ya barabara iliyokuwa na taka kabla ya kampeni ya usafi.",
+      "swahili_prompt": "Kulingana na muktadha wa kifungu, neno 'zikizagaa' lina maana gani?",
+      "swahili_explanation": "Kwa kuwa takataka zilisababisha harufu mbaya barabarani kabla ya kampeni ya usafi, 'zikizagaa' inamaanisha zikiwa zimetapakaa ovyo.",
+      "swahili_hint": "Fikiria hali ya barabara iliyokuwa na taka kabla ya kampeni ya usafi.",
+      "source_reference": "KICD Grade 8 Kiswahili Curriculum Design: https://kicd.ac.ke/wp-content/uploads/2023/03/Kiswahili-Grade-8-Curriculum-Design-1.pdf (cross-checked with 2024 Rationalized mirrors: https://www.scribd.com/document/820327201/GRADE-8-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/curriculum-designs/7048/grade-8-rationalized-kiswahili-curriculum-design/, and https://elimu254.co.ke/catalog/grade-8-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-KIS-Q10",
+      "batch_id": "JIF-G8-KIS-UMMA-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "Kiswahili",
+      "strand": "1.3 Sarufi",
+      "sub_strand": "1.3.1 Viwakilishi: Nafsi, Vionyeshi na Idadi",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "EASY",
+      "prompt": "Kamilisha sentensi kwa kiwakilishi sahihi cha nafsi ya kwanza wingi: '_____ tulisafisha uwanja wa michezo jana.'",
+      "acceptable_answers": [
+        "Sisi",
+        "sisi"
+      ],
+      "explanation": "'Sisi' ni kiwakilishi cha nafsi ya kwanza wingi kinacholingana na kiambishi 'tu-' kwenye kitenzi 'tulisafisha'.",
+      "hint": "Angalia kiambishi 'tu-' mwanzoni mwa neno 'tulisafisha'.",
+      "swahili_prompt": "Kamilisha sentensi kwa kiwakilishi sahihi cha nafsi ya kwanza wingi: '_____ tulisafisha uwanja wa michezo jana.'",
+      "swahili_explanation": "'Sisi' ni kiwakilishi cha nafsi ya kwanza wingi kinacholingana na kiambishi 'tu-' kwenye kitenzi 'tulisafisha'.",
+      "swahili_hint": "Angalia kiambishi 'tu-' mwanzoni mwa neno 'tulisafisha'.",
+      "source_reference": "KICD Grade 8 Kiswahili Curriculum Design: https://kicd.ac.ke/wp-content/uploads/2023/03/Kiswahili-Grade-8-Curriculum-Design-1.pdf (cross-checked with 2024 Rationalized mirrors: https://www.scribd.com/document/820327201/GRADE-8-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/curriculum-designs/7048/grade-8-rationalized-kiswahili-curriculum-design/, and https://elimu254.co.ke/catalog/grade-8-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-KIS-Q11",
+      "batch_id": "JIF-G8-KIS-UMMA-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "Kiswahili",
+      "strand": "1.3 Sarufi",
+      "sub_strand": "1.3.1 Viwakilishi: Nafsi, Vionyeshi na Idadi",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "MEDIUM",
+      "prompt": "Katika sentensi 'Hiki ni safi kuliko kile', neno 'Hiki' ni kiwakilishi _____.",
+      "acceptable_answers": [
+        "kionyeshi",
+        "Kionyeshi"
+      ],
+      "explanation": "'Hiki' ni kiwakilishi kionyeshi kinachosimama badala ya nomino ya ngeli ya KI-VI na kuonyesha kitu kilicho karibu na mzungumzaji.",
+      "hint": "Fikiria aina ya kiwakilishi kinachoonyesha mahali kitu kilipo (karibu au mbali).",
+      "swahili_prompt": "Katika sentensi 'Hiki ni safi kuliko kile', neno 'Hiki' ni kiwakilishi _____.",
+      "swahili_explanation": "'Hiki' ni kiwakilishi kionyeshi kinachosimama badala ya nomino ya ngeli ya KI-VI na kuonyesha kitu kilicho karibu na mzungumzaji.",
+      "swahili_hint": "Fikiria aina ya kiwakilishi kinachoonyesha mahali kitu kilipo (karibu au mbali).",
+      "source_reference": "KICD Grade 8 Kiswahili Curriculum Design: https://kicd.ac.ke/wp-content/uploads/2023/03/Kiswahili-Grade-8-Curriculum-Design-1.pdf (cross-checked with 2024 Rationalized mirrors: https://www.scribd.com/document/820327201/GRADE-8-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/curriculum-designs/7048/grade-8-rationalized-kiswahili-curriculum-design/, and https://elimu254.co.ke/catalog/grade-8-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-KIS-Q12",
+      "batch_id": "JIF-G8-KIS-UMMA-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "Kiswahili",
+      "strand": "1.1 Kusikiliza na Kuzungumza",
+      "sub_strand": "1.1.1 Kusikiliza na Kujibu: Mahojiano",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "EASY",
+      "prompt": "Kweli au Si Kweli: Katika mahojiano, mhojiwa anaweza kuomba swali lirudiwe kwa utulivu ikiwa hakulisikia vizuri.",
+      "correct_boolean": true,
+      "explanation": "Kuomba swali lirudiwe kwa heshima huhakikisha mhojiwa anaelewa kinachoulizwa na kutoa jibu sahihi badala ya kubahatisha.",
+      "hint": "Jiulize ni lipi bora: kubuni jibu au kuomba swali lirudiwe kwa adabu?",
+      "swahili_prompt": "Kweli au Si Kweli: Katika mahojiano, mhojiwa anaweza kuomba swali lirudiwe kwa utulivu ikiwa hakulisikia vizuri.",
+      "swahili_explanation": "Kuomba swali lirudiwe kwa heshima huhakikisha mhojiwa anaelewa kinachoulizwa na kutoa jibu sahihi badala ya kubahatisha.",
+      "swahili_hint": "Jiulize ni lipi bora: kubuni jibu au kuomba swali lirudiwe kwa adabu?",
+      "source_reference": "KICD Grade 8 Kiswahili Curriculum Design: https://kicd.ac.ke/wp-content/uploads/2023/03/Kiswahili-Grade-8-Curriculum-Design-1.pdf (cross-checked with 2024 Rationalized mirrors: https://www.scribd.com/document/820327201/GRADE-8-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/curriculum-designs/7048/grade-8-rationalized-kiswahili-curriculum-design/, and https://elimu254.co.ke/catalog/grade-8-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-KIS-Q13",
+      "batch_id": "JIF-G8-KIS-UMMA-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "Kiswahili",
+      "strand": "1.2 Kusoma",
+      "sub_strand": "1.2.1 Kusoma kwa Ufahamu: Kifungu cha Simulizi",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "MEDIUM",
+      "prompt": "Kweli au Si Kweli: Usafi wa sehemu za umma kama masoko na bustani ni jukumu la serikali pekee, si wananchi.",
+      "correct_boolean": false,
+      "explanation": "Kudumisha usafi wa sehemu za umma ni jukumu la pamoja la serikali, wauzaji, wanafunzi, na wananchi wote kwa kutumia mapipa na kuacha kutupa taka ovyo.",
+      "hint": "Fikiria nani anayetumia masoko, bustani na vituo vya mabasi kila siku.",
+      "swahili_prompt": "Kweli au Si Kweli: Usafi wa sehemu za umma kama masoko na bustani ni jukumu la serikali pekee, si wananchi.",
+      "swahili_explanation": "Kudumisha usafi wa sehemu za umma ni jukumu la pamoja la serikali, wauzaji, wanafunzi, na wananchi wote kwa kutumia mapipa na kuacha kutupa taka ovyo.",
+      "swahili_hint": "Fikiria nani anayetumia masoko, bustani na vituo vya mabasi kila siku.",
+      "source_reference": "KICD Grade 8 Kiswahili Curriculum Design: https://kicd.ac.ke/wp-content/uploads/2023/03/Kiswahili-Grade-8-Curriculum-Design-1.pdf (cross-checked with 2024 Rationalized mirrors: https://www.scribd.com/document/820327201/GRADE-8-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/curriculum-designs/7048/grade-8-rationalized-kiswahili-curriculum-design/, and https://elimu254.co.ke/catalog/grade-8-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-KIS-Q14",
+      "batch_id": "JIF-G8-KIS-UMMA-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "Kiswahili",
+      "strand": "1.3 Sarufi",
+      "sub_strand": "1.3.1 Viwakilishi: Nafsi, Vionyeshi na Idadi",
+      "sub_strand_id": null,
+      "question_type": "MATCHING",
+      "difficulty": "MEDIUM",
+      "prompt": "Oanisha kila kiwakilishi upande wa kushoto na aina yake sahihi upande wa kulia.",
+      "pairs": [
+        {
+          "left": "wao",
+          "right": "Kiwakilishi cha nafsi (nafsi ya tatu wingi)"
+        },
+        {
+          "left": "kile",
+          "right": "Kiwakilishi kionyeshi (ngeli ya KI-VI mbali)"
+        },
+        {
+          "left": "wachache",
+          "right": "Kiwakilishi cha idadi (kiasi kidogo)"
+        },
+        {
+          "left": "mimi",
+          "right": "Kiwakilishi cha nafsi (nafsi ya kwanza umoja)"
+        }
+      ],
+      "explanation": "'Wao' na 'mimi' ni viwakilishi vya nafsi, 'kile' ni kiwakilishi kionyeshi cha mbali, na 'wachache' ni kiwakilishi cha idadi.",
+      "hint": "Tambua kwanza maneno yanayotaja watu (nafsi) na lile linalotaja kiasi.",
+      "swahili_prompt": "Oanisha kila kiwakilishi upande wa kushoto na aina yake sahihi upande wa kulia.",
+      "swahili_explanation": "'Wao' na 'mimi' ni viwakilishi vya nafsi, 'kile' ni kiwakilishi kionyeshi cha mbali, na 'wachache' ni kiwakilishi cha idadi.",
+      "swahili_hint": "Tambua kwanza maneno yanayotaja watu (nafsi) na lile linalotaja kiasi.",
+      "source_reference": "KICD Grade 8 Kiswahili Curriculum Design: https://kicd.ac.ke/wp-content/uploads/2023/03/Kiswahili-Grade-8-Curriculum-Design-1.pdf (cross-checked with 2024 Rationalized mirrors: https://www.scribd.com/document/820327201/GRADE-8-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/curriculum-designs/7048/grade-8-rationalized-kiswahili-curriculum-design/, and https://elimu254.co.ke/catalog/grade-8-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G8-KIS-Q15",
+      "batch_id": "JIF-G8-KIS-UMMA-BATCH-001",
+      "grade_id": "grade-8",
+      "learning_area": "Kiswahili",
+      "strand": "1.1 Kusikiliza na Kuzungumza",
+      "sub_strand": "1.1.1 Kusikiliza na Kujibu: Mahojiano",
+      "sub_strand_id": null,
+      "question_type": "ORDERING",
+      "difficulty": "HARD",
+      "prompt": "Panga hatua hizi nne kwa MTIRIRIKO BORA wa kufanya mahojiano ya heshima kuhusu usafi wa soko.",
+      "items": [
+        {
+          "id": "S1",
+          "text": "Msalimie mhojiwa na utambulishe suala lengwa la mahojiano."
+        },
+        {
+          "id": "S2",
+          "text": "Uliza swali wazi na umsikilize mhojiwa hadi amalize kujibu."
+        },
+        {
+          "id": "S3",
+          "text": "Andika hoja muhimu na uombe ufafanuzi kwa adabu iwapo inahitajika."
+        },
+        {
+          "id": "S4",
+          "text": "Mshukuru mhojiwa kwa muda wake na maelezo aliyotoa."
+        }
+      ],
+      "correct_order_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "explanation": "Mahojiano yenye mpangilio huanza na salamu na mada, kuuliza na kusikiliza, kunakili hoja na ufafanuzi, na kumaliza kwa shukrani.",
+      "hint": "Anza na salamu za ufunguzi na umalizie kwa shukrani za mwisho.",
+      "swahili_prompt": "Panga hatua hizi nne kwa MTIRIRIKO BORA wa kufanya mahojiano ya heshima kuhusu usafi wa soko.",
+      "swahili_explanation": "Mahojiano yenye mpangilio huanza na salamu na mada, kuuliza na kusikiliza, kunakili hoja na ufafanuzi, na kumaliza kwa shukrani.",
+      "swahili_hint": "Anza na salamu za ufunguzi na umalizie kwa shukrani za mwisho.",
+      "source_reference": "KICD Grade 8 Kiswahili Curriculum Design: https://kicd.ac.ke/wp-content/uploads/2023/03/Kiswahili-Grade-8-Curriculum-Design-1.pdf (cross-checked with 2024 Rationalized mirrors: https://www.scribd.com/document/820327201/GRADE-8-KISWAHILI-CURRICULUM-DESIGN-compressed, https://mwalimufocus.co.ke/curriculum-designs/7048/grade-8-rationalized-kiswahili-curriculum-design/, and https://elimu254.co.ke/catalog/grade-8-kiswahili-notes-terms-1-2-and-3)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    }
+  ]
+}

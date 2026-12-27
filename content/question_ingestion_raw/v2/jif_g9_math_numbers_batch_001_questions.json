@@ -1,0 +1,516 @@
+{
+  "batch_id": "JIF-G9-MATH-NUMBERS-BATCH-001",
+  "table": "public.questions",
+  "difficulty_distribution": {
+    "EASY": 6,
+    "MEDIUM": 6,
+    "HARD": 3
+  },
+  "question_type_distribution": {
+    "MULTIPLE_CHOICE": 5,
+    "NUMBER_ENTRY": 3,
+    "SCENARIO": 2,
+    "FILL_BLANK": 2,
+    "TRUE_FALSE": 1,
+    "MATCHING": 1,
+    "ORDERING": 1
+  },
+  "records": [
+    {
+      "id": "JIF-G9-MATH-Q01",
+      "batch_id": "JIF-G9-MATH-NUMBERS-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Evaluate: −12 + 20 − (−4)",
+      "options": [
+        {
+          "id": "A",
+          "text": "12"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "−12"
+        },
+        {
+          "id": "D",
+          "text": "−4"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Subtracting a negative turns −(−4) into +4. Working left to right: −12 + 20 = 8, then 8 + 4 = 12.",
+      "hint": "Change the double negative −(−4) to +4 before adding left to right.",
+      "swahili_prompt": "Kokotoa: −12 + 20 − (−4)",
+      "swahili_explanation": "Badilisha −(−4) kuwa +4. Kuanzia kushoto: −12 + 20 = 8, kisha 8 + 4 = 12.",
+      "swahili_hint": "Badilisha alama mbili hasi −(−4) kuwa +4 kabla ya kujumlisha.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS (ISBN 978-9914-43-431-6): https://www.teacherspalace.co.ke/uploads/documents/mathematics-grade-9-july-2024-revised-unlocked-min-2024-12-02-wfeyWLXyFY.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-mathematics/ (cross-checked with https://www.scribd.com/document/813728273/Grade-9-Mathematics-July-2024-Revised-Unlocked)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-MATH-Q02",
+      "batch_id": "JIF-G9-MATH-NUMBERS-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Work out: (−36) ÷ 4 + 5",
+      "options": [
+        {
+          "id": "A",
+          "text": "−4"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "−14"
+        },
+        {
+          "id": "D",
+          "text": "14"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Divide first (BODMAS): (−36) ÷ 4 = −9 because the signs differ. Then add 5: −9 + 5 = −4.",
+      "hint": "Evaluate (−36) ÷ 4 first to get a negative result, then add 5.",
+      "swahili_prompt": "Kokotoa: (−36) ÷ 4 + 5",
+      "swahili_explanation": "Gawanya kwanza (BODMAS): (−36) ÷ 4 = −9 kwa sababu alama zinatofautiana. Kisha jumlisha 5 kupata −4.",
+      "swahili_hint": "Gawanya (−36) ÷ 4 kwanza kupata hasi, kisha jumlisha 5.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS (ISBN 978-9914-43-431-6): https://www.teacherspalace.co.ke/uploads/documents/mathematics-grade-9-july-2024-revised-unlocked-min-2024-12-02-wfeyWLXyFY.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-mathematics/ (cross-checked with https://www.scribd.com/document/813728273/Grade-9-Mathematics-July-2024-Revised-Unlocked)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-MATH-Q03",
+      "batch_id": "JIF-G9-MATH-NUMBERS-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.2 Cubes and Cube Roots",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "What is the cube of 4 (4³)?",
+      "options": [
+        {
+          "id": "A",
+          "text": "64"
+        },
+        {
+          "id": "B",
+          "text": "12"
+        },
+        {
+          "id": "C",
+          "text": "16"
+        },
+        {
+          "id": "D",
+          "text": "48"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Cubing multiplies 4 by itself three times (4 × 4 × 4). First 4 × 4 = 16, and then 16 × 4 = 64.",
+      "hint": "Multiply 4 × 4 × 4 — do not multiply 4 × 3.",
+      "swahili_prompt": "Je, mchemraba wa 4 (4³) ni upi?",
+      "swahili_explanation": "Mchemraba huzidisha 4 mara tatu: 4 × 4 = 16, na 16 × 4 = 64.",
+      "swahili_hint": "Zidisha 4 × 4 × 4 — usizidishe 4 × 3.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS (ISBN 978-9914-43-431-6): https://www.teacherspalace.co.ke/uploads/documents/mathematics-grade-9-july-2024-revised-unlocked-min-2024-12-02-wfeyWLXyFY.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-mathematics/ (cross-checked with https://www.scribd.com/document/813728273/Grade-9-Mathematics-July-2024-Revised-Unlocked)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-MATH-Q04",
+      "batch_id": "JIF-G9-MATH-NUMBERS-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.2 Cubes and Cube Roots",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Find the cube root of 125 (∛125).",
+      "options": [
+        {
+          "id": "A",
+          "text": "5"
+        },
+        {
+          "id": "B",
+          "text": "15"
+        },
+        {
+          "id": "C",
+          "text": "25"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Factoring 125 gives 5 × 5 × 5 = 5³. Taking one factor from the triple gives ∛125 = 5.",
+      "hint": "Which whole number multiplied by itself three times equals 125?",
+      "swahili_prompt": "Tafuta kipeuo cha tatu (cube root) cha 125 (∛125).",
+      "swahili_explanation": "Kugawa 125 katika vigawo kunatoa 5 × 5 × 5 = 5³. Kuchukua kimoja kunatoa ∛125 = 5.",
+      "swahili_hint": "Ni nambari ipi ikizidishwa mara tatu inaleta 125?",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS (ISBN 978-9914-43-431-6): https://www.teacherspalace.co.ke/uploads/documents/mathematics-grade-9-july-2024-revised-unlocked-min-2024-12-02-wfeyWLXyFY.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-mathematics/ (cross-checked with https://www.scribd.com/document/813728273/Grade-9-Mathematics-July-2024-Revised-Unlocked)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-MATH-Q05",
+      "batch_id": "JIF-G9-MATH-NUMBERS-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.3 Indices and Logarithms",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Simplify using laws of indices: 2³ × 2²",
+      "options": [
+        {
+          "id": "A",
+          "text": "2⁵ (which equals 32)"
+        },
+        {
+          "id": "B",
+          "text": "2⁶ (which equals 64)"
+        },
+        {
+          "id": "C",
+          "text": "4⁵ (which equals 1,024)"
+        },
+        {
+          "id": "D",
+          "text": "2¹ (which equals 2)"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "When multiplying powers with the same base (2), keep the base and add the indices: 2³⁺² = 2⁵ = 32.",
+      "hint": "Keep the base 2 and ADD the two exponents (3 + 2).",
+      "swahili_prompt": "Rahisisha kwa kutumia sheria za vipeo: 2³ × 2²",
+      "swahili_explanation": "Unapozidisha nguvu zenye msingi sawa (2), jumlisha vipeo: 2³⁺² = 2⁵ = 32.",
+      "swahili_hint": "Bakisha msingi 2 kisha JUMLISHA vipeo viwili (3 + 2).",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS (ISBN 978-9914-43-431-6): https://www.teacherspalace.co.ke/uploads/documents/mathematics-grade-9-july-2024-revised-unlocked-min-2024-12-02-wfeyWLXyFY.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-mathematics/ (cross-checked with https://www.scribd.com/document/813728273/Grade-9-Mathematics-July-2024-Revised-Unlocked)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-MATH-Q06",
+      "batch_id": "JIF-G9-MATH-NUMBERS-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "sub_strand_id": null,
+      "question_type": "NUMBER_ENTRY",
+      "difficulty": "MEDIUM",
+      "prompt": "Evaluate: 3³ + (−5) × 4. Enter the exact integer.",
+      "correct_number": 7,
+      "tolerance": 0,
+      "explanation": "Apply BODMAS: first 3³ = 27 and (−5) × 4 = −20. Adding them gives 27 + (−20) = 7.",
+      "hint": "Find 3³ (27) and (−5) × 4 (−20) separately, then add them.",
+      "swahili_prompt": "Kokotoa: 3³ + (−5) × 4. Andika nambari kamili.",
+      "swahili_explanation": "Tumia BODMAS: kwanza 3³ = 27 na (−5) × 4 = −20. Kujumlisha kunatoa 27 + (−20) = 7.",
+      "swahili_hint": "Kokotoa 3³ (27) na (−5) × 4 (−20) kando kando, kisha jumlisha.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS (ISBN 978-9914-43-431-6): https://www.teacherspalace.co.ke/uploads/documents/mathematics-grade-9-july-2024-revised-unlocked-min-2024-12-02-wfeyWLXyFY.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-mathematics/ (cross-checked with https://www.scribd.com/document/813728273/Grade-9-Mathematics-July-2024-Revised-Unlocked)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-MATH-Q07",
+      "batch_id": "JIF-G9-MATH-NUMBERS-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.2 Cubes and Cube Roots",
+      "sub_strand_id": null,
+      "question_type": "NUMBER_ENTRY",
+      "difficulty": "HARD",
+      "prompt": "Use the prime factor method to evaluate ∛216. Enter the exact whole number.",
+      "correct_number": 6,
+      "tolerance": 0,
+      "explanation": "Prime factoring gives 216 = (2 × 2 × 2) × (3 × 3 × 3). Taking one factor per triple yields 2 × 3 = 6.",
+      "hint": "Split 216 into 8 × 27, then take the cube root of each part.",
+      "swahili_prompt": "Tumia njia ya vigawo tasa kukokotoa ∛216. Andika nambari kamili.",
+      "swahili_explanation": "Vigawo tasa vya 216 ni (2×2×2) × (3×3×3). Kuchukua kimoja kwa kila tatu kunatoa 2 × 3 = 6.",
+      "swahili_hint": "Gawanya 216 kuwa 8 × 27, kisha chukua kipeuo cha tatu cha kila sehemu.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS (ISBN 978-9914-43-431-6): https://www.teacherspalace.co.ke/uploads/documents/mathematics-grade-9-july-2024-revised-unlocked-min-2024-12-02-wfeyWLXyFY.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-mathematics/ (cross-checked with https://www.scribd.com/document/813728273/Grade-9-Mathematics-July-2024-Revised-Unlocked)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-MATH-Q08",
+      "batch_id": "JIF-G9-MATH-NUMBERS-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.3 Indices and Logarithms",
+      "sub_strand_id": null,
+      "question_type": "NUMBER_ENTRY",
+      "difficulty": "MEDIUM",
+      "prompt": "Find the value of the common logarithm log₁₀(10,000). Enter the exact number.",
+      "correct_number": 4,
+      "tolerance": 0,
+      "explanation": "Because 10 × 10 × 10 × 10 = 10⁴ = 10,000, the common logarithm log₁₀(10,000) equals 4.",
+      "hint": "Count how many zeros follow the 1 in 10,000 to find the power of 10.",
+      "swahili_prompt": "Tafuta thamani ya logarithmu ya kawaida log₁₀(10,000). Andika nambari kamili.",
+      "swahili_explanation": "Kwa kuwa 10⁴ = 10,000, logarithmu ya kawaida log₁₀(10,000) ni sawa na 4.",
+      "swahili_hint": "Hesabu idadi ya sifuri baada ya 1 katika 10,000 ili kupata nguvu ya 10.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS (ISBN 978-9914-43-431-6): https://www.teacherspalace.co.ke/uploads/documents/mathematics-grade-9-july-2024-revised-unlocked-min-2024-12-02-wfeyWLXyFY.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-mathematics/ (cross-checked with https://www.scribd.com/document/813728273/Grade-9-Mathematics-July-2024-Revised-Unlocked)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-MATH-Q09",
+      "batch_id": "JIF-G9-MATH-NUMBERS-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.2 Cubes and Cube Roots",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "MEDIUM",
+      "story_scenario": "A farmer in Nyeri builds a cubic concrete rainwater tank whose inner length, width, and height each measure 3 m. She wants to know the tank's volume in cubic metres (m³).",
+      "swahili_story_scenario": "Mkulima huko Nyeri anajenga tanki la mchemraba la maji ya mvua lenye urefu, upana, na kimo cha mita 3 kila upande. Anataka kujua ujazo wake kwa mita za ujazo (m³).",
+      "prompt": "What is the volume of the cubic rainwater tank?",
+      "options": [
+        {
+          "id": "A",
+          "text": "27 m³"
+        },
+        {
+          "id": "B",
+          "text": "9 m³"
+        },
+        {
+          "id": "C",
+          "text": "18 m³"
+        },
+        {
+          "id": "D",
+          "text": "12 m³"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The volume of a cubic tank equals side × side × side (side³). Substituting 3 m gives 3 × 3 × 3 = 27 m³.",
+      "hint": "Use the cube volume formula: length × width × height (3 × 3 × 3).",
+      "swahili_prompt": "Ni upi ujazo wa tanki hilo la mchemraba la maji ya mvua?",
+      "swahili_explanation": "Ujazo wa mchemraba ni upande³ = 3 × 3 × 3 = 27 m³.",
+      "swahili_hint": "Zidisha urefu × upana × kimo: 3 × 3 × 3.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS (ISBN 978-9914-43-431-6): https://www.teacherspalace.co.ke/uploads/documents/mathematics-grade-9-july-2024-revised-unlocked-min-2024-12-02-wfeyWLXyFY.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-mathematics/ (cross-checked with https://www.scribd.com/document/813728273/Grade-9-Mathematics-July-2024-Revised-Unlocked)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-MATH-Q10",
+      "batch_id": "JIF-G9-MATH-NUMBERS-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.1 Integers",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "MEDIUM",
+      "story_scenario": "At 5:00 a.m. in Nyahururu, the temperature was −6°C. By 11:00 a.m. it rose by 14°C, and by 6:00 p.m. it dropped by 5°C.",
+      "swahili_story_scenario": "Saa 11 alfajiri huko Nyahururu, joto lilikuwa −6°C. Kufikia saa 5 asubuhi lilipanda kwa 14°C, na kufikia saa 12 jioni likashuka kwa 5°C.",
+      "prompt": "What was the temperature at 6:00 p.m.?",
+      "options": [
+        {
+          "id": "A",
+          "text": "3°C"
+        },
+        {
+          "id": "B",
+          "text": "−3°C"
+        },
+        {
+          "id": "C",
+          "text": "13°C"
+        },
+        {
+          "id": "D",
+          "text": "−15°C"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Model the temperature changes with signed integers: −6 + 14 − 5. First −6 + 14 = 8°C, then 8 − 5 = 3°C.",
+      "hint": "Start at −6 on the thermometer, add 14°C, then subtract 5°C.",
+      "swahili_prompt": "Joto lilikuwa kiasi gani kufikia saa 12 jioni?",
+      "swahili_explanation": "Andika mabadiliko kama −6 + 14 − 5. Kwanza −6 + 14 = 8°C; kisha 8 − 5 = 3°C.",
+      "swahili_hint": "Kokotoa −6 + 14 kwanza, kisha toa 5.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS (ISBN 978-9914-43-431-6): https://www.teacherspalace.co.ke/uploads/documents/mathematics-grade-9-july-2024-revised-unlocked-min-2024-12-02-wfeyWLXyFY.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-mathematics/ (cross-checked with https://www.scribd.com/document/813728273/Grade-9-Mathematics-July-2024-Revised-Unlocked)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-MATH-Q11",
+      "batch_id": "JIF-G9-MATH-NUMBERS-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.3 Indices and Logarithms",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "MEDIUM",
+      "prompt": "When dividing two powers with the same base, keep the base and ______ the indices.",
+      "acceptable_answers": [
+        "subtract",
+        "Subtract",
+        "SUBTRACT"
+      ],
+      "explanation": "The division law of indices states aᵐ ÷ aⁿ = aᵐ⁻ⁿ, so you subtract the second exponent from the first.",
+      "hint": "Multiplication adds indices; what opposite operation does division do?",
+      "swahili_prompt": "Unapogawanya nguvu mbili zenye msingi sawa, bakisha msingi kisha ______ vipeo.",
+      "swahili_explanation": "Sheria ya mgawanyo ya vipeo ni aᵐ ÷ aⁿ = aᵐ⁻ⁿ, hivyo unatoa kipeo cha pili kutoka cha kwanza.",
+      "swahili_hint": "Kuzidisha hujumlisha vipeo; kugawanya hufanya nini?",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS (ISBN 978-9914-43-431-6): https://www.teacherspalace.co.ke/uploads/documents/mathematics-grade-9-july-2024-revised-unlocked-min-2024-12-02-wfeyWLXyFY.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-mathematics/ (cross-checked with https://www.scribd.com/document/813728273/Grade-9-Mathematics-July-2024-Revised-Unlocked)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-MATH-Q12",
+      "batch_id": "JIF-G9-MATH-NUMBERS-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.3 Indices and Logarithms",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "EASY",
+      "prompt": "True or False: By the zero-index law, 7⁰ is equal to 0.",
+      "correct_boolean": false,
+      "explanation": "False. Any non-zero base raised to the power 0 equals 1 (since 7³ ÷ 7³ = 7⁰ = 1), never 0.",
+      "hint": "Use the division law of indices on 7³ ÷ 7³ to verify the value of 7⁰.",
+      "swahili_prompt": "Kweli au Si kweli: Kulingana na sheria ya kipeo sifuri, 7⁰ ni sawa na 0.",
+      "swahili_explanation": "Si kweli. Nambari yoyote isiyo sifuri ikiinuliwa kwa nguvu 0 ni sawa na 1 (7³ ÷ 7³ = 7⁰ = 1), si 0.",
+      "swahili_hint": "Angalia jibu la 7 ÷ 7 kwa kutumia sheria ya mgawanyo ya vipeo.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS (ISBN 978-9914-43-431-6): https://www.teacherspalace.co.ke/uploads/documents/mathematics-grade-9-july-2024-revised-unlocked-min-2024-12-02-wfeyWLXyFY.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-mathematics/ (cross-checked with https://www.scribd.com/document/813728273/Grade-9-Mathematics-July-2024-Revised-Unlocked)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-MATH-Q13",
+      "batch_id": "JIF-G9-MATH-NUMBERS-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.3 Indices and Logarithms",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "MEDIUM",
+      "prompt": "In the power expression 5⁶, the number 5 is called the ______ and 6 is the index.",
+      "acceptable_answers": [
+        "base",
+        "Base",
+        "BASE"
+      ],
+      "explanation": "The base (5) is the number being repeatedly multiplied, while the index (6) shows how many times it appears.",
+      "hint": "Look for the math term starting with 'b' for the bottom number of a power.",
+      "swahili_prompt": "Katika 5⁶, nambari 5 huitwa ______ na 6 huitwa kipeo.",
+      "swahili_explanation": "Msingi (5) ni nambari inayozidishwa mara nyingi, ilhali kipeo (6) huonyesha mara ngapi inajirudia.",
+      "swahili_hint": "Inaitwa nini sehemu ya chini inayobeba kipeo?",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS (ISBN 978-9914-43-431-6): https://www.teacherspalace.co.ke/uploads/documents/mathematics-grade-9-july-2024-revised-unlocked-min-2024-12-02-wfeyWLXyFY.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-mathematics/ (cross-checked with https://www.scribd.com/document/813728273/Grade-9-Mathematics-July-2024-Revised-Unlocked)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-MATH-Q14",
+      "batch_id": "JIF-G9-MATH-NUMBERS-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.3 Indices and Logarithms",
+      "sub_strand_id": null,
+      "question_type": "MATCHING",
+      "difficulty": "HARD",
+      "prompt": "Match each Grade 9 Numbers expression to its exact value.",
+      "pairs": [
+        {
+          "left": "2³",
+          "right": "8"
+        },
+        {
+          "left": "∛64",
+          "right": "4"
+        },
+        {
+          "left": "5⁶ ÷ 5⁴",
+          "right": "25"
+        },
+        {
+          "left": "log₁₀(1,000)",
+          "right": "3"
+        }
+      ],
+      "explanation": "Evaluating each item: 2³ = 8, ∛64 = 4 (since 4³ = 64), 5⁶ ÷ 5⁴ = 5² = 25, and log₁₀(1,000) = 3 (10³ = 1,000).",
+      "hint": "Evaluate each cube, cube root, index quotient, and base-10 logarithm separately.",
+      "swahili_prompt": "Oanisha kila hesabu ya Nambari ya Gredi ya 9 na thamani yake kamili.",
+      "swahili_explanation": "2³ = 8, ∛64 = 4, 5⁶ ÷ 5⁴ = 5² = 25, na log₁₀(1,000) = 3 (10³ = 1,000).",
+      "swahili_hint": "Kokotoa kila mchemraba, kipeuo cha tatu, mgawanyo wa vipeo, na logarithmu.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS (ISBN 978-9914-43-431-6): https://www.teacherspalace.co.ke/uploads/documents/mathematics-grade-9-july-2024-revised-unlocked-min-2024-12-02-wfeyWLXyFY.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-mathematics/ (cross-checked with https://www.scribd.com/document/813728273/Grade-9-Mathematics-July-2024-Revised-Unlocked)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G9-MATH-Q15",
+      "batch_id": "JIF-G9-MATH-NUMBERS-BATCH-001",
+      "grade_id": "grade-9",
+      "learning_area": "Mathematics",
+      "strand": "1.0 Numbers",
+      "sub_strand": "1.2 Cubes and Cube Roots",
+      "sub_strand_id": null,
+      "question_type": "ORDERING",
+      "difficulty": "HARD",
+      "prompt": "Arrange these four powers in ASCENDING order of value (from smallest to largest).",
+      "items": [
+        {
+          "id": "P1",
+          "text": "2³"
+        },
+        {
+          "id": "P2",
+          "text": "3²"
+        },
+        {
+          "id": "P3",
+          "text": "4²"
+        },
+        {
+          "id": "P4",
+          "text": "3³"
+        }
+      ],
+      "correct_order_ids": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "explanation": "Evaluating each power gives 2³ = 8, 3² = 9, 4² = 16, and 3³ = 27. In ascending order: 8 < 9 < 16 < 27.",
+      "hint": "Calculate each value first (8, 9, 16, 27), then sort smallest to largest.",
+      "swahili_prompt": "Panga nguvu hizi nne kwa mpangilio wa KUPANDA wa thamani (ndogo hadi kubwa).",
+      "swahili_explanation": "Kukokotoa kila nguvu kunatoa 2³ = 8, 3² = 9, 4² = 16, na 3³ = 27. Kwa kupanda: 8 < 9 < 16 < 27.",
+      "swahili_hint": "Kokotoa thamani ya kila moja kwanza (8, 9, 16, 27), kisha panga.",
+      "source_reference": "KICD JUNIOR SCHOOL INDEX (https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/) + REVISED 2024 MIRRORS (ISBN 978-9914-43-431-6): https://www.teacherspalace.co.ke/uploads/documents/mathematics-grade-9-july-2024-revised-unlocked-min-2024-12-02-wfeyWLXyFY.pdf and https://teachme.co.ke/tools/scheme-of-work/grade-9-mathematics/ (cross-checked with https://www.scribd.com/document/813728273/Grade-9-Mathematics-July-2024-Revised-Unlocked)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    }
+  ]
+}

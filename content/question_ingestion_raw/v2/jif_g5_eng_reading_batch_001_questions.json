@@ -1,0 +1,550 @@
+{
+  "batch_id": "JIF-G5-ENG-READING-BATCH-001",
+  "table": "public.questions",
+  "difficulty_distribution": {
+    "EASY": 6,
+    "MEDIUM": 6,
+    "HARD": 3
+  },
+  "question_type_distribution": {
+    "MULTIPLE_CHOICE": 6,
+    "SCENARIO": 3,
+    "FILL_BLANK": 2,
+    "TRUE_FALSE": 2,
+    "MATCHING": 1,
+    "ORDERING": 1
+  },
+  "records": [
+    {
+      "id": "JIF-G5-ENG-Q01",
+      "batch_id": "JIF-G5-ENG-READING-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "English",
+      "strand": "1.1 Listening and Speaking",
+      "sub_strand": "Pronunciation and Vocabulary",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "What does the simile 'as busy as a bee' mean in the sentence: 'The Grade 5 learners were as busy as bees preparing the hall'?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Working very hard and actively"
+        },
+        {
+          "id": "B",
+          "text": "Buzzing loudly while sleeping"
+        },
+        {
+          "id": "C",
+          "text": "Refusing to help classmates"
+        },
+        {
+          "id": "D",
+          "text": "Making honey in the classroom"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Bees work constantly gathering nectar, so the simile 'as busy as a bee' describes someone working energetically and without wasting time.",
+      "hint": "Think about how bees move around flowers all day long.",
+      "swahili_prompt": "Tashbihi 'as busy as a bee' inamaanisha nini katika sentensi: 'The Grade 5 learners were as busy as bees preparing the hall'?",
+      "swahili_explanation": "Nyuki hufanya kazi bila kuchoka kutafuta nekta, hivyo tashbihi 'as busy as a bee' humaanisha kufanya kazi kwa bidii na nguvu nyingi.",
+      "swahili_hint": "Fikiria jinsi nyuki wanavyozunguka maua kwa bidii mchana kutwa.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with Grade 5 English design mirrors: https://www.scribd.com/document/659480802/Grade-5-Curriculum-Designs-English and https://mwalimufocus.co.ke/curriculum-designs/7017/grade-5-rationalized-english-curriculum-design/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-ENG-Q02",
+      "batch_id": "JIF-G5-ENG-READING-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "English",
+      "strand": "1.1 Listening and Speaking",
+      "sub_strand": "Pronunciation and Vocabulary",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Which word names a basic right that protects children from rain, cold, and danger?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Shelter"
+        },
+        {
+          "id": "B",
+          "text": "Punishment"
+        },
+        {
+          "id": "C",
+          "text": "Harm"
+        },
+        {
+          "id": "D",
+          "text": "Violence"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Shelter means a safe home or roof that protects children from bad weather and danger — one of the core basic rights and needs of every child.",
+      "hint": "Choose the word that means a safe place to live and sleep.",
+      "swahili_prompt": "Ni neno lipi linalotaja haki ya msingi inayowalinda watoto dhidi ya mvua, baridi, na hatari?",
+      "swahili_explanation": "Shelter (makazi) ni nyumba au paa salama linalowalinda watoto dhidi ya hali mbaya ya hewa na hatari — mojawapo ya haki za msingi.",
+      "swahili_hint": "Chagua neno linalomaanisha mahali salama pa kuishi na kulala.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with Grade 5 English design mirrors: https://www.scribd.com/document/659480802/Grade-5-Curriculum-Designs-English and https://mwalimufocus.co.ke/curriculum-designs/7017/grade-5-rationalized-english-curriculum-design/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-ENG-Q03",
+      "batch_id": "JIF-G5-ENG-READING-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "English",
+      "strand": "1.2 Reading",
+      "sub_strand": "Intensive Reading: Reading Comprehension",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "In reading comprehension, which term tells you WHERE and WHEN a story takes place?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Setting"
+        },
+        {
+          "id": "B",
+          "text": "Character"
+        },
+        {
+          "id": "C",
+          "text": "Pronoun"
+        },
+        {
+          "id": "D",
+          "text": "Adjective"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The setting describes both the place and the time of a story (for example, Machakos on a Saturday morning).",
+      "hint": "This story element answers the two questions 'Where?' and 'When?'.",
+      "swahili_prompt": "Katika ufahamu wa kusoma, ni neno gani linalokuambia MAHALI na WAKATI hadithi inapotokea?",
+      "swahili_explanation": "Mandhari (setting) huelezea mahali na wakati wa hadithi (kwa mfano, Machakos Jumamosi asubuhi).",
+      "swahili_hint": "Kipengele hiki cha hadithi hujibu maswali mawili: 'Wapi?' na 'Lini?'.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with Grade 5 English design mirrors: https://www.scribd.com/document/659480802/Grade-5-Curriculum-Designs-English and https://mwalimufocus.co.ke/curriculum-designs/7017/grade-5-rationalized-english-curriculum-design/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-ENG-Q04",
+      "batch_id": "JIF-G5-ENG-READING-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "English",
+      "strand": "1.3 Grammar in Use",
+      "sub_strand": "Word Classes: Demonstrative Determiners",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Complete the sentence: '________ pencil in my hand has a sharp tip.'",
+      "options": [
+        {
+          "id": "A",
+          "text": "This"
+        },
+        {
+          "id": "B",
+          "text": "These"
+        },
+        {
+          "id": "C",
+          "text": "Those"
+        },
+        {
+          "id": "D",
+          "text": "They"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "'Pencil' is singular (one) and 'in my hand' means it is near the speaker. The correct singular-near demonstrative determiner is 'This'.",
+      "hint": "Check how many pencils there are (one) and where it is (right in your hand).",
+      "swahili_prompt": "Kamilisha sentensi: '________ pencil in my hand has a sharp tip.'",
+      "swahili_explanation": "'Pencil' ni umoja (moja) na 'in my hand' inamaanisha iko karibu. Kibainishi sahihi cha umoja-karibu ni 'This'.",
+      "swahili_hint": "Angalia idadi ya penseli (moja) na mahali ilipo (mkononi mwako).",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with Grade 5 English design mirrors: https://www.scribd.com/document/659480802/Grade-5-Curriculum-Designs-English and https://mwalimufocus.co.ke/curriculum-designs/7017/grade-5-rationalized-english-curriculum-design/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-ENG-Q05",
+      "batch_id": "JIF-G5-ENG-READING-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "English",
+      "strand": "1.3 Grammar in Use",
+      "sub_strand": "Word Classes: Demonstrative Determiners",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "Complete the sentence: 'Look at ________ tall acacia trees far across the valley.'",
+      "options": [
+        {
+          "id": "A",
+          "text": "this"
+        },
+        {
+          "id": "B",
+          "text": "that"
+        },
+        {
+          "id": "C",
+          "text": "these"
+        },
+        {
+          "id": "D",
+          "text": "those"
+        }
+      ],
+      "correct_option_id": "D",
+      "explanation": "'Trees' is plural (more than one) and 'far across the valley' tells us they are far away, so 'those' is the exact demonstrative determiner.",
+      "hint": "Is 'trees' singular or plural? Are they near or far away?",
+      "swahili_prompt": "Kamilisha sentensi: 'Look at ________ tall acacia trees far across the valley.'",
+      "swahili_explanation": "'Trees' ni wingi (zaidi ya mmoja) na 'far across the valley' inaonyesha viko mbali, hivyo 'those' ndilo jibu sahihi.",
+      "swahili_hint": "Je, 'trees' ni umoja au wingi? Je, iko karibu au mbali?",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with Grade 5 English design mirrors: https://www.scribd.com/document/659480802/Grade-5-Curriculum-Designs-English and https://mwalimufocus.co.ke/curriculum-designs/7017/grade-5-rationalized-english-curriculum-design/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-ENG-Q06",
+      "batch_id": "JIF-G5-ENG-READING-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "English",
+      "strand": "1.3 Grammar in Use",
+      "sub_strand": "Word Classes: Demonstrative Determiners",
+      "sub_strand_id": null,
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "MEDIUM",
+      "prompt": "Which sentence uses a demonstrative determiner INCORRECTLY?",
+      "options": [
+        {
+          "id": "A",
+          "text": "These mangoes in my basket are sweet."
+        },
+        {
+          "id": "B",
+          "text": "That blue gate across the road is closed."
+        },
+        {
+          "id": "C",
+          "text": "This books on my desk belong to the library."
+        },
+        {
+          "id": "D",
+          "text": "Those birds flying over the hill are egrets."
+        }
+      ],
+      "correct_option_id": "C",
+      "explanation": "'Books' is a plural noun, so it cannot follow the singular determiner 'This'. The correct sentence is: 'These books on my desk belong to the library.'",
+      "hint": "Check each sentence to see where a singular word sits beside a plural noun.",
+      "swahili_prompt": "Ni sentensi ipi inayotumia kibainishi (demonstrative determiner) VIBAYA?",
+      "swahili_explanation": "'Books' ni nomino ya wingi, hivyo haiwezi kufuata 'This' (umoja). Sentensi sahihi ni: 'These books on my desk belong to the library.'",
+      "swahili_hint": "Angalia sentensi ambayo neno la umoja limewekwa mbele ya nomino ya wingi.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with Grade 5 English design mirrors: https://www.scribd.com/document/659480802/Grade-5-Curriculum-Designs-English and https://mwalimufocus.co.ke/curriculum-designs/7017/grade-5-rationalized-english-curriculum-design/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-ENG-Q07",
+      "batch_id": "JIF-G5-ENG-READING-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "English",
+      "strand": "1.2 Reading",
+      "sub_strand": "Intensive Reading: Reading Comprehension",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "MEDIUM",
+      "story_scenario": "Read the passage: On Saturday in Machakos, Wema found her young neighbour Tom crying near the borehole because he had missed school all week to herd goats. Wema walked him home and invited her aunt, a retired teacher, to speak kindly with Tom's guardian. They created a fair timetable so Tom could attend school every weekday.",
+      "swahili_story_scenario": "Soma kifungu: Jumamosi huko Machakos, Wema alimkuta jirani yake mdogo Tom akilia karibu na kisima kwa sababu alikosa shule wiki nzima akichunga mbuzi. Wema alimpeleka nyumbani na kumwalika shangazi yake, mwalimu mstaafu, kuzungumza na mlezi wa Tom. Waliweka ratiba ya haki ili Tom ahudhurie shule kila siku za wiki.",
+      "prompt": "According to the passage, why was Tom crying near the borehole?",
+      "options": [
+        {
+          "id": "A",
+          "text": "He had missed school all week to herd goats"
+        },
+        {
+          "id": "B",
+          "text": "He lost his new bicycle at the market"
+        },
+        {
+          "id": "C",
+          "text": "He wanted to move to another county"
+        },
+        {
+          "id": "D",
+          "text": "He forgot his homework inside the bus"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "The passage states directly that Tom was crying because he had missed school all week to herd goats — a clear literal comprehension detail.",
+      "hint": "Re-read the very first sentence of the passage to find the exact reason.",
+      "swahili_prompt": "Kulingana na kifungu, kwa nini Tom alikuwa akilia karibu na kisima?",
+      "swahili_explanation": "Kifungu kinasema wazi kuwa Tom alikuwa akilia kwa sababu alikosa shule wiki nzima akichunga mbuzi — maelezo halisi yaliyomo kwenye hadithi.",
+      "swahili_hint": "Soma tena sentensi ya kwanza ya kifungu kupata sababu kamili.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with Grade 5 English design mirrors: https://www.scribd.com/document/659480802/Grade-5-Curriculum-Designs-English and https://mwalimufocus.co.ke/curriculum-designs/7017/grade-5-rationalized-english-curriculum-design/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-ENG-Q08",
+      "batch_id": "JIF-G5-ENG-READING-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "English",
+      "strand": "1.2 Reading",
+      "sub_strand": "Intensive Reading: Reading Comprehension",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "Read the passage: Even though Wema felt sad seeing Tom miss school, she stayed calm, listened carefully to his problem, and fetched a trusted adult instead of shouting at anyone. By Monday, Tom returned to class smiling proudly with his satchel.",
+      "swahili_story_scenario": "Soma kifungu: Ingawa Wema alihuzunika kuona Tom akikosa shule, alitulia, akasikiliza tatizo lake kwa makini, na akamwita mtu mzima anayeaminika badala ya kupiga kelele. Kufikia Jumatatu, Tom alirejea darasani akitabasamu kwa furaha akiwa na mkoba wake.",
+      "prompt": "What can you INFER about Wema's character from the passage?",
+      "options": [
+        {
+          "id": "A",
+          "text": "She is caring, respectful, and solves problems wisely"
+        },
+        {
+          "id": "B",
+          "text": "She ignores her neighbours when they need help"
+        },
+        {
+          "id": "C",
+          "text": "She prefers shouting instead of finding fair solutions"
+        },
+        {
+          "id": "D",
+          "text": "She does not believe children belong in school"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Staying calm, listening carefully, and involving a trusted adult show that Wema is empathetic, respectful, and thoughtful in solving a child-rights problem.",
+      "hint": "Look at HOW Wema acted (calm, listening, fetching a trusted adult) to judge her character.",
+      "swahili_prompt": "Ni sifa gani unayoweza KUKISIA kumhusu Wema kutokana na kifungu hiki?",
+      "swahili_explanation": "Kutulia, kusikiliza kwa makini, na kumshirikisha mtu mzima anayeaminika kunaonyesha Wema ni mwenye huruma, heshima, na busara.",
+      "swahili_hint": "Angalia JINSI Wema alivyotenda ili kutambua tabia yake.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with Grade 5 English design mirrors: https://www.scribd.com/document/659480802/Grade-5-Curriculum-Designs-English and https://mwalimufocus.co.ke/curriculum-designs/7017/grade-5-rationalized-english-curriculum-design/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-ENG-Q09",
+      "batch_id": "JIF-G5-ENG-READING-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "English",
+      "strand": "1.2 Reading",
+      "sub_strand": "Intensive Reading: Reading Comprehension",
+      "sub_strand_id": null,
+      "question_type": "SCENARIO",
+      "difficulty": "HARD",
+      "story_scenario": "Read the passage: During Jamhuri Day celebrations at Kisumu Stadium, citizens waved flags and sang the national anthem together. The scouts helped elderly guests find shaded seats, and local choirs performed songs celebrating unity, peace, and hard work.",
+      "swahili_story_scenario": "Soma kifungu: Wakati wa sherehe za Siku ya Jamhuri katika Uwanja wa Kisumu, wananchi walipunga bendera na kuimba wimbo wa taifa pamoja. Skauti waliwasaidia wageni wazee kupata viti vyenye kivuli, na kwaya za mtaa ziliimba nyimbo za umoja, amani, na bidii.",
+      "prompt": "Which sentence best summarizes the MAIN IDEA of the passage?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Citizens celebrated Jamhuri Day together through unity, respect, and service"
+        },
+        {
+          "id": "B",
+          "text": "Only scouts were allowed to enter Kisumu Stadium"
+        },
+        {
+          "id": "C",
+          "text": "The stadium ran out of shaded seats before noon"
+        },
+        {
+          "id": "D",
+          "text": "Local choirs forgot the words of the national anthem"
+        }
+      ],
+      "correct_option_id": "A",
+      "explanation": "Every detail — singing together, helping elderly guests, and songs about peace — supports the central idea of citizens celebrating Jamhuri Day in unity and respect.",
+      "hint": "Pick the broad sentence that covers singing, helping guests, and unity together.",
+      "swahili_prompt": "Ni sentensi ipi inayofupisha vyema WAZO KUU la kifungu hiki?",
+      "swahili_explanation": "Kila maelezo — kuimba pamoja, kusaidia wazee, na nyimbo za amani — yanaunga mkono wazo kuu la wananchi kusherehekea kwa umoja na heshima.",
+      "swahili_hint": "Chagua sentensi pana inayojumuisha kuimba, kusaidia wageni, na umoja kwa pamoja.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with Grade 5 English design mirrors: https://www.scribd.com/document/659480802/Grade-5-Curriculum-Designs-English and https://mwalimufocus.co.ke/curriculum-designs/7017/grade-5-rationalized-english-curriculum-design/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-ENG-Q10",
+      "batch_id": "JIF-G5-ENG-READING-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "English",
+      "strand": "1.1 Listening and Speaking",
+      "sub_strand": "Pronunciation and Vocabulary",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "MEDIUM",
+      "prompt": "Complete the well-known proverb: 'Actions speak louder than ________.'",
+      "acceptable_answers": [
+        "words",
+        "Words",
+        "WORDS"
+      ],
+      "explanation": "The proverb 'Actions speak louder than words' teaches that what people actually do reveals more about their character than what they simply promise.",
+      "hint": "What do you speak aloud that can sometimes differ from what you do?",
+      "swahili_prompt": "Kamilisha methali hii maarufu ya Kiingereza: 'Actions speak louder than ________.'",
+      "swahili_explanation": "Methali 'Actions speak louder than words' hufundisha kuwa matendo halisi huonyesha tabia ya mtu zaidi ya ahadi za maneno tu.",
+      "swahili_hint": "Unasema nini kwa sauti ambacho wakati mwingine hutofautiana na matendo yako?",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with Grade 5 English design mirrors: https://www.scribd.com/document/659480802/Grade-5-Curriculum-Designs-English and https://mwalimufocus.co.ke/curriculum-designs/7017/grade-5-rationalized-english-curriculum-design/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-ENG-Q11",
+      "batch_id": "JIF-G5-ENG-READING-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "English",
+      "strand": "1.3 Grammar in Use",
+      "sub_strand": "Word Classes: Demonstrative Determiners",
+      "sub_strand_id": null,
+      "question_type": "FILL_BLANK",
+      "difficulty": "MEDIUM",
+      "prompt": "Fill in the correct plural-near demonstrative determiner: '________ notebooks right here on my table belong to me.'",
+      "acceptable_answers": [
+        "These",
+        "these",
+        "THESE"
+      ],
+      "explanation": "'Notebooks' is plural and 'right here on my table' tells us they are near the speaker, so the correct word is 'These'.",
+      "hint": "Choose the demonstrative word for MORE THAN ONE item that is NEAR you.",
+      "swahili_prompt": "Jaza kibainishi sahihi cha wingi-karibu: '________ notebooks right here on my table belong to me.'",
+      "swahili_explanation": "'Notebooks' ni wingi na 'right here on my table' inaonyesha viko karibu na mzungumzaji, hivyo neno sahihi ni 'These'.",
+      "swahili_hint": "Chagua neno la Kiingereza linaloashiria vitu ZAIDI YA KIMOJA vilivyo KARIBU nawe.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with Grade 5 English design mirrors: https://www.scribd.com/document/659480802/Grade-5-Curriculum-Designs-English and https://mwalimufocus.co.ke/curriculum-designs/7017/grade-5-rationalized-english-curriculum-design/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-ENG-Q12",
+      "batch_id": "JIF-G5-ENG-READING-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "English",
+      "strand": "1.3 Grammar in Use",
+      "sub_strand": "Word Classes: Demonstrative Determiners",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "EASY",
+      "prompt": "True or False: The demonstrative determiner 'that' is used for a singular noun that is far from the speaker.",
+      "correct_boolean": true,
+      "explanation": "True. 'That' points to one (singular) item located at a distance (far), while 'this' points to one item nearby.",
+      "hint": "Compare 'this cup here' with 'that cup across the room'.",
+      "swahili_prompt": "Kweli au Si kweli: Kibainishi 'that' hutumika kwa nomino ya umoja iliyo mbali na mzungumzaji.",
+      "swahili_explanation": "Kweli. 'That' huashiria kitu kimoja (umoja) kilicho mbali, ilhali 'this' huashiria kitu kimoja kilicho karibu.",
+      "swahili_hint": "Linganisha 'this cup here' na 'that cup across the room'.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with Grade 5 English design mirrors: https://www.scribd.com/document/659480802/Grade-5-Curriculum-Designs-English and https://mwalimufocus.co.ke/curriculum-designs/7017/grade-5-rationalized-english-curriculum-design/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-ENG-Q13",
+      "batch_id": "JIF-G5-ENG-READING-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "English",
+      "strand": "1.3 Grammar in Use",
+      "sub_strand": "Word Classes: Demonstrative Determiners",
+      "sub_strand_id": null,
+      "question_type": "TRUE_FALSE",
+      "difficulty": "EASY",
+      "prompt": "True or False: The word 'this' is pronounced the exact same way and means the same plural count as 'these'.",
+      "correct_boolean": false,
+      "explanation": "False. 'This' refers to ONE near item (short vowel), whereas 'these' refers to TWO OR MORE near items (long vowel).",
+      "hint": "Check both the number of items and the vowel length of each word.",
+      "swahili_prompt": "Kweli au Si kweli: Neno 'this' hutamkwa sawasawa na lina maana ya wingi sawa na 'these'.",
+      "swahili_explanation": "Si kweli. 'This' inamaanisha kitu KIMOJA kilicho karibu (irabu fupi), ilhali 'these' inamaanisha vitu VIWILI AU ZAIDI (irabu ndefu).",
+      "swahili_hint": "Angalia idadi ya vitu na urefu wa irabu ya kila neno.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with Grade 5 English design mirrors: https://www.scribd.com/document/659480802/Grade-5-Curriculum-Designs-English and https://mwalimufocus.co.ke/curriculum-designs/7017/grade-5-rationalized-english-curriculum-design/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-ENG-Q14",
+      "batch_id": "JIF-G5-ENG-READING-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "English",
+      "strand": "1.1 Listening and Speaking",
+      "sub_strand": "Pronunciation and Vocabulary",
+      "sub_strand_id": null,
+      "question_type": "MATCHING",
+      "difficulty": "MEDIUM",
+      "prompt": "Match each English expression on the left with its correct meaning on the right.",
+      "pairs": [
+        {
+          "left": "In safe hands",
+          "right": "Well protected and cared for"
+        },
+        {
+          "left": "As busy as a bee",
+          "right": "Working energetically without stopping"
+        },
+        {
+          "left": "Care for",
+          "right": "Look after someone kindly"
+        },
+        {
+          "left": "Duties",
+          "right": "Helpful tasks we are expected to do"
+        }
+      ],
+      "explanation": "Recognizing idioms (in safe hands), similes (as busy as a bee), phrasal verbs (care for), and theme vocabulary (duties) strengthens comprehension and expression.",
+      "hint": "Pair each phrase with the plain-English meaning it represents.",
+      "swahili_prompt": "Oanisha kila msemo wa Kiingereza kushoto na maana yake sahihi kulia.",
+      "swahili_explanation": "Kutambua nahau (in safe hands), tashbihi (as busy as a bee), vitenzi vyenye vihusishi (care for), na msamiati (duties) huimarisha ufahamu.",
+      "swahili_hint": "Linganisha kila kirai na maana yake rahisi kwa Kiingereza.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with Grade 5 English design mirrors: https://www.scribd.com/document/659480802/Grade-5-Curriculum-Designs-English and https://mwalimufocus.co.ke/curriculum-designs/7017/grade-5-rationalized-english-curriculum-design/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "id": "JIF-G5-ENG-Q15",
+      "batch_id": "JIF-G5-ENG-READING-BATCH-001",
+      "grade_id": "grade-5",
+      "learning_area": "English",
+      "strand": "1.2 Reading",
+      "sub_strand": "Intensive Reading: Reading Comprehension",
+      "sub_strand_id": null,
+      "question_type": "ORDERING",
+      "difficulty": "HARD",
+      "prompt": "Arrange the events from Wema and Tom's story in the correct order from first to last.",
+      "items": [
+        {
+          "id": "ev_return",
+          "text": "Tom returned to school smiling proudly on Monday morning."
+        },
+        {
+          "id": "ev_found",
+          "text": "Wema found Tom crying near the borehole on Saturday morning."
+        },
+        {
+          "id": "ev_plan",
+          "text": "Wema's aunt helped set a fair timetable for school and chores."
+        },
+        {
+          "id": "ev_walk",
+          "text": "Wema walked Tom home and invited her aunt to help."
+        }
+      ],
+      "correct_order_ids": [
+        "ev_found",
+        "ev_walk",
+        "ev_plan",
+        "ev_return"
+      ],
+      "explanation": "The story flows naturally: Wema finds Tom → walks him home and gets her aunt → they make a fair timetable → Tom returns smiling on Monday.",
+      "hint": "Start with Saturday morning near the borehole and end with Monday at the school gate.",
+      "swahili_prompt": "Panga matukio ya hadithi ya Wema na Tom kwa mpangilio sahihi kuanzia la kwanza hadi la mwisho.",
+      "swahili_explanation": "Hadithi inaendelea hivi: Wema anamkuta Tom → anampeleka nyumbani na kumwita shangazi → wanaweka ratiba ya haki → Tom anarudi shuleni Jumatatu.",
+      "swahili_hint": "Anza na Jumamosi asubuhi karibu na kisima na maliza na Jumatatu langoni pa shule.",
+      "source_reference": "KICD INDEX: https://kicd.ac.ke/cbc-materials/curriculum-designs/upper-primary-designs/ (cross-checked with Grade 5 English design mirrors: https://www.scribd.com/document/659480802/Grade-5-Curriculum-Designs-English and https://mwalimufocus.co.ke/curriculum-designs/7017/grade-5-rationalized-english-curriculum-design/)",
+      "content_status": "DRAFT",
+      "verification_status": "UNVERIFIED"
+    }
+  ]
+}
